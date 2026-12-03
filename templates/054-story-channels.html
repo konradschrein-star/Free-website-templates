@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="en" data-brandc="slate">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Story Channels" (054). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeCast · Story Channels</title>
+<meta name="description" content="Run a story channel without ever filming. Pick a host, paste your script, get a captioned talking-head episode. From 25¢ a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+/* ===== System =====
+   Type: ratio 1.25 on 16 -> 12 / 14 / 16 / 20 / 25 / 31 / 39 / 49 / 61 / 76
+   Space: 4 8 12 16 24 32 48 64 96 128
+   Radius: 6 (chips) 10 (thumbs) 14 (inner panels) 20 (outer panels) 999 (pills) */
+:root{
+  --bg:#F7F6F3; --paper:#FFFFFF; --soft:#FBFAF8; --fill:#EFEEEA;
+  --ink:#151514; --ink-2:#45443F; --ink-3:#5A5953;
+  --line:rgba(21,21,20,.10); --line-2:rgba(21,21,20,.18);
+  --t12:13px; --t14:15px; --t16:16px; --t20:20px; --t25:25px; --t31:31px; --t39:39px; --t49:49px; --t61:61px; --t76:76px;
+  --r1:6px; --r2:10px; --r3:14px; --r4:20px;
+  --gut:clamp(16px,4vw,48px);
+  --sec:clamp(64px,7.5vw,112px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:var(--t16);line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+/* tabular figures wherever numbers are read or compared (not on prose: Inter's tnum also widens hyphens) */
+.dstats,.th-d,.ep-m,.bigfig,.ledger,.est,.wc,.pv-time,.rc,.tl-scale,.ph-m,.seg-m span,.p-out .n,.plan .pr,.plan .inc,.planner output,.shorts-sum b,.ep-n,.ch-btn small,.draft,.meter b{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:650}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+figure,blockquote{margin:0}
+.lucide{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2*var(--gut),1280px);margin-inline:auto}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-size:var(--t16);font-weight:590;letter-spacing:-0.01em;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease),color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--acc-ink);color:#fff}
+.btn-p:hover{background:var(--acc-deep)}
+.btn-s{background:var(--paper);border-color:var(--line-2);color:var(--ink)}
+.btn-s:hover{border-color:var(--ink)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:var(--t14)}
+.btn[disabled]{cursor:progress}
+.spin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--acc-ink);font-weight:590;text-decoration:none}
+.tlink .lucide{transition:transform .2s var(--ease)}
+.tlink:hover .lucide{transform:translateX(3px)}
+.eyebrow{font-size:var(--t14);font-weight:590;color:var(--acc-ink);letter-spacing:-0.005em;margin-bottom:16px}
+.h2{font-size:clamp(31px,3.7vw,49px);letter-spacing:-0.035em;line-height:1.02}
+.sub{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:56ch}
+.sec{padding-block:var(--sec)}
+.sec-head{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;margin-bottom:48px}
+.sec-head .sub{justify-self:start}
+
+/* reveal: visible by default, animated only when JS + observer run */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:32px;height:64px}
+.nav{display:flex;gap:4px;margin-right:auto}
+.nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;font-size:var(--t14);font-weight:510;color:var(--ink-2);text-decoration:none;transition:background-color .2s,color .2s}
+.nav a:hover{background:var(--fill);color:var(--ink)}
+.hdr-cta{display:flex;align-items:center;gap:8px}
+.hdr-cta .signin{white-space:nowrap;font-size:var(--t14);font-weight:510;color:var(--ink-2);text-decoration:none;padding:0 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px}
+.hdr-cta .signin:hover{color:var(--ink);background:var(--fill)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);align-items:center;justify-content:center}
+.mnav{display:none}
+@media (max-width:860px){
+  .nav,.hdr-cta .signin{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr-cta{margin-left:auto}
+  .hdr.open .mnav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;height:calc(100svh - 64px);overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:8px var(--gut) 24px}
+  .mnav-fine .sdot{box-shadow:none;background:var(--acc-ink)}
+  .mnav-fine{margin-top:auto;padding-top:24px;padding-bottom:8px;font-size:var(--t14);color:var(--ink-3);display:flex;align-items:center;gap:8px}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:var(--t20);font-weight:590;letter-spacing:-0.02em;text-decoration:none;border-bottom:1px solid var(--line)}
+  .mnav .btn{width:100%;margin-top:20px}
+}
+@media (max-width:1060px) and (min-width:861px){ .hdr-in{gap:16px} .nav{gap:0} .nav a{padding:0 9px} }
+@media (max-width:420px){ .hdr-cta .btn{padding:0 16px} }
+
+/* ===== hero ===== */
+.hero{padding-top:clamp(20px,2.4vw,32px);padding-bottom:clamp(32px,3.6vw,56px)}
+.hero-top{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:clamp(40px,4.4vw,72px);align-items:end;margin-bottom:clamp(28px,3vw,40px);padding-bottom:clamp(24px,2.6vw,32px);border-bottom:1px solid var(--line)}
+.hero-top .lead{max-width:40ch}
+.hero h1{font-size:clamp(42px,6.3vw,92px);letter-spacing:-0.045em;line-height:.98}
+.hero h1 .h1-b{display:block}
+@media (max-width:860px){.hero h1 .h1-b{display:inline}}
+.hero h1 .h1-b{color:var(--acc-ink)}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:40ch}
+.lead b{color:var(--ink);font-weight:590}
+.cta-row{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:24px}
+.fine{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:16px;font-size:var(--t14);color:var(--ink-3)}
+.fine span{display:inline-flex;align-items:center;gap:6px}
+.fine .lucide{width:16px;height:16px;color:var(--acc-ink)}
+
+/* channel desk */
+.desk{display:grid;grid-template-columns:248px minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.rail{background:var(--soft);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+.rail-h{font-size:var(--t12);font-weight:590;color:var(--ink-3);padding:4px 8px 10px;display:flex;justify-content:space-between}
+.ch-btn{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;border:0;border-radius:var(--r3);background:none;text-align:left;transition:background-color .2s}
+.ch-btn:hover{background:var(--fill)}
+.ch-btn[aria-pressed="true"]{background:rgba(var(--acc-rgb),.16)}
+.ch-btn img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.ch-btn b{display:block;font-size:var(--t14);font-weight:590;line-height:1.25;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-btn small{display:block;font-size:var(--t12);color:var(--ink-3);line-height:1.35}
+.rmeter{margin-top:auto;padding:14px 8px 16px;border-top:1px solid var(--line)}
+.rmeter-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:var(--t12);color:var(--ink-3)}
+.rmeter-h b{font-size:var(--t14);font-weight:650;color:var(--ink);letter-spacing:-0.01em}
+.rmeter .bar{height:6px;border-radius:6px;background:var(--fill);margin-top:10px;overflow:hidden}
+.rmeter .bar i{display:block;height:100%;background:var(--acc-ink);border-radius:6px}
+.rmeter p{margin-top:8px;font-size:var(--t12);color:var(--ink-3);line-height:1.4}
+.draft{margin-bottom:8px;padding:14px;border-radius:var(--r3);background:var(--paper);border:1px solid var(--line)}
+.draft small{display:block;font-size:var(--t12);font-weight:590;color:var(--acc-ink)}
+.draft b{display:block;margin-top:4px;font-size:var(--t14);font-weight:590;line-height:1.3;letter-spacing:-0.01em}
+.draft span{display:block;margin-top:4px;font-size:var(--t12);color:var(--ink-3)}
+.draft a{display:inline-flex;align-items:center;gap:4px;min-height:32px;margin-top:6px;font-size:13px;font-weight:590;color:var(--acc-ink);text-decoration:none}
+.draft a .lucide{width:14px;height:14px;transition:transform .2s var(--ease)}
+.draft a:hover .lucide{transform:translateX(2px)}
+.rail-add{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:var(--r3);font-size:var(--t14);font-weight:510;color:var(--ink-2);text-decoration:none;min-height:44px}
+.rail-add:hover{background:var(--fill);color:var(--ink)}
+.rail-add span{width:36px;height:36px;border-radius:50%;border:1px dashed var(--line-2);display:grid;place-items:center}
+.main{padding:24px 28px 28px;min-width:0}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.dhost{display:flex;align-items:center;gap:16px;min-width:0}
+.dhost img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none}
+.dhost h2{font-size:var(--t25);letter-spacing:-0.03em;line-height:1.1}
+.dhost p{font-size:var(--t14);color:var(--ink-3);margin-top:4px}
+.dstats{display:flex;gap:32px}
+.dstats b{display:block;white-space:nowrap;font-size:var(--t20);font-weight:650;letter-spacing:-0.02em;line-height:1.2}
+.dstats span{display:block;font-size:var(--t12);line-height:1.25;color:var(--ink-3);white-space:nowrap}
+.tabs{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 24px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 12px;min-height:44px;font-size:var(--t14);font-weight:590;color:var(--ink-3);transition:color .2s,border-color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc-ink)}
+.tab-note{margin-left:auto;font-size:var(--t12);color:var(--ink-3);display:inline-flex;align-items:center;gap:6px}
+.tab-note .lucide{width:14px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px;align-items:start;transition:opacity .18s var(--ease)}
+.grid.swap{opacity:0}
+.grid.v{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 14px}
+
+/* episode tile + thumbnail */
+.ep{display:block;width:100%;padding:0;border:0;background:none;text-align:left;border-radius:var(--r2)}
+.th{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:#D9D7D2;container-type:inline-size;isolation:isolate}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.th::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.66))}
+.th-t{text-shadow:0 1px 8px rgba(0,0,0,.45);position:absolute;left:6cqi;bottom:8cqi;right:30cqi;z-index:2;color:#fff;font-weight:800;font-size:clamp(12px,10.4cqi,40px);line-height:.98;letter-spacing:-0.02em;text-transform:uppercase;text-wrap:balance}
+.th-t mark{background:var(--acc-pale);color:var(--on-acc);padding:0 .1em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.th-d{position:absolute;right:6px;bottom:6px;z-index:3;background:rgba(12,12,12,.8);color:#fff;font-size:var(--t12);font-weight:600;line-height:1;padding:4px 6px;border-radius:4px}
+.th-pv{position:absolute;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:var(--t12);font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.th-pv .lucide{width:14px;height:14px}
+.th>img:not(.th-h){transition:scale .6s var(--ease)}
+.ep:hover .th>img:not(.th-h),.ep:focus-visible .th>img:not(.th-h){scale:1.07}
+@keyframes push{from{scale:1}to{scale:1.05}}
+.grid:not(.v) .ep .th>img:not(.th-h){animation:push 9s ease-in-out infinite alternate}
+.grid:not(.v) .ep:nth-child(2n) .th>img:not(.th-h){animation-delay:-3s}
+.grid:not(.v) .ep:nth-child(3n) .th>img:not(.th-h){animation-delay:-6s}
+.ep:hover .th>img{animation-play-state:paused}
+.ep:hover .th-pv,.ep:focus-visible .th-pv{opacity:1;transform:none}
+/* thumbnail crops: close (face right, words left), closem (mirrored), wide (whole room), split / splitr (b-roll + host), pip (b-roll + host bubble) */
+.th .m{transform:scaleX(-1)}
+.th--close img{transform:translateX(19%) scale(1.5);transform-origin:50% 26%}
+.th--closem img{transform:translateX(-19%) scale(1.5) scaleX(-1);transform-origin:50% 26%}
+.th--close::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 52%,rgba(0,0,0,0) 70%)}
+.th--closem::after{background:linear-gradient(270deg,rgba(0,0,0,.72),rgba(0,0,0,.18) 52%,rgba(0,0,0,0) 70%)}
+.th--close .th-t{right:55cqi}
+.th--closem .th-t{left:55cqi;right:6cqi;bottom:auto;top:8cqi;text-align:right}
+.th--wide img{transform:translateX(13%) scale(1.22);transform-origin:80% 30%}
+.th--widem img{transform:translateX(-13%) scale(1.22) scaleX(-1);transform-origin:80% 30%}
+.th--wide .th-t,.th--widem .th-t{right:52cqi;font-size:clamp(12px,8.6cqi,34px)}
+.th--widem .th-t{left:52cqi;right:5cqi;text-align:right}
+.th--split .th-b,.th--splitr .th-b{width:50%}
+.th--split .th-b{right:auto}
+.th--split .th-h{left:50%;width:50%;border-left:2px solid #fff}
+.th--splitr .th-b{left:50%}
+.th--splitr .th-h{right:auto;width:50%;border-right:2px solid #fff}
+.th--split::after{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.05) 50%,rgba(0,0,0,0) 51%),linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
+.th--split .th-t,.th--splitr .th-t{font-size:clamp(12px,7.8cqi,30px)}
+.th--split .th-t{left:5cqi;right:55cqi}
+.th--splitr .th-t{left:54cqi;right:5cqi;bottom:auto;top:7cqi}
+.th--splitr::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 50%)}
+.th--pip .th-b{object-position:50% 50%}
+.th--pip .th-h{inset:6cqi 6cqi auto auto;width:34cqi;height:34cqi;border-radius:50%;border:2px solid #fff;object-position:50% 24%;z-index:2}
+.th--pip .th-t{right:30cqi}
+.th--bro::after{background:linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,.08) 55%,rgba(0,0,0,.3))}
+.th--bro .th-h{inset:auto auto 6cqi 6cqi;width:25cqi;height:25cqi;border-radius:50%;border:2px solid #fff;object-position:50% 22%;z-index:2}
+.th--bro .th-t{left:6cqi;right:6cqi;top:7cqi;bottom:auto;font-size:clamp(12px,10cqi,40px)}
+.th--type{background:var(--acc-deep)}
+.th--type::after{display:none}
+.th--type .th-h{inset:auto 6cqi auto auto;top:50%;transform:translateY(-50%);width:34cqi;height:34cqi;border-radius:50%;border:2px solid var(--acc-pale);object-position:50% 22%}
+.th--type .th-t{left:6cqi;right:41cqi;top:50%;bottom:auto;transform:translateY(-50%);font-size:clamp(12px,11.5cqi,44px);line-height:.96}
+.th--type .th-t mark{background:none;color:var(--acc-on-dark);padding:0}
+.ep-t{display:block;margin-top:12px;font-size:15px;font-weight:590;line-height:1.3;letter-spacing:-0.01em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .2s}
+.ep:hover .ep-t{color:var(--acc-ink)}
+.ep-m{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:6px;font-size:13px;color:var(--ink-3)}
+.ep-m b{color:var(--ink);font-weight:650}
+/* vertical short tile */
+.th.v{aspect-ratio:9/16}
+.th.v img{object-position:50% 30%;transform-origin:50% 30%}
+.th.v .th-t{left:8cqi;right:8cqi;bottom:auto;top:62%;text-align:center;font-size:clamp(12px,12cqi,22px);text-transform:none;line-height:1.15;font-weight:750}
+.th.v .th-t span{background:rgba(10,10,10,.55);padding:.08em .3em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.th.v::after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))}
+.th.v .th-b{height:44%;bottom:auto}
+.th.v .th-b+.th-h{top:44%;height:56%;border-top:2px solid #fff}
+.th.v.bb .th-t{top:31%}
+
+/* ===== cost ledger ===== */
+.cost{border-top:1px solid var(--line);padding-top:clamp(44px,5vw,72px)}
+.cost-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.bigfig{font-size:clamp(80px,10vw,144px);font-weight:650;letter-spacing:-0.06em;line-height:.9;margin:24px 0 16px;color:var(--ink)}
+.bigfig small{font-size:.32em;letter-spacing:-0.02em;color:var(--ink-3);font-weight:510;margin-left:.15em}
+.bigcap{font-size:var(--t20);font-weight:590;letter-spacing:-0.02em;line-height:1.35}
+.vs{margin-top:16px;color:var(--ink-3);font-size:var(--t16)}
+.vs s{color:var(--ink-2);text-decoration-thickness:1.5px}
+.vs b{color:var(--acc-ink);font-weight:590}
+.checked{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-size:var(--t14);color:var(--ink-3)}
+.checked .lucide{width:16px;height:16px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--fill);gap:2px}
+.seg button{border:0;background:none;min-height:36px;padding:0 14px;border-radius:999px;font-size:var(--t14);font-weight:590;color:var(--ink-2);transition:background-color .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.ledger{width:100%;border-collapse:collapse}
+.ledger-wrap{border-top:1px solid var(--ink)}
+.ledger th{font-size:var(--t12);font-weight:590;color:var(--ink-3);text-align:right;padding:14px 12px;border-bottom:1px solid var(--line)}
+.ledger th:first-child{text-align:left;padding-left:0}
+.ledger td{padding:0;border-bottom:1px solid var(--line)}
+.ledger tr.row{cursor:pointer;transition:background-color .2s}
+.ledger tr.row:hover{background:var(--soft)}
+.ledger tr.row.on{background:rgba(var(--acc-rgb),.12)}
+.ledger td>button,.ledger td>span{display:flex;align-items:center;justify-content:flex-end;min-height:60px;padding:0 12px;width:100%;border:0;background:none;text-align:right;font-size:var(--t16)}
+.ledger td:first-child>button{justify-content:flex-start;font-weight:590;padding-left:0}
+.ledger td:first-child>button .dot{width:8px;height:8px;border-radius:50%;margin-right:12px;border:1.5px solid var(--line-2)}
+.ledger tr.on td:first-child .dot{background:var(--acc-ink);border-color:var(--acc-ink)}
+.ledger .us{font-weight:650}
+.ledger .typ{color:var(--ink-3)}
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.promises div{display:flex;gap:12px;font-size:var(--t14);color:var(--ink-2);line-height:1.45}
+.promises b{display:block;color:var(--ink);font-weight:590;font-size:15px}
+.promises .lucide{color:var(--acc-ink);margin-top:2px}
+
+/* ===== studio demo ===== */
+.studio{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"l r" "o r";background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.st-l{grid-area:l;padding:28px 28px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.st-o{grid-area:o;padding:0 28px 28px;border-right:1px solid var(--line);min-width:0}
+.st-r{grid-area:r;padding:28px;background:var(--soft);display:flex;flex-direction:column;gap:20px;min-width:0}
+.scr{position:relative;flex:1 0 auto;display:flex;flex-direction:column}
+.scr.clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(255,255,255,0),var(--paper));pointer-events:none}
+.scr-more{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:40px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--acc-ink);font-size:var(--t14);font-weight:590}
+.scr-more[hidden]{display:none}
+.scr-more .lucide{width:16px;height:16px;transition:transform .2s var(--ease)}
+.scr-more[aria-expanded="true"] .lucide{transform:rotate(180deg)}
+.st-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.st-title{border:0;background:none;font-size:var(--t20);font-weight:650;letter-spacing:-0.02em;padding:4px 0;min-width:0;flex:1}
+.st-title:focus-visible{outline-offset:4px}
+.wc{font-size:var(--t12);color:var(--ink-3);white-space:nowrap}
+.st-l textarea{flex:1 0 auto;min-height:250px;width:100%;overflow:hidden;border:0;background:none;resize:none;padding:16px 0;font-size:17px;line-height:1.7;color:var(--ink-2)}
+.st-l textarea:focus-visible{outline:none;box-shadow:inset 3px 0 0 var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;padding-top:20px;border-top:1px solid var(--line)}
+.opt-l{display:block;font-size:var(--t12);font-weight:590;color:var(--ink-3);margin-bottom:8px}
+.opt.full{grid-column:1/-1}
+.hostpick{display:flex;flex-wrap:wrap;gap:8px}
+.hostpick button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);font-size:var(--t14);font-weight:590;transition:border-color .2s,background-color .2s}
+.hostpick button img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.hostpick button:hover{border-color:var(--ink)}
+.hostpick button[aria-pressed="true"]{border-color:var(--acc-ink);background:rgba(var(--acc-rgb),.12)}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:0 40px 0 14px;border-radius:var(--r2);border:1px solid var(--line-2);background:var(--paper);font-size:var(--t14);font-weight:510}
+.sel .lucide{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;width:16px;height:16px;color:var(--ink-3)}
+.st-prev{display:grid;place-items:center;background:#1A1A19;border-radius:var(--r3);padding:16px;min-height:300px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:#2a2a28;transition:width .35s var(--ease)}
+.frame.v{width:auto;height:min(52vh,400px);aspect-ratio:9/16}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.frame.live img{animation:push 16s ease-out forwards}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.09)}}
+.cap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;z-index:2}
+.cap-box{display:inline;padding:.18em .4em;line-height:1.55;background:rgba(10,10,10,.62);color:#fff;font-weight:650;font-size:clamp(14px,1.5vw,19px);letter-spacing:-0.005em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap-box span{transition:color .12s,background-color .12s;border-radius:3px}
+.cap-box .on{background:var(--acc-pale);color:var(--on-acc);padding:0 .08em}
+.cap-box .next{color:rgba(255,255,255,.62)}
+.frame.v .cap{bottom:22%}
+.frame.v .cap-box{font-size:16px}
+.tag{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:rgba(10,10,10,.6);color:#fff;font-size:var(--t12);font-weight:590}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--acc-on-dark)}
+.est{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.est .n{font-size:var(--t31);font-weight:650;letter-spacing:-0.035em;line-height:1}
+.est .l{font-size:var(--t14);color:var(--ink-3)}
+#make{min-width:224px}
+.est-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.steps{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:12px}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:center;min-height:36px;font-size:var(--t14);color:var(--ink-3);transition:color .2s}
+.steps li .ic{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;justify-self:center}
+.steps li .ic .lucide{width:12px;height:12px;opacity:0}
+.steps li.run{color:var(--ink)}
+.steps li.run .ic{border-color:var(--acc-ink);border-right-color:transparent;animation:spin .7s linear infinite}
+.steps li.done{color:var(--ink-2)}
+.steps li.done .ic{background:var(--acc-ink);border-color:var(--acc-ink);color:#fff}
+.steps li.done .ic .lucide{opacity:1}
+.steps li b{font-weight:590;color:inherit}
+.steps li.ready{color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== hosts ===== */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:18px;letter-spacing:-0.025em;min-height:40px}
+.logo svg{width:28px;height:28px;flex:none}
+.hosts{display:block;background:var(--acc-deep);color:#fff;border-radius:var(--r4);padding:clamp(24px,4.4vw,64px)}
+.hosts .eyebrow{color:var(--acc-on-dark)}
+.hosts .h2{color:#fff}
+.hosts .sub{color:rgba(255,255,255,.78)}
+.hosts .pf-top{color:rgba(255,255,255,.68);border-bottom-color:rgba(255,255,255,.2)}
+.hosts .pf-top b,.hosts .pf-t{color:#fff}
+.hosts .pf-l{color:rgba(255,255,255,.68)}
+.hosts .pf[aria-pressed="true"] .pf-top{border-bottom-color:var(--acc-on-dark)}
+.hosts .pf[aria-pressed="true"] .pf-top b{color:var(--acc-on-dark)}
+.hosts .pf[aria-pressed="true"] .pf-img{outline-color:var(--acc-on-dark)}
+.hosts .pf-say{border-top-color:rgba(255,255,255,.2);color:#fff}
+.hosts .pf-who{color:var(--acc-on-dark)}
+.hosts .pf:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hosts-head{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;margin-bottom:clamp(32px,4vw,48px)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.pf{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;border:0;background:none;text-align:left;border-radius:var(--r3)}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line);font-size:var(--t14);color:var(--ink-3);transition:border-color .2s}
+.pf-top b{font-weight:650;color:var(--ink)}
+.pf-img{display:block;aspect-ratio:16/10;border-radius:var(--r3);overflow:hidden;background:#cfccc6;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s}
+.pf-img img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;transition:transform .4s var(--ease)}
+.pf:hover .pf-img img{transform:scale(1.03)}
+.pf[aria-pressed="true"] .pf-img{outline-color:var(--acc-ink)}
+.pf[aria-pressed="true"] .pf-top{border-bottom-color:var(--acc-ink)}
+.pf[aria-pressed="true"] .pf-top b{color:var(--acc-ink)}
+.pf-t{display:block;margin-top:14px;min-height:2.6em;font-size:16px;font-weight:590;letter-spacing:-0.01em;line-height:1.3;text-wrap:balance}
+.pf-l{display:block;margin-top:2px;font-size:13px;color:var(--ink-3)}
+.pf-say{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:var(--t20);font-weight:510;letter-spacing:-0.02em;line-height:1.3}
+.pf-who{font-size:var(--t14);font-weight:590;color:var(--acc-ink);letter-spacing:0}
+.start-hosts{display:flex;align-items:center;gap:16px;margin-bottom:28px;font-size:var(--t14);color:rgba(255,255,255,.78)}
+.start-hosts span.f{display:flex;flex:none}
+.start-hosts img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid var(--acc-deep);margin-left:-10px}
+.start-hosts img:first-child{margin-left:0}
+.roster-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:clamp(72px,8vw,112px) 0 24px}
+.roster-h h3{font-size:var(--t25);letter-spacing:-0.03em;line-height:1.15}
+.roster-h p{color:var(--ink-3);font-size:var(--t14)}
+.roster{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.roster figure img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:var(--r3)}
+.roster figcaption{margin-top:8px;font-size:var(--t14);font-weight:590;letter-spacing:-0.01em;line-height:1.25}
+.roster figcaption small{display:block;font-size:var(--t12);font-weight:400;color:var(--ink-3)}
+.own{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-top:clamp(56px,7vw,96px);padding:clamp(24px,4vw,48px);background:var(--paper);border:1px solid var(--line);border-radius:var(--r4)}
+.own h3{font-size:var(--t31);letter-spacing:-0.035em;line-height:1.08}
+.own p{color:var(--ink-2);margin-top:12px}
+.own ol{margin-top:24px;display:grid;gap:12px;counter-reset:s}
+.own li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.own li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acc-tint);color:var(--acc-ink);font-weight:650;font-size:var(--t14);display:grid;place-items:center}
+.own li b{color:var(--ink);font-weight:590}
+.flow{display:grid;grid-template-columns:minmax(0,3fr) 32px minmax(0,7fr);align-items:center;gap:12px}
+.flow .lbl{display:block;margin-top:10px;font-size:var(--t12);color:var(--ink-3);font-weight:510}
+.ph-card{position:relative;border-radius:var(--r3);overflow:hidden;background:#d9d7d2}
+.ph-card img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.85)}
+.scan{position:absolute;left:31%;top:12%;width:38%;height:44%;border:2px solid #fff;border-radius:12px;opacity:.9;transition:opacity .4s var(--ease)}
+.consent{position:absolute;left:8px;right:8px;bottom:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:0 10px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:var(--t12);font-weight:590;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.consent .lucide{width:14px;height:14px;color:#fff;background:var(--acc-ink);border-radius:50%;padding:2px}
+.js .flow.s0 .consent{opacity:0;transform:translateY(6px)}
+.js .flow.s2 .scan{opacity:0}
+.flow .arrow{display:grid;place-items:center;color:var(--ink-3)}
+.frame.ownf{border-radius:var(--r3);background:#3a3632}
+.frame.ownf .bgb{transform:scale(1.5);filter:blur(10px) brightness(.92);object-position:50% 50%}
+.frame.ownf .fg{left:auto;right:7%;width:56.25%;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 80%,transparent);transform-origin:60% 30%}
+.frame.ownf.live .fg{animation:push 16s ease-out forwards}
+.frame.ownf.live .bgb{animation:none}
+.own li{transition:color .25s}
+.own li::before{transition:background-color .25s,color .25s}
+.own li.on::before{background:var(--acc-ink);color:#fff}
+.frame.ownf .cap{left:6%;right:auto;transform:none;max-width:52%;text-align:left;bottom:9%}
+.frame.ownf .cap-box{font-size:clamp(12px,1.25vw,16px)}
+.flow.s0 .frame.ownf .cap,.flow.s1 .frame.ownf .cap{opacity:0}
+.own-ctl{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px 12px;border-radius:999px;background:#1A1A19;color:#fff}
+.own-pl{display:grid;place-items:center;width:24px;height:24px;flex:none}
+.own-pl .lucide{width:14px;height:14px}
+.own-ctl .wave{height:20px}
+.own-t{font-size:var(--t12);color:rgba(255,255,255,.74);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ===== shorts ===== */
+.shorts{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}
+.shorts .facts{margin-top:32px;display:grid;gap:16px}
+.shorts .facts div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:15px;color:var(--ink-2)}
+.shorts .facts .lucide{color:var(--acc-ink);margin-top:2px}
+.shorts .facts b{color:var(--ink);font-weight:590}
+.tl{background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);padding:20px 24px 16px}
+.tl-h{display:flex;justify-content:space-between;gap:16px;font-size:var(--t14);margin-bottom:44px}
+.tl-h b{font-weight:590}
+.tl-h span{color:var(--ink-3)}
+.tl-bar{position:relative;height:56px;display:flex;align-items:center;gap:2px}
+.tl-bar i{flex:1;background:var(--line-2);border-radius:2px;min-width:1px}
+.seg-m{position:absolute;top:-8px;bottom:-8px;min-width:28px;border-radius:6px;border:1.5px solid var(--acc-ink);background:rgba(var(--acc-rgb),.16);padding:0;transition:background-color .2s}
+.seg-m span{position:absolute;bottom:100%;left:-1.5px;margin-bottom:6px;font-size:var(--t12);font-weight:650;color:var(--acc-ink);white-space:nowrap}
+.seg-m[aria-pressed="true"]{background:rgba(var(--acc-rgb),.42)}
+.tl-scale{display:flex;justify-content:space-between;margin-top:16px;font-size:var(--t12);color:var(--ink-3)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px}
+.ph{display:block;width:100%;padding:0;border:0;background:none;text-align:left;border-radius:var(--r3)}
+.ph .frame{aspect-ratio:9/16;width:100%;border-radius:var(--r3);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s}
+.ph[aria-pressed="true"] .frame{outline-color:var(--acc-ink)}
+.ph .frame .shbg{filter:blur(14px) brightness(.78);transform:scale(1.3)}
+.ph .frame .hb{position:absolute;left:0;right:0;overflow:hidden}
+.ph .frame .hb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .frame .hk{position:absolute;left:8%;right:8%;z-index:2;color:#fff;font-weight:650;letter-spacing:-0.03em;line-height:1.05;font-size:clamp(17px,2.1vw,30px);text-wrap:balance;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.ph .frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.4))}
+.ph .frame .cap{bottom:12%;width:86%;max-width:86%}
+.ph .frame .cap-box{font-size:clamp(13px,1.5vw,19px);line-height:1.6}
+.ph-m{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:var(--t14)}
+.ph-m b{font-weight:590}
+.ph-m span{color:var(--ink-3)}
+.shorts-sum{margin-top:20px;font-size:var(--t14);color:var(--ink-3)}
+.shorts-sum b{color:var(--ink);font-weight:650}
+
+/* ===== languages ===== */
+.lang{background:var(--acc-tint)}
+.lang-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lang .frame{border-radius:var(--r4);margin-top:32px}
+.lang .frame .cap{width:84%}
+.lang-list{border-top:1px solid rgba(21,21,20,.14)}
+.lang-list button{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;padding:14px 0;border:0;border-bottom:1px solid rgba(21,21,20,.14);background:none;text-align:left;transition:color .2s}
+.lang-list button::before{content:"";position:absolute;left:-14px;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--acc-ink);transform:scaleY(0);transition:transform .25s var(--ease)}
+.lang-list button[aria-pressed="true"]::before{transform:none}
+.lang-list small{display:inline-flex;align-items:center;gap:6px}
+.lang-list small .lucide{width:16px;height:16px;display:none}
+.lang-list button[aria-pressed="true"] small{color:var(--acc-ink);font-weight:590}
+.lang-list button[aria-pressed="true"] small .lucide{display:block}
+.lang-list b{font-size:var(--t31);font-weight:590;letter-spacing:-0.035em;line-height:1.1;color:rgba(21,21,20,.52);transition:color .2s}
+.lang-list small{font-size:var(--t16);color:var(--ink-2)}
+.lang-list button:hover b{color:var(--ink-2)}
+.lang-list button[aria-pressed="true"] b{color:var(--ink)}
+.lang-more{margin-top:16px;font-size:var(--t14);color:var(--ink-3)}
+
+/* ===== pricing ===== */
+.price-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3vw,48px);align-items:start}
+.planner{position:sticky;top:96px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);padding:28px}
+.planner h3{font-size:var(--t20);letter-spacing:-0.02em}
+.planner .q{margin-top:24px}
+.planner label,.planner .ql{display:flex;justify-content:space-between;gap:12px;font-size:var(--t14);font-weight:510;color:var(--ink-2);margin-bottom:8px}
+.planner output{font-weight:650;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc-ink) var(--p,50%),var(--fill) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1.5px solid var(--acc-ink);margin-top:-9px;transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--fill)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc-ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:1.5px solid var(--acc-ink)}
+.p-out{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.p-out .n{font-size:var(--t39);font-weight:650;letter-spacing:-0.04em;line-height:1}
+.p-out .l{font-size:var(--t14);color:var(--ink-3);margin-top:6px}
+.p-fit{margin-top:20px;padding:16px;border-radius:var(--r3);background:var(--acc-tint);font-size:15px;color:var(--ink-2);line-height:1.45}
+.p-fit b{color:var(--ink);font-weight:650}
+.plans{display:grid;gap:12px}
+.plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) auto auto;gap:20px;align-items:center;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);transition:border-color .25s,box-shadow .25s}
+.plan.fit{border-color:var(--acc-ink);box-shadow:0 0 0 1px var(--acc-ink)}
+.plan h3{font-size:25px;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plan h3 .fit-l{display:none;font-size:var(--t12);font-weight:590;color:var(--acc-ink);letter-spacing:0}
+.plan.fit h3 .fit-l{display:inline}
+.plan p{font-size:15px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.plan .inc b{display:block;font-size:18px;font-weight:650;letter-spacing:-0.01em}
+.plan .inc span{font-size:14px;color:var(--ink-2)}
+.plan .pr{white-space:nowrap;font-size:34px;font-weight:650;letter-spacing:-0.03em;line-height:1}
+.plan .pr small{font-size:var(--t14);font-weight:510;color:var(--ink-3);letter-spacing:0}
+.plan .btn{min-width:124px}
+.plan.trial{background:var(--soft)}
+.cal-w{margin-top:24px}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--t14);font-weight:510;color:var(--ink-2);margin-bottom:10px}
+.cal-h small{font-size:var(--t12);color:var(--ink-3);font-weight:400}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal em{font-style:normal;font-size:var(--t12);color:var(--ink-3);text-align:center;line-height:1.2;padding-bottom:2px}
+.cal i{display:block;aspect-ratio:16/10;border-radius:4px;background:rgba(21,21,20,.06);transition:background .25s var(--ease)}
+.cal i.e{background:var(--acc-ink)}
+.cal i.s{background:var(--acc-pale)}
+.cal-k{display:flex;gap:16px;margin-top:10px;font-size:var(--t12);color:var(--ink-3)}
+.cal-k span{display:inline-flex;align-items:center;gap:6px}
+.cal-k i{width:12px;height:8px;border-radius:2px;background:var(--acc-ink)}
+.cal-k .ks i{background:var(--acc-pale)}
+.plan .cov{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1px solid var(--line);margin-top:2px}
+.cov-b{display:flex;flex-wrap:wrap;gap:3px;flex:1;min-width:0}
+.cov-b i{width:20px;height:12px;border-radius:2px;background:var(--acc);transition:background .25s}
+.plan.fit .cov-b i{background:var(--acc-ink)}
+.cov-t{font-size:var(--t14);color:var(--ink-2);white-space:nowrap}
+.cov-t b{font-weight:650;color:var(--ink)}
+.plan.fit{padding:32px 28px 28px;background:var(--acc-tint)}
+.plan.fit h3{font-size:var(--t25)}
+.plan.fit .pr{font-size:var(--t49,52px)}
+.plan.fit .btn{min-height:52px;min-width:152px;font-size:var(--t16)}
+.plan-note{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:var(--t14);color:var(--ink-3)}
+.plan-note span{display:inline-flex;align-items:center;gap:6px}
+.plan-note .lucide{width:16px;height:16px;color:var(--acc-ink)}
+
+/* ===== promise + minutes log ===== */
+.trust{border-top:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.trust .h2{max-width:14ch}
+.trust .sub{margin-top:20px}
+.pledge{margin-top:40px;border-top:1px solid var(--line)}
+.pledge li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:var(--t16);line-height:1.5;color:var(--ink-2)}
+.pledge b{display:block;margin-bottom:4px;font-size:var(--t20);font-weight:650;letter-spacing:-0.02em;line-height:1.25;color:var(--ink)}
+.pledge .lucide{width:20px;height:20px;margin-top:3px;color:var(--acc-ink)}
+.tally{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:32px;padding:0 4px}
+.tally b{font-size:var(--t39);font-weight:650;letter-spacing:-0.035em;line-height:1;font-variant-numeric:tabular-nums}
+.tally span{font-size:var(--t16);color:var(--ink-3)}
+.log{background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.log-h{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;padding:24px 28px;border-bottom:1px solid var(--line)}
+.log-who{display:flex;align-items:center;gap:14px;min-width:0}
+.log-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none}
+.log-who h3{font-size:var(--t20);letter-spacing:-0.02em;line-height:1.2}
+.log-who p{margin-top:2px;font-size:var(--t14);color:var(--ink-3)}
+.log-m{width:min(280px,48%);flex:none}
+.log-mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:var(--t14);color:var(--ink-3)}
+.log-mh b{font-size:var(--t16);font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.log-m .bar{display:flex;height:8px;margin-top:10px;border-radius:8px;background:var(--fill);overflow:hidden}
+.log-m .bar i{display:block;height:100%;width:0;transition:width .5s var(--ease)}
+#logFree{width:39.5%;background:var(--acc-ink)}
+#logHeld{background:repeating-linear-gradient(135deg,var(--acc) 0 4px,var(--acc-pale) 4px 8px)}
+.log-m p{margin-top:8px;font-size:var(--t12);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.lr{display:grid;grid-template-columns:128px minmax(0,1fr) auto 84px;align-items:center;gap:20px;padding:16px 28px;border-bottom:1px solid var(--line);transition:background-color .3s var(--ease)}
+.lr.new{background:var(--soft)}
+.lr.flash{background:rgba(var(--acc-rgb),.12)}
+.lr-th{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r1);overflow:hidden;background:#D9D7D2}
+.lr-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.lr-th .th-d{right:4px;bottom:4px}
+.lr-t{min-width:0}
+.lr-t b{display:block;font-size:var(--t16);font-weight:590;letter-spacing:-0.01em;line-height:1.3}
+.lr-t small{display:block;margin-top:2px;font-size:var(--t14);color:var(--ink-3)}
+.lr-s{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--fill);color:var(--ink-2);font-size:var(--t14);font-weight:590;white-space:nowrap}
+.lr-s .lucide{width:16px;height:16px}
+.lr-s.ok{background:rgba(var(--acc-rgb),.16);color:var(--acc-ink)}
+.lr-s.fail{background:#F5ECE2;color:#7A4210}
+.lr-s .spin{width:14px;height:14px;border-color:rgba(var(--acc-rgb),.35);border-top-color:var(--acc-ink)}
+.lr-n{text-align:right;font-variant-numeric:tabular-nums}
+.lr-n b{display:block;font-size:var(--t16);font-weight:650}
+.lr-n small{display:block;font-size:var(--t14);color:var(--ink-3);white-space:nowrap}
+.lr-n.back b{color:var(--acc-ink)}
+.log-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:20px 28px;background:var(--soft)}
+.log-f p{flex:1 1 260px;font-size:var(--t16);color:var(--ink-2);max-width:46ch}
+
+/* ===== faq ===== */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start}
+.faq-side{position:sticky;top:104px}
+.faq-side p{color:var(--ink-2);margin-top:16px}
+.qa{border-top:1px solid var(--line)}
+.qa-i{border-bottom:1px solid var(--line)}
+.qa-q{display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;padding:26px 0;border:0;background:none;text-align:left;font-size:var(--t20);font-weight:590;letter-spacing:-0.02em;line-height:1.3}
+.qa-q .lucide{transition:transform .25s var(--ease);color:var(--ink-3)}
+.qa-q[aria-expanded="true"] .lucide{transform:rotate(45deg);color:var(--acc-ink)}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.qa-a>div{overflow:hidden}
+.qa-a p{padding:0 0 28px;color:var(--ink-2);max-width:64ch;font-size:17px;line-height:1.55}
+.qa-i.open .qa-a{grid-template-rows:1fr}
+
+/* ===== start ===== */
+.start{background:var(--acc-deep);color:#fff}
+.start-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:center}
+.start h2{font-size:clamp(39px,5vw,68px);letter-spacing:-0.045em;line-height:1}
+.start .sub{color:rgba(255,255,255,.78);margin-top:20px}
+.start .stat{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:32px;font-size:var(--t14);color:rgba(255,255,255,.72)}
+.start .stat span{display:inline-flex;align-items:center;gap:8px}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--acc-on-dark);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.3)}
+.signup{background:var(--paper);color:var(--ink);border-radius:var(--r4);padding:28px}
+.signup h3{font-size:var(--t20);letter-spacing:-0.02em}
+.signup p.s{font-size:var(--t14);color:var(--ink-3);margin-top:4px}
+.field{margin-top:16px}
+.field label{display:block;font-size:var(--t12);font-weight:590;color:var(--ink-3);margin-bottom:6px}
+.field input{width:100%;min-height:48px;padding:0 14px;border-radius:var(--r2);border:1px solid var(--line-2);background:var(--paper);font-size:var(--t16)}
+.field input:focus-visible{outline:2px solid var(--acc-ink);outline-offset:0;border-color:transparent}
+.signup .sel select{min-height:48px;font-size:var(--t16)}
+.signup .btn{width:100%;margin-top:20px}
+.signup .err{display:none;margin-top:8px;font-size:13px;color:#8A4B12}
+.signup.bad .err{display:block}
+.done-st{display:none;text-align:left}
+.signup.ok form{display:none}
+.signup.ok .done-st{display:block}
+.done-st .ok-ic{width:48px;height:48px;border-radius:50%;background:var(--acc-tint);color:var(--acc-ink);display:grid;place-items:center;margin-bottom:16px}
+.done-st .ok-ic .lucide{width:24px;height:24px}
+.done-st h3{font-size:var(--t25);letter-spacing:-0.03em}
+.done-st p{color:var(--ink-2);margin-top:8px}
+.done-st .meter{margin-top:20px;padding:16px;border-radius:var(--r3);background:var(--soft);border:1px solid var(--line);font-size:var(--t14)}
+.meter .bar{height:6px;border-radius:6px;background:var(--fill);margin-top:10px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--acc-ink);transition:width 1s var(--ease)}
+.signup.ok .meter .bar i{width:100%}
+
+/* ===== footer ===== */
+.ftr{padding:0 0 40px;border-top:1px solid var(--line)}
+.ftr-top{display:flex;flex-wrap:wrap;gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line);font-size:var(--t14);color:var(--ink-2)}
+.ftr-top span{display:inline-flex;align-items:center;gap:8px}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,5fr) repeat(4,minmax(0,2fr));gap:32px;padding-top:48px}
+.ftr-brand .btn{margin-top:24px}
+.ftr p{font-size:var(--t16);color:var(--ink-2);margin-top:16px;max-width:36ch;line-height:1.5}
+.ftr h4{font-size:var(--t14);font-weight:650;margin-bottom:12px}
+.ftr ul a{display:inline-flex;align-items:center;min-height:36px;font-size:var(--t16);color:var(--ink-2);text-decoration:none}
+.ftr ul a:hover{color:var(--ink)}
+.ftr-b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:32px;padding-top:0;border-top:0;font-size:var(--t14);color:var(--ink-2)}
+.ftr-b span{display:inline-flex;align-items:center;gap:8px}
+.ftr-l{gap:24px!important}
+.ftr-l a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink-2);text-decoration:none}
+.ftr-l a:hover{color:var(--ink)}
+.ftr-top .sdot,.ftr-b .sdot{box-shadow:none;background:var(--acc-ink)}
+
+/* ===== preview dialog ===== */
+dialog.pv{padding:0;border:0;border-radius:var(--r4);width:min(1080px,calc(100vw - 32px));max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);overflow:auto}
+dialog.pv::backdrop{background:rgba(14,14,13,.6)}
+.pv-in{display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.pv-stage{background:#141413;padding:20px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.pv-stage .frame{border-radius:var(--r3)}
+.pv-stage .frame.v{height:min(62vh,560px);margin-inline:auto}
+.pv-ctl{display:flex;align-items:center;gap:16px;color:#fff}
+.pv-play{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#141413;display:grid;place-items:center;flex:none}
+.pv-play:hover{background:var(--acc-pale)}
+.wave{display:flex;align-items:center;gap:3px;height:28px;flex:1;min-width:0;overflow:hidden}
+.wave i{flex:1 1 0;min-width:2px;border-radius:2px;background:rgba(255,255,255,.28);height:var(--h,40%);transform-origin:center}
+.wave.speaking i{background:var(--acc-on-dark);animation:wv .9s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes wv{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.pv-time{font-size:13px;color:rgba(255,255,255,.74);white-space:nowrap}
+.pv-prog{position:relative;height:3px;border-radius:3px;background:rgba(255,255,255,.16)}
+.pv-prog>i{display:block;height:100%;width:0;border-radius:3px;background:var(--acc-on-dark);transition:width .3s linear}
+.pv-prog b{position:absolute;top:-3px;width:2px;height:9px;border-radius:1px;background:#fff;opacity:.7}
+.pv-meta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.74);font-size:13px}
+.pv-meta b{color:#fff;font-weight:590;font-size:var(--t14)}
+.pv-mk{display:flex;flex-wrap:wrap;gap:4px 16px}
+.pv-mk span{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.pv-mk span::before{content:"";width:2px;height:10px;border-radius:1px;background:#fff;opacity:.7}
+.pv-rc{padding:24px;display:flex;flex-direction:column;gap:16px}
+.pv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pv-top small{font-size:var(--t12);color:var(--ink-3);font-weight:590}
+.pv-top h3{font-size:var(--t20);letter-spacing:-0.02em;line-height:1.2;margin-top:4px}
+.pv-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--paper);display:grid;place-items:center;flex:none}
+.pv-x:hover{border-color:var(--ink)}
+.rc{border-top:1px solid var(--line)}
+.rc div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--t14)}
+.rc dt{color:var(--ink-3)}
+.rc dd{margin:0;font-weight:510;text-align:right}
+.rc .tot{border-bottom:0;padding-top:16px}
+.rc .tot dt{color:var(--ink);font-weight:590}
+.rc .tot dd{font-size:var(--t25);font-weight:650;letter-spacing:-0.03em}
+.rc-vs{font-size:13px;color:var(--ink-3)}
+.pv-rc .btn{margin-top:auto}
+
+/* ===== responsive ===== */
+@media (max-width:1180px){
+  .desk{grid-template-columns:216px minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid .ep:nth-child(n+7){display:none}
+  .grid.v{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid.v .ep:nth-child(n+5){display:none}
+  .roster{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .plan{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;}
+  .plan .pr{grid-column:3;grid-row:1}
+  .plan .btn{grid-column:3;grid-row:2;min-width:0}
+  .plan .inc{grid-column:2;grid-row:1/3}
+  .plan>div:first-child{grid-row:1/3}
+}
+@media (max-width:980px){
+  .hosts-head{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hero-top,.sec-head,.cost-grid,.shorts,.lang-grid,.price-grid,.trust-grid,.faq-grid,.start-grid,.own{grid-template-columns:minmax(0,1fr)}
+  .hero-top{gap:24px}
+  .sec-head{gap:16px}
+  .studio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"l" "r" "o"}
+  .st-l{border-right:0;padding-bottom:8px}
+  .st-r{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .st-o{border-right:0;padding-top:4px}
+  .st-o .opts{border-top:0}
+  .planner,.faq-side{position:static}
+  .desk{grid-template-columns:minmax(0,1fr)}
+  .rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:6px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail-h,.draft,.rmeter{display:none}
+  .ch-btn{width:auto;flex:none;grid-template-columns:32px auto;gap:10px;padding:6px 14px 6px 6px;border-radius:999px}
+  .ch-btn img{width:32px;height:32px}
+  .ch-btn small{display:none}
+  .rail-add{margin-top:0;flex:none;padding:6px 14px 6px 6px;border-radius:999px;white-space:nowrap}
+  .rail-add span{width:32px;height:32px}
+  .ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftr-grid>div:first-child{grid-column:1/-1}
+  .pv-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .proof{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+  .proof::-webkit-scrollbar{display:none}
+  .proof .pf{flex:none;width:78%;scroll-snap-align:start}
+  .planner{display:flex;flex-direction:column}
+  .planner h3{order:-2}
+  .planner .p-out{order:-1;margin-top:16px;padding-top:0;border-top:0;margin-bottom:8px}
+  .planner .cal-w{display:none}
+  .plan h3{font-size:22px}
+  .main{padding:16px}
+  .dhead{flex-direction:column;align-items:flex-start}
+  .dstats{gap:24px;width:100%;padding-top:12px;border-top:1px solid var(--line)}
+  .dhost img{width:48px;height:48px}
+  .dhost h2{font-size:var(--t20)}
+  .tab-note{display:none}
+  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .grid .ep{display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:12px;align-items:start}
+  .grid .ep .th{grid-row:1/3}
+  .grid .ep-m{grid-column:2}
+  .grid .ep:nth-child(n+6){display:none}
+  .grid .ep-t{margin-top:0;font-size:14px;-webkit-line-clamp:3}
+  .grid .ep-m{font-size:13px;flex-direction:column;gap:0}
+  .grid.v{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .grid.v .ep{display:block}
+  .grid.v .ep:nth-child(n+5){display:none}
+  .grid.v .ep-t{margin-top:8px}
+  .th-pv{display:none}
+  .ledger td>button,.ledger td>span{padding:0 6px;font-size:15px;min-height:56px}
+  .ledger th{padding:12px 6px}
+  .promises{grid-template-columns:minmax(0,1fr);gap:16px}
+  .st-l,.st-r{padding:20px 16px}
+  .st-l{padding-bottom:4px}
+  .st-o{padding:4px 16px 20px}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .st-prev{min-height:0;padding:10px}
+  .roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .roster figcaption small{display:none}
+  .roster figure:nth-child(n+9){display:none}
+  .roster-h{flex-direction:column;align-items:flex-start;gap:8px}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .flow .arrow{transform:rotate(90deg);height:24px}
+  .flow .photo{width:56%}
+  .tl{padding:16px}
+  .tl-bar i:nth-of-type(2n){display:none}
+  .st-bar{flex-direction:column;align-items:stretch;gap:4px}
+  .st-title{width:100%}
+  .log-h{flex-direction:column;align-items:stretch;padding:20px 16px}
+  .log-m{width:100%}
+  .lr{grid-template-columns:104px minmax(0,1fr) auto;gap:6px 12px;padding:14px 16px;align-items:start}
+  .lr-th{grid-row:1/3}
+  .lr-t b{font-size:15px}
+  .lr-t small{font-size:13px}
+  .lr-s{grid-column:2;justify-self:start;height:28px;padding:0 10px;font-size:13px}
+  .lr-n{grid-column:3;grid-row:1}
+  .log-f{padding:20px 16px}
+  .log-f .btn{width:100%}
+  .pledge b{font-size:18px}
+  .tl-h{flex-direction:column;gap:2px}
+  .phones{gap:8px}
+  .ph .frame .cap-box{font-size:13px;padding:.15em .3em}
+  .ph .frame .cap{bottom:5%;width:92%;max-width:92%}
+  .ph-m{flex-direction:column;gap:0;font-size:13px}
+  .ph .frame .hk{display:none}
+  .lang-list b{font-size:var(--t25)}
+  .lang-list button::before{left:-10px}
+  .plan{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;padding:20px}
+  .plan>div:first-child{grid-column:1/-1;grid-row:auto}
+  .plan .inc{grid-column:1;grid-row:auto}
+  .plan{align-items:end}
+  .plan .pr{grid-column:2;grid-row:auto;text-align:right;white-space:nowrap}
+  .plan .btn{grid-column:1/-1;grid-row:auto;width:100%}
+  .plan .cov{flex-direction:column;align-items:flex-start;gap:8px}
+  .plan.fit{padding:24px 20px 20px}
+  .plan.fit .pr{font-size:var(--t31)}
+  .planner{padding:20px}
+  .qa-q{font-size:var(--t16)}
+  .signup{padding:20px}
+  .pv-stage{padding:12px}
+  .pv-rc{padding:20px}
+  .frame.v{height:auto;width:62%}
+  .pv-stage .frame.v{height:auto;width:70%}
+}
+@media (max-width:640px){
+  .hostpick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;-webkit-overflow-scrolling:touch}
+  .hostpick::-webkit-scrollbar{display:none}
+  .hostpick button{flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="top">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="AcmeCast home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--acc-ink)"/><circle cx="14" cy="10.6" r="4.2" fill="#fff"/><path d="M7.5 19.4h13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 23h8" stroke="var(--acc-pale)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      AcmeCast
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#episodes">Episodes</a>
+      <a href="#how">How it works</a>
+      <a href="#hosts">Hosts</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="signin" href="#start">Sign in</a>
+      <a class="btn btn-p btn-sm" href="#start">Start free</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#episodes">Episodes <i data-lucide="arrow-right"></i></a>
+    <a href="#how">How it works <i data-lucide="arrow-right"></i></a>
+    <a href="#hosts">Hosts <i data-lucide="arrow-right"></i></a>
+    <a href="#shorts">Shorts <i data-lucide="arrow-right"></i></a>
+    <a href="#pricing">Pricing <i data-lucide="arrow-right"></i></a>
+    <a href="#faq">FAQ <i data-lucide="arrow-right"></i></a>
+    <a class="btn btn-p" href="#start">Start free, 2 minutes on us</a>
+    <p class="mnav-fine"><span class="sdot"></span>All systems normal · 2.4 million videos made</p>
+  </nav>
+</header>
+
+<main>
+<!-- ===== HERO: the channel desk ===== -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-top">
+    <div>
+      <h1 id="h1">Run a story channel <span class="h1-b">without ever filming.</span></h1>
+    </div>
+    <div>
+      <p class="lead">Write the episode. A host you pick tells it on camera, with captions, ready to upload. <b>A 12-minute episode costs $3.00 to make.</b></p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="#start">Start your channel free</a>
+        <a class="tlink" href="#cost">See what episodes cost <i data-lucide="arrow-right"></i></a>
+      </div>
+      <p class="fine"><span><i data-lucide="check"></i>First 2 minutes free</span><span><i data-lucide="check"></i>No card</span><span><i data-lucide="check"></i>From 25¢ a minute</span></p>
+    </div>
+  </div>
+
+  <div class="wrap" id="episodes">
+    <div class="desk" aria-label="Channel desk preview">
+      <div class="rail" role="group" aria-label="Your channels">
+        <div class="rail-h"><span>Your channels</span><span>4</span></div>
+        <div id="chList" style="display:contents"></div>
+        <a class="rail-add" href="#start"><span><i data-lucide="plus"></i></span>New channel</a>
+        <div class="rmeter"><div class="rmeter-h"><span>Creator plan</span><b>1 h 19 min left</b></div><div class="bar"><i style="width:39.5%"></i></div><p>of 3 h 20 min · resets 1 Jan</p></div>
+        <div class="draft" id="draft"></div>
+      </div>
+      <div class="main">
+        <div class="dhead">
+          <div class="dhost">
+            <img id="dImg" src="../assets/people/person_herb.jpg" alt="Herb, the channel host">
+            <div><h2 id="dName">Ask Herb</h2><p id="dSub">Hosted by Herb · Standard · Every Wednesday</p></div>
+          </div>
+          <div class="dstats" aria-live="polite">
+            <div><b id="sEp">37</b><span id="sEpL">episodes</span></div>
+            <div><b id="sLen">1 h 33 min</b><span id="sLenL">latest 8</span></div>
+            <div><b id="sCost">$23.35</b><span id="sCostL">cost of 8</span></div>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Channel view">
+          <button class="tab" role="tab" id="tabE" aria-selected="true" aria-controls="grid" data-view="ep">Episodes</button>
+          <button class="tab" role="tab" id="tabS" aria-selected="false" aria-controls="grid" data-view="sh">Shorts</button>
+          <span class="tab-note"><i data-lucide="mouse-pointer-click"></i><span id="tabNote">Example desk · click an episode to preview it and see its receipt</span></span>
+        </div>
+        <div class="grid" id="grid" role="tabpanel" aria-labelledby="tabE"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COST LEDGER ===== -->
+<section class="sec cost" id="cost" aria-labelledby="costH">
+  <div class="wrap cost-grid">
+    <div class="rv">
+      <p class="eyebrow">No credits, no minute caps per episode</p>
+      <h2 class="h2" id="costH">Priced per minute of finished episode.</h2>
+      <div class="bigfig" id="bigFig">$2.50</div>
+      <p class="bigcap" id="bigCap">for a 10-minute episode, Standard host</p>
+      <p class="vs" id="bigVs">Typical avatar apps: $10.00–$30.00 for the same 10 minutes, at $1–$3 a minute on plans with minute caps.</p>
+    </div>
+    <div class="rv">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px">
+        <p style="font-size:var(--t14);color:var(--ink-3)">Tap a length to see it above.</p>
+        <div class="seg" role="group" aria-label="Host quality">
+          <button type="button" aria-pressed="true" data-q="std">Standard 25¢</button>
+          <button type="button" aria-pressed="false" data-q="stu">Studio 55¢</button>
+        </div>
+      </div>
+      <div class="ledger-wrap">
+        <table class="ledger" id="ledger">
+          <thead><tr><th scope="col">Episode length</th><th scope="col">AcmeCast</th><th scope="col">Typical apps</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCRIPT TO EPISODE ===== -->
+<section class="sec" id="how" aria-labelledby="howH">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="eyebrow">From script to episode</p><h2 class="h2" id="howH">Paste the story. Pick the teller. Press make.</h2></div>
+      <p class="sub">This is the editor, cut down to the parts that matter. Edit the script and watch the length and the price change. Then make it.</p>
+    </div>
+    <div class="studio rv">
+      <div class="st-l">
+        <div class="st-bar">
+          <input class="st-title" id="stTitle" value="Saving for a House on $4 an Hour" aria-label="Episode title">
+          <span class="wc" id="wc">0 words</span>
+        </div>
+        <label for="script" class="sr">Script</label>
+        <div class="scr" id="scr"><textarea id="script" spellcheck="false">We saved for the house one envelope at a time. Rent, food, gas, and one envelope marked someday. I made four dollars an hour and Ellen made less, so someday had to be small, and it had to be every week.
+
+The first year we put away six dollars a week. Some weeks it was two. Once, in March, it was nothing, and Ellen taped a dime to the envelope so it would not feel empty.
+
+Nobody tells you how slow it is. Nobody tells you that slow works. Eleven years later we counted the envelopes on the kitchen table, and there was enough for the down payment. Not a lot more. Enough. I carried her across that porch, and I have never been so tired or so sure.</textarea></div>
+        <button class="scr-more" type="button" id="scrMore" aria-controls="script" hidden><span>Show full script</span><i data-lucide="chevron-down"></i></button>
+      </div>
+      <div class="st-o">
+        <div class="opts">
+          <div class="opt full"><span class="opt-l" id="hostL">Host</span>
+            <div class="hostpick" role="group" aria-labelledby="hostL" id="hostPick"></div>
+          </div>
+          <div class="opt"><label class="opt-l" for="voice">Voice</label>
+            <div class="sel"><select id="voice">
+              <option>Walter · deep, calm · English (US)</option>
+              <option>Eleanor · gentle · English (UK)</option>
+              <option>Margit · warm, older · English (US)</option>
+              <option>Mateo · warm · Español</option>
+              <option>Jonas · clear · Deutsch</option>
+            </select><i data-lucide="chevron-down"></i></div>
+          </div>
+          <div class="opt"><span class="opt-l">Shape</span>
+            <div class="seg" role="group" aria-label="Video shape" id="shapeSeg">
+              <button type="button" aria-pressed="true" data-s="h">16:9 episode</button>
+              <button type="button" aria-pressed="false" data-s="v">9:16 Short</button>
+            </div>
+          </div>
+          <div class="opt full"><span class="opt-l">Host quality</span>
+            <div class="seg" role="group" aria-label="Host quality" id="qSeg">
+              <button type="button" aria-pressed="true" data-q="std">Standard · 25¢/min</button>
+              <button type="button" aria-pressed="false" data-q="stu">Studio · 55¢/min</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="st-r">
+        <div class="st-prev">
+          <div class="frame" id="stFrame">
+            <img id="stImg" src="../assets/people/person_herb.jpg" alt="Herb, preview of the host">
+            <span class="tag"><i></i><span id="stTag">Herb · Standard</span></span>
+            <div class="cap" id="stCap"></div>
+          </div>
+        </div>
+        <div class="est-row">
+          <div class="est"><span class="n" id="estLen">1:08</span><span class="l">long</span><span class="n" id="estCost">29¢</span><span class="l">to make</span></div>
+          <button class="btn btn-p" type="button" id="make"><i data-lucide="clapperboard"></i><span>Make this episode</span></button>
+        </div>
+        <ol class="steps" id="steps" aria-live="polite">
+          <li data-k="read"><span class="ic"><i data-lucide="check"></i></span><span>Read the script</span></li>
+          <li data-k="voice"><span class="ic"><i data-lucide="check"></i></span><span>Record the voice</span></li>
+          <li data-k="face"><span class="ic"><i data-lucide="check"></i></span><span>Animate the host</span></li>
+          <li data-k="cap"><span class="ic"><i data-lucide="check"></i></span><span>Add captions</span></li>
+          <li data-k="exp"><span class="ic"><i data-lucide="check"></i></span><span>Export 1080p</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSISTENT HOST ===== -->
+<section class="sec" id="hosts" aria-labelledby="hostsH" style="padding-top:0">
+  <div class="wrap">
+    <div class="hosts">
+      <div class="hosts-head rv">
+        <div>
+          <p class="eyebrow">Consistent host</p>
+          <h2 class="h2" id="hostsH">The same face in episode 1 and episode 48.</h2>
+        </div>
+        <p class="sub">Viewers come back for a person. Your host never ages, never cancels and never has a bad hair day. Swap the jacket for vestments at Easter, keep the face for the next ten years.</p>
+      </div>
+      <div class="proof rv" role="group" aria-label="Sunday with Pastor Tom, three episodes">
+        <button type="button" class="pf" aria-pressed="true" data-line="Good morning. Pull up a chair, the coffee is hot." data-who="Pastor Tom, jacket"><span class="pf-top"><b>Ep 1</b><span>4 Jan 2026</span></span><span class="pf-img"><img src="../assets/people/person_tom_suit.jpg" alt="Pastor Tom, jacket" loading="lazy"></span><span class="pf-t">Why Small Churches Matter</span><span class="pf-l">Jacket look</span></button>
+        <button type="button" class="pf" aria-pressed="false" data-line="The stone was rolled away before anyone arrived." data-who="Pastor Tom, vestments"><span class="pf-top"><b>Ep 14</b><span>5 Apr 2026</span></span><span class="pf-img"><img src="../assets/people/person_tom_vestments.jpg" alt="Pastor Tom, vestments" loading="lazy"></span><span class="pf-t">Easter Morning, Retold</span><span class="pf-l">Vestments look</span></button>
+        <button type="button" class="pf" aria-pressed="false" data-line="Grace is usually found where the dishes pile up." data-who="Pastor Tom, blue shirt"><span class="pf-top"><b>Ep 48</b><span>29 Nov 2026</span></span><span class="pf-img"><img src="../assets/people/person_tom_blue_shirt.jpg" alt="Pastor Tom, blue shirt" loading="lazy"></span><span class="pf-t">Grace at the Kitchen Table</span><span class="pf-l">Blue shirt look</span></button>
+      </div>
+      <p class="pf-say rv" aria-live="polite"><span class="pf-who" id="pfWho">Pastor Tom, jacket</span><span id="pfLine">Good morning. Pull up a chair, the coffee is hot.</span></p>
+    </div>
+
+    <div class="roster-h rv">
+      <h3>A host for every kind of story.</h3>
+      <p>More hosts inside AcmeCast, many with several looks.</p>
+    </div>
+    <div class="roster rv" id="roster"></div>
+
+    <div class="own rv">
+      <div>
+        <h3>Or tell the stories as yourself.</h3>
+        <p>Make your own host from one photo. Your face, your channel, without the filming.</p>
+        <ol>
+          <li><span><b>Upload one clear photo.</b> Face the camera, good light, no sunglasses.</span></li>
+          <li><span><b>Confirm consent.</b> It has to be you, or someone who gave you written permission.</span></li>
+          <li><span><b>Use your host in every episode.</b> Same as any stock host, in 40+ languages.</span></li>
+        </ol>
+      </div>
+      <div class="flow" id="ownFlow">
+        <div class="photo">
+          <div class="ph-card"><img src="../assets/people/person_sarah.jpg" alt="The one photo Sarah uploaded"><span class="scan" aria-hidden="true"></span><span class="consent"><i data-lucide="check"></i>Consent confirmed</span></div>
+          <span class="lbl">sarah.jpg · 1 photo</span>
+        </div>
+        <div class="arrow"><i data-lucide="arrow-right"></i></div>
+        <div class="result">
+          <div class="frame ownf" id="ownFrame"><img class="bgb" src="../assets/people/person_sarah.jpg" alt=""><img class="fg" src="../assets/people/person_sarah.jpg" alt="Sarah as a talking host, preview playing"><span class="tag"><i></i>Preview · Sarah, your host</span><div class="cap" id="ownCap"></div></div>
+          <div class="own-ctl" aria-hidden="true"><span class="own-pl"><i data-lucide="pause"></i></span><div class="wave" id="ownWave"></div><span class="own-t" id="ownT">0:04 / 0:38</span></div>
+          <span class="lbl">16:9 episode · voice Clara, English (US) · captions on</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHORTS ===== -->
+<section class="sec" id="shorts" aria-labelledby="shortsH" style="border-top:1px solid var(--line)">
+  <div class="wrap shorts">
+    <div class="rv">
+      <p class="eyebrow">Shorts cut-downs</p>
+      <h2 class="h2" id="shortsH">Every episode has three Shorts in it.</h2>
+      <p class="sub" style="margin-top:16px">Mark the best 40 to 60 seconds of your script. AcmeCast renders that passage again in 9:16 with big captions, so it plays well on a phone.</p>
+      <div class="facts">
+        <div><i data-lucide="smartphone"></i><span><b>Made for phones.</b> 9:16, 1080p, the host framed tight.</span></div>
+        <div><i data-lucide="captions"></i><span><b>Captions word by word.</b> Most phones play Shorts muted.</span></div>
+        <div><i data-lucide="receipt"></i><span><b>Under 25¢ each</b> on Standard. Same minutes, same plan.</span></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="tl">
+        <div class="tl-h"><b>Saving for a House on $4 an Hour</b><span>Ask Herb · 14:48 episode</span></div>
+        <div class="tl-bar" id="tlBar"></div>
+        <div class="tl-scale"><span>0:00</span><span>3:42</span><span>7:24</span><span>11:06</span><span>14:48</span></div>
+      </div>
+      <div class="phones" id="phones"></div>
+      <p class="shorts-sum" id="shortsSum"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LANGUAGES ===== -->
+<section class="sec lang" aria-labelledby="langH">
+  <div class="wrap lang-grid">
+    <div class="rv">
+      <p class="eyebrow">40+ languages</p>
+      <h2 class="h2" id="langH">Then tell the same story in Spanish.</h2>
+      <p class="sub" style="margin-top:16px">Same host, same script, translated, with a native voice. A second channel in another language costs the same per minute as the first.</p>
+      <div class="frame" id="langFrame"><img src="../assets/people/person_herb.jpg" alt="Herb telling the story"><span class="tag"><i></i><span id="langTag">Herb · Mateo · Español</span></span><div class="cap" id="langCap"></div></div>
+    </div>
+    <div class="rv">
+      <div class="lang-list" role="group" aria-label="Pick a language" id="langList"></div>
+      <p class="lang-more">and 32 more languages, many voices each.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="sec" id="pricing" aria-labelledby="priceH">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="eyebrow">Cancel or change plan any month</p><h2 class="h2" id="priceH">Plans counted in minutes of finished video.</h2></div>
+      <p class="sub">Tell us how often you post. We will show you the plan that fits and what each episode works out to.</p>
+    </div>
+    <div class="price-grid">
+      <form class="planner rv" id="planner" aria-label="Plan your month">
+        <h3>Plan your month</h3>
+        <div class="q"><label for="pEp">Episodes a week <output id="pEpO">2</output></label><input type="range" id="pEp" min="1" max="7" step="1" value="2"></div>
+        <div class="q"><label for="pLen">Average length <output id="pLenO">12 min</output></label><input type="range" id="pLen" min="3" max="30" step="1" value="12"></div>
+        <div class="q"><label for="pSh">Shorts per episode <output id="pShO">2</output></label><input type="range" id="pSh" min="0" max="3" step="1" value="2"></div>
+        <div class="q"><span class="ql">Host quality</span>
+          <div class="seg" role="group" aria-label="Host quality" id="pQ">
+            <button type="button" aria-pressed="true" data-q="std">Standard</button>
+            <button type="button" aria-pressed="false" data-q="stu">Studio</button>
+          </div>
+        </div>
+        <div class="cal-w"><div class="cal-h"><span>Your channel calendar</span><small>a typical 4 weeks</small></div><div class="cal" id="cal" role="img" aria-label="Calendar of your episodes and Shorts"></div><div class="cal-k"><span><i></i>Episode</span><span class="ks"><i></i>Short</span></div></div>
+        <div class="p-out" aria-live="polite">
+          <div class="n" id="pMin">2 h 2 min</div>
+          <p class="l" id="pMinL">of video a month: 9 episodes and 18 Shorts</p>
+          <p class="p-fit" id="pFit"></p>
+        </div>
+      </form>
+      <div>
+        <div class="plans" id="plans">
+          <div class="plan trial rv" data-plan="trial">
+            <div><h3>Free trial</h3><p>Try your host and voice on a real script.</p></div>
+            <div class="inc"><b>2 min</b><span>Standard or Studio</span></div>
+            <div class="pr">$0</div>
+            <a class="btn btn-s btn-sm" href="#start">Try free</a>
+          </div>
+          <div class="plan rv" data-plan="starter">
+            <div><h3>Starter <span class="fit-l">Fits your month</span></h3><p>One episode a week, with room for Shorts.</p></div>
+            <div class="inc"><b>1 h 20 min</b><span>Standard · 25¢ a minute</span></div>
+            <div class="pr">$20<small> /mo</small></div>
+            <a class="btn btn-s btn-sm" href="#start">Choose</a>
+            <div class="cov" data-cap="80"><span class="cov-b"></span><span class="cov-t"></span></div>
+          </div>
+          <div class="plan rv" data-plan="creator">
+            <div><h3>Creator <span class="fit-l">Fits your month</span></h3><p>Two or three episodes a week, plus Shorts.</p></div>
+            <div class="inc"><b>3 h 20 min</b><span>Standard · 25¢ a minute</span></div>
+            <div class="pr">$50<small> /mo</small></div>
+            <a class="btn btn-s btn-sm" href="#start">Choose</a>
+            <div class="cov" data-cap="200"><span class="cov-b"></span><span class="cov-t"></span></div>
+          </div>
+          <div class="plan rv" data-plan="pro">
+            <div><h3>Pro <span class="fit-l">Fits your month</span></h3><p>Studio hosts: more expressive face and hands.</p></div>
+            <div class="inc"><b>3 h 20 min</b><span>Studio · 55¢ a minute</span></div>
+            <div class="pr">$110<small> /mo</small></div>
+            <a class="btn btn-s btn-sm" href="#start">Choose</a>
+            <div class="cov" data-cap="200"><span class="cov-b"></span><span class="cov-t"></span></div>
+          </div>
+          <div class="plan rv" data-plan="biz">
+            <div><h3>Business <span class="fit-l">Fits your month</span></h3><p>Several channels, team seats, API access, a price list for your volume.</p></div>
+            <div class="inc"><b>Your volume</b><span>Volume pricing</span></div>
+            <div class="pr">Custom</div>
+            <a class="btn btn-s btn-sm" href="#start">Get prices</a>
+          </div>
+        </div>
+        <p class="plan-note"><span><i data-lucide="clock"></i>Minutes reset each month</span><span><i data-lucide="rotate-ccw"></i>Failed renders don't count</span><span><i data-lucide="shield-check"></i>We don't train on your scripts</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROMISE: honest proof, a working minutes log ===== -->
+<section class="sec trust" id="promise" aria-labelledby="trustH">
+  <div class="wrap trust-grid">
+    <div class="trust-l rv">
+      <p class="eyebrow">What you can count on</p>
+      <h2 class="h2" id="trustH">You pay for episodes you get. Nothing&nbsp;else.</h2>
+      <p class="sub">Every render is itemised on your desk, to the second. If one fails, its minutes go straight back. Try it on the log.</p>
+      <ul class="pledge">
+        <li><i data-lucide="rotate-ccw"></i><span><b>A failed render costs 0:00.</b>Failed or cancelled renders never use minutes or money.</span></li>
+        <li><i data-lucide="gift"></i><span><b>Your first 2 minutes are free.</b>No card. Make a real short episode before you pick a plan.</span></li>
+        <li><i data-lucide="calendar-check"></i><span><b>Cancel or change plan any month.</b>No yearly contract. Plan minutes reset each billing month.</span></li>
+      </ul>
+    </div>
+    <div class="trust-r">
+    <div class="log rv" role="group" aria-labelledby="logH">
+      <div class="log-h">
+        <div class="log-who"><img src="../assets/people/person_herb.jpg" alt=""><div><h3 id="logH">Minutes log</h3><p>Ask Herb · Creator plan · demo</p></div></div>
+        <div class="log-m"><div class="log-mh"><span>Left this month</span><b id="logLeft">1 h 19 min</b></div><div class="bar" aria-hidden="true"><i id="logFree"></i><i id="logHeld"></i></div><p id="logNote">of 3 h 20 min · resets 1 Jan</p></div>
+      </div>
+      <ol class="log-rows">
+        <li class="lr"><span class="lr-th"><img src="../assets/people/person_herb.jpg" alt=""><span class="th-d">14:48</span></span><span class="lr-t"><b>Saving for a House on $4 an Hour</b><small>Episode · Standard · 26 Nov</small></span><span class="lr-s ok"><i data-lucide="check"></i>Done</span><span class="lr-n"><b>−14:48</b><small>$3.70</small></span></li>
+        <li class="lr"><span class="lr-th"><img src="../assets/people/person_herb.jpg" alt="" style="object-position:50% 30%;transform:scale(1.5) scaleX(-1);transform-origin:50% 30%"><span class="th-d">0:45</span></span><span class="lr-t"><b>Short A · The $4 an hour year</b><small>Short · 9:16 · Standard · 26 Nov</small></span><span class="lr-s ok"><i data-lucide="check"></i>Done</span><span class="lr-n"><b>−0:45</b><small>19¢</small></span></li>
+        <li class="lr new" id="logNew"><span class="lr-th"><img src="../assets/clips/gold-foundry.jpg" alt=""><span class="th-d">9:44</span></span><span class="lr-t"><b>Never Co-sign a Loan</b><small>Episode · Standard · today</small></span><span class="lr-s" id="logS"><i data-lucide="clock"></i>Ready</span><span class="lr-n" id="logN"><b>9:44</b><small>$2.43</small></span></li>
+      </ol>
+      <div class="log-f"><p id="logMsg" aria-live="polite">Press the button and this render will fail on purpose. Watch the minutes.</p><button class="btn btn-p" type="button" id="logBtn"><i data-lucide="flask-conical"></i><span>Simulate a failed render</span></button></div>
+    </div>
+      <p class="tally rv"><b>2.4 million</b><span>videos made with AcmeCast so far</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" aria-labelledby="faqH" style="border-top:1px solid var(--line)">
+  <div class="wrap faq-grid">
+    <div class="faq-side rv">
+      <h2 class="h2" id="faqH">Questions story channels ask.</h2>
+      <p>Something else? Write to us from your channel desk. A person answers, usually the same day.</p>
+    </div>
+    <div class="qa rv" id="qa"></div>
+  </div>
+</section>
+
+<!-- ===== START ===== -->
+<section class="sec start" id="start" aria-labelledby="startH">
+  <div class="wrap start-grid">
+    <div class="rv">
+      <div class="start-hosts"><span class="f"><img src="../assets/people/person_herb.jpg" alt=""><img src="../assets/people/person_hilde.jpg" alt=""><img src="../assets/people/person_tom_blue_shirt.jpg" alt=""><img src="../assets/people/person_hank_cap.jpg" alt=""><img src="../assets/people/person_marge.jpg" alt=""></span><span>Herb, Hilde, Pastor Tom, Hank and Marge are ready to read.</span></div>
+      <h2 id="startH">Your first episode starts with 2&nbsp;free minutes.</h2>
+      <p class="sub">Paste a story, pick a host, make it. If you like it, choose a plan. If not, you've lost nothing but a coffee break.</p>
+      <div class="stat"><span><span class="sdot"></span>All systems normal</span><span>2.4 million videos made with AcmeCast</span></div>
+    </div>
+    <div class="signup rv" id="signup">
+      <form id="form" novalidate>
+        <h3>Open your channel desk</h3>
+        <p class="s">No card. Your 2 free minutes are waiting inside.</p>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="kind">What will your channel be about?</label>
+          <div class="sel"><select id="kind">
+            <option>Family stories and memories</option>
+            <option>Faith and Sunday messages</option>
+            <option>Life lessons and advice</option>
+            <option>History and true stories</option>
+            <option>Something else</option>
+          </select><i data-lucide="chevron-down"></i></div>
+        </div>
+        <p class="err" id="err">Please enter an email address we can send your sign-in link to.</p>
+        <button class="btn btn-p" type="submit">Start free</button>
+      </form>
+      <div class="done-st" role="status" aria-live="polite">
+        <div class="ok-ic"><i data-lucide="mail-check"></i></div>
+        <h3>Check your inbox.</h3>
+        <p id="okMsg">We sent a sign-in link. Your channel desk is ready.</p>
+        <div class="meter"><div style="display:flex;justify-content:space-between"><span>Free minutes</span><b>2 min left</b></div><div class="bar"><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <span><span class="sdot"></span>All systems normal</span>
+      <span>Cancel any month</span>
+      <span>Failed renders don't use minutes</span>
+      <span>40+ languages</span>
+    </div>
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <a class="logo" href="#top" aria-label="AcmeCast home">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--acc-ink)"/><circle cx="14" cy="10.6" r="4.2" fill="#fff"/><path d="M7.5 19.4h13" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10 23h8" stroke="var(--acc-pale)" stroke-width="2.4" stroke-linecap="round"/></svg>
+          AcmeCast
+        </a>
+        <p>Talking-head episodes from a script. For story channels, sermons, lessons and everything you would rather write than film.</p>
+        <a class="btn btn-s btn-sm" href="#start">Start free</a>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#episodes">Channel desk</a></li><li><a href="#how">Script to episode</a></li><li><a href="#shorts">Shorts</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Channels</h4><ul><li><a href="#hosts">Family stories</a></li><li><a href="#hosts">Faith</a></li><li><a href="#hosts">Life lessons</a></li><li><a href="#hosts">Your own host</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#start">Contact</a></li><li><a href="#">Script tips</a></li><li><a href="#">Status</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Consent policy</a></li><li><a href="#">Acceptable use</a></li></ul></div>
+    </div>
+    <div class="ftr-b">
+      <span>© 2026 AcmeCast. Prices in US dollars.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- preview player -->
+<dialog class="pv" id="pv" aria-labelledby="pvTitle">
+  <div class="pv-in">
+    <div class="pv-stage">
+      <div class="frame" id="pvFrame">
+        <img id="pvImg" src="../assets/people/person_herb.jpg" alt="">
+        <span class="tag"><i></i><span id="pvTag">Preview</span></span>
+        <div class="cap" id="pvCap"></div>
+      </div>
+      <div class="pv-prog" id="pvProgW"></div>
+      <div class="pv-ctl">
+        <button class="pv-play" id="pvPlay" type="button" aria-label="Pause preview"><i data-lucide="pause"></i></button>
+        <div class="wave" id="pvWave" aria-hidden="true"></div>
+        <span class="pv-time" id="pvTime">0:00 / 14:20</span>
+      </div>
+      <div class="pv-meta"><span id="pvMetaL"><b id="pvMetaT">Saving for a House on $4 an Hour</b></span><span class="pv-mk" id="pvMk"></span></div>
+    </div>
+    <div class="pv-rc">
+      <div class="pv-top">
+        <div><small id="pvCh">Ask Herb</small><h3 id="pvTitle">Saving for a House on $4 an Hour</h3></div>
+        <button class="pv-x" id="pvX" type="button" aria-label="Close preview"><i data-lucide="x"></i></button>
+      </div>
+      <dl class="rc" id="pvRc"></dl>
+      <p class="rc-vs" id="pvVs"></p>
+      <a class="btn btn-p" href="#start" id="pvCta">Make one like this</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+const D = document, $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
+D.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icons = () => { try { lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); } catch (e) {} };
+
+/* ---------- helpers ---------- */
+const RATE = { std: .25, stu: .55 };
+const QN = { std: 'Standard', stu: 'Studio' };
+const money = x => { const c = Math.round(x * 100 + 1e-6); return c < 100 ? c + '¢' : '$' + (c / 100).toFixed(2); };
+const usd = x => '$' + (Math.round(x * 100 + 1e-6) / 100).toFixed(2);
+const toSec = d => { const [m, s] = d.split(':').map(Number); return m * 60 + s; };
+const mmss = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const hmin = min => { min = Math.round(min); const h = Math.floor(min / 60), m = min % 60; return h ? (m ? `${h} h ${m} min` : `${h} h`) : `${m} min`; };
+const thousands = n => n.toLocaleString('en-US');
+
+/* caption player: phrase chunks (break at . ! ? ; : or a comma after 2+ words, max 8 words, never ending on a small word), current word highlighted */
+const SMALLW = /^(the|a|an|in|on|of|to|and|or|but|that|with|for|at|from|my|your|his|her|our|their|i|we|he|she|it|is|was|so|not|like)$/i;
+function chunkWords(words) {
+  const out = []; let c = [];
+  const endsSoon = i => /[.!?;:,]$/.test(words[i + 1] || '') || /[.!?;:,]$/.test(words[i + 2] || '');
+  words.forEach((w, i) => {
+    c.push(w);
+    if (/[.!?;:]$/.test(w) || (/,$/.test(w) && c.length >= 2)) { out.push(c); c = []; }
+    else if (c.length >= 10 || (c.length >= 8 && !endsSoon(i))) { const carry = []; while (c.length > 4 && SMALLW.test(c[c.length - 1])) carry.unshift(c.pop()); out.push(c); c = carry; }
+  });
+  if (c.length) out.push(c);
+  return out;
+}
+function capRender(el, chunks, i) {
+  let k = 0; while (k < chunks.length - 1 && i >= chunks[k].length) { i -= chunks[k].length; k++; }
+  const chunk = chunks[k], wi = i;
+  el.innerHTML = '<span class="cap-box">' + chunk.map((w, n) => `<span class="${n === wi ? 'on' : n > wi ? 'next' : ''}">${w}</span>`).join(' ') + '</span>';
+}
+function captioner(el, text, o = {}) {
+  const words = text.trim().split(/\s+/), chunks = chunkWords(words), step = o.step || 330;
+  let i = 0, t = null, alive = true;
+  const tick = () => {
+    if (!alive) return;
+    capRender(el, chunks, i); o.onTick && o.onTick(i, words.length);
+    i++;
+    if (i >= words.length) { t = setTimeout(() => { if (alive) { o.loop ? (i = 0, tick()) : (o.onEnd && o.onEnd()); } }, step * 3); return; }
+    t = setTimeout(tick, step);
+  };
+  tick();
+  return { stop() { alive = false; clearTimeout(t); }, words };
+}
+function capStill(el, text) { capRender(el, chunkWords(text.trim().split(/\s+/)), 0); }
+
+/* ---------- channel data ----------
+   ep = [title, thumbnail words, length, crop, images, first line, Short hook]
+   crops: split / splitr ("broll|host"), pip ("broll|host"), close / closem / wide (host override or empty) */
+const CH = {
+  herb: { name: 'Ask Herb', host: 'Herb', img: '../assets/people/person_herb.jpg', q: 'std', topic: 'Life lessons', sched: 'Every Wednesday', voice: 'Walter · deep, calm', total: 37, eps: [
+    ['Things I Wish I Knew at 30', 'At 30, <mark>I was wrong</mark>', '12:22', 'split', '../assets/clips/switchback.jpg', 'At thirty I thought I had it figured out. I was wrong about money, about my father and about what matters.', 'I was wrong about money.'],
+    ['Saving for a House on $4 an Hour', '<mark>$4 an hour.</mark> One house.', '14:48', 'type', '', 'We saved for the house one envelope at a time. Rent, food, gas, and one envelope marked someday.', 'One envelope marked someday.'],
+    ['The Best Advice My Father Gave Me', '<mark>Six words</mark> from Dad', '8:31', 'bro', '../assets/clips/eagle.jpg', 'My father said six words to me the day I left home. It took me twenty years to understand them.', 'Six words. Twenty years.'],
+    ['52 Years Married, 5 Rules', '52 years. <mark>5 rules.</mark>', '16:40', 'wide', '', 'Rule one. Never go to bed angry. Rule two. If you break rule one, make breakfast.', 'Rule two: make breakfast.'],
+    ['Retiring Is Harder Than You Think', '<mark>Retiring</mark> is hard', '10:05', 'pip', '../assets/clips/sandstone.jpg', 'The first Monday after I retired, I put on a tie and had nowhere to go.', 'A tie, and nowhere to go.'],
+    ['Never Co-sign a Loan', '<mark>Never co-sign</mark>', '9:44', 'type', '../assets/clips/gold-foundry.jpg', 'I co-signed one loan in my life. I lost the money and, for six years, my brother.', 'One loan. Six lost years.'],
+    ['How to Apologise Like You Mean It', '<mark>No buts.</mark>', '7:58', 'closem', '', 'A real apology has no but in it. Here is the one I owed my son, and how I finally said it.', 'A real sorry has no but.'],
+    ['What Money Can\'t Fix', 'Money <mark>can\'t fix it</mark>', '13:16', 'splitr', '../assets/clips/dawn-mist.jpg', 'We had money in the bank and a house that was very, very quiet.', 'Money in the bank. Quiet house.']
+  ]},
+  hilde: { name: 'Hilde Remembers', host: 'Hilde', img: '../assets/people/person_hilde.jpg', q: 'std', topic: 'Family stories', sched: 'New episode every Sunday', voice: 'Margit · warm, older', total: 64, eps: [
+    ['The Winter We Ran Out of Coal', 'No coal. <mark>No heat.</mark>', '14:20', 'split', '../assets/clips/pines.jpg', 'That winter the coal ran out in January. We burned the piano bench first, then my father\'s old chair.', 'We burned the piano bench.'],
+    ['My Mother\'s Ration Book', 'One book. <mark>Six mouths.</mark>', '11:42', 'type', '', 'My mother kept the ration book in her apron pocket. Six of us, one little book, and she never let us feel hungry.', 'Six of us, one book.'],
+    ['How Your Grandfather Proposed (Twice)', 'He asked <mark>twice</mark>', '9:05', 'bro', '../assets/clips/sandstone.jpg', 'The first time he asked, I said no. Not because I didn\'t love him. Because he asked in front of my mother.', 'He asked in front of Mother.'],
+    ['The Night the River Froze Solid', 'The river <mark>froze solid</mark>', '12:37', 'split', '../assets/clips/dawn-mist.jpg', 'We heard it before we saw it. The whole river cracked like a rifle, and by morning you could walk to the mill.', 'The whole river cracked.'],
+    ['Sunday Bread for Twelve', '<mark>Bread for twelve</mark>', '8:14', 'pip', '../assets/clips/gold-foundry.jpg', 'Every Sunday we baked for twelve, even when we were only seven. Mother said someone always knocks.', 'Someone always knocks.'],
+    ['Letters I Never Sent', '<mark>Never sent</mark>', '16:03', 'wide', '', 'I found the letters in a biscuit tin last spring. Forty years old, every one addressed, not one of them posted.', 'Forty years, never posted.'],
+    ['What We Did Without Television', '<mark>No TV.</mark> Ever.', '10:48', 'closem', '', 'We had a radio, a deck of cards and each other. Some nights that was more than enough.', 'A radio and a deck of cards.'],
+    ['The Dress Made From Flour Sacks', '<mark>Flour-sack</mark> dress', '13:10', 'type', '', 'My first dance dress was three flour sacks, bleached twice and dyed blue with ink from the school.', 'Three flour sacks, dyed blue.']
+  ]},
+  tom: { name: 'Sunday with Pastor Tom', host: 'Pastor Tom', img: '../assets/people/person_tom_blue_shirt.jpg', q: 'stu', topic: 'Faith', sched: 'Saturdays at 6 pm', voice: 'Walter · deep, calm', total: 48, eps: [
+    ['Grace at the Kitchen Table', 'Grace at <mark>the table</mark>', '9:30', 'close', '../assets/people/person_tom_blue_shirt.jpg', 'My grandmother said grace so quietly you had to lean in. I think that was the whole point.', 'Lean in to hear grace.'],
+    ['When Prayer Feels Like Silence', 'Silence <mark>isn\'t no</mark>', '18:30', 'split', '../assets/clips/dawn-mist.jpg|a/person_tom_vestments.jpg', 'Some of you have prayed the same prayer for years and heard nothing back. I want to talk about that silence.', 'Silence is not a no.'],
+    ['Forgiving Someone Who Never Said Sorry', '<mark>No apology</mark> came', '15:12', 'type', '../assets/people/person_tom_suit.jpg', 'Forgiveness is not pretending it didn\'t hurt. Let\'s start there, because that is where most of us get stuck.', 'Forgiving is not pretending.'],
+    ['Psalm 23 for Hard Mornings', '<mark>Psalm 23</mark>, slowly', '7:45', 'bro', '../assets/clips/pines.jpg|a/person_tom_casual.jpg', 'The Lord is my shepherd. Read it slowly this morning, one line at a time, like you have never heard it.', 'Read it one line at a time.'],
+    ['The Prodigal Son\'s Older Brother', 'The <mark>other son</mark>', '21:08', 'splitr', '../assets/clips/switchback.jpg|a/person_tom_suit.jpg', 'We always talk about the son who ran away. Today I want to talk about the one who stayed home angry.', 'The son who stayed angry.'],
+    ['Thanksgiving With an Empty Chair', 'The <mark>empty chair</mark>', '12:15', 'pip', '../assets/clips/gold-foundry.jpg|a/person_tom_blue_shirt.jpg', 'This year there is an empty chair at a lot of tables. Set the place anyway. Love does not need a full table.', 'Set the place anyway.'],
+    ['Sabbath for Tired People', 'Rest <mark>is holy</mark>', '14:02', 'split', '../assets/clips/sandstone.jpg|a/person_tom_casual.jpg', 'Rest is not a reward for finishing. It is a command, and maybe the kindest one we were given.', 'Rest is not a reward.'],
+    ['The Widow\'s Two Coins', '<mark>Two coins</mark>', '11:20', 'wide', '../assets/people/person_tom_vestments.jpg', 'She gave two small coins, and he said she gave more than anyone. Let us talk about what counting really means.', 'She gave more than anyone.']
+  ]},
+  hank: { name: 'Hank\'s Long Haul', host: 'Hank', img: '../assets/people/person_hank_cap.jpg', q: 'std', topic: 'Life on the road', sched: 'Tuesdays and Fridays', voice: 'Walter · deep, calm', total: 112, eps: [
+    ['Stuck 31 Hours in a Snowstorm', 'Stuck <mark>31 hours</mark>', '13:44', 'split', '../assets/clips/pines.jpg|a/person_hank.jpg', 'The snow came sideways out of Wyoming. Thirty-one hours I sat in that cab with a thermos and one radio station.', 'Thirty-one hours in the cab.'],
+    ['The Hitchhiker Who Paid Me Back', 'He paid me <mark>back</mark>', '10:12', 'widem', '../assets/people/person_hank.jpg', 'Outside Amarillo I picked up a kid with a guitar and no coat. Twelve years later, a letter came.', 'A kid with a guitar, no coat.'],
+    ['Three Million Miles, One Lesson', '<mark>One lesson</mark>', '8:50', 'bro', '../assets/clips/switchback.jpg|a/person_hank.jpg', 'Three million miles teaches you one thing. Slow down before the curve, not in it. That goes for life too.', 'Slow down before the curve.'],
+    ['Diners Worth the Detour', 'Worth <mark>the detour</mark>', '12:05', 'type', '../assets/people/person_hank.jpg', 'There is a diner in New Mexico where the pie is better than it has any right to be. Here is how to find it.', 'Pie worth the detour.'],
+    ['My First Load, 1987', '<mark>First load</mark>, 1987', '15:31', 'pip', '../assets/clips/sandstone.jpg|a/person_hank.jpg', 'My first load was forty thousand pounds of frozen chicken and a map I could not fold back up.', 'A map I couldn\'t fold back.'],
+    ['What the Night Shift Teaches You', 'The <mark>night shift</mark>', '9:27', 'wide', '../assets/people/person_hank.jpg', 'At three in the morning the road belongs to truckers, deer and people with a reason not to be home.', 'The road at 3 a.m.'],
+    ['The Dog That Rode With Me', 'My <mark>co-driver</mark>', '11:58', 'split', '../assets/clips/eagle.jpg|a/person_hank.jpg', 'Biscuit rode shotgun for eleven years. She knew every weigh station before I did.', 'Biscuit rode shotgun.'],
+    ['Never Drive Past a Stranded Car', '<mark>Always stop</mark>', '7:36', 'widem', '../assets/people/person_hank.jpg', 'If you see a car on the shoulder with the hood up, you stop. Somebody stopped for me once.', 'Somebody stopped for me once.']
+  ]}
+};
+const SHORT_SEC = [45, 52, 41, 58, 38, 49];
+/* Short tile looks: host crop (x, zoom, mirror) or b-roll on top */
+const SHV = [{ x: '50%', z: 1.1 }, { x: '40%', z: 1.45, m: 1 }, { b: 1 }, { x: '58%', z: 1.25 }, { b: 1, m: 1 }, { x: '46%', z: 1.75, m: 1 }];
+const BROLL = ['../assets/clips/pines.jpg', '../assets/clips/dawn-mist.jpg', '../assets/clips/sandstone.jpg', '../assets/clips/eagle.jpg', '../assets/clips/gold-foundry.jpg', '../assets/clips/switchback.jpg'];
+/* resolve per-episode images: field 4 = "broll|host" for split / splitr / pip, otherwise a host override */
+function epImgs(ch, e) {
+  const f = e[4] || '';
+  if (/^split|^pip|^bro/.test(e[3])) { const [b, h] = f.split('|'); return { b: b || '../assets/clips/pines.jpg', h: h || ch.img }; }
+  return { h: f || ch.img };
+}
+const c2 = x => Math.round(x * 100 + 1e-6) / 100; /* round to cents, so receipts add up */
+
+/* ---------- hero desk ---------- */
+const DRAFT = { herb: ['What I Got Wrong About Friends', 1590], hilde: ['The Kitchen Clock That Never Stopped', 1240], tom: ['Advent, Week One: Waiting Well', 1880], hank: ['Coffee at 4 a.m. in Laramie', 1320] };
+let curCh = 'herb', curView = 'ep';
+const chList = $('#chList'), grid = $('#grid');
+chList.innerHTML = Object.entries(CH).map(([k, c]) =>
+  `<button class="ch-btn" type="button" data-ch="${k}" aria-pressed="${k === curCh}"><img src="${c.img}" alt=""><span><b>${c.name}</b><small>${c.topic} · ${QN[c.q]}</small></span></button>`).join('');
+
+function tileEp(ch, e, i) {
+  const im = epImgs(ch, e), sec = toSec(e[2]), cost = c2(sec / 60 * RATE[ch.q]);
+  const v = e[3];
+  const imgs = im.b ? `<img class="th-b" src="${im.b}" alt=""><img class="th-h${v === 'splitr' ? ' m' : ''}" src="${im.h}" alt="">` : v === 'type' ? `<img class="th-h" src="${im.h}" alt="">` : `<img src="${im.h}" alt="">`;
+  return `<button class="ep" type="button" data-i="${i}" aria-label="Preview ${e[0].replace(/"/g, '')}, ${e[2]} long, cost to make ${money(cost)}">
+    <span class="th th--${v}">${imgs}<span class="th-t" aria-hidden="true">${e[1]}</span><span class="th-d">${e[2]}</span><span class="th-pv"><i data-lucide="play"></i>Preview</span></span>
+    <span class="ep-t">${e[0]}</span>
+    <span class="ep-m"><span>Cost to make <b>${money(cost)}</b></span><span>${thousands(Math.round(sec / 60 * 150))} words</span></span></button>`;
+}
+function tileShort(ch, e, i) {
+  const im = epImgs(ch, e), sec = SHORT_SEC[i], cost = c2(sec / 60 * RATE[ch.q]), sv = SHV[i];
+  const hs = sv.b ? '' : `object-position:${sv.x} 30%;transform:scale(${sv.z})${sv.m ? ' scaleX(-1)' : ''}`;
+  const imgs = sv.b
+    ? `<img class="th-b" src="${im.b || BROLL[i % BROLL.length]}" alt=""><img class="th-h" src="${im.h}" alt=""${sv.m ? ' style="transform:scaleX(-1)"' : ''}>`
+    : `<img src="${im.h}" alt="" style="${hs}">`;
+  return `<button class="ep" type="button" data-i="${i}" data-short="1" aria-label="Preview Short from ${e[0].replace(/"/g, '')}, ${mmss(sec)} long, cost ${money(cost)}">
+    <span class="th v${sv.b ? ' bb' : ''}">${imgs}<span class="th-t" aria-hidden="true"><span>${e[6]}</span></span><span class="th-d">${mmss(sec)}</span></span>
+    <span class="ep-t">${e[0]}</span>
+    <span class="ep-m"><span>Cost to make <b>${money(cost)}</b></span></span></button>`;
+}
+function renderDesk(animate) {
+  const ch = CH[curCh];
+  const paint = () => {
+    $('#dImg').src = ch.img; $('#dImg').alt = ch.host + ', the channel host';
+    $('#dName').textContent = ch.name;
+    $('#dSub').textContent = `Hosted by ${ch.host} · ${QN[ch.q]} · ${ch.sched}`;
+    const ep = curView === 'ep';
+    const list = ep ? ch.eps.map(e => toSec(e[2])) : SHORT_SEC;
+    const sec = list.reduce((a, b) => a + b, 0), cost = list.reduce((a, s) => a + c2(s / 60 * RATE[ch.q]), 0);
+    $('#sEp').textContent = ep ? ch.total : ch.total * 2;
+    $('#sEpL').textContent = ep ? 'episodes' : 'Shorts';
+    $('#sLen').textContent = ep ? hmin(sec / 60) : mmss(sec);
+    $('#sLenL').textContent = ep ? 'latest 8' : 'latest 6';
+    $('#sCost').textContent = usd(cost);
+    $('#sCostL').textContent = ep ? 'cost of 8' : 'cost of 6';
+    $('#tabNote').textContent = ep ? 'Example desk · click an episode to preview it and see its receipt' : 'Example desk · each Short is cut from an episode';
+    grid.classList.toggle('v', !ep);
+    grid.innerHTML = ep ? ch.eps.map((e, i) => tileEp(ch, e, i)).join('') : ch.eps.slice(0, 6).map((e, i) => tileShort(ch, e, i)).join('');
+    $$('.ch-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ch === curCh)));
+    const dr = DRAFT[curCh], dmin = dr[1] / 150;
+    $('#draft').innerHTML = `<small>Next episode · draft</small><b>${dr[0]}</b><span>${thousands(dr[1])} words · ${mmss(dmin * 60)} · ${money(dmin * RATE[ch.q])}</span><a href="#how">Open in editor<i data-lucide="arrow-right"></i></a>`;
+    icons();
+  };
+  if (animate && !reduce) { grid.classList.add('swap'); setTimeout(() => { paint(); requestAnimationFrame(() => grid.classList.remove('swap')); }, 180); }
+  else paint();
+}
+chList.addEventListener('click', e => { const b = e.target.closest('.ch-btn'); if (!b || b.dataset.ch === curCh) return; curCh = b.dataset.ch; renderDesk(true); });
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  curView = t.dataset.view;
+  $$('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  grid.setAttribute('aria-labelledby', t.id);
+  renderDesk(true);
+}));
+grid.addEventListener('click', e => { const b = e.target.closest('.ep'); if (b) openPv(curCh, +b.dataset.i, !!b.dataset.short); });
+renderDesk(false);
+
+/* ---------- preview dialog ---------- */
+const pv = $('#pv'), pvFrame = $('#pvFrame'), wave = $('#pvWave');
+/* bars fill the control bar: one bar per 6 px of width */
+const waveBars = (el, n) => { el.innerHTML = Array.from({ length: n }, (_, i) => `<i style="--h:${22 + Math.round(Math.abs(Math.sin(i * 1.7) * 60 + Math.cos(i * .6) * 18))}%;--d:${(i % 7) * -.13}s"></i>`).join(''); };
+const fitWave = () => { const w = wave.clientWidth; if (w) waveBars(wave, Math.max(24, Math.floor(w / 6))); };
+waveBars(wave, 64);
+addEventListener('resize', () => { if (pv.open) fitWave(); });
+let pvRun = null, pvCtx = null;
+function openPv(k, i, isShort) {
+  const ch = CH[k], e = ch.eps[i], im = epImgs(ch, e);
+  const sec = isShort ? SHORT_SEC[i] : toSec(e[2]), cost = c2(sec / 60 * RATE[ch.q]);
+  pvCtx = { ch, e, sec, isShort };
+  $('#pvImg').src = im.h; $('#pvImg').alt = ch.host + ' telling ' + e[0];
+  pvFrame.classList.toggle('v', isShort);
+  $('#pvTag').textContent = `Preview · ${ch.host} · ${QN[ch.q]}`;
+  $('#pvCh').textContent = ch.name + (isShort ? ' · Short' : '');
+  $('#pvTitle').textContent = e[0];
+  const words = Math.round(sec / 60 * 150);
+  $('#pvRc').innerHTML = [
+    ['Length', mmss(sec)], ['Script', thousands(words) + ' words'], ['Host', ch.host + ' · ' + QN[ch.q]],
+    ['Voice', ch.voice], ['Format', (isShort ? '9:16' : '16:9') + ' · 1080p · captions on'], ['Rate', (RATE[ch.q] * 100) + '¢ a minute']
+  ].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('') + `<div class="tot"><dt>Cost to make</dt><dd>${money(cost)}</dd></div>`;
+  const lo = sec / 60, hi = sec / 60 * 3;
+  $('#pvVs').innerHTML = `Typical avatar apps: ${usd(lo)}–${usd(hi)} for the same ${mmss(sec)}.`;
+  /* under the player: where the Shorts sit in this episode, or where this Short was cut from */
+  const full = toSec(e[2]);
+  const mk = isShort ? [[Math.round(full * [.16, .47, .77][i % 3]), sec]] : [.16, .47, .77].map((f, k) => [Math.round(full * f), SHORT_SEC[k]]);
+  $('#pvMetaT').textContent = isShort ? 'Cut from the full episode' : 'Shorts marked in this episode';
+  $('#pvMk').innerHTML = mk.map((m, k) => `<span>${isShort ? '' : 'ABC'[k] + ' · '}${mmss(m[0])}–${mmss(m[0] + m[1])}</span>`).join('');
+  $('#pvProgW').innerHTML = '<i id="pvProg"></i>' + (isShort ? '' : mk.map(m => `<b style="left:${(m[0] / full * 100).toFixed(1)}%"></b>`).join(''));
+  if (!pv.open) { try { pv.showModal(); } catch (err) { pv.setAttribute('open', ''); } }
+  fitWave();
+  pvPlay();
+}
+function pvSetPlaying(on) {
+  wave.classList.toggle('speaking', on);
+  $('#pvPlay').innerHTML = `<i data-lucide="${on ? 'pause' : 'play'}"></i>`;
+  $('#pvPlay').setAttribute('aria-label', on ? 'Pause preview' : 'Play preview');
+  icons();
+}
+function pvPlay() {
+  if (pvRun) pvRun.stop();
+  const { e, sec } = pvCtx;
+  pvFrame.classList.remove('live'); void pvFrame.offsetWidth; if (!reduce) pvFrame.classList.add('live');
+  pvSetPlaying(true);
+  const stepMs = 330;
+  pvRun = captioner($('#pvCap'), e[5], {
+    step: stepMs,
+    onTick(i, n) {
+      const el = (i + 1) * stepMs / 1000;
+      $('#pvTime').textContent = `${mmss(el)} / ${mmss(sec)}`;
+      $('#pvProg').style.width = Math.min(100, el / sec * 100 * 6) + '%';
+    },
+    onEnd() { pvSetPlaying(false); pvRun = null; }
+  });
+}
+$('#pvPlay').addEventListener('click', () => {
+  if (pvRun) { pvRun.stop(); pvRun = null; pvSetPlaying(false); pvFrame.classList.remove('live'); }
+  else pvPlay();
+});
+const pvClose = () => { if (pvRun) { pvRun.stop(); pvRun = null; } wave.classList.remove('speaking'); if (pv.open) pv.close(); };
+$('#pvX').addEventListener('click', pvClose);
+$('#pvCta').addEventListener('click', pvClose);
+pv.addEventListener('click', e => { if (e.target === pv) pvClose(); });
+pv.addEventListener('close', () => { if (pvRun) { pvRun.stop(); pvRun = null; } wave.classList.remove('speaking'); });
+
+/* ---------- cost ledger ---------- */
+let lq = 'std', lLen = 10;
+const LENS = [5, 10, 15, 20, 30];
+function renderLedger() {
+  const r = RATE[lq];
+  $('#ledger tbody').innerHTML = LENS.map(L => {
+    return `<tr class="row${L === lLen ? ' on' : ''}" data-l="${L}"><td><button type="button" aria-pressed="${L === lLen}"><span class="dot"></span>${L} min</button></td>
+      <td><span class="us">${usd(L * r)}</span></td><td><span class="typ">${usd(L)}–${usd(L * 3)}</span></td></tr>`;
+  }).join('');
+  $('#bigFig').textContent = usd(lLen * r);
+  $('#bigCap').textContent = `for a ${lLen}-minute episode, ${QN[lq]} host`;
+  $('#bigVs').innerHTML = `Typical avatar apps: ${usd(lLen)}–${usd(lLen * 3)} for the same ${lLen} minutes, at $1–$3 a minute on plans with minute caps.`;
+}
+$('#ledger').addEventListener('click', e => { const tr = e.target.closest('tr.row'); if (!tr) return; lLen = +tr.dataset.l; renderLedger(); });
+$$('.cost .seg button').forEach(b => b.addEventListener('click', () => { lq = b.dataset.q; $$('.cost .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderLedger(); }));
+renderLedger();
+
+/* ---------- studio demo ---------- */
+const HOSTS = [['Herb', '../assets/people/person_herb.jpg'], ['Hilde', '../assets/people/person_hilde.jpg'], ['Pastor Tom', '../assets/people/person_tom_blue_shirt.jpg'], ['Hank', '../assets/people/person_hank_cap.jpg'], ['Charlotte', '../assets/people/person_charlotte.jpg']];
+let sHost = 0, sQ = 'std', sShape = 'h', making = false, sRun = null;
+const hostPick = $('#hostPick'), script = $('#script'), stFrame = $('#stFrame'), stCap = $('#stCap');
+hostPick.innerHTML = HOSTS.map((h, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><img src="${h[1]}" alt="">${h[0]}</button>`).join('');
+const scriptWords = () => script.value.trim() ? script.value.trim().split(/\s+/).length : 0;
+/* phones: script clamped to ~6 lines so the preview, price and Make button stay close */
+const smallMq = matchMedia('(max-width: 640px)'), scr = $('#scr'), scrMore = $('#scrMore');
+let scrOpen = false;
+function grow() {
+  script.style.height = 'auto';
+  const full = script.scrollHeight + 4, lim = Math.round(17 * 1.7 * 6 + 32);
+  const can = smallMq.matches && full > lim + 24, clamp = can && !scrOpen;
+  script.style.height = (clamp ? lim : full) + 'px';
+  script.style.overflowY = clamp ? 'auto' : 'hidden';
+  scr.classList.toggle('clamped', clamp);
+  scrMore.hidden = !can;
+  scrMore.setAttribute('aria-expanded', String(scrOpen));
+  scrMore.firstElementChild.textContent = scrOpen ? 'Show less' : 'Show full script';
+}
+scrMore.addEventListener('click', () => { scrOpen = !scrOpen; grow(); });
+addEventListener('resize', () => grow());
+if (D.fonts && D.fonts.ready) D.fonts.ready.then(() => grow());
+addEventListener('load', () => grow());
+function stUpdate() {
+  grow();
+  const w = scriptWords(), sec = w / 150 * 60;
+  $('#wc').textContent = thousands(w) + ' words';
+  $('#estLen').textContent = mmss(sec);
+  $('#estCost').textContent = money(sec / 60 * RATE[sQ]);
+  const h = HOSTS[sHost];
+  $('#stImg').src = h[1]; $('#stImg').alt = h[0] + ', preview of the host';
+  $('#stTag').textContent = `${h[0]} · ${QN[sQ]}`;
+  stFrame.classList.toggle('v', sShape === 'v');
+  if (!sRun) capStill(stCap, script.value || 'Your script appears here as captions.');
+}
+function stReset() {
+  if (sRun) { sRun.stop(); sRun = null; }
+  stFrame.classList.remove('live');
+  $$('#steps li').forEach(li => { li.classList.remove('run', 'done', 'ready'); });
+  const lis = $$('#steps li'); lis[0].lastElementChild.textContent = 'Read the script'; lis[1].lastElementChild.textContent = 'Record the voice'; lis[2].lastElementChild.textContent = 'Animate the host'; lis[3].lastElementChild.textContent = 'Add captions'; lis[4].lastElementChild.textContent = 'Export 1080p';
+  $('#make').innerHTML = '<i data-lucide="clapperboard"></i><span>Make this episode</span>'; $('#make').disabled = false; $('#make').dataset.state = '';
+  making = false; icons();
+}
+hostPick.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sHost = +b.dataset.i; $$('button', hostPick).forEach(x => x.setAttribute('aria-pressed', String(x === b))); stReset(); stUpdate(); });
+$$('#qSeg button').forEach(b => b.addEventListener('click', () => { sQ = b.dataset.q; $$('#qSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); stReset(); stUpdate(); }));
+$$('#shapeSeg button').forEach(b => b.addEventListener('click', () => { sShape = b.dataset.s; $$('#shapeSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); stReset(); stUpdate(); }));
+script.addEventListener('input', () => { if (making) return; if ($('#make').dataset.state === 'ready') stReset(); stUpdate(); });
+$('#make').addEventListener('click', () => {
+  const btn = $('#make');
+  if (btn.dataset.state === 'ready') { // play preview
+    if (sRun) { sRun.stop(); sRun = null; }
+    stFrame.classList.remove('live'); void stFrame.offsetWidth; if (!reduce) stFrame.classList.add('live');
+    btn.innerHTML = '<i data-lucide="rotate-ccw"></i><span>Replay preview</span>'; icons();
+    sRun = captioner(stCap, script.value, { step: 300, onEnd() { sRun = null; } });
+    return;
+  }
+  if (making) return;
+  if (!scriptWords()) { script.focus(); return; }
+  making = true; btn.disabled = true;
+  const w = scriptWords(), sec = w / 150 * 60, h = HOSTS[sHost], v = $('#voice').value.split(' · ');
+  const labels = [
+    `Reading the script: <b>${thousands(w)} words</b>`,
+    `Recording the voice: <b>${v[0]}</b>, ${v[2] || v[1]}`,
+    `Animating ${h[0]}: ${sQ === 'stu' ? 'face and hands' : 'face and lips'}`,
+    `Adding captions word by word`,
+    `Exporting 1080p, ${sShape === 'v' ? '9:16' : '16:9'}`
+  ];
+  const short = ['Reading the script…', 'Recording the voice…', `Animating ${h[0]}…`, 'Adding captions…', 'Exporting 1080p…'];
+  const lis = $$('#steps li'); let k = 0;
+  const next = () => {
+    if (k > 0) { lis[k - 1].classList.remove('run'); lis[k - 1].classList.add('done'); }
+    if (k >= lis.length) {
+      const last = lis[lis.length - 1];
+      last.classList.add('ready');
+      last.lastElementChild.innerHTML = `Episode ready: <b>${mmss(sec)}</b>, cost <b>${money(sec / 60 * RATE[sQ])}</b>`;
+      making = false; btn.disabled = false; btn.dataset.state = 'ready';
+      btn.innerHTML = '<i data-lucide="play"></i><span>Play preview</span>'; icons();
+      return;
+    }
+    lis[k].classList.add('run'); lis[k].lastElementChild.innerHTML = labels[k];
+    btn.innerHTML = `<span class="spin" aria-hidden="true"></span><span>${short[k]}</span>`;
+    k++; setTimeout(next, reduce ? 150 : 750);
+  };
+  next();
+});
+stUpdate();
+
+/* ---------- consistent host ---------- */
+$$('.pf').forEach(b => b.addEventListener('click', () => {
+  $$('.pf').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $('#pfWho').textContent = b.dataset.who; $('#pfLine').textContent = b.dataset.line;
+}));
+const ROSTER = [['Herb', 'life lessons', 'person_herb'], ['Charlotte', 'memories', 'person_charlotte'], ['Hilde', 'family stories', 'person_hilde'], ['Hank', 'road stories', 'person_hank_cap'], ['Jin', 'calm and wisdom', 'person_jin'], ['Arthur', 'interviews', 'person_arthur_studio'], ['Karen', 'porch stories', 'person_karen'], ['Marge', 'recipes, home', 'person_marge'], ['Linda', 'gardening', 'person_linda'], ['Leo', 'explainers', 'person_leo_couch'], ['Maddie', 'history', 'person_maddie'], ['Madison', 'kindness', 'person_madison']];
+$('#roster').innerHTML = ROSTER.map(r => `<figure><img src="../assets/people/${r[2]}.jpg" alt="${r[0]}, stock host" loading="lazy"><figcaption>${r[0]}<small>${r[1]}</small></figcaption></figure>`).join('');
+const ownText = 'Hi, I am Sarah. Every Thursday I share one small habit that changed my week.';
+
+/* ---------- shorts ---------- */
+const EP_SEC = 888;
+const SH = [
+  { l: 'A', from: 134, to: 179, cap: 'We saved one envelope at a time.', kind: 'frame', hook: 'The $4 an hour year' },
+  { l: 'B', from: 410, to: 462, cap: 'Ellen taped a dime to the envelope.', kind: 'close', hook: '' },
+  { l: 'C', from: 700, to: 741, cap: 'Nobody tells you that slow works.', kind: 'split', hook: 'Slow works', broll: 'pines' }
+];
+const shArt = s => {
+  const H = '../assets/people/person_herb.jpg';
+  if (s.kind === 'frame') return `<img class="shbg" src="${H}" alt=""><span class="hb" style="top:22%;height:46%"><img src="${H}" alt="Herb, Short ${s.l}" style="object-position:52% 14%"></span><span class="hk" style="top:11%">${s.hook}</span>`;
+  if (s.kind === 'close') return `<img src="${H}" alt="Herb, Short ${s.l}" style="object-position:50% 26%;transform:scaleX(-1)"><span class="shade"></span>`;
+  return `<img class="shbg" src="../assets/clips/${s.broll}.jpg" alt="" style="filter:none;transform:none;height:42%;object-position:50% 60%"><span class="hb" style="top:42%;height:58%"><img src="${H}" alt="Herb, Short ${s.l}" style="object-position:56% 12%"></span><span class="hk" style="top:14%">${s.hook}</span>`;
+};
+let bars = ''; for (let i = 0; i < 120; i++) bars += `<i style="height:${18 + Math.round(Math.abs(Math.sin(i * .73) * 52 + Math.sin(i * 2.1) * 22))}%"></i>`;
+$('#tlBar').innerHTML = bars + SH.map((s, i) => `<button class="seg-m" type="button" data-i="${i}" aria-pressed="${i === 0}" style="left:${s.from / EP_SEC * 100}%;width:${(s.to - s.from) / EP_SEC * 100}%" aria-label="Short ${s.l}, ${mmss(s.from)} to ${mmss(s.to)}"><span>${s.l} · ${mmss(s.from)}</span></button>`).join('');
+$('#phones').innerHTML = SH.map((s, i) => {
+  const d = s.to - s.from;
+  return `<button class="ph" type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="frame k-${s.kind}" style="display:block">${shArt(s)}<span class="tag"><i></i>Short ${s.l}</span><span class="cap"></span></span><span class="ph-m"><b>${mmss(s.from)}–${mmss(s.to)}</b><span>${d} s · ${money(d / 60 * .25)}</span></span></button>`;
+}).join('');
+const total = SH.reduce((a, s) => a + (s.to - s.from) / 60 * .25, 0);
+$('#shortsSum').innerHTML = `Three Shorts from one episode: <b>${money(total)}</b> in all on Standard. The episode itself: <b>${money(EP_SEC / 60 * .25)}</b>.`;
+let shRun = null;
+function shPick(i, play) {
+  $$('.seg-m').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  $$('.ph').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  if (shRun) { shRun.stop(); shRun = null; }
+  $$('.ph').forEach((b, k) => capStill($('.cap', b), SH[k].cap));
+  if (play) shRun = captioner($('.cap', $$('.ph')[i]), SH[i].cap, { step: 340, onEnd() { shRun = null; } });
+}
+$('#tlBar').addEventListener('click', e => { const b = e.target.closest('.seg-m'); if (b) shPick(+b.dataset.i, true); });
+$('#phones').addEventListener('click', e => { const b = e.target.closest('.ph'); if (b) shPick(+b.dataset.i, true); });
+shPick(0, false);
+
+/* ---------- languages ---------- */
+const LANGS = [
+  ['English', 'Walter · English (US)', 'We saved for the house one envelope at a time.'],
+  ['Español', 'Mateo · Español', 'Ahorramos para la casa con un sobre a la vez.'],
+  ['Deutsch', 'Jonas · Deutsch', 'Wir sparten fürs Haus, einen Umschlag nach dem anderen.'],
+  ['Português', 'Tiago · Português (BR)', 'Juntamos para a casa um envelope de cada vez.'],
+  ['Français', 'Étienne · Français', 'Nous avons économisé pour la maison, une enveloppe à la fois.'],
+  ['Italiano', 'Gino · Italiano', 'Abbiamo risparmiato per la casa, una busta alla volta.'],
+  ['Polski', 'Marek · Polski', 'Odkładaliśmy na dom, jedna koperta po drugiej.'],
+  ['Nederlands', 'Wim · Nederlands', 'We spaarden voor het huis, één envelop per keer.']
+];
+let lRun = null;
+$('#langList').innerHTML = LANGS.map((l, i) => `<button type="button" aria-pressed="${i === 1}" data-i="${i}" lang="${['en', 'es', 'de', 'pt', 'fr', 'it', 'pl', 'nl'][i]}"><b>${l[0]}</b><small><i data-lucide="audio-lines"></i>${l[1].split(' · ')[0]}</small></button>`).join('');
+function langPick(i, play) {
+  $$('#langList button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+  $('#langTag').textContent = 'Herb · ' + LANGS[i][1];
+  if (lRun) { lRun.stop(); lRun = null; }
+  if (play) lRun = captioner($('#langCap'), LANGS[i][2], { step: 320, onEnd() { lRun = null; } });
+  else capStill($('#langCap'), LANGS[i][2]);
+}
+$('#langList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) langPick(+b.dataset.i, true); });
+langPick(1, false);
+
+/* ---------- planner ---------- */
+let pq = 'std';
+const pEp = $('#pEp'), pLen = $('#pLen'), pSh = $('#pSh');
+const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+function plan() {
+  [pEp, pLen, pSh].forEach(fill);
+  const epw = +pEp.value, len = +pLen.value, sh = +pSh.value;
+  $('#pEpO').textContent = epw; $('#pLenO').textContent = len + ' min'; $('#pShO').textContent = sh;
+  const epm = Math.round(epw * 4.33), shm = epm * sh, min = epm * len + shm * .75;
+  $('#pMin').textContent = hmin(min);
+  $('#pMinL').textContent = `of video a month: ${epm} episodes${shm ? ' and ' + shm + ' Shorts' : ''}`;
+  let pick, left = 0, price = 0, cap = 0;
+  if (pq === 'std') { if (min <= 80) { pick = 'starter'; cap = 80; price = 20; } else if (min <= 200) { pick = 'creator'; cap = 200; price = 50; } else pick = 'biz'; }
+  else { if (min <= 200) { pick = 'pro'; cap = 200; price = 110; } else pick = 'biz'; }
+  $$('.plan').forEach(p => { const on = p.dataset.plan === pick; p.classList.toggle('fit', on); const b = $('.btn', p); b.classList.toggle('btn-p', on); b.classList.toggle('btn-s', !on); });
+  const perEp = len + sh * .75;
+  $$('.plan .cov').forEach(c => {
+    const n = Math.floor(+c.dataset.cap / perEp);
+    $('.cov-b', c).innerHTML = '<i></i>'.repeat(Math.min(n, 24));
+    $('.cov-t', c).innerHTML = `<b>${n} ${n === 1 ? 'episode' : 'episodes'}</b> of ${len} min${sh ? ', ' + sh + (sh === 1 ? ' Short' : ' Shorts') + ' each' : ''}`;
+  });
+  const cells = Array(28).fill(''), dayOf = k => Math.min(6, Math.floor(k * 7 / epw) + (epw === 1 ? 2 : 0));
+  for (let w = 0; w < 4; w++) for (let k = 0; k < epw; k++) for (let j = 1; j <= sh; j++) { const at = w * 7 + dayOf(k) + j; if (at < (w + 1) * 7) cells[at] = 's'; }
+  for (let w = 0; w < 4; w++) for (let k = 0; k < epw; k++) cells[w * 7 + dayOf(k)] = 'e';
+  $('#cal').innerHTML = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<em>${x}</em>`).join('') + cells.map(c => `<i class="${c}"></i>`).join('');
+  const names = { starter: 'Starter', creator: 'Creator', pro: 'Pro', biz: 'Business' };
+  if (pick === 'biz') $('#pFit').innerHTML = `That is more than 3 h 20 min a month. <b>Business</b> gives you a price list for your volume, at ${RATE[pq] * 100}¢ a minute or less.`;
+  else {
+    left = cap - min;
+    $('#pFit').innerHTML = `<b>${names[pick]}, $${price}/mo</b> fits, with <b>${hmin(left)}</b> to spare. Each episode with its Shorts works out to <b>${usd(price / epm)}</b>.`;
+  }
+}
+[pEp, pLen, pSh].forEach(r => r.addEventListener('input', plan));
+$$('#pQ button').forEach(b => b.addEventListener('click', () => { pq = b.dataset.q; $$('#pQ button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); plan(); }));
+$('#planner').addEventListener('submit', e => e.preventDefault());
+plan();
+
+/* ---------- minutes log: a failed render is never charged (demo) ---------- */
+(() => {
+  const PLAN = 200, START = 79, EP = 584 / 60; /* Creator: 200 min; 1 h 19 min left; the new episode is 9:44 */
+  const btn = $('#logBtn'), msg = $('#logMsg'), row = $('#logNew'), st = $('#logS'), num = $('#logN');
+  const left = $('#logLeft'), note = $('#logNote'), free = $('#logFree'), held = $('#logHeld');
+  const FAIL = ['Reading the script', 'Recording the voice', 'Animating the host'];
+  const OK = [...FAIL, 'Adding captions', 'Exporting 1080p'];
+  const wait = reduce ? 350 : 850;
+  let stage = 0, timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const meter = (l, h) => { free.style.width = ((l - h) / PLAN * 100) + '%'; held.style.width = (h / PLAN * 100) + '%'; left.textContent = hmin(l - h); note.textContent = h ? `9:44 held while it renders · of 3 h 20 min` : 'of 3 h 20 min · resets 1 Jan'; };
+  const setBtn = (html, kind, dis) => { btn.innerHTML = html; btn.className = 'btn ' + kind; btn.disabled = !!dis; icons(); };
+  const setS = (cls, html) => { st.className = 'lr-s' + (cls ? ' ' + cls : ''); st.innerHTML = html; icons(); };
+  const setN = (b, s, back) => { num.className = 'lr-n' + (back ? ' back' : ''); num.innerHTML = `<b>${b}</b><small>${s}</small>`; };
+  const flash = () => { row.classList.add('flash'); timers.push(setTimeout(() => row.classList.remove('flash'), 700)); };
+  function run(steps, done) {
+    meter(START, EP);
+    steps.forEach((name, i) => timers.push(setTimeout(() => {
+      setS('', `<span class="spin"></span>${name}`);
+      setBtn(`<span class="spin"></span><span>${name}…</span>`, 'btn-p', true);
+      msg.textContent = `Step ${i + 1} of ${steps.length}: ${name.toLowerCase()}. 9:44 is held, not charged.`;
+    }, i * wait)));
+    timers.push(setTimeout(done, steps.length * wait));
+  }
+  function reset() {
+    clear(); stage = 0; meter(START, 0); row.classList.add('new');
+    setS('', '<i data-lucide="clock"></i>Ready'); setN('9:44', '$2.43');
+    msg.textContent = 'Press the button and this render will fail on purpose. Watch the minutes.';
+    setBtn('<i data-lucide="flask-conical"></i><span>Simulate a failed render</span>', 'btn-p');
+  }
+  btn.addEventListener('click', () => {
+    if (stage === 0) {
+      stage = 1;
+      run(FAIL, () => {
+        stage = 2; meter(START, 0); flash();
+        setS('fail', '<i data-lucide="circle-alert"></i>Failed'); setN('0:00', '9:44 back', true);
+        msg.textContent = 'It stopped while animating the host. All 9:44 went back to your minutes, and nothing was charged.';
+        setBtn('<i data-lucide="rotate-ccw"></i><span>Render it again</span>', 'btn-p');
+      });
+    } else if (stage === 2) {
+      stage = 3;
+      run(OK, () => {
+        stage = 4; meter(START - EP, 0); flash(); row.classList.remove('new');
+        setS('ok', '<i data-lucide="check"></i>Done'); setN('−9:44', '$2.43');
+        msg.textContent = 'Charged once, for the render that worked: 9:44 of minutes, $2.43 at Standard.';
+        setBtn('<i data-lucide="undo-2"></i><span>Reset the demo</span>', 'btn-s');
+      });
+    } else if (stage === 4) reset();
+  });
+  meter(START, 0);
+})();
+
+/* ---------- FAQ ---------- */
+const QA = [
+  ['What does a 10-minute episode cost?', 'On Standard, $2.50. On Studio, $5.50. You pay per minute of finished video, and you see the length and price before you press make. On a plan, the minutes come out of your monthly time.'],
+  ['What is the difference between Standard and Studio?', 'Both are talking-head hosts with lip-synced voice and captions. Studio (55¢ a minute) has a more expressive face and moves its hands, which helps longer, emotional stories. Standard (25¢ a minute) is what most story channels start with.'],
+  ['Will my host look the same in every episode?', 'Yes. A host is the same face every time you use it, so episode 1 and episode 100 match. Many hosts come with several looks, like a jacket for weekdays and vestments for Easter.'],
+  ['Can I use my own face?', 'Yes, from one clear photo. It must be you, or someone who gave you written permission. We ask you to confirm consent before the host is made, and we remove a host if consent is missing.'],
+  ['Which languages can my host speak?', 'More than 40, with many voices in each. You can translate a script and tell the same story in Spanish, German or Portuguese with the same host, at the same price per minute.'],
+  ['How do Shorts work?', 'Mark a 40 to 60 second passage of your script and render it in 9:16 with big word-by-word captions. It uses the same minutes as an episode: a 45-second Short costs 19¢ on Standard.'],
+  ['Do failed renders use my minutes?', 'No. If a render fails, the minutes come back to your balance. You only pay for episodes you get.'],
+  ['Do unused minutes roll over?', 'Plan minutes reset at the start of each billing month. If you often run out early, the planner above shows which plan fits, and you can change plans any month.'],
+  ['Do you train on my scripts or videos?', 'No. Your scripts and your episodes are yours. We do not use them to train anything.'],
+  ['Should I tell viewers the host is an AI avatar?', 'We recommend it. Many story channels say so in the description or the first seconds of the episode. Viewers come for the stories, and being open about how they are told builds trust.']
+];
+$('#qa').innerHTML = QA.map((q, i) => `<div class="qa-i${i === 0 ? ' open' : ''}"><h3 style="font-weight:inherit"><button class="qa-q" type="button" aria-expanded="${i === 0}" aria-controls="qa${i}" id="qq${i}">${q[0]}<i data-lucide="plus"></i></button></h3><div class="qa-a" id="qa${i}" role="region" aria-labelledby="qq${i}"><div><p>${q[1]}</p></div></div></div>`).join('');
+$('#qa').addEventListener('click', e => {
+  const b = e.target.closest('.qa-q'); if (!b) return;
+  const item = b.closest('.qa-i'), open = !item.classList.contains('open');
+  $$('.qa-i').forEach(x => { x.classList.remove('open'); $('.qa-q', x).setAttribute('aria-expanded', 'false'); });
+  if (open) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+});
+
+/* ---------- signup ---------- */
+$('#email').addEventListener('input', () => $('#signup').classList.remove('bad'));
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const em = $('#email').value.trim(), box = $('#signup');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { box.classList.add('bad'); $('#email').focus(); return; }
+  box.classList.remove('bad');
+  $('#okMsg').innerHTML = `We sent a sign-in link to <b></b>. Your channel desk opens with a ${$('#kind').value.toLowerCase()} starter script and 2 free minutes.`;
+  $('#okMsg b').textContent = em;
+  box.classList.add('ok');
+});
+
+/* ---------- mobile menu ---------- */
+const hdr = $('.hdr'), mb = $('.menu-btn');
+const setMenu = on => { const mn = $('#mnav'); if (on) mn.style.height = Math.max(320, innerHeight - hdr.getBoundingClientRect().bottom + 2) + 'px'; D.documentElement.style.overflow = on ? 'hidden' : ''; hdr.classList.toggle('open', on); mb.setAttribute('aria-expanded', String(on)); mb.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); mb.innerHTML = `<i data-lucide="${on ? 'x' : 'menu'}"></i>`; icons(); };
+mb.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
+$$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('open')) setMenu(false); });
+matchMedia('(min-width: 861px)').addEventListener('change', m => { if (m.matches) setMenu(false); });
+
+/* ---------- own host: photo -> consent confirmed -> preview playing (runs while visible) ---------- */
+const ownFlow = $('#ownFlow'), ownFrame = $('#ownFrame'), ownWave = $('#ownWave'), ownLis = $$('.own ol li');
+waveBars(ownWave, 40);
+let ownRun = null, ownSeq = false, ownT1 = 0, ownT2 = 0;
+capStill($('#ownCap'), ownText);
+const ownStage = n => { ownFlow.classList.remove('s0', 's1', 's2'); ownFlow.classList.add('s' + n); ownLis.forEach((li, k) => li.classList.toggle('on', k === n)); };
+function ownPlay() {
+  ownFrame.classList.remove('live'); void ownFrame.offsetWidth; ownFrame.classList.add('live');
+  ownWave.classList.add('speaking');
+  ownRun = captioner($('#ownCap'), ownText, { step: 360, loop: true, onTick(i) { $('#ownT').textContent = `${mmss(4 + i * .36)} / 0:38`; } });
+}
+function ownStop() { clearTimeout(ownT1); clearTimeout(ownT2); if (ownRun) { ownRun.stop(); ownRun = null; } ownWave.classList.remove('speaking'); }
+if ('IntersectionObserver' in window) {
+  ownStage(reduce ? 2 : 0);
+  const io2 = new IntersectionObserver(es => es.forEach(en => {
+    if (reduce) return;
+    if (en.isIntersecting) {
+      if (ownRun) return;
+      if (!ownSeq) { ownSeq = true; ownT1 = setTimeout(() => ownStage(1), 700); ownT2 = setTimeout(() => { ownStage(2); ownPlay(); }, 1700); }
+      else { ownStage(2); ownPlay(); }
+    } else {
+      ownStop();
+      if (!ownFlow.classList.contains('s2')) { ownSeq = false; ownStage(0); }
+    }
+  }), { threshold: .4 });
+  io2.observe(ownFlow);
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+} else $$('.rv').forEach(el => el.classList.add('in'));
+
+icons();
+})();
+</script>
+</body></html>

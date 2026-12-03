@@ -1,0 +1,1900 @@
+<!doctype html>
+<html lang="en" data-brandc="prism">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Risk-Free" (047). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeAPI · Risk-Free</title>
+<meta name="description" content="AcmeAPI: one API key for video, images and talking avatars. You pay only for the videos you get. Failed and cancelled renders are free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+/* ---------- System ----------
+   Type: 1.25 ratio on 16 -> 13 / 16 / 20 / 25 / 31 / 39 / 49 / 61 / 76 (UI step 14.5)
+   Space: 4 8 12 16 24 32 48 64 96 128     Radius: 4 / 8 / 12 / 16 (nested = outer - padding) */
+:root{
+  --bg:#F7F6F3; --paper:#FFFFFF; --sunk:#F0EFEB;
+  --ink:#141414; --ink-2:#3F3F43; --ink-3:#4A4A50; --ink-4:#56565C;
+  --line:rgba(20,20,20,.11); --line-2:rgba(20,20,20,.065);
+  --code:#161616; --code-ink:#E6E6E3; --code-dim:#8F8F8A;
+  --fs-1:14px; --fs-ui:15px; --fs0:16px; --fs1:20px; --fs2:25px; --fs3:31px; --fs4:39px; --fs5:49px; --fs6:61px; --fs7:76px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --r1:4px; --r2:8px; --r3:12px; --r4:16px;
+  --gut:clamp(16px,4vw,40px); --max:1200px;
+  --sans:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs0);line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:400}
+p{margin:0;text-wrap:pretty}
+.num,td,.tab{font-variant-numeric:tabular-nums}
+.wrap{width:100%;max-width:calc(var(--max) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:.92em;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px;border-radius:var(--r1)}
+.soft{font-weight:300;color:var(--ink-2)}
+.h2{font-size:clamp(34px,4.5vw,58px);font-weight:630;line-height:1.02;letter-spacing:-.045em;color:var(--ink)}
+.h2 .soft{display:block}
+.lede{font-size:clamp(17px,1.4vw,var(--fs1));line-height:1.55;color:var(--ink-2);max-width:60ch}
+.small{font-size:var(--fs-1);color:var(--ink-3)}
+.kicker{display:flex;align-items:center;gap:var(--s3);font-size:var(--fs-1);font-weight:560;letter-spacing:.01em;color:var(--ink-3)}
+.kicker b{font-weight:620;font-size:var(--fs1);color:var(--acc-ink);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line);max-width:120px}
+svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 20px;border-radius:var(--r2);border:1px solid transparent;font-size:15px;font-weight:560;letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .12s var(--ease),color .18s var(--ease);white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--acc-ink);color:#fff}
+.btn-primary:hover{background:var(--acc-deep)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--paper);border-color:rgba(20,20,20,.22)}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:560;text-decoration:none;min-height:44px;font-size:15px}
+.link span{border-bottom:1px solid var(--line);transition:border-color .18s}
+.link:hover span{border-color:var(--ink)}
+.link svg{transition:transform .18s var(--ease)}
+.link:hover svg{transform:translateY(2px)}
+
+/* reveal: visible by default, animated only with .js */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(247,246,243,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.stuck{border-bottom-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;height:64px;gap:var(--s6)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:17px;letter-spacing:-.02em;min-height:44px}
+.brand svg{width:26px;height:26px}
+.nav{display:flex;gap:var(--s1);margin-left:auto}
+.nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:var(--r2);text-decoration:none;font-size:var(--fs-ui);color:var(--ink-2);font-weight:500;transition:background-color .15s,color .15s}
+.nav a:hover{background:rgba(20,20,20,.05);color:var(--ink)}
+.hdr-cta{display:flex;align-items:center;gap:var(--s2)}
+.hdr-cta .btn{min-height:40px;padding:0 16px;font-size:var(--fs-ui)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r2);border:1px solid var(--line);background:var(--paper);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn:hover{border-color:rgba(20,20,20,.25)}
+.mnav{display:none}
+@media (max-width:860px){
+  .nav,.hdr-cta .btn-ghost{display:none}
+  .hdr .wrap{gap:var(--s3)}
+  .hdr-cta{margin-left:auto}
+  .menu-btn{display:inline-flex}
+  .mnav.open{display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:var(--s2) var(--gut) var(--s5);height:calc(100svh - 64px - 0px);overflow:auto}
+  .hdr:has(.mnav.open) .hdr-cta .btn-primary{display:none}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line-2);text-decoration:none;font-size:17px;font-weight:520}
+  .mnav .btn{width:100%;margin-top:var(--s4);justify-content:center;border-bottom:0;min-height:52px}
+}
+@media (max-width:420px){.hdr-cta .btn-primary{padding:0 12px}}
+
+/* ---------- Hero: the letter + live bill ---------- */
+.hero{padding:clamp(24px,3vw,40px) 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.92fr);gap:0 clamp(32px,4vw,72px);align-items:stretch;max-width:calc(1320px + 2*var(--gut))}
+.letter{display:flex;flex-direction:column;align-self:start;padding:var(--s2) 0 0}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-bottom:var(--s4);margin-bottom:var(--s6);border-bottom:1.5px solid var(--ink)}
+.lhead .lb{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-ui);font-weight:640;letter-spacing:-.02em}
+.lhead .lb svg{width:24px;height:24px}
+.lhead .lb small{font-size:var(--fs-1);font-weight:450;letter-spacing:0;color:var(--ink-3);padding-left:10px;border-left:1px solid var(--line)}
+.lhead .ld{font-size:var(--fs-1);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.salute{font-size:var(--fs0);font-weight:510;color:var(--ink-2);letter-spacing:-.01em;margin-bottom:var(--s4)}
+.encl{display:flex;flex-direction:column;min-width:0}
+.encl-tag{display:flex;align-items:center;gap:8px;margin:0;padding:12px var(--s5);background:var(--ink);color:#fff;font-size:var(--fs-1);font-weight:560}
+.encl .bill{flex:1;display:flex;flex-direction:column}.encl .jobs{flex:1}
+.encl .bill-note{margin:0;padding:var(--s3) var(--s5);border-top:1px solid var(--line-2)}
+.encl-tag svg.lucide{width:14px;height:14px}
+.encl .bill{box-shadow:0 1px 0 rgba(20,20,20,.03),0 36px 60px -30px rgba(20,20,20,.3),7px 7px 0 -1px var(--sunk),7px 7px 0 0 var(--line)}
+.guar{grid-column:1/-1;margin-top:var(--s8);border:0;border-top:1.5px solid var(--ink);padding:var(--s2) 0 0;background:transparent}
+.guar-h{display:flex;align-items:center;gap:8px;padding:var(--s4) 0 var(--s3);font-size:17px;font-weight:620;letter-spacing:-.01em;border-bottom:1px solid var(--line)}
+.guar-h svg.lucide{color:var(--acc-ink)}
+.guar ol{list-style:none;margin:0;padding:var(--s4) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5)}
+.guar li + li{border-left:1px solid var(--line-2);padding-left:var(--s5)}
+.guar a{display:grid;grid-template-columns:1fr;grid-template-areas:'n' 'b';align-items:start;row-gap:var(--s3);min-height:48px;padding:var(--s2) 0;text-decoration:none}
+.guar .n{grid-area:n}.guar .go{grid-area:go}.guar b{grid-area:b}
+.mstrip{display:none}
+.guar .n{font-size:var(--fs6);line-height:1;font-weight:620;letter-spacing:-.03em;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.guar b{font-size:19px;line-height:1.3;font-weight:580;letter-spacing:-.02em}
+.guar a:hover b{color:var(--acc-ink)}
+.guar a{transition:background-color .18s var(--ease)}
+.guar a:hover .n{color:var(--ink)}
+.guar a b{transition:color .18s}
+.guar .sign{margin-top:var(--s4);align-items:flex-end;padding-top:var(--s5)}
+.sigline{display:flex;align-items:flex-end;gap:var(--s4);font-size:var(--fs1);font-weight:560;letter-spacing:-.02em}
+.sigline svg{width:132px;height:44px;color:var(--ink);flex:none}
+.sigline > span small{display:block;font-size:var(--fs-1);font-weight:450;color:var(--ink-3);letter-spacing:0}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px var(--s4);margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-weight:510;letter-spacing:-.01em}
+.dateline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--fs-1);color:var(--ink-3);margin-bottom:var(--s6)}
+.dateline .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.dateline span{display:inline-flex;align-items:center;gap:8px}
+.hero h1{font-size:clamp(46px,6.2vw,92px);font-weight:640;line-height:.97;letter-spacing:-.05em;max-width:none}
+.hero .salute{font-size:var(--fs1);font-weight:500;color:var(--ink-2);letter-spacing:-.02em;margin-bottom:var(--s4)}
+.hero h1 .soft{display:block;margin-top:.12em}
+.hero .lede{margin-top:var(--s6);max-width:48ch}
+.hero-prices{margin-top:var(--s5);display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--s2) var(--s6);margin-top:var(--s5);padding:var(--s4) 0 0;border-top:1px solid var(--line)}
+.hero-prices div{display:flex;flex-direction:column;gap:2px}
+.hero-prices b{font-size:var(--fs2);font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.hero-prices span{font-size:var(--fs-1);color:var(--ink-3)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin:var(--s5) 0 var(--s6)}
+.encl{align-self:start;margin-top:var(--s2)}
+.hero-cta .btn{min-height:48px;padding:0 24px;font-size:16px}
+.assure{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5);font-size:var(--fs-1);color:var(--ink-3)}
+.assure span{display:inline-flex;align-items:center;gap:6px}
+.assure svg.lucide{width:15px;height:15px;color:var(--acc-ink)}
+
+/* live bill */
+.bill{background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);box-shadow:0 1px 0 rgba(20,20,20,.03),0 24px 48px -32px rgba(20,20,20,.18);overflow:hidden}
+.bill-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line-2)}
+.bill-hd h2{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;letter-spacing:-.01em}
+.bill-hd .small{display:block;margin-top:2px}
+.state{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-1);font-weight:540;color:var(--ink-2);white-space:nowrap}
+.state i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(var(--acc-rgb),.5);animation:pulse 1.6s infinite}
+.state.done i{animation:none;background:var(--acc-ink)}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(var(--acc-rgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--acc-rgb),0)}}
+.jobs{list-style:none;margin:0;padding:var(--s1) 0}
+.job{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--s4);align-items:center;padding:10px var(--s5);position:relative;transition:background-color .25s}
+.job + .job{border-top:1px solid var(--line-2)}
+.job .th{width:64px;height:40px;border-radius:6px;overflow:hidden;background:var(--sunk);position:relative}
+.job .th img{width:100%;height:100%;object-fit:cover;transition:filter .3s,opacity .3s}
+.job .th .grid4{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;height:100%}
+.job .th .grid4 img{width:100%;height:100%;object-fit:cover}
+.job .t{min-width:0}
+.job .t b{display:block;font-size:var(--fs-ui);font-weight:560;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job .t .meta{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden}
+.job .t .meta .mono{font-size:14px}
+.job .st{display:inline-flex;align-items:center;gap:5px}
+.job .st svg.lucide{width:14px;height:14px}
+.job .bar{position:absolute;left:var(--s5);right:var(--s5);bottom:0;height:2px;background:transparent;overflow:hidden}
+.job .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s linear}
+.job .pr{text-align:right;font-variant-numeric:tabular-nums;font-size:var(--fs-ui);font-weight:560;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.job .pr .val{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.job .pr s{color:var(--ink-4);font-weight:450;font-size:14px}
+.job .pr .q{color:var(--ink-4);font-weight:450}
+.job .xbtn{display:none;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:var(--r2);border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:540;color:var(--ink-2);cursor:pointer;transition:background-color .15s,border-color .15s}
+.job .xbtn.press{border-color:var(--acc-ink);background:rgba(var(--acc-rgb),.14);color:var(--ink)}
+.job .xbtn:hover{border-color:rgba(20,20,20,.3);background:var(--bg)}
+.job .xbtn svg.lucide{width:13px;height:13px}
+.job[data-s="run"] .xbtn{display:inline-flex}
+.job[data-s="run"] .pr .val{display:none}
+.job .ico{display:none}
+.job[data-s="ok"] .ico-ok,.job[data-s="fail"] .ico-fail,.job[data-s="cxl"] .ico-cxl,.job[data-s="run"] .ico-run,.job[data-s="q"] .ico-q{display:inline-block}
+.job[data-s="ok"] .st{color:var(--acc-ink)}
+.job[data-s="fail"] .th img,.job[data-s="cxl"] .th img{filter:grayscale(1);opacity:.45}
+.job[data-s="fail"] .t b,.job[data-s="cxl"] .t b{color:var(--ink-3)}
+.job.flash{background:rgba(var(--acc-rgb),.07)}
+.ico-run{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bill-ft{display:grid;grid-template-columns:1fr auto;gap:var(--s4);align-items:end;padding:var(--s5);background:var(--sunk);border-top:1px solid var(--line-2)}
+.bill-ft .lbl{font-size:var(--fs-1);color:var(--ink-3)}
+.bill-ft .tot{font-size:var(--fs4);font-weight:600;letter-spacing:-.035em;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.bill-ft .saved{margin-top:8px;font-size:var(--fs-1);color:var(--ink-2)}
+.bill-ft .saved b{color:var(--acc-ink);font-weight:600}
+.bill-ft .btn{min-height:40px;padding:0 14px;font-size:var(--fs-ui)}
+.bill-note{display:flex;gap:8px;align-items:flex-start;margin-top:var(--s4);font-size:var(--fs-1);color:var(--ink-3)}
+.bill-note svg.lucide{width:15px;height:15px;margin-top:2px;color:var(--ink-3)}
+
+/* ---------- Promise sections ---------- */
+.sec{padding:clamp(64px,8vw,112px) 0}
+.hero + .sec{padding-top:clamp(72px,9vw,128px)}
+.sec + .sec{border-top:1px solid var(--line-2)}
+.p-head{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);max-width:760px}
+.p-head .lede{max-width:56ch}
+
+/* P1 failed renders: text left, proof right */
+.p1 .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.p1 .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7) clamp(32px,6vw,96px);align-items:start}
+.p1 .stick,.p1 .proof{display:contents}
+.p1 .stick > .kicker,.p1 .stick > .h2{grid-column:1/-1}
+.p1 .h2{font-size:clamp(44px,8vw,112px);letter-spacing:-.05em;line-height:.96;max-width:15ch;margin-top:0!important}
+.p1 .stick > .kicker{margin-bottom:calc(var(--s5) * -1)}
+.p1 .stick > .lede{font-size:clamp(18px,1.6vw,22px);margin-top:0!important}
+.p1 .facts{margin-top:0}
+.facts{margin:var(--s6) 0 0;padding:0;list-style:none;display:grid;gap:var(--s4)}
+.facts li{display:grid;grid-template-columns:20px 1fr;gap:var(--s3);font-size:15.5px;color:var(--ink-2)}
+.facts svg.lucide{color:var(--acc-ink);margin-top:3px}
+.proof{display:grid;gap:var(--s4)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.panel-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--line-2);font-size:var(--fs-1);color:var(--ink-3)}
+.panel-hd b{color:var(--ink);font-weight:600}
+.code{background:var(--code);color:var(--code-ink);border-radius:var(--r4);overflow:hidden}
+.code-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:10px 10px 10px var(--s4);border-bottom:1px solid rgba(255,255,255,.08);font-size:var(--fs-1);color:var(--code-dim)}
+.code-hd .mono{color:#CFCFCB}
+.code{position:relative}
+.code pre{margin:0;padding:var(--s4) var(--s5) var(--s5);font-family:var(--mono);font-size:14px;line-height:1.7;overflow-x:auto;white-space:pre;tab-size:2}
+.code .k{color:#9A9A95}.code .s{color:var(--acc-on-dark)}.code .v{color:#F2F2EF}.code .c{color:#76766F}
+.code .hl{display:inline-block;background:rgba(var(--acc-rgb),.22);border-radius:3px;padding:0 4px;margin:0 -4px;color:#fff}
+.copy{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;min-height:32px;padding:0 10px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.14);background:transparent;color:#DADAD6;font-size:14px;font-weight:540;cursor:pointer;transition:background-color .15s,border-color .15s}
+.copy:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+.copy svg.lucide{width:14px;height:14px}
+.copy.ok{color:var(--acc-on-dark);border-color:rgba(var(--acc-rgb),.5)}
+.usage{padding:var(--s5)}
+.usage .row{display:grid;grid-template-columns:1fr auto;gap:var(--s3);align-items:baseline;font-size:var(--fs-ui)}
+.usage .row + .row{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line-2)}
+.usage .row span{color:var(--ink-2)}
+.usage .row b{font-weight:600;font-variant-numeric:tabular-nums}
+.usage .row .z{color:var(--acc-ink)}
+.meter{height:8px;border-radius:99px;background:var(--sunk);margin:var(--s3) 0 var(--s5);overflow:hidden;display:flex}
+.meter i{display:block;height:100%;background:var(--acc-ink)}
+.meter em{display:block;height:100%;background:repeating-linear-gradient(135deg,rgba(20,20,20,.16) 0 3px,transparent 3px 6px)}
+.usage .big{display:flex;align-items:baseline;gap:8px}
+.usage .big b{font-size:var(--fs3);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.usage .legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:14px;color:var(--ink-3);margin-top:-8px;margin-bottom:var(--s4)}
+.usage .legend span{display:inline-flex;align-items:center;gap:6px}
+.usage .legend i{width:10px;height:10px;border-radius:2px;background:var(--acc-ink)}
+.usage .legend i.h{background:repeating-linear-gradient(135deg,rgba(20,20,20,.3) 0 2px,transparent 2px 4px);border:1px solid rgba(20,20,20,.2)}
+
+/* P2 price first: wide quote builder */
+.p2{background:var(--paper)}
+.p2 .p-head{max-width:none;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,6vw,96px);row-gap:var(--s5);align-items:end}
+.p2 .p-head .kicker{grid-column:1/-1}
+.p2 .h2{font-size:clamp(40px,6vw,84px);max-width:11ch}
+.p2r{display:grid;gap:var(--s5)}
+.pq{display:flex;align-items:baseline;gap:var(--s4);padding-top:var(--s4);border-top:1px solid var(--ink)}
+.pq b{font-size:var(--fs5);font-weight:620;letter-spacing:-.045em;line-height:1}
+.pq span{font-size:var(--fs-1);color:var(--ink-3);max-width:22ch;line-height:1.35}
+.p2 .quote{background:var(--bg)}.p2 .q-out{background:var(--paper)}.p2 .type,.p2 .stepper{background:var(--paper)}
+.quote{margin-top:var(--s8);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.q-in{padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)}
+.q-prom{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);padding-top:var(--s5);border-top:1px solid var(--line-2);font-size:var(--fs-1);color:var(--ink-2)}
+.q-prom span{display:flex;gap:8px;align-items:flex-start}
+.q-prom svg.lucide{width:16px;height:16px;color:var(--acc-ink);margin-top:1px}
+.q-lbl{font-size:var(--fs-1);font-weight:560;color:var(--ink-3);margin-bottom:var(--s3);display:block}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.type{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:88px;padding:var(--s3);border-radius:var(--r3);border:1px solid var(--line);background:var(--paper);cursor:pointer;text-align:left;transition:border-color .18s,background-color .18s}
+.type:hover{border-color:rgba(20,20,20,.25)}
+.type[aria-pressed="true"]{border-color:var(--acc-ink);background:rgba(var(--acc-rgb),.08);box-shadow:inset 0 0 0 1px var(--acc-ink)}
+.type svg.lucide{color:var(--acc-ink)}
+.type b{font-size:var(--fs-ui);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.type span{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.q-row{display:grid;grid-template-columns:auto 1fr;gap:var(--s6);align-items:start}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r2);background:var(--paper);height:44px}
+.stepper button{width:44px;height:42px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);border-radius:var(--r2)}
+.stepper button:hover{background:var(--bg);color:var(--ink)}
+.stepper input{width:72px;height:42px;border:0;border-left:1px solid var(--line-2);border-right:1px solid var(--line-2);text-align:center;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;background:transparent;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px;border-radius:0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--r3);background:var(--sunk)}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:var(--r2);background:transparent;cursor:pointer;font-size:var(--fs-ui);font-weight:540;color:var(--ink-2);transition:background-color .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(20,20,20,.08),0 0 0 1px var(--line-2)}
+.presets{display:flex;gap:6px;margin-top:var(--s2)}
+.presets button{min-height:32px;padding:0 10px;border-radius:var(--r2);border:1px solid var(--line-2);background:transparent;font-size:14px;color:var(--ink-3);cursor:pointer;font-variant-numeric:tabular-nums}
+.presets button:hover{border-color:var(--line);color:var(--ink)}
+.q-out{background:var(--bg);border-left:1px solid var(--line);padding:var(--s6);display:flex;flex-direction:column}
+.receipt-lines{list-style:none;margin:0;padding:0;font-size:var(--fs-ui)}
+.receipt-lines li{display:flex;justify-content:space-between;gap:var(--s4);padding:10px 0;border-bottom:1px dashed var(--line)}
+.receipt-lines li span:first-child{color:var(--ink-2)}
+.receipt-lines li span:last-child{font-variant-numeric:tabular-nums;font-weight:540;text-align:right}
+.q-total{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-top:var(--s5)}
+.q-total span{font-size:var(--fs-ui);font-weight:560}
+.q-total b{font-size:var(--fs5);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.q-fine{margin-top:var(--s3);font-size:var(--fs-1);color:var(--ink-3)}
+.q-act{margin-top:auto;padding-top:var(--s6);display:grid;gap:var(--s3)}
+.q-act .btn{width:100%}
+.q-ok{display:none;align-items:center;gap:8px;font-size:var(--fs-1);color:var(--acc-ink);font-weight:540}
+.q-ok.show{display:flex}
+
+/* P3 caps: tinted band, chart */
+.p3{background:var(--paper)}
+.p3 .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5) clamp(32px,6vw,96px);align-items:end}
+.p3 .wrap > .rv:first-child{display:contents}
+.p3 .kicker{grid-column:1/-1}
+.p3 .h2{grid-column:1;grid-row:2/4;font-size:clamp(40px,6vw,84px);margin-top:0!important;max-width:11ch}
+.p3 .lede{grid-column:2;grid-row:2;margin-top:0!important}
+.p3 .rate{grid-column:2;grid-row:3}
+.p3 .capbox{grid-column:1/-1;margin-top:var(--s5);padding:clamp(24px,4vw,56px)}
+.p3 .cap-top .v{font-size:clamp(61px,8vw,112px)}
+.p3 .cap-say b{font-size:var(--fs3)}
+.capbox{border:1px solid var(--line);border-radius:var(--r4);background:var(--bg);padding:var(--s6)}
+.cap-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s4)}
+.cap-top .v{font-size:var(--fs6);font-weight:600;letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums}
+.cap-top .v small{font-size:var(--fs1);font-weight:500;letter-spacing:-.01em;color:var(--ink-3);margin-left:6px}
+.range{width:100%;margin:var(--s5) 0 var(--s2);-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--acc-ink) var(--p,30%),rgba(20,20,20,.12) var(--p,30%))}
+.range::-moz-range-track{height:6px;border-radius:99px;background:rgba(20,20,20,.12)}
+.range::-moz-range-progress{height:6px;border-radius:99px;background:var(--acc-ink)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid rgba(20,20,20,.25);box-shadow:0 2px 6px rgba(20,20,20,.15);margin-top:-9px}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid rgba(20,20,20,.25)}
+.range:focus-visible{outline:none}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.45)}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.chart{margin-top:var(--s6);position:relative}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--sans);font-size:13.5px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.cap-say{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line-2)}
+.cap-say div{display:flex;flex-direction:column;gap:2px}
+.cap-say b{font-size:var(--fs2);font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.cap-say span{font-size:var(--fs-1);color:var(--ink-3)}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s5)}
+
+/* P4 cancel: two moments side by side */
+.p4{background:var(--code);color:#F2F2EF;border-top:0!important}
+.p4 .kicker{color:#A9A9A4}.p4 .kicker b{color:var(--acc-on-dark)}.p4 .kicker::after{background:rgba(255,255,255,.18)}
+.p4 .h2{color:#fff}.p4 .soft{color:#C9C9C4}.p4 .lede{color:#C9C9C4}
+.p4 .p-head{max-width:none;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,6vw,88px);align-items:end}
+.p4 .p-head .kicker{grid-column:1/-1}
+.p4 .moment{color:var(--ink);padding:clamp(28px,3.5vw,48px);gap:var(--s6);border-color:transparent}
+.p4 .moment h3{font-size:var(--fs3);letter-spacing:-.035em;font-weight:620}
+.p4 .moment > p{font-size:17px;max-width:40ch}
+.p4 .mini{padding:var(--s5);border-radius:var(--r4)}
+.p4 .mini .top{gap:var(--s4)}
+.p4 .mini .top img{width:96px;height:60px;border-radius:8px}
+.p4 .mini .top b{font-size:var(--fs1);letter-spacing:-.02em}
+.p4 .mini .top .r{font-size:var(--fs1);font-weight:620;letter-spacing:-.02em;white-space:nowrap}
+.p4 .prog{height:10px;margin:var(--s5) 0 var(--s4)}
+.p4 .mini .bot{font-size:var(--fs-ui);font-variant-numeric:tabular-nums}
+.p4 .mini .btn{min-height:48px;padding:0 20px;font-size:16px}
+.p4 .plan-row b{font-size:var(--fs1);letter-spacing:-.02em}
+.p4 .plan-row span{font-size:var(--fs-ui)}
+.p4 .plan-dl{font-size:var(--fs-ui);gap:10px var(--s4);margin:var(--s5) 0;padding:var(--s4) 0}
+.p4 .done-msg{font-size:var(--fs-ui);color:var(--ink);font-weight:540;padding:var(--s3) var(--s4);border-radius:var(--r3);background:var(--acc-tint);margin-top:0}
+.p4 .done-msg svg.lucide{width:18px;height:18px}
+.p4 .mini.cxl .top .r s{color:var(--ink-4)}
+.duo{margin-top:var(--s8);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5)}
+.moment{background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)}
+.moment h3{font-size:var(--fs1);font-weight:600;letter-spacing:-.02em;font-family:var(--sans)}
+.moment > p{color:var(--ink-2);font-size:15.5px;max-width:44ch}
+.mini{border:1px solid var(--line);border-radius:var(--r3);padding:var(--s4);background:var(--bg);margin-top:auto}
+.mini .top{display:flex;align-items:center;gap:var(--s3)}
+.mini .top img{width:72px;height:44px;border-radius:6px;object-fit:cover}
+.mini .top > div:nth-child(2){min-width:0}
+.mini .top b{display:block;font-size:var(--fs-ui);font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .top span{display:block;font-size:14px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .top .r{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;font-size:var(--fs-ui);font-weight:560}
+.prog{height:6px;border-radius:99px;background:rgba(20,20,20,.08);overflow:hidden;margin:var(--s4) 0 var(--s3)}
+.prog i{display:block;height:100%;width:46%;background:var(--acc);transition:width .3s linear}
+.mini .bot{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:var(--fs-1);color:var(--ink-3)}
+.mini .btn{min-height:40px;padding:0 14px;font-size:var(--fs-ui)}
+.mini.cxl img{filter:grayscale(1);opacity:.5}
+.mini.cxl .prog i{background:var(--ink-4)}
+.plan-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.plan-row b{font-size:var(--fs-ui);font-weight:600}
+.plan-row span{font-size:14px;color:var(--ink-3);display:block}
+.plan-dl{display:grid;grid-template-columns:1fr auto;gap:6px var(--s4);margin:var(--s4) 0;padding:var(--s3) 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);font-size:var(--fs-1)}
+.plan-dl dt{color:var(--ink-3)}.plan-dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:540}
+.done-msg{display:none;align-items:flex-start;gap:8px;font-size:var(--fs-1);color:var(--ink-2);margin-top:var(--s3)}
+.done-msg svg.lucide{color:var(--acc-ink);width:16px;height:16px;margin-top:1px}
+.done-msg.show{display:flex}
+
+/* P5 data: a signed clause */
+.p5{background:var(--paper)}.p5 .panel{background:var(--bg)}
+.p5 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6) clamp(32px,6vw,96px);align-items:start}
+.p5 .wrap > .rv:first-child{display:contents}
+.p5 .kicker{grid-column:1/-1}.p5 .clause,.p5 .ledger{grid-column:2}.p5 .clause{grid-row:2}.p5 .ledger{grid-row:3}.p5 .dp{grid-column:1;grid-row:2/4}
+.p5 .clause{font-size:clamp(36px,4.8vw,68px);max-width:14ch;letter-spacing:-.05em;line-height:1;margin-top:0}
+.p5 .clause .soft{display:block;margin-top:.1em}
+.p5 .ledger{margin-top:0}
+.p5 .ledger{grid-template-columns:1fr;gap:0}.p5 .ledger li{padding:var(--s3) 0;border-bottom:1px solid var(--line-2);flex-direction:row;justify-content:space-between;gap:var(--s4)}.p5 .ledger span{text-align:right}
+.p5 .ledger b{font-size:var(--fs0);flex:none}
+.dp{display:contents}
+.dp-rows{margin:0;padding:0}
+.dp-rows > div{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:var(--s4);border-bottom:1px solid var(--line-2);font-size:var(--fs-ui)}
+.dp-rows dt{color:var(--ink-2)}
+.dp-rows dd{margin:0;font-weight:560;text-align:right;white-space:nowrap}
+.dp-rows .none{display:inline-flex;align-items:center;gap:6px;color:var(--acc-ink);background:var(--acc-tint);padding:4px 10px;border-radius:99px;font-weight:620}
+.dp-rows .none svg.lucide{width:14px;height:14px}
+.dp-note{display:flex;gap:8px;align-items:flex-start;padding:var(--s3) var(--s4);font-size:var(--fs-1);color:var(--ink-3)}
+.dp-note svg.lucide{width:15px;height:15px;margin-top:2px}
+.dp .code pre{font-size:14px}
+.clause{font-size:clamp(32px,5vw,68px);font-weight:630;line-height:1.03;letter-spacing:-.047em;color:var(--ink);margin-top:var(--s5);max-width:24ch}
+.clause .soft{font-weight:300;color:var(--ink-3)}
+.clause em{font-style:normal;color:var(--acc-ink)}
+.ledger-h{display:flex;align-items:center;gap:10px;font-size:var(--fs-ui);font-weight:600;color:var(--ink);padding-bottom:var(--s3)}
+.ledger-h svg.lucide{color:var(--acc-ink)}
+.ledger{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s6)}
+.ledger li{padding:var(--s4) 0 var(--s2);display:flex;flex-direction:column;gap:4px}
+.ledger b{font-weight:600;font-size:var(--fs1);letter-spacing:-.02em}
+.ledger span{display:block;font-size:var(--fs-ui);color:var(--ink-3)}
+
+/* Compare */
+.cmp .wrap > .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s5)}
+.pcheck{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-1);color:var(--ink-3);border:1px solid var(--line);border-radius:var(--r2);padding:8px 12px;background:var(--paper)}
+.pcheck svg.lucide{width:15px;height:15px;color:var(--acc-ink)}
+.ctable{margin-top:var(--s7);border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:baseline;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.crow.head{padding:var(--s3) 0;font-size:var(--fs-1);color:var(--ink-3);font-weight:540}
+.crow .what b{display:block;font-size:var(--fs1);font-weight:600;letter-spacing:-.02em}
+.crow .what span{font-size:var(--fs-1);color:var(--ink-3)}
+.crow .typ s{color:var(--ink-3);font-size:var(--fs1);text-decoration-thickness:1px;font-variant-numeric:tabular-nums}
+.crow .typ .fine{color:var(--ink-3);font-size:var(--fs0)}
+.crow .ours{font-size:var(--fs2);font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.crow .keep{font-size:var(--fs-ui);color:var(--acc-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.crow .keep span{display:block;color:var(--ink-3);font-weight:450;font-size:14px}
+.crow .lbl{display:none}
+.cfoot{margin-top:var(--s4);font-size:var(--fs-1);color:var(--ink-3);max-width:80ch}
+
+/* Outputs gallery */
+.outs{background:var(--bg)}
+.outs .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:end}
+.gal{margin-top:var(--s7);display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:var(--s4)}
+.clip{position:relative;margin:0;border-radius:var(--r3);overflow:hidden;background:#111;aspect-ratio:16/9}
+.clip.big{grid-row:span 2;aspect-ratio:auto}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip figcaption{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);display:flex;justify-content:space-between;align-items:center;gap:var(--s2);font-size:14px;color:#fff}
+.clip figcaption span{background:rgba(10,10,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 9px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.clip figcaption b{background:rgba(255,255,255,.94);color:var(--ink);padding:5px 9px;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clip.big figcaption{font-size:14px}
+
+/* Check it yourself: five tests the visitor can run */
+.chk-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s5) clamp(32px,6vw,96px);align-items:end}
+.chk-head .lede{max-width:52ch}
+.chk{margin-top:var(--s8);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:var(--s6) clamp(32px,5vw,72px);align-items:start}
+.chk-list{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.chk-t{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:var(--s4);align-items:center;width:100%;min-height:80px;padding:var(--s4) var(--s4) var(--s4) var(--s3);border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .2s var(--ease)}
+.chk-t::before{content:"";position:absolute;left:0;top:-1px;bottom:0;width:3px;background:var(--acc-ink);transform:scaleY(0);transform-origin:top;transition:transform .25s var(--ease)}
+.chk-t:hover{background:rgba(20,20,20,.03)}
+.chk-t:active{background:rgba(20,20,20,.05)}
+.chk-t[aria-selected="true"]{background:var(--paper)}
+.chk-t[aria-selected="true"]::before{transform:scaleY(1)}
+.chk-t:focus-visible{outline:2px solid var(--acc-ink);outline-offset:-2px}
+.chk-t .n{font-size:var(--fs2);font-weight:620;letter-spacing:-.03em;line-height:1;text-align:center;color:var(--ink-4);font-variant-numeric:tabular-nums;transition:color .2s}
+.chk-t[aria-selected="true"] .n{color:var(--acc-ink)}
+.chk-t .t b{display:block;font-size:18px;font-weight:590;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.chk-t .t span{display:block;margin-top:2px;font-size:15px;line-height:1.45;color:var(--ink-3)}
+.chk-t .tm{font-size:var(--fs-1);color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk-out{position:sticky;top:96px}
+.chk-out .code{box-shadow:8px 8px 0 -1px var(--sunk),8px 8px 0 0 var(--line)}
+.chk-out pre{min-height:258px;font-size:15px}
+.chk-out pre.swap{animation:swapIn .3s var(--ease)}
+.chk-look{display:flex;gap:var(--s3);margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line)}
+.chk-look svg{width:20px;height:20px;color:var(--acc-ink);flex:none;margin-top:2px}
+.chk-look b{display:block;font-size:var(--fs-ui);font-weight:600;color:var(--ink)}
+.chk-look span{display:block;margin-top:2px;font-size:var(--fs-ui);line-height:1.55;color:var(--ink-2);max-width:56ch;text-wrap:pretty}
+.chk-foot{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s6)}
+.chk-foot p{font-size:var(--fs1);line-height:1.4;letter-spacing:-.015em;color:var(--ink-2);text-wrap:pretty}
+.chk-foot p b{color:var(--ink);font-weight:620;font-variant-numeric:tabular-nums}
+@media (max-width:980px){.chk-head,.chk{grid-template-columns:minmax(0,1fr)}.chk-out{position:static}}
+@media (max-width:640px){
+  .chk{margin-top:var(--s6)}
+  .chk-t{grid-template-columns:28px minmax(0,1fr) auto;gap:var(--s3);min-height:72px;padding:var(--s3) var(--s3) var(--s3) var(--s2)}
+  .chk-t .n{font-size:var(--fs1)}
+  .chk-t .t b{font-size:16.5px}
+  .chk-out pre{min-height:0}
+  .chk-foot{margin-top:var(--s6)}
+  .chk-foot p{font-size:17px}
+}
+
+/* Start: reply slip, then three ways in */
+.start .wrap{display:block}
+.slip{position:relative;max-width:920px;background:var(--paper)!important;margin:0 auto;text-align:center;border:1.5px dashed var(--ink-4);border-radius:var(--r4);padding:clamp(32px,5vw,56px) clamp(20px,5vw,56px);background:var(--bg)}
+.slip .cut{position:absolute;top:-14px;left:0;right:0;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:14px;font-weight:600;color:var(--ink-2);pointer-events:none}
+.slip .cut::before{content:"";width:6px}
+.slip .cut span{display:inline-flex;align-items:center;gap:8px;background:var(--bg);padding:2px 12px}
+.slip{box-shadow:0 30px 60px -44px rgba(20,20,20,.25)}
+.slip .cut svg.lucide{width:15px;height:15px}
+.slip .lede{margin-left:auto;margin-right:auto}
+.slip .signup,.slip .okbox{margin-left:auto;margin-right:auto;text-align:left}
+.slip .okbox{max-width:440px;margin-top:var(--s6)}
+.start .ways{max-width:880px;margin:var(--s9) auto 0}
+.signup{margin-top:var(--s6);display:grid;gap:var(--s3);max-width:440px}
+.field{display:grid;gap:6px}
+.field label{font-size:var(--fs-1);font-weight:560;color:var(--ink-2)}
+.input{height:48px;padding:0 14px;border-radius:var(--r2);border:1px solid rgba(20,20,20,.18);background:var(--paper);font-size:16px;transition:border-color .15s,box-shadow .15s;width:100%}
+.input:hover{border-color:rgba(20,20,20,.3)}
+.input:focus{outline:none;border-color:var(--acc-ink);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.22)}
+.input.bad{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.08)}
+.err{font-size:var(--fs-1);color:var(--ink);display:none}
+.err.show{display:block}
+textarea.input{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#66666B 50%),linear-gradient(135deg,#66666B 50%,transparent 50%);background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px;cursor:pointer}
+.okbox{display:none;border:1px solid rgba(var(--acc-rgb),.45);background:rgba(var(--acc-rgb),.08);border-radius:var(--r3);padding:var(--s5)}
+.okbox.show{display:block;animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.okbox h3{font-family:var(--sans);font-size:var(--fs0);font-weight:600;display:flex;align-items:center;gap:8px}
+.okbox h3 svg.lucide{color:var(--acc-ink)}
+.okbox p{margin-top:6px;font-size:var(--fs-ui);color:var(--ink-2)}
+.ways .tabs{display:flex;gap:4px;padding:4px;border-radius:var(--r3);background:var(--sunk);width:max-content;max-width:100%}
+.ways .tabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:var(--r2);background:transparent;cursor:pointer;font-size:var(--fs-ui);font-weight:540;color:var(--ink-2)}
+.ways .tabs button svg.lucide{width:16px;height:16px}
+.ways .tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(20,20,20,.08),0 0 0 1px var(--line-2)}
+.ways .tp{margin-top:var(--s4)}
+.ways .tp[hidden]{display:none}
+.ways .tp > p{margin-top:var(--s4);font-size:15px;color:var(--ink-2);max-width:56ch}
+.same{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s5);font-size:var(--fs-1);color:var(--ink-3)}
+.same b{color:var(--ink);font-weight:600}
+
+/* Pricing */
+.pricing .top{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+.viewrow{display:flex;align-items:center;gap:var(--s4);margin:var(--s7) 0 var(--s4);flex-wrap:wrap}
+.plans.swap .pr b,.plans.swap .pr span{animation:swapIn .5s var(--ease)}
+@keyframes swapIn{from{opacity:0;transform:translateY(4px);color:var(--acc-ink)}to{opacity:1;transform:none}}
+.plans{margin-top:var(--s7);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);overflow:hidden}
+.plan{padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s4);position:relative}
+.plan + .plan{border-left:1px solid var(--line-2)}
+.plan.rec{background:rgba(var(--acc-rgb),.07);box-shadow:inset 0 3px 0 var(--acc-ink)}
+.plan h3{font-family:var(--sans);font-size:var(--fs0);font-weight:600;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan h3 small{font-size:14px;font-weight:560;color:var(--acc-ink)}
+.plan .pr{display:flex;align-items:baseline;gap:4px;min-height:52px}
+.plan .pr b{font-size:var(--fs5);font-weight:620;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .pr span{font-size:var(--fs-1);color:var(--ink-3)}
+.plans[data-view="vid"] .pr,.plans[data-view="img"] .pr{flex-direction:column;align-items:flex-start;gap:6px}
+.plan .sub{font-size:var(--fs-1);color:var(--ink-3);min-height:20px;margin-top:-8px}
+.plan ul{list-style:none;margin:0;padding:var(--s4) 0 0;border-top:1px solid var(--line-2);display:grid;gap:10px;font-size:var(--fs-ui);color:var(--ink-2)}
+.plan li{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:start}
+.plan li svg.lucide{width:16px;height:16px;margin-top:2px;color:var(--acc-ink)}
+.plan li b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan .btn{margin-top:auto;width:100%}
+.plan .cta-wrap{margin-top:auto;padding-top:var(--s3)}
+.addons{margin-top:var(--s5);display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:var(--s5);align-items:center;padding:var(--s5) var(--s6);border:1px solid var(--line);border-radius:var(--r4);background:var(--bg)}
+.addons > b{font-size:var(--fs-ui);font-weight:600;max-width:20ch}
+.addons div{display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:var(--s5)}
+.addons div b{font-size:var(--fs1);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.addons div span{font-size:var(--fs-1);color:var(--ink-3)}
+.seal{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s5);font-size:var(--fs-ui);color:var(--ink-2)}
+.seal svg.lucide{color:var(--acc-ink)}
+
+/* Enterprise */
+.ent{background:var(--paper)}
+.ent .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ent-list{margin-top:var(--s6);list-style:none;padding:0;display:grid;gap:var(--s4)}
+.ent-list li{display:grid;grid-template-columns:20px 1fr;gap:var(--s3);font-size:15.5px;color:var(--ink-2)}
+.ent-list svg.lucide{color:var(--acc-ink);margin-top:3px}
+.eform{background:var(--bg);border:1px solid var(--line);border-radius:var(--r4);padding:var(--s6);display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.eform .full{grid-column:1/-1}
+.eform .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
+.eform .foot .small{max-width:40ch}
+.eok{grid-column:1/-1}
+.eok.show{border:0;background:transparent;padding:var(--s2) 0}
+.eok dl{border-top:1px solid var(--line)}
+.eok dl dt,.eok dl dd{padding:10px 0;border-bottom:1px solid var(--line-2)}
+.eok dl{display:grid;grid-template-columns:auto 1fr;gap:6px var(--s4);margin:var(--s4) 0 0;font-size:var(--fs-1)}
+.eok dt{color:var(--ink-3)}.eok dd{margin:0;font-weight:540;font-variant-numeric:tabular-nums}
+
+/* FAQ */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7) clamp(32px,6vw,96px);align-items:start}
+.faq .stick{position:sticky;top:104px}
+.faq .h2{font-size:clamp(34px,4vw,52px)}
+.faq-card{margin-top:var(--s6);padding:var(--s5);border:1px solid var(--line);border-radius:var(--r3);background:var(--paper)}
+.faq-card b{display:block;font-size:var(--fs1);font-weight:600;letter-spacing:-.02em}
+.faq-card p{margin-top:var(--s2);color:var(--ink-2);font-size:var(--fs-ui)}
+.faq-card .mail{font-weight:560;margin-top:var(--s2)}
+.qa{border-top:1px solid var(--ink);counter-reset:cl}
+.qa-i{border-bottom:1px solid var(--line)}
+.qa-i h3{font-family:var(--sans)}
+.qa-b{all:unset;box-sizing:border-box;display:grid;grid-template-columns:48px 1fr 24px;gap:var(--s4);align-items:center;width:100%;min-height:64px;padding:var(--s4) 0;cursor:pointer;font-size:17px;font-weight:560;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+.qa-b::before{counter-increment:cl;content:"\00a7" counter(cl);font-size:var(--fs-1);font-weight:620;color:var(--acc-ink);font-variant-numeric:tabular-nums;letter-spacing:0}
+.qa-b:hover{color:var(--acc-ink)}
+.qa-b:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+.qa-b .pm{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .25s var(--ease),background-color .2s}
+.qa-b .pm::before,.qa-b .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.qa-b .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s var(--ease)}
+.qa-b[aria-expanded="true"] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.qa-p > div{overflow:hidden}
+.qa-p p{padding:0 48px var(--s5) 64px;color:var(--ink-2);font-size:15.5px;max-width:66ch}
+.qa-i.open .qa-p{grid-template-rows:1fr}
+.qa-p[hidden]{display:grid}
+
+/* P.S. */
+.ps{padding:clamp(8px,2vw,24px) 0 clamp(80px,10vw,128px)}
+.ps .wrap{max-width:calc(960px + 2*var(--gut))}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:var(--r4);padding:clamp(32px,6vw,80px);position:relative}
+.sheet::before{content:"";position:absolute;inset:10px;border:1px solid var(--line-2);border-radius:calc(var(--r4) - 10px);pointer-events:none}
+.ps .mark{font-size:var(--fs4);font-weight:650;letter-spacing:-.05em;color:var(--acc-ink);line-height:1}
+.ps h2{font-size:clamp(34px,4.6vw,58px);font-weight:630;line-height:1.02;letter-spacing:-.045em;margin-top:var(--s4)}
+.ps .lede{margin-top:var(--s5)}
+.ps .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s6);margin-top:var(--s6)}
+.ps .row .btn{min-height:52px;padding:0 28px;font-size:16px}
+.sig{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--line)}
+.sig .script{font-size:var(--fs1);font-weight:510;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.sig span{font-size:var(--fs-1);color:var(--ink-3)}
+
+/* Footer */
+.ftr{background:var(--paper);border-top:1px solid var(--line);padding:var(--s8) 0 var(--s6)}
+.ftr .cols{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:var(--s6)}
+.ftr h4{font-size:var(--fs-1);font-weight:600;color:var(--ink);margin-bottom:var(--s3)}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ftr ul a{display:inline-flex;align-items:center;min-height:40px;min-width:44px;text-decoration:none;font-size:var(--fs-ui);color:var(--ink-3);transition:color .15s}
+.ftr ul a:hover{color:var(--ink)}
+.ftr .about p{font-size:var(--fs-ui);color:var(--ink-3);margin-top:var(--s3);max-width:34ch}
+.ftr .base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--line-2);font-size:var(--fs-1);color:var(--ink-3)}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.ftr .base a{color:var(--ink-3);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.ftr .base a:hover{color:var(--ink)}
+.ftr .legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4)}
+.mail{color:var(--acc-ink);display:inline-block;padding:10px 0;margin:-10px 0;text-underline-offset:3px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .types{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plan:nth-child(4){border-left:0}
+  .plan:nth-child(n+4){border-top:1px solid var(--line-2)}
+  .addons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .addons > b{grid-column:1/-1;max-width:none}
+  .addons div:first-of-type{border-left:0;padding-left:0}
+}
+@media (max-width:1100px){.guar ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:var(--s5)}.guar li:nth-child(4){border-left:0;padding-left:0}}
+@media (max-width:980px){
+  .p5 .wrap{grid-template-columns:minmax(0,1fr)}.p5 .ledger{grid-template-columns:1fr}.p5 .clause,.p5 .ledger,.p5 .dp{grid-column:1;grid-row:auto}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .encl{margin:var(--s7) 0 0}
+  .p1 .wrap,.p3 .wrap,.ent .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .faq .stick{position:static}
+  .p3 .h2,.p3 .lede,.p3 .rate{grid-column:1;grid-row:auto}.p3 .h2{max-width:none}
+  .ledger{grid-template-columns:minmax(0,1fr)}
+  .ledger li{border-bottom:1px solid var(--line)}
+  .quote{grid-template-columns:minmax(0,1fr)}
+  .q-out{border-left:0;border-top:1px solid var(--line)}
+  .ftr .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftr .about{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .p4 .p-head{grid-template-columns:1fr;row-gap:var(--s4)}
+  .p4 .mini .top img{width:72px;height:44px}.p4 .mini .top .r{font-size:var(--fs1)}
+  .p2 .p-head{grid-template-columns:1fr}
+  .p2 .h2{max-width:none}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .gal{grid-template-columns:1fr 1fr}
+  .clip.big{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}
+  .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .plan,.plan:nth-child(n+4){flex:0 0 min(80%,340px);scroll-snap-align:center;border-top:0}
+  .plan + .plan,.plan:nth-child(4){border-left:1px solid var(--line-2)}
+  .plan-hint{display:flex!important}
+  .plan .pr{min-height:0}
+  .outs .top,.pricing .top{grid-template-columns:1fr}
+  .crow.head{display:none}
+  .crow{grid-template-columns:1fr 1fr;row-gap:var(--s3)}
+  .crow .what{grid-column:1/-1}
+  .crow .lbl{display:block;font-size:14px;color:var(--ink-3);font-weight:450;letter-spacing:0;margin-bottom:2px}
+  .crow .keep{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .code::after{content:"";position:absolute;top:44px;right:0;bottom:0;width:56px;background:linear-gradient(90deg,rgba(22,22,22,0),var(--code) 85%);pointer-events:none;border-radius:0 0 var(--r4) 0}
+  .dp-rows > div{flex-direction:column;align-items:flex-start;gap:6px}.dp-rows dd{text-align:left}.p5 .ledger li{gap:2px}
+  .guar{padding:var(--s2) 0 0}
+  .guar ol{grid-template-columns:1fr;gap:0;padding:0}
+  .guar li + li{border-left:0;padding-left:0;border-top:1px solid var(--line-2)}
+  .guar a{grid-template-columns:28px 1fr;grid-template-areas:'n b';align-items:center;row-gap:0;gap:var(--s3)}
+  .guar .n{font-size:var(--fs1)}.guar b{font-size:15.5px}
+  .mstrip{display:block;margin-top:var(--s5);border-radius:var(--r3);background:var(--paper);border:1px solid var(--line);overflow:hidden}
+  .mrows{list-style:none;margin:0;padding:var(--s1) var(--s4)}
+  .mrows li{display:flex;justify-content:space-between;gap:var(--s3);padding:10px 0;font-size:15px;color:var(--ink)}
+  .mrows li + li{border-top:1px solid var(--line-2)}
+  .mrows b{font-weight:600;white-space:nowrap}
+  .mrows li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mrows li.f span{color:var(--ink-3)}.mrows li.f b{color:var(--acc-ink)}
+  .mrows li.q b{color:var(--ink-3);font-weight:450}
+  .mtot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--sunk);border-top:1px solid var(--line)}
+  .mtot span{display:flex;flex-direction:column;gap:2px}
+  .mtot small{font-size:var(--fs-1);color:var(--ink-3)}
+  .mtot b{font-size:var(--fs3);font-weight:620;letter-spacing:-.035em;line-height:1.05}
+  .mtot span:nth-child(2) b{color:var(--acc-ink)}
+  .mstrip .mlive{display:flex;align-items:center;gap:8px;padding:var(--s3) var(--s4);border-top:1px solid var(--line);font-size:var(--fs-1);color:var(--ink-2);text-decoration:none;min-height:44px}
+  .mstrip .mlive i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}
+  .hero-prices{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+  .hero-prices b{font-size:var(--fs1)}
+  .hero-cta .btn{width:100%}
+  .hero-cta{margin:var(--s5) 0 0;order:1}
+  .letter .mstrip{order:2}.letter .lede{order:3;margin-top:var(--s5)}.letter .hero-prices{order:4;margin-top:var(--s5)!important}
+  .hero-cta .small{margin:0 auto}
+  .job{grid-template-columns:48px minmax(0,1fr) auto;gap:var(--s3);padding:10px var(--s4)}
+  .job .th{width:48px;height:32px}
+  .job .bar{left:var(--s4);right:var(--s4)}
+  .job .xbtn{min-height:40px;padding:0 10px}
+  .job .meta .mdl{display:none}
+  .bill-hd,.bill-ft{padding:var(--s4)}
+  .bill-ft{grid-template-columns:1fr}
+  .bill-ft .btn{width:100%}
+  .q-in,.q-out{padding:var(--s5)}
+  .types{gap:6px}
+  .type{min-height:80px}
+  .q-row{grid-template-columns:1fr;gap:var(--s5)}
+  .q-prom{grid-template-columns:1fr;gap:var(--s3)}
+  .capbox,.moment{padding:var(--s5)}
+  .cap-say{grid-template-columns:1fr 1fr}
+  .cap-say div:last-child{grid-column:1/-1}
+  .cap-top .v{font-size:var(--fs5)}
+  .gal{grid-template-columns:1fr 1fr;gap:var(--s2)}
+  .clip:not(.big) figcaption{left:var(--s2);right:var(--s2);bottom:var(--s2);justify-content:flex-end}
+  .clip:not(.big) figcaption span{display:none}
+  .addons{grid-template-columns:1fr;gap:var(--s3);padding:var(--s5)}
+  .addons div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:var(--s3)}
+  .eform{grid-template-columns:1fr;padding:var(--s5)}
+  .eform .foot .btn{width:100%}
+  .ways .tabs{width:100%}
+  .ways .tabs button{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}
+  .ways .tabs button svg.lucide{display:none}
+  .mini .top img{width:56px;height:36px}
+  .code pre{font-size:13.5px;padding:var(--s4)}
+  .qa-p p{padding-right:0;padding-left:0}
+  .ps .row .btn{width:100%}
+  .sheet{padding:var(--s6) var(--s5)}
+  .sheet::before{display:none}
+  .sig{flex-direction:column;align-items:flex-start;gap:var(--s1)}
+  .ftr .base{flex-direction:column;align-items:flex-start}
+  .seg button{padding:0 12px}
+}
+@media (max-width:640px){
+  .clip,.clip.big{aspect-ratio:auto;background:none;overflow:visible;border-radius:0}
+  .clip video{aspect-ratio:16/9;height:auto;border-radius:var(--r2);background:#111}
+  .clip figcaption,.clip:not(.big) figcaption,.clip.big figcaption{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;font-size:14px;color:var(--ink-2)}
+  .clip figcaption span,.clip:not(.big) figcaption span{display:block;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;white-space:normal;color:var(--ink-2);border-radius:0}
+  .clip figcaption b{background:none;padding:0;color:var(--ink)}
+}
+@media (max-width:640px){
+  .sec{padding:56px 0}
+  .hero + .sec{padding-top:56px}
+  .lhead .lb small{display:none}
+  .encl{display:none}
+  .guar{margin-top:var(--s6)}
+  .guar .sign{display:none}
+  .p1 .usage-wrap,.p1 .proof .panel{display:none}
+  .p1 .facts li:nth-child(3){display:none}
+  .p2 .q-prom{display:none}
+  .p2 .pq b{font-size:var(--fs4)}
+  .gal .clip:nth-child(n+4){display:none}
+  .crow:nth-of-type(4){display:none}
+  .p5 .dp .code{display:none}
+  .ftr .cols > div:nth-child(n+4){display:none}
+  .p4 .moment > p{font-size:15.5px}
+}
+@media (min-width:1024px){.card-body,.plan ul,.facts li{font-size:15.5px}}
+
+/* ---------- Pass 4: composition, rhythm, voice ---------- */
+.sec{padding:clamp(48px,6vw,88px) 0}
+.hero + .sec{padding-top:clamp(56px,6vw,88px)}
+.h2 .soft{display:block;font-weight:300;color:var(--ink-2);margin-top:.04em}
+.p4 .h2 .soft{color:#C9C9C4}
+.p-head{gap:var(--s4)}
+.sec .lede{margin-top:var(--s4)!important}
+.p1 .stick > .lede{margin-top:0!important}
+
+/* hero bill: real clip, bigger thumbs, dramatic failure */
+.bill{position:relative}
+.tickhost{display:none}
+.bill-clip{position:relative;margin:0;height:168px;background:#111;overflow:hidden;border-bottom:1px solid var(--line-2)}
+.bill-clip video{width:100%;height:100%;object-fit:cover}
+.bill-clip figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:#fff}
+.bill-clip figcaption span{display:inline-flex;align-items:center;gap:6px;background:rgba(10,10,10,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 10px;border-radius:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bill-clip figcaption b{background:rgba(255,255,255,.95);color:var(--ink);padding:5px 10px;border-radius:6px;font-weight:620}
+.bill-clip svg.lucide{width:14px;height:14px}
+.encl .jobs{padding:0}
+.job{grid-template-columns:88px minmax(0,1fr) auto;gap:var(--s4);padding:10px var(--s5)}
+.job .th{width:88px;height:52px;border-radius:8px}
+.job .t .meta{gap:10px}
+.job .t .meta .mdl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.job .pr s{position:relative;text-decoration:none;font-size:17px;font-weight:600;color:var(--ink-3)}
+.job .pr s::after{content:"";position:absolute;left:-3px;right:-3px;top:54%;height:2.5px;background:var(--ink);transform-origin:left center;animation:strike .5s .1s var(--ease) both}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.job[data-s="fail"]{background:rgba(var(--acc-rgb),.07)}
+.job[data-s="fail"] .pr .val{color:var(--acc-ink);font-weight:650;font-size:19px}
+.job[data-s="fail"] .th img{opacity:.55}
+.tick{position:absolute;z-index:4;pointer-events:none;translate:-100% 0;font-weight:650;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.tick.big{font-size:22px;padding:4px 14px;background:var(--acc-ink);color:#fff;border-color:var(--acc-ink)}
+.bill-ft .tot{font-size:clamp(39px,3.6vw,49px)}
+.bill-ft .tot.dip{animation:dip .6s var(--ease)}
+@keyframes dip{40%{transform:translateY(4px);color:var(--acc-ink)}}
+.encl .bill-note{padding:10px var(--s5)}
+
+/* guarantee strip: one bold row */
+.guar{margin-top:var(--s7)}
+.guar-h{padding:var(--s3) 0}
+.guar ol{padding:0}
+.guar li{padding-top:var(--s3)}
+.guar li + li{border-left:1px solid var(--line);padding-left:var(--s5)}
+.guar a{row-gap:var(--s2);padding:var(--s2) 0 var(--s3)}
+.guar b{font-size:20px;line-height:1.28;color:var(--ink)}
+.guar .sign{margin-top:var(--s2);padding-top:var(--s3);border-top:1px solid var(--line);align-items:center}
+.sigline svg{width:176px;height:58px}
+.sigline{align-items:center}
+
+/* tablet: stack the bill under the letter */
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .encl{margin:var(--s6) 0 0;align-self:stretch}
+  .bill-clip{height:220px}
+  .guar{margin-top:var(--s6)}
+}
+
+/* P2: proof first, wider than the column */
+.p2 .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5) clamp(32px,6vw,96px);align-items:end;max-width:calc(1400px + 2*var(--gut))}
+.p2 .p-head{display:contents}
+.p2 .kicker{grid-column:1/-1;grid-row:1}
+.p2 .quote{grid-column:1/-1;grid-row:2;margin:0;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);border-color:var(--ink);box-shadow:8px 8px 0 -1px var(--sunk),8px 8px 0 0 var(--line)}
+.p2 .h2{grid-column:1;grid-row:3;margin-top:var(--s7);font-size:clamp(36px,4.8vw,68px);max-width:13ch}
+.p2 .p2r{grid-column:2;grid-row:3}
+.p2 .q-in,.p2 .q-out{padding:clamp(24px,3.4vw,48px)}
+.p2 .q-total b{font-size:clamp(49px,5.4vw,76px)}
+.p2 .q-total{margin-top:var(--s6)}
+@media (max-width:980px){.p2 .quote{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .p2 .wrap{grid-template-columns:minmax(0,1fr)}
+  .p2 .kicker,.p2 .quote,.p2 .h2,.p2 .p2r{grid-column:1;grid-row:auto}
+  .p2 .kicker{order:1}.p2 .h2{order:2;margin-top:0;max-width:none}.p2 .p2r{order:3}.p2 .quote{order:4;margin-top:var(--s4)}
+}
+
+/* P5: typographic ledger with the policy inline */
+.p5 .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7) clamp(32px,6vw,96px);align-items:start}
+.p5 .wrap > .p5-l.rv{display:block;position:sticky;top:104px}
+.p5 .wrap > .p5-r.rv{display:block}
+.p5 .clause{font-size:clamp(34px,4vw,56px);max-width:15ch;margin-top:var(--s5);letter-spacing:-.05em}
+.p5-note{display:flex;gap:8px;align-items:flex-start;margin-top:var(--s6);font-size:var(--fs-ui);color:var(--ink-3);max-width:38ch}
+.p5-note svg.lucide{width:16px;height:16px;margin-top:3px;color:var(--acc-ink)}
+.led-hd{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding-bottom:var(--s3);border-bottom:1.5px solid var(--ink);font-size:14px;color:var(--ink-3)}
+.led-hd .ok{display:inline-flex;align-items:center;gap:8px;color:var(--acc-ink)}
+.led-hd .ok i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.led{list-style:none;margin:0;padding:0}
+.led li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.led b{display:block;font-size:var(--fs2);font-weight:620;letter-spacing:-.03em;line-height:1.1}
+.led span{display:block;margin-top:6px;color:var(--ink-3);font-size:15px}
+.led code{font-family:var(--mono);font-size:14px;background:var(--code);color:var(--code-ink);padding:9px 12px;border-radius:var(--r2);white-space:nowrap}
+.led code em{font-style:normal;color:var(--acc-on-dark)}
+@media (max-width:980px){
+  .p5 .wrap{grid-template-columns:minmax(0,1fr)}
+  .p5 .wrap > .p5-l.rv{position:static}
+}
+@media (max-width:640px){
+  .led li{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s4) 0}
+  .led code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px}
+  .led b{font-size:var(--fs1)}
+}
+
+
+/* plans, enterprise, P.S. */
+.addons{grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr))}
+.addons div b{font-size:var(--fs3);letter-spacing:-.035em}
+.addons > b{font-size:var(--fs1);font-weight:600;letter-spacing:-.02em;max-width:18ch;line-height:1.25}
+.ent .wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.ent .h2{font-size:clamp(32px,3.7vw,50px)}
+.ps h2 .soft{display:block;font-weight:300;color:var(--ink-2)}
+.plan-dots{display:none}
+.plan-count{margin-left:auto;color:var(--ink);font-weight:620}
+@media (max-width:1100px){.addons{grid-template-columns:repeat(3,minmax(0,1fr))}.addons > b{grid-column:1/-1;max-width:none}}
+@media (max-width:980px){.ent .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .plan-hint{width:100%}
+  .plan,.plan:nth-child(n+4){flex-basis:min(82%,330px)}
+  .plan-dots{display:flex;justify-content:center;gap:8px;margin-top:var(--s4)}
+  .plan-dots i{width:8px;height:8px;border-radius:99px;background:rgba(20,20,20,.22);transition:width .2s var(--ease),background-color .2s}
+  .plan-dots i.on{width:26px;background:var(--acc-ink)}
+}
+@media (max-width:640px){
+  .guar li + li{border-left:0;padding-left:0}
+  .guar li{padding-top:0}
+  .mclip{width:100%;height:150px;object-fit:cover;background:#111}
+  .sec{padding:48px 0}
+  .hero + .sec{padding-top:48px}
+  .addons{grid-template-columns:1fr}
+}
+.p4 .moment h3{line-height:1.1}
+@media (max-width:640px){.p2 .quote,.chk-out .code{box-shadow:none}.p4 .mini .top{gap:var(--s3)}.p4 .mini .top b{font-size:17px;white-space:normal;line-height:1.25}.p4 .mini .top .r{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AcmeAPI home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--acc-ink)"/><rect x="6" y="10.5" width="14" height="5" rx="2.5" fill="#fff"/><circle cx="17.5" cy="13" r="1.4" fill="var(--acc-ink)"/></svg>
+      AcmeAPI
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#promises">The promises</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#enterprise">Enterprise</a>
+      <a href="#start">Docs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost" href="#pricing">Plans from $0</a>
+      <a class="btn btn-primary" href="#start">Get API key</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#promises">The promises <i data-lucide="chevron-right"></i></a>
+    <a href="#compare">Compare <i data-lucide="chevron-right"></i></a>
+    <a href="#pricing">Pricing <i data-lucide="chevron-right"></i></a>
+    <a href="#enterprise">Enterprise <i data-lucide="chevron-right"></i></a>
+    <a href="#start">Docs <i data-lucide="chevron-right"></i></a>
+    <a href="#faq">FAQ <i data-lucide="chevron-right"></i></a>
+    <a class="btn btn-primary" href="#start">Get API key, free</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <article class="letter">
+      <p class="lhead"><span class="lb"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--acc-ink)"/><rect x="6" y="10.5" width="14" height="5" rx="2.5" fill="#fff"/><circle cx="17.5" cy="13" r="1.4" fill="var(--acc-ink)"/></svg>AcmeAPI<small>A letter about your bill</small></span><span class="ld">2 December 2026</span></p>
+      <p class="salute">To everyone who pays for renders,</p>
+      <h1 id="h1">Pay for the videos you get. <span class="soft">Never for the ones you don’t.</span></h1>
+      <div class="mstrip" role="group" aria-label="Live bill preview">
+        <video class="mclip" data-auto muted playsinline loop preload="none" poster="../assets/clips/dawn-mist.jpg" src="../assets/clips/dawn-mist.mp4" aria-label="A delivered clip from the batch"></video>
+        <ul class="mrows"><li data-i="0"><span>Valley flyover</span><b class="num">$0.0088</b></li><li data-i="1"><span>Forest intro, 1080p</span><b class="num">$0.0175</b></li><li data-i="2"><span>Desert hook, extend +6 s</span><b class="num">Queued</b></li></ul>
+        <div class="mtot"><span><small>Charged</small><b class="num" id="mTotal">$0.0263</b></span><span><small>Not charged</small><b class="num" id="mSaved">$0.00</b></span></div>
+        <a class="mlive" href="#bill"><i></i>Live bill, 6 jobs, below</a>
+      </div>
+      <p class="lede">AcmeAPI is one API key for video, images and talking avatars. Failed and cancelled renders cost nothing. You see the price before a job runs, and you set the ceiling.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#start">Get API key, free <i data-lucide="arrow-right"></i></a>
+        <span class="small">Free plan, no card</span>
+      </div>
+
+      <div class="hero-prices">
+        <div><b class="num">$0.0088</b><span>per 8-second video</span></div>
+        <div><b class="num">$0.0035</b><span>per image</span></div>
+        <div><b class="num">$0.25</b><span>per avatar minute</span></div>
+      </div>
+    </article>
+
+    <div class="encl">
+      <div class="bill" id="bill" aria-live="polite">
+        <p class="encl-tag"><i data-lucide="paperclip"></i>Enclosed: your bill, live</p>
+        <div class="bill-hd">
+          <div><h2>Batch b_2041 · Tuesday</h2><span class="small">Pro plan rates · 4 at a time</span></div>
+          <span class="state" id="billState"><i></i><span>Rendering</span></span>
+        </div>
+        <figure class="bill-clip"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/dawn-mist.jpg" src="../assets/clips/dawn-mist.mp4" aria-label="Delivered clip: drone flight over rock towers at dawn"></video><figcaption><span><i data-lucide="circle-check"></i>Delivered · Valley flyover</span><b class="num">$0.0088</b></figcaption></figure>
+        <ul class="jobs" id="jobs">
+          <li class="job" data-s="ok" data-price="0.00875">
+            <div class="th"><img src="../assets/clips/dawn-mist.jpg" alt="" loading="eager"></div>
+            <div class="t"><b>Valley flyover</b><div class="meta"><span class="st"><i class="ico ico-ok" data-lucide="circle-check"></i><i class="ico ico-run" data-lucide="loader"></i><i class="ico ico-q" data-lucide="clock"></i><i class="ico ico-fail" data-lucide="circle-slash"></i><i class="ico ico-cxl" data-lucide="circle-x"></i><span class="stt">Delivered</span></span><span class="mdl mono">clip-lite · 8 s</span></div></div>
+            <div class="pr"><span class="val">$0.0088</span><button class="xbtn" type="button"><i data-lucide="x"></i>Cancel</button></div>
+            <div class="bar"><i></i></div>
+          </li>
+          <li class="job" data-s="ok" data-price="0.0175">
+            <div class="th"><img src="../assets/clips/pines.jpg" alt="" loading="eager"></div>
+            <div class="t"><b>Forest intro, 1080p</b><div class="meta"><span class="st"><i class="ico ico-ok" data-lucide="circle-check"></i><i class="ico ico-run" data-lucide="loader"></i><i class="ico ico-q" data-lucide="clock"></i><i class="ico ico-fail" data-lucide="circle-slash"></i><i class="ico ico-cxl" data-lucide="circle-x"></i><span class="stt">Delivered</span></span><span class="mdl mono">clip-lite · 2 units</span></div></div>
+            <div class="pr"><span class="val">$0.0175</span><button class="xbtn" type="button"><i data-lucide="x"></i>Cancel</button></div>
+            <div class="bar"><i></i></div>
+          </li>
+          <li class="job" data-s="q" data-price="0.15" data-fate="fail" data-dur="4200">
+            <div class="th"><img src="../assets/clips/sandstone.jpg" alt="" loading="eager"></div>
+            <div class="t"><b>Desert hook, extend +6 s</b><div class="meta"><span class="st"><i class="ico ico-ok" data-lucide="circle-check"></i><i class="ico ico-run" data-lucide="loader"></i><i class="ico ico-q" data-lucide="clock"></i><i class="ico ico-fail" data-lucide="circle-slash"></i><i class="ico ico-cxl" data-lucide="circle-x"></i><span class="stt">Queued</span></span><span class="mdl mono">scena-flash</span></div></div>
+            <div class="pr"><span class="val q">$0.15</span><button class="xbtn" type="button"><i data-lucide="x"></i>Cancel</button></div>
+            <div class="bar"><i></i></div>
+          </li>
+          <li class="job" data-s="q" data-price="0.00875" data-dur="3400">
+            <div class="th"><img src="../assets/clips/switchback.jpg" alt="" loading="eager"></div>
+            <div class="t"><b>Road b-roll, 9:16</b><div class="meta"><span class="st"><i class="ico ico-ok" data-lucide="circle-check"></i><i class="ico ico-run" data-lucide="loader"></i><i class="ico ico-q" data-lucide="clock"></i><i class="ico ico-fail" data-lucide="circle-slash"></i><i class="ico ico-cxl" data-lucide="circle-x"></i><span class="stt">Queued</span></span><span class="mdl mono">clip-lite · 8 s</span></div></div>
+            <div class="pr"><span class="val q">$0.0088</span><button class="xbtn" type="button"><i data-lucide="x"></i>Cancel</button></div>
+            <div class="bar"><i></i></div>
+          </li>
+          <li class="job" data-s="q" data-price="0.014" data-dur="2600">
+            <div class="th"><div class="grid4"><img src="../assets/clips/eagle.jpg" alt="" loading="eager"><img src="../assets/clips/orbital-horizon.jpg" alt="" loading="eager"><img src="../assets/clips/turbine.jpg" alt="" loading="eager"><img src="../assets/clips/bullet-train.jpg" alt="" loading="eager"></div></div>
+            <div class="t"><b>Thumbnail set ×4</b><div class="meta"><span class="st"><i class="ico ico-ok" data-lucide="circle-check"></i><i class="ico ico-run" data-lucide="loader"></i><i class="ico ico-q" data-lucide="clock"></i><i class="ico ico-fail" data-lucide="circle-slash"></i><i class="ico ico-cxl" data-lucide="circle-x"></i><span class="stt">Queued</span></span><span class="mdl mono">pixa-2 · 16:9</span></div></div>
+            <div class="pr"><span class="val q">$0.0140</span><button class="xbtn" type="button"><i data-lucide="x"></i>Cancel</button></div>
+            <div class="bar"><i></i></div>
+          </li>
+          <li class="job" data-s="q" data-price="0.25" data-dur="9000">
+            <div class="th"><img src="../assets/people/person_herb.jpg" alt="" loading="eager"></div>
+            <div class="t"><b>Weekly update, 1 min</b><div class="meta"><span class="st"><i class="ico ico-ok" data-lucide="circle-check"></i><i class="ico ico-run" data-lucide="loader"></i><i class="ico ico-q" data-lucide="clock"></i><i class="ico ico-fail" data-lucide="circle-slash"></i><i class="ico ico-cxl" data-lucide="circle-x"></i><span class="stt">Queued</span></span><span class="mdl mono">avatar-standard · Standard</span></div></div>
+            <div class="pr"><span class="val q">$0.25</span><button class="xbtn" type="button"><i data-lucide="x"></i>Cancel</button></div>
+            <div class="bar"><i></i></div>
+          </li>
+        </ul>
+        <p class="bill-note"><i data-lucide="mouse-pointer-click"></i><span>Cancel any job while it renders and watch the total. Only delivered results are charged.</span></p>
+        <div class="bill-ft">
+          <div>
+            <div class="lbl">Charged for this batch</div><span class="tickhost" id="tickHost" aria-hidden="true"></span>
+            <div class="tot num" id="billTotal">$0.0263</div>
+            <div class="saved" id="billSaved">Not charged so far: <b>$0.00</b></div>
+          </div>
+          <button class="btn btn-ghost" type="button" id="billReplay"><i data-lucide="rotate-ccw"></i>Run again</button>
+        </div>
+      </div>
+    </div>
+    <div class="guar" id="promises">
+        <p class="guar-h"><i data-lucide="badge-check"></i>Our guarantee, in five lines</p>
+        <ol class="five">
+          <li><a href="#free-failures"><span class="n">1</span><b>A failed render costs $0.00.</b></a></li>
+          <li><a href="#price-first"><span class="n">2</span><b>You see the price before anything runs.</b></a></li>
+          <li><a href="#caps"><span class="n">3</span><b>You set a spending cap. We never pass it.</b></a></li>
+          <li><a href="#cancel"><span class="n">4</span><b>Cancel a job or your plan, any time.</b></a></li>
+          <li><a href="#privacy"><span class="n">5</span><b>We never train on your data.</b></a></li>
+        </ol>
+      <p class="sign"><span class="sigline"><svg viewBox="0 0 132 44" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 30c8-18 14-24 18-22s-6 26 2 26 8-14 14-14 0 12 7 12 9-12 14-12 2 10 8 10 14-8 22-8 18 6 40 2"/></svg><span>Yours, the AcmeAPI team<small>Signed 2 Dec 2026</small></span></span><span class="small">Each line is proved below.</span></p>
+      </div>
+  </div>
+</section>
+
+<!-- PROMISE 1 -->
+<section class="sec p1" id="free-failures" aria-labelledby="p1h">
+  <div class="wrap">
+    <div class="stick rv">
+      <p class="kicker"><b>1</b>Promise one</p>
+      <h2 class="h2" id="p1h" style="margin-top:24px">A failed render <span class="soft">costs $0.00.</span></h2>
+      <p class="lede" style="margin-top:24px">Sometimes a render fails. The model can’t draw the prompt, a clip comes back broken, a job times out. When that happens, nothing leaves your balance and nothing counts against your monthly videos.</p>
+      <ul class="facts">
+        <li><i data-lucide="check"></i><span>Automatic. No ticket, no refund request, no waiting.</span></li>
+        <li><i data-lucide="check"></i><span>The task says <span class="mono">"charged": "0.00"</span> so your pipeline can check it.</span></li>
+        <li><i data-lucide="check"></i><span>Retry the same job with the same idempotency key. You still pay once, only when it works.</span></li>
+      </ul>
+    </div>
+    <div class="proof rv">
+      <div class="code">
+        <div class="code-hd"><span class="mono">GET /v1/tasks/tsk_9Qm4Lp2</span><button class="copy" type="button" data-copy="curl https://api.acme.example/v1/tasks/tsk_9Qm4Lp2 -H &quot;Authorization: Bearer $ACME_KEY&quot;"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<pre><span class="k">{</span>
+  <span class="k">"id"</span>: <span class="s">"tsk_9Qm4Lp2"</span>,
+  <span class="k">"model"</span>: <span class="s">"scena-flash"</span>,
+  <span class="k">"type"</span>: <span class="s">"video.extend"</span>,
+  <span class="k">"status"</span>: <span class="s">"failed"</span>,
+  <span class="k">"quoted"</span>: <span class="s">"0.15"</span>,
+  <span class="hl"><span class="k">"charged"</span>: <span class="s">"0.00"</span></span>,
+  <span class="k">"counted_against_plan"</span>: <span class="v">false</span>,
+  <span class="k">"error"</span>: <span class="k">{</span>
+    <span class="k">"code"</span>: <span class="s">"render_failed"</span>,
+    <span class="k">"retryable"</span>: <span class="v">true</span>
+  <span class="k">}</span>
+<span class="k">}</span></pre>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><b>Usage · December</b><span>Pro · resets 1 Jan</span></div>
+        <div class="usage">
+          <div class="big"><b class="num">6,412</b><span class="small">of 8,000 videos used</span></div>
+          <div class="meter" aria-hidden="true"><i style="width:80.15%"></i><em style="width:3%"></em></div>
+          <div class="legend"><span><i></i>Delivered, counted</span><span><i class="h"></i>Failed or cancelled, not counted</span></div>
+          <div class="row"><span>Delivered videos</span><b>6,412</b></div>
+          <div class="row"><span>Failed renders</span><b class="z">41 · $0.00</b></div>
+          <div class="row"><span>Cancelled by you</span><b class="z">9 · $0.00</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE 2 -->
+<section class="sec p2" id="price-first" aria-labelledby="p2h">
+  <div class="wrap">
+    <div class="p-head rv">
+      <p class="kicker"><b>2</b>Promise two</p>
+      <h2 class="h2" id="p2h">You see the price <span class="soft">before anything runs.</span></h2>
+      <div class="p2r"><p class="lede">Every job comes back with its price first. No per-second maths, no surprise at the end of the month. Build one below and see what it would cost.</p>
+      <p class="pq"><b class="num">$0.0088</b><span>Quoted first. Charged only if the video arrives.</span></p></div>
+    </div>
+
+    <div class="quote rv" id="quote">
+      <div class="q-in">
+        <div>
+          <span class="q-lbl" id="qtLbl">What are you making?</span>
+          <div class="types" role="group" aria-labelledby="qtLbl">
+            <button class="type" type="button" data-t="lite" aria-pressed="true"><i data-lucide="clapperboard"></i><b>Video</b><span>Clip Lite · 8 s</span></button>
+            <button class="type" type="button" data-t="scena" aria-pressed="false"><i data-lucide="scissors"></i><b>Scena video</b><span>Create · edit · extend</span></button>
+            <button class="type" type="button" data-t="img" aria-pressed="false"><i data-lucide="image"></i><b>Images</b><span>Pixa</span></button>
+            <button class="type" type="button" data-t="avatar" aria-pressed="false"><i data-lucide="user-round"></i><b>Avatar video</b><span>Standard or Studio</span></button>
+          </div>
+        </div>
+        <div class="q-row">
+          <div>
+            <label class="q-lbl" for="qQty" id="qQtyLbl">Videos</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Less"><i data-lucide="minus"></i></button>
+              <input id="qQty" type="number" inputmode="numeric" min="1" max="10000" value="100">
+              <button type="button" data-step="1" aria-label="More"><i data-lucide="plus"></i></button>
+            </div>
+            <div class="presets" id="qPresets"><button type="button" data-v="1">1</button><button type="button" data-v="10">10</button><button type="button" data-v="100">100</button><button type="button" data-v="1000">1,000</button></div>
+          </div>
+          <div>
+            <span class="q-lbl" id="qOptLbl">Resolution</span>
+            <div class="seg" id="qOpts" role="group" aria-labelledby="qOptLbl"></div>
+            <p class="small" id="qOptNote" style="margin-top:8px">1080p uses 2 units. Or upscale a 720p result later for 1.</p>
+          </div>
+        </div>
+        <div class="q-prom">
+          <span><i data-lucide="eye"></i>Price shown before the job starts</span>
+          <span><i data-lucide="circle-slash"></i>Failed or cancelled parts cost $0.00</span>
+          <span><i data-lucide="gauge"></i>Pay-per-use stays under your cap</span>
+        </div>
+      </div>
+      <div class="q-out">
+        <span class="q-lbl">Price preview</span>
+        <ul class="receipt-lines" id="qLines"></ul>
+        <div class="q-total"><span id="qTotLbl">You pay at most</span><b class="num" id="qTotal">$0.88</b></div>
+        <p class="q-fine" id="qFine">Anything that fails is taken off automatically.</p>
+        <div class="q-act">
+          <button class="btn btn-primary" type="button" id="qRun"><i data-lucide="play"></i>Accept price and run</button>
+          <p class="q-ok" id="qOk" role="status"><i data-lucide="lock"></i><span>Price locked.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPUTS -->
+<section class="sec outs" id="outputs" aria-labelledby="outh">
+  <div class="wrap">
+    <div class="top rv">
+      <h2 class="h2" id="outh">What $0.0088 buys.</h2>
+      <p class="lede" style="max-width:44ch">Real 8-second clips from <span class="mono">clip-lite</span>, straight out of the API. No retouching, no cherry-picked 4K.</p>
+    </div>
+    <div class="gal rv">
+      <figure class="clip big"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/dawn-mist.jpg" src="../assets/clips/dawn-mist.mp4" aria-label="Drone flight over sandstone towers at dawn"></video><figcaption><span>“Drone at dawn over rock towers, mist”</span><b>$0.0088</b></figcaption></figure>
+      <figure class="clip"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/switchback.jpg" src="../assets/clips/switchback.mp4" aria-label="Motorcycle on a wet mountain road"></video><figcaption><span>Wet road, golden hour</span><b>$0.0088</b></figcaption></figure>
+      <figure class="clip"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/eagle.jpg" src="../assets/clips/eagle.mp4" aria-label="Eagle gliding over snowy mountains"></video><figcaption><span>Eagle over the range</span><b>$0.0088</b></figcaption></figure>
+      <figure class="clip"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/pines.jpg" src="../assets/clips/pines.mp4" aria-label="Misty pine forest from above"></video><figcaption><span>Pines in morning fog</span><b>$0.0088</b></figcaption></figure>
+      <figure class="clip"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/sandstone.jpg" src="../assets/clips/sandstone.mp4" aria-label="Desert canyon at sunrise with dust"></video><figcaption><span>Canyon sunrise, 1080p</span><b>$0.0175</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE 3 -->
+<section class="sec p3" id="caps" aria-labelledby="p3h">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker"><b>3</b>Promise three</p>
+      <h2 class="h2" id="p3h" style="margin-top:24px">You set the ceiling. <span class="soft">We never go over it.</span></h2>
+      <p class="lede" style="margin-top:24px">Plans are prepaid, so they can’t run away. Pay-per-use work (Scena and avatars) has a monthly cap that you choose. At the cap, new paid jobs stop until you raise it or the month resets.</p>
+      <div class="rate">
+        <span class="small" id="rateLbl">Your pace</span>
+        <div class="seg" role="group" aria-labelledby="rateLbl" id="rateSeg">
+          <button type="button" data-r="10" aria-pressed="false">10 a day</button>
+          <button type="button" data-r="25" aria-pressed="true">25 a day</button>
+          <button type="button" data-r="50" aria-pressed="false">50 a day</button>
+        </div>
+      </div>
+    </div>
+    <div class="capbox rv">
+      <div class="cap-top">
+        <div><span class="small">Monthly cap for Scena Flash</span><div class="v" style="margin-top:8px"><span id="capV">$60</span><small>/ month</small></div></div>
+        <span class="small" id="capCover">Covers 400 generations at $0.15</span>
+      </div>
+      <label class="sr" for="capR">Monthly spending cap in dollars</label>
+      <input class="range" id="capR" type="range" min="10" max="300" step="5" value="60">
+      <div class="ticks"><span>$10</span><span>$100</span><span>$200</span><span>$300</span></div>
+      <div class="chart" id="chart" aria-hidden="true"></div>
+      <div class="cap-say">
+        <div><b class="num" id="capDay">Day 16</b><span>cap reached at this pace</span></div>
+        <div><b class="num" id="capMax">$60.00</b><span>most you can be charged</span></div>
+        <div><b class="num" id="capOver">$52.50</b><span>would have been billed without a cap</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE 4 -->
+<section class="sec p4" id="cancel" aria-labelledby="p4h">
+  <div class="wrap">
+    <div class="p-head rv">
+      <p class="kicker"><b>4</b>Promise four</p>
+      <h2 class="h2" id="p4h">Stop a job, or stop the plan, <span class="soft">whenever you like.</span></h2>
+      <p class="lede">Two buttons, both honest. Press them: the job really stops, and the plan really winds down.</p>
+    </div>
+    <div class="duo">
+      <article class="moment rv">
+        <h3>Cancel a job mid-render</h3>
+        <p>Wrong prompt? Stop it. A cancelled job is never charged and never counts against your plan.</p>
+        <div class="mini" id="mJob">
+          <div class="top"><img src="../assets/clips/turbine.jpg" alt="Wind turbine clip, still rendering"><div><b>Turbine close-up</b><span class="mono">clip-lite · 8 s</span></div><div class="r" id="mJobPrice">$0.0088</div></div>
+          <div class="prog"><i id="mJobBar"></i></div>
+          <div class="bot"><span id="mJobState">Rendering · 46% · 14 s left</span><button class="btn btn-ghost" type="button" id="mJobBtn"><i data-lucide="circle-stop"></i>Cancel job</button></div>
+        </div>
+        <p class="done-msg" id="mJobMsg" role="status"><i data-lucide="circle-check"></i><span>Cancelled. Charged $0.00. Your 8,000 videos are untouched.</span></p>
+      </article>
+      <article class="moment rv">
+        <h3>Cancel your plan</h3>
+        <p>One click in the dashboard. No call, no exit survey. You keep what you paid for until the month ends.</p>
+        <div class="mini" id="mPlan">
+          <div class="plan-row"><div><b>Pro · $70 / month</b><span>Renews 1 Jan 2027</span></div><button class="btn btn-ghost" type="button" id="mPlanBtn">Cancel plan</button></div>
+          <dl class="plan-dl"><dt>Videos left this month</dt><dd>1,588</dd><dt>Images left this month</dt><dd>12,940</dd><dt>Cancellation fee</dt><dd>$0.00</dd></dl>
+          <div class="bot"><span id="mPlanState">Active</span><span class="mono">sub_pro_4410</span></div>
+        </div>
+        <p class="done-msg" id="mPlanMsg" role="status"><i data-lucide="circle-check"></i><span>Done. Pro stays active until 31 Dec, then you drop to Free. No fee.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE 5 -->
+<section class="sec p5" id="privacy" aria-labelledby="p5h">
+  <div class="wrap">
+    <div class="p5-l rv">
+      <p class="kicker"><b>5</b>Promise five</p>
+      <h2 class="sr" id="p5h">Your data stays yours</h2>
+      <p class="clause">We don’t train on your prompts or your outputs. <span class="soft">There is nothing to switch off, because it never switches on.</span></p>
+      <p class="p5-note"><i data-lucide="lock"></i>No toggle here, on purpose. There is no training pipeline for it to control.</p>
+    </div>
+    <div class="p5-r rv">
+      <div class="led-hd"><span class="mono">GET /v1/account/data-policy</span><span class="mono ok"><i></i>200 OK</span></div>
+      <ul class="led">
+        <li><div><b>Your prompts</b><span>Used to run your job. That’s all.</span></div><code>"prompts_used_for": ["running_your_job"]</code></li>
+        <li><div><b>Your videos and images</b><span>Yours to publish, monetise and keep.</span></div><code>"outputs_owner": "you"</code></li>
+        <li><div><b>Your reference images</b><span>Guide your render, then stay with your job.</span></div><code>"training": "none"</code></li>
+        <li><div><b>A training opt-in</b><span>There is no such setting, so there is nothing to find.</span></div><code>"opt_in": <em>null</em></code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec cmp" id="compare" aria-labelledby="cmph">
+  <div class="wrap">
+    <div class="top rv">
+      <div class="p-head">
+        <h2 class="h2" id="cmph">The same 8-second clip, <span class="soft">priced two ways.</span></h2>
+        <p class="lede">Typical video APIs charge by the second, $0.10 to $0.50 for each one. AcmeAPI charges by the video.</p>
+      </div>
+      <span class="pcheck"><i data-lucide="calendar-check"></i><span class="num">Price check: 2 Dec 2026</span></span>
+    </div>
+    <div class="ctable rv" role="table" aria-label="Price comparison">
+      <div class="crow head" role="row"><span role="columnheader">What you make</span><span role="columnheader">Typical per-second API</span><span role="columnheader">AcmeAPI Pro</span><span role="columnheader">Difference</span></div>
+      <div class="crow" role="row"><div class="what" role="cell"><b>One 8 s clip</b><span>720p, 16:9 or 9:16</span></div><div class="typ" role="cell"><span class="lbl">Typical</span><s>$0.80–$4.00</s></div><div class="ours" role="cell"><span class="lbl">AcmeAPI Pro</span>$0.0088</div><div class="keep" role="cell">$0.79–$3.99 less<span>per clip</span></div></div>
+      <div class="crow" role="row"><div class="what" role="cell"><b>100 clips</b><span>A week of Shorts for one channel</span></div><div class="typ" role="cell"><span class="lbl">Typical</span><s>$80–$400</s></div><div class="ours" role="cell"><span class="lbl">AcmeAPI Pro</span>$0.88</div><div class="keep" role="cell">$79.12–$399.12 less<span>for 100 clips</span></div></div>
+      <div class="crow" role="row"><div class="what" role="cell"><b>8,000 clips</b><span>A full Pro month</span></div><div class="typ" role="cell"><span class="lbl">Typical</span><s>$6,400–$32,000</s></div><div class="ours" role="cell"><span class="lbl">AcmeAPI Pro</span>$70</div><div class="keep" role="cell">$6,330–$31,930 less<span>for the month</span></div></div>
+      <div class="crow" role="row"><div class="what" role="cell"><b>A render that fails</b><span>Broken or never delivered</span></div><div class="typ" role="cell"><span class="lbl">Typical</span><span class="fine">Depends on the fine print</span></div><div class="ours" role="cell"><span class="lbl">AcmeAPI</span>$0.00</div><div class="keep" role="cell">Every time<span>Written into our terms</span></div></div>
+    </div>
+    <p class="cfoot">Typical range = $0.10–$0.50 per second × 8 seconds. AcmeAPI Pro = $70 for 8,000 videos a month ($0.00875 each, shown rounded). 1080p uses two units.</p>
+  </div>
+</section>
+
+<!-- CHECK IT YOURSELF: proof the visitor can verify -->
+<section class="sec chk-sec" id="check" aria-labelledby="chkh">
+  <div class="wrap">
+    <div class="chk-head rv">
+      <h2 class="h2" id="chkh">Don’t take our word for it. <span class="soft">Check all five yourself.</span></h2>
+      <p class="lede">You won’t find reviews or logos on this page. Every promise is switched on in the Free plan, so you can test each one in a couple of minutes, no card. Pick a test to see exactly what comes back.</p>
+    </div>
+    <div class="chk rv">
+      <div class="chk-list" role="tablist" aria-label="Five tests you can run">
+        <button class="chk-t" type="button" role="tab" id="chkT0" aria-selected="true" aria-controls="chkOut" data-t="0"><span class="n">1</span><span class="t"><b>Open a failed job</b><span>It shows $0.00 and gives the unit back.</span></span><span class="tm">2 min</span></button>
+        <button class="chk-t" type="button" role="tab" id="chkT1" aria-selected="false" aria-controls="chkOut" data-t="1" tabindex="-1"><span class="n">2</span><span class="t"><b>Read the price before it runs</b><span>It comes back with the task id.</span></span><span class="tm">1 min</span></button>
+        <button class="chk-t" type="button" role="tab" id="chkT2" aria-selected="false" aria-controls="chkOut" data-t="2" tabindex="-1"><span class="n">3</span><span class="t"><b>Set a $5 spending cap</b><span>Spent can never pass it.</span></span><span class="tm">1 min</span></button>
+        <button class="chk-t" type="button" role="tab" id="chkT3" aria-selected="false" aria-controls="chkOut" data-t="3" tabindex="-1"><span class="n">4</span><span class="t"><b>Cancel a render halfway</b><span>Cancelled jobs cost nothing.</span></span><span class="tm">2 min</span></button>
+        <button class="chk-t" type="button" role="tab" id="chkT4" aria-selected="false" aria-controls="chkOut" data-t="4" tabindex="-1"><span class="n">5</span><span class="t"><b>Ask what we keep</b><span>One call shows the data policy.</span></span><span class="tm">1 min</span></button>
+      </div>
+      <div class="chk-out" id="chkOut" role="tabpanel" aria-labelledby="chkT0" aria-live="polite">
+        <div class="code">
+          <div class="code-hd"><span class="mono" id="chkReq">GET /v1/tasks/tsk_9Qm4Lp2</span><button class="copy" type="button" id="chkCopy" data-copy="curl https://api.acme.example/v1/tasks/tsk_9Qm4Lp2 -H &quot;Authorization: Bearer $ACME_KEY&quot;"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<pre id="chkPre"><span class="k">{</span>
+  <span class="k">"id"</span>: <span class="s">"tsk_9Qm4Lp2"</span>,
+  <span class="k">"status"</span>: <span class="s">"failed"</span>,
+  <span class="k">"quoted"</span>: <span class="s">"0.15"</span>,
+  <span class="hl"><span class="k">"charged"</span>: <span class="s">"0.00"</span></span>,
+  <span class="k">"counted_against_plan"</span>: <span class="v">false</span>
+<span class="k">}</span></pre>
+        </div>
+        <div class="chk-look"><i data-lucide="scan-search"></i><p><b>What to look for</b><span id="chkLook">The highlighted line. A failed job is never charged and never uses up a video from your plan.</span></p></div>
+      </div>
+    </div>
+    <div class="chk-foot rv">
+      <p><b class="num">2.4 million</b> videos made, every one under these five rules.</p>
+      <a class="link" href="#start"><span>Run the tests on the Free plan</span> <i data-lucide="arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- START: three ways in -->
+<section class="sec start" id="start" aria-labelledby="sth">
+  <div class="wrap">
+    <div class="rv slip">
+      <span class="cut"><span><i data-lucide="scissors"></i>Reply slip · detach and send</span></span>
+      <h2 class="h2" id="sth">Start on the Free plan. <span class="soft">Nothing at stake.</span></h2>
+      <p class="lede" style="margin-top:24px">Unlimited videos and images, one at a time, no card. The same five promises apply from your first call.</p>
+      <form class="signup" id="signup" novalidate>
+        <div class="field"><label for="suEmail">Work email</label><input class="input" id="suEmail" type="email" autocomplete="email" placeholder="you@studio.com" required><span class="err" id="suErr">Enter an email like name@domain.com.</span></div>
+        <button class="btn btn-primary" type="submit" id="suBtn">Get API key, free <i data-lucide="arrow-right"></i></button>
+        <p class="small">Free plan, no card. Upgrade or cancel any time.</p>
+      </form>
+      <div class="okbox" id="suOk" role="status">
+        <h3><i data-lucide="mail-check"></i>Check your inbox</h3>
+        <p>We sent a link to <b id="suTo">you@studio.com</b>. One click and your key (it starts with <span class="mono">acme_live_</span>) is ready.</p>
+      </div>
+    </div>
+    <div class="ways rv">
+      <div class="tabs" role="tablist" aria-label="Three ways in">
+        <button role="tab" id="tb-api" aria-controls="tp-api" aria-selected="true"><i data-lucide="braces"></i>API</button>
+        <button role="tab" id="tb-ai" aria-controls="tp-ai" aria-selected="false" tabindex="-1"><i data-lucide="message-square-text"></i>Ask your AI</button>
+        <button role="tab" id="tb-cli" aria-controls="tp-cli" aria-selected="false" tabindex="-1"><i data-lucide="terminal"></i>CLI</button>
+      </div>
+      <div class="tp" id="tp-api" role="tabpanel" aria-labelledby="tb-api">
+        <div class="code">
+          <div class="code-hd"><span class="mono">POST /v1/video/generations</span><button class="copy" type="button" data-copy-from="c-api"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<pre id="c-api"><span class="v">curl</span> https://api.acme.example/v1/video/generations \
+  -H <span class="s">"Authorization: Bearer acme_live_7Hc2…"</span> \
+  -H <span class="s">"Idempotency-Key: ep041-scene3"</span> \
+  -d <span class="s">'{
+    "model": "clip-lite",
+    "prompt": "Drone at dawn over rock towers, mist",
+    "aspect_ratio": "9:16"
+  }'</span>
+<span class="c"># → { "id": "tsk_8Fw1", "status": "queued", "price": "0.0088" }</span></pre>
+        </div>
+        <p>Price comes back with the task id. Get a <span class="mono">task.succeeded</span> or <span class="mono">task.failed</span> webhook when it’s done. OpenAPI 3.1 spec included.</p>
+      </div>
+      <div class="tp" id="tp-ai" role="tabpanel" aria-labelledby="tb-ai" hidden>
+        <div class="code">
+          <div class="code-hd"><span class="mono">Paste into your AI assistant</span><button class="copy" type="button" data-copy-from="c-ai"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<pre id="c-ai" style="white-space:pre-wrap">Read https://acme.example/llms.txt. Then write a script that turns each line of scenes.txt into an 8-second 9:16 clip with clip-lite, saves them to /clips, and prints the total price before it starts. Use my key from ACME_KEY.</pre>
+        </div>
+        <p>Works in Claude Code, Cursor or ChatGPT. Your assistant reads <span class="mono">llms.txt</span> (or <span class="mono">llms-full.txt</span>) and writes the code. You don’t have to be an engineer.</p>
+      </div>
+      <div class="tp" id="tp-cli" role="tabpanel" aria-labelledby="tb-cli" hidden>
+        <div class="code">
+          <div class="code-hd"><span class="mono">One-line install</span><button class="copy" type="button" data-copy-from="c-cli"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<pre id="c-cli"><span class="v">curl</span> -fsSL https://acme.example/install.sh | sh
+<span class="v">acme</span> login
+<span class="v">acme</span> video <span class="s">"Pines in morning fog"</span> --ratio 16:9
+<span class="c"># Price: $0.0088 · Run? [Y/n]</span></pre>
+        </div>
+        <p>For quick tests and shell scripts. It asks before it spends.</p>
+      </div>
+      <p class="same"><i data-lucide="equal"></i><span>Same price every way in: <b>from $0.0088 per video</b>.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec pricing" id="pricing" aria-labelledby="prh">
+  <div class="wrap">
+    <div class="top rv">
+      <div class="p-head">
+        <h2 class="h2" id="prh">Plans. <span class="soft">The same five promises on every one.</span></h2>
+        <p class="lede">Prepaid monthly. Allowances reset each month. Failed and cancelled renders never count.</p>
+      </div>
+    </div>
+    <div class="viewrow"><span class="small" id="prSegL">Show prices as</span>      <div class="seg" role="group" aria-labelledby="prSegL" id="prSeg">
+          <button type="button" data-v="mo" aria-pressed="true">Per month</button>
+          <button type="button" data-v="vid" aria-pressed="false">Per video</button>
+          <button type="button" data-v="img" aria-pressed="false">Per image</button>
+        </div>
+</div>
+    <p class="plan-hint small" style="display:none;margin-top:var(--s5);align-items:center;gap:8px"><i data-lucide="arrow-left-right"></i><span>Swipe to compare plans</span><b class="plan-count num" id="planCount">3 of 5</b></p>
+    <div class="plans rv">
+      <article class="plan">
+        <h3>Free</h3>
+        <div class="pr" data-mo="$0|/ month" data-vid="$0|unlimited, 1 at a time" data-img="$0|unlimited, 1 at a time"><b>$0</b><span>/ month</span></div>
+        <p class="sub">Try everything first</p>
+        <ul><li><i data-lucide="check"></i><span><b>Unlimited</b> videos and images</span></li><li><i data-lucide="check"></i><span><b>1</b> job at a time</span></li><li><i data-lucide="check"></i><span>Standard queue</span></li></ul>
+        <div class="cta-wrap"><a class="btn btn-ghost" href="#start" style="width:100%">Start free</a></div>
+      </article>
+      <article class="plan">
+        <h3>Starter</h3>
+        <div class="pr" data-mo="$30|/ month" data-vid="$0.015|per video, 4 at a time" data-img="$0.006|per image, 4 at a time"><b>$30</b><span>/ month</span></div>
+        <p class="sub">For one channel</p>
+        <ul><li><i data-lucide="check"></i><span><b>2,000</b> videos / month</span></li><li><i data-lucide="check"></i><span><b>5,000</b> images / month</span></li><li><i data-lucide="check"></i><span><b>4</b> at a time</span></li></ul>
+        <div class="cta-wrap"><a class="btn btn-ghost" href="#start" style="width:100%">Choose Starter</a></div>
+      </article>
+      <article class="plan rec">
+        <h3>Pro <small>Recommended</small></h3>
+        <div class="pr" data-mo="$70|/ month" data-vid="$0.0088|per video, 4 at a time" data-img="$0.0035|per image, 4 at a time"><b>$70</b><span>/ month</span></div>
+        <p class="sub">Best price per video</p>
+        <ul><li><i data-lucide="check"></i><span><b>8,000</b> videos / month</span></li><li><i data-lucide="check"></i><span><b>20,000</b> images / month</span></li><li><i data-lucide="check"></i><span><b>4</b> at a time, priority queue</span></li></ul>
+        <div class="cta-wrap"><a class="btn btn-primary" href="#start" style="width:100%">Choose Pro</a></div>
+      </article>
+      <article class="plan">
+        <h3>Advanced</h3>
+        <div class="pr" data-mo="$250|/ month" data-vid="$0.01|per video, 8 at a time" data-img="$0.005|per image, 8 at a time"><b>$250</b><span>/ month</span></div>
+        <p class="sub">For agencies and networks</p>
+        <ul><li><i data-lucide="check"></i><span><b>25,000</b> videos / month</span></li><li><i data-lucide="check"></i><span><b>50,000</b> images / month</span></li><li><i data-lucide="check"></i><span><b>8</b> at a time, high priority</span></li></ul>
+        <div class="cta-wrap"><a class="btn btn-ghost" href="#start" style="width:100%">Choose Advanced</a></div>
+      </article>
+      <article class="plan">
+        <h3>Dedicated</h3>
+        <div class="pr" data-mo="$400|/ month" data-vid="—|sold by speed, not by video" data-img="—|sold by speed, not by image"><b>$400</b><span>/ month</span></div>
+        <p class="sub">Your own node</p>
+        <ul><li><i data-lucide="check"></i><span><b>16</b> at a time</span></li><li><i data-lucide="check"></i><span>Highest priority</span></li><li><i data-lucide="check"></i><span>Nobody else’s jobs in your line</span></li></ul>
+        <div class="cta-wrap"><a class="btn btn-ghost" href="#enterprise" style="width:100%">Talk to us</a></div>
+      </article>
+    </div>
+    <div class="plan-dots" id="planDots" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    <div class="addons rv">
+      <b>Pay per use, from the same balance, under your cap</b>
+      <div><b class="num">$0.15</b><span>per successful Scena generation</span></div>
+      <div><b class="num">$0.25 / min</b><span>Avatar Standard</span></div>
+      <div><b class="num">$0.55 / min</b><span>Avatar Studio, more expressive</span></div>
+    </div>
+    <p class="seal rv"><i data-lucide="badge-check"></i><span>Every plan: failures free, price first, your cap, cancel any time, no training on your data.</span></p>
+  </div>
+</section>
+
+<!-- ENTERPRISE -->
+<section class="sec ent" id="enterprise" aria-labelledby="enh">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="h2" id="enh">Making more than 25,000 a month? <span class="soft">Ask for a written price list.</span></h2>
+      <p class="lede" style="margin-top:24px">Tell us what you make and roughly how much. You get a price list in writing, with the same five promises in the contract.</p>
+      <ul class="ent-list">
+        <li><i data-lucide="check"></i><span>Volume prices per video, image and avatar minute</span></li>
+        <li><i data-lucide="check"></i><span>Invoicing and one balance for your whole team</span></li>
+        <li><i data-lucide="check"></i><span>Dedicated: your own node, 16 at a time</span></li>
+      </ul>
+    </div>
+    <form class="eform rv" id="eform" novalidate>
+      <div class="field"><label for="eName">Your name</label><input class="input" id="eName" autocomplete="name" placeholder="Your name" required></div>
+      <div class="field"><label for="eMail">Work email</label><input class="input" id="eMail" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="eVol">Videos per month</label><select class="input" id="eVol"><option>25,000 – 50,000</option><option>50,000 – 100,000</option><option>100,000 – 250,000</option><option>More than 250,000</option></select></div>
+      <div class="field"><label for="eMix">Mostly</label><select class="input" id="eMix"><option>Short videos</option><option>Images</option><option>Avatar videos</option><option>A mix of all three</option></select></div>
+      <div class="field full"><label for="eWhat">What do you make? (optional)</label><textarea class="input" id="eWhat" placeholder="Shorts for 30 faceless channels, 9:16, mostly nature b-roll…"></textarea></div>
+      <span class="err full" id="eErr">Please add your name and a work email.</span>
+      <div class="foot"><p class="small">A person reads every request. We reply by email, never with a sales call you didn’t ask for.</p><button class="btn btn-primary" type="submit">Request price list</button></div>
+      <div class="okbox eok" id="eOk" role="status">
+        <h3><i data-lucide="file-check-2"></i><span id="eOkH">Request received</span></h3>
+        <p>Your written price list will come to <b id="eOkTo">your inbox</b>.</p>
+        <dl><dt>Reference</dt><dd class="mono" id="eRef">ENT-0000</dd><dt>Volume</dt><dd id="eOkVol">—</dd><dt>Mostly</dt><dd id="eOkMix">—</dd></dl>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq" aria-labelledby="faqh">
+  <div class="wrap">
+    <div class="stick rv">
+      <h2 class="h2" id="faqh">The fine print, <span class="soft">in plain words.</span></h2>
+      <p class="lede" style="margin-top:24px">Nine plain answers. Every one matches the five promises above.</p>
+      <div class="faq-card"><b>Still unsure?</b><p>Email us and a person answers.</p><a class="mail" href="#faq">hello@acme.example</a></div>
+    </div>
+    <div class="qa rv" id="qa">
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">What counts as a failed render?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>Any job that doesn’t give you a usable result: it errors, times out, or comes back broken. The task ends with status <span class="mono">failed</span>, shows <span class="mono">"charged": "0.00"</span>, and doesn’t touch your monthly allowance.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">Is a cancelled job really free?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>Yes. Cancel it any time before it’s delivered and you pay nothing. It doesn’t count against your plan either.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">How do I see the price before a job runs?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>Every task returns its price when you create it, and the CLI asks before it spends. For plan videos and images, the price is the units it will use from your allowance. For Scena and avatars, it’s the dollar amount.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">What happens when I hit my spending cap?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>New pay-per-use jobs stop. Nothing is charged above the cap. You can raise it any time, or wait for the new month. Your plan’s videos and images keep working as normal.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">Do unused videos roll over?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>No. Allowances reset on the first of each month. If you often finish with lots left, move down a plan. If you run out, move up. You can switch any time.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">What does “1080p = 2 units” mean?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>A 720p video uses one video from your plan. A 1080p video uses two. You can also make it in 720p first and upscale only the ones you keep, for one more unit.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">Do you train on my prompts or videos?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>No. Not your prompts, not your outputs, not your reference images. They’re used to run your job and nothing else.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">I’m not a developer. Can I still use it?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>Yes. Paste our prompt into Claude Code, Cursor or ChatGPT and it reads <span class="mono">llms.txt</span> to write the code for you. It also plugs into no-code automation tools with a single HTTP step.</p></div></div></div>
+      <div class="qa-i"><h3><button class="qa-b" type="button" aria-expanded="false">Can I cancel my plan any time?<span class="pm" aria-hidden="true"></span></button></h3><div class="qa-p"><div><p>Yes, in one click. No fee. Your plan stays active until the end of the month you paid for, then you move to Free.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- P.S. -->
+<section class="ps" aria-labelledby="psh">
+  <div class="wrap"><div class="sheet rv">
+    <p class="mark" aria-hidden="true">P.S.</p>
+    <h2 id="psh">Try it tonight. <span class="soft">Nothing at stake.</span></h2>
+    <p class="lede">The Free plan has unlimited videos and images, one at a time. Make fifty clips tonight. If one fails, it’s free there too. When you need speed, Pro is $70 and you can stop it in one click.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="#start">Get API key, free <i data-lucide="arrow-right"></i></a>
+      <a class="link" href="#pricing"><span>Compare plans</span> <i data-lucide="arrow-up"></i></a>
+    </div>
+    <div class="sig"><span class="script">The AcmeAPI team</span><span>Written 2 Dec 2026. Every promise on this page is in our terms.</span></div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about">
+        <a class="brand" href="#top" aria-label="AcmeAPI home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="7" fill="var(--acc-ink)"/><rect x="6" y="10.5" width="14" height="5" rx="2.5" fill="#fff"/><circle cx="17.5" cy="13" r="1.4" fill="var(--acc-ink)"/></svg>AcmeAPI</a>
+        <p>One API key for video, images and talking avatars. You pay for what you get.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#outputs">Video</a></li><li><a href="#price-first">Images</a></li><li><a href="#price-first">Avatars</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Developers</h4><ul><li><a href="#start">Docs</a></li><li><a href="#start">OpenAPI 3.1</a></li><li><a href="#start">llms.txt</a></li><li><a href="#start">CLI</a></li></ul></div>
+      <div><h4>Promises</h4><ul><li><a href="#free-failures">Failures are free</a></li><li><a href="#price-first">Price first</a></li><li><a href="#caps">Spending caps</a></li><li><a href="#privacy">Your data</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#enterprise">Enterprise</a></li><li><a href="#faq">Contact</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+    </div>
+    <div class="base">
+      <span class="status"><i></i>All systems normal · <span class="num">2.4 million videos made</span></span>
+      <span class="legal"><span>© 2026 AcmeAPI</span><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Data policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { lucide.createIcons(); } catch (e) {}
+
+  const money = v => {
+    if (v === 0) return '$0.00';
+    if (v < 0.1) return '$' + v.toFixed(4);
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
+  /* reveal (fail-safe) */
+  document.documentElement.classList.add('js');
+  const rv = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(el => io.observe(el));
+    setTimeout(() => rv.forEach(el => el.classList.add('in')), 4000);
+  } else rv.forEach(el => el.classList.add('in'));
+
+  /* header */
+  const hdr = $('#hdr');
+  const onScroll = () => hdr.classList.toggle('stuck', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const mb = $('.menu-btn'), mn = $('#mnav');
+  const setMenu = open => {
+    mn.classList.toggle('open', open);
+    mb.setAttribute('aria-expanded', String(open));
+    mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mb.innerHTML = open ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+    try { lucide.createIcons(); } catch (e) {}
+  };
+  mb.addEventListener('click', () => setMenu(!mn.classList.contains('open')));
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('open')) { setMenu(false); mb.focus(); } });
+
+  try {
+    const pl = $('.plans'), rec = $('.plan.rec');
+    if (pl && rec && matchMedia('(max-width:860px)').matches) pl.scrollLeft = rec.offsetLeft - (pl.clientWidth - rec.offsetWidth) / 2;
+  } catch (e) {}
+  try {
+    const pl2 = $('.plans'), pc = $('#planCount'), dots = $$('#planDots i'), cards = $$('.plan', pl2);
+    const upd = () => {
+      if (!pl2 || !cards.length) return;
+      const mid = pl2.scrollLeft + pl2.clientWidth / 2;
+      let best = 0, bd = 1e9;
+      cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (pc) pc.textContent = (best + 1) + ' of ' + cards.length;
+      dots.forEach((d, i) => d.classList.toggle('on', i === best));
+    };
+    if (pl2) { pl2.addEventListener('scroll', upd, { passive: true }); setTimeout(upd, 60); }
+    dots.forEach((d, i) => d.addEventListener('click', () => { const c = cards[i]; if (c && pl2) pl2.scrollTo({ left: c.offsetLeft - (pl2.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }));
+  } catch (e) {}
+  /* ---------- Signature: the live bill ---------- */
+  const jobs = $$('#jobs .job');
+  const tot = $('#billTotal'), saved = $('#billSaved'), state = $('#billState');
+  const init = jobs.map(j => ({ s: j.dataset.s }));
+  let timers = [], ticks = new Map();
+  const billEl = $('#bill');
+  const flyTick = (j, p, big) => {
+    if (reduce || !billEl) return;
+    try {
+      const from = $('.pr', j).getBoundingClientRect(), to = tot.getBoundingClientRect(), box = billEl.getBoundingClientRect();
+      const el = document.createElement('span');
+      el.className = 'tick' + (big ? ' big' : '');
+      el.textContent = '−' + (p < 0.1 ? '$' + p.toFixed(4) : money(p));
+      el.style.left = (from.left - box.left + from.width - 4) + 'px';
+      el.style.top = (from.top - box.top + 6) + 'px';
+      billEl.appendChild(el);
+      const dx = (to.left - box.left + 4) - (from.left - box.left + from.width - 4), dy = (to.top - box.top + 6) - (from.top - box.top + 6);
+      const a = el.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 0 },
+        { transform: 'translate(0,-10px) scale(1.15)', opacity: 1, offset: .2 },
+        { transform: 'translate(0,-10px) scale(1.15)', opacity: 1, offset: .45 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.9)', opacity: 1, offset: .92 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.7)', opacity: 0 }
+      ], { duration: big ? 1500 : 1100, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      a.onfinish = () => { el.remove(); tot.classList.add('dip'); setTimeout(() => tot.classList.remove('dip'), 700); };
+    } catch (e) {}
+  };
+  const setJob = (j, s, label) => {
+    j.dataset.s = s;
+    $('.stt', j).textContent = label;
+    const val = $('.val', j), p = +j.dataset.price;
+    const pTxt = p < 0.1 ? '$' + p.toFixed(4) : money(p);
+    if ((s === 'fail' || s === 'cxl') && j.dataset.s0 !== s) flyTick(j, p, s === 'fail');
+    j.dataset.s0 = s;
+    if (s === 'fail' || s === 'cxl') { val.innerHTML = '<s>' + pTxt + '</s>$0.00'; val.className = 'val'; }
+    else if (s === 'ok') { val.textContent = pTxt; val.className = 'val'; }
+    else { val.textContent = pTxt; val.className = 'val q'; }
+    if (s !== 'run') $('.bar i', j).style.width = '0';
+    if (s === 'ok' || s === 'fail' || s === 'cxl') { j.classList.add('flash'); setTimeout(() => j.classList.remove('flash'), 600); }
+    sum();
+  };
+  const sum = () => {
+    let c = 0, n = 0, running = 0, ok = 0, fail = 0, cxl = 0;
+    jobs.forEach(j => {
+      const p = +j.dataset.price, s = j.dataset.s;
+      if (s === 'ok') { c += p; ok++; }
+      if (s === 'fail') { n += p; fail++; }
+      if (s === 'cxl') { n += p; cxl++; }
+      if (s === 'run' || s === 'q') running++;
+    });
+    tot.textContent = money(c);
+    document.querySelectorAll('.mrows li').forEach(li => { const j = jobs[+li.dataset.i]; if (!j) return; const st = j.dataset.s, p = +j.dataset.price, b = $('b', li); li.className = (st === 'fail' || st === 'cxl') ? 'f' : (st === 'q' || st === 'run') ? 'q' : ''; b.textContent = st === 'ok' ? money(p) : (st === 'fail' || st === 'cxl') ? 'Not charged $0.00' : st === 'run' ? 'Rendering' : 'Queued'; });
+    const mT = $('#mTotal'), mS = $('#mSaved'); if (mT) mT.textContent = money(c); if (mS) mS.textContent = money(n);
+    saved.innerHTML = 'Not charged ' + (running ? 'so far' : 'in total') + ': <b>' + money(n) + '</b>' + (fail || cxl ? ' · ' + [fail ? fail + ' failed' : '', cxl ? cxl + ' cancelled' : ''].filter(Boolean).join(', ') : '');
+    const done = running === 0;
+    state.classList.toggle('done', done);
+    $('span', state).textContent = done ? ok + ' of ' + jobs.length + ' delivered' : 'Rendering';
+  };
+  const stopAll = () => { timers.forEach(clearTimeout); timers = []; ticks.forEach(t => clearInterval(t)); ticks.clear(); };
+  const runJob = j => {
+    const dur = +j.dataset.dur || 3000, failAt = j.dataset.fate === 'fail' ? 0.64 : 2;
+    const t0 = performance.now();
+    setJob(j, 'run', 'Preparing');
+    const t = setInterval(() => {
+      if (j.dataset.s !== 'run') { clearInterval(t); ticks.delete(j); return; }
+      const p = Math.min(1, (performance.now() - t0) / dur);
+      $('.bar i', j).style.width = (p * 100).toFixed(1) + '%';
+      if (p >= failAt) { clearInterval(t); ticks.delete(j); setJob(j, 'fail', 'Failed · not charged'); return; }
+      if (p >= 1) { clearInterval(t); ticks.delete(j); setJob(j, 'ok', 'Delivered'); return; }
+      $('.stt', j).textContent = p < .18 ? 'Preparing' : p < .86 ? 'Rendering ' + Math.round(p * 100) + '%' : 'Encoding';
+    }, 120);
+    ticks.set(j, t);
+  };
+  let start = () => {
+    stopAll();
+    jobs.forEach((j, i) => {
+      const s = init[i].s;
+      if (s === 'ok') setJob(j, 'ok', 'Delivered'); else setJob(j, 'q', 'Queued');
+    });
+    // four at a time: queued jobs start staggered
+    const queued = jobs.filter(j => j.dataset.s === 'q');
+    queued.forEach((j, i) => timers.push(setTimeout(() => { if (j.dataset.s === 'q') runJob(j); }, 500 + i * 450)));
+  };
+  jobs.forEach(j => $('.xbtn', j).addEventListener('click', () => {
+    if (j.dataset.s !== 'run' && j.dataset.s !== 'q') return;
+    const t = ticks.get(j); if (t) { clearInterval(t); ticks.delete(j); }
+    setJob(j, 'cxl', 'Cancelled · not charged');
+  }));
+  let touched = false;
+  jobs.forEach(j => $('.xbtn', j).addEventListener('pointerdown', () => { touched = true; }));
+  const demoCancel = () => {
+    if (touched || reduce) return;
+    const j = jobs[3]; if (!j || j.dataset.s !== 'run') return;
+    const b = $('.xbtn', j); b.classList.add('press');
+    setTimeout(() => { if (!touched && j.dataset.s === 'run') b.click(); b.classList.remove('press'); }, 600);
+  };
+  const origStart = start;
+  start = () => { origStart(); if (!touched) timers.push(setTimeout(demoCancel, 1700)); };
+  $('#billReplay').addEventListener('click', () => { touched = true; start(); });
+  sum();
+  // start when the bill is visible
+  const bill = getComputedStyle($('#bill')).display === 'none' || !$('#bill').offsetParent ? $('.mstrip') : $('#bill');
+  if ('IntersectionObserver' in window) {
+    const bo = new IntersectionObserver(es => { if (es[0].isIntersecting) { start(); bo.disconnect(); } }, { threshold: .25 });
+    bo.observe(bill);
+  } else start();
+
+  /* ---------- Quote builder ---------- */
+  const PRO_VID = 70 / 8000, PRO_IMG = 70 / 20000;
+  const T = {
+    lite: { qty: 'Videos', opt: 'Resolution', items: [['720p', 1], ['1080p', 2]], note: '1080p uses 2 units. Or upscale a 720p result later for 1.', def: 100,
+      lines: (q, o) => [['Videos', q.toLocaleString('en-US')], ['Units each', o + (o > 1 ? ' (1080p)' : ' (720p)')], ['From your Pro allowance', (q * o).toLocaleString('en-US') + ' of 8,000']], price: (q, o) => q * o * PRO_VID,
+      fine: 'Paid from your plan. Failed videos give the units back automatically.', plan: 8000, unit: 'videos' },
+    scena: { qty: 'Generations', opt: 'Mode', items: [['Create', 1], ['Edit', 1], ['Extend', 1]], note: 'Create 3–15 s, edit a clip, or extend it by 3–10 s. Same price.', def: 20,
+      lines: (q, o, l) => [['Generations', q.toLocaleString('en-US')], ['Mode', l], ['Price each', '$0.15 if it succeeds']], price: q => q * 0.15,
+      fine: 'Only successful generations are charged, and never above your monthly cap.' },
+    img: { qty: 'Calls', opt: 'Images per call', items: [['1', 1], ['2', 2], ['3', 3], ['4', 4]], note: 'Up to 4 reference images per call. Any aspect ratio, same price.', def: 50,
+      lines: (q, o) => [['Calls', q.toLocaleString('en-US')], ['Images each', String(o)], ['From your Pro allowance', (q * o).toLocaleString('en-US') + ' of 20,000']], price: (q, o) => q * o * PRO_IMG,
+      fine: 'Paid from your plan. Images that fail are not counted.', plan: 20000, unit: 'images' },
+    avatar: { qty: 'Minutes', opt: 'Look', items: [['Standard', 0.25], ['Studio', 0.55]], note: 'Studio has a more expressive face and hands.', def: 10,
+      lines: (q, o, l) => [['Minutes', q.toLocaleString('en-US')], ['Look', l], ['Per minute', money(o)]], price: (q, o) => q * o,
+      fine: 'Charged per delivered minute, from the same balance, under your cap.' }
+  };
+  let qt = 'lite', qo = 0;
+  const qQty = $('#qQty'), qOpts = $('#qOpts'), qOk = $('#qOk'), qRun = $('#qRun');
+  const drawOpts = () => {
+    const c = T[qt];
+    $('#qOptLbl').textContent = c.opt; $('#qQtyLbl').textContent = c.qty; $('#qOptNote').textContent = c.note;
+    qOpts.innerHTML = c.items.map((it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === qo}">${it[0]}</button>`).join('');
+    $$('button', qOpts).forEach(b => b.addEventListener('click', () => { qo = +b.dataset.i; $$('button', qOpts).forEach(x => x.setAttribute('aria-pressed', String(x === b))); calc(); }));
+  };
+  const calc = () => {
+    const c = T[qt];
+    let q = Math.round(+qQty.value || 0); q = Math.max(1, Math.min(10000, q));
+    const [lbl, o] = c.items[qo];
+    $('#qLines').innerHTML = c.lines(q, o, lbl).map(l => `<li><span>${l[0]}</span><span>${l[1]}</span></li>`).join('') + `<li><span>If anything fails</span><span>$0.00 for that part</span></li>`;
+    const p = c.price(q, o);
+    $('#qTotal').textContent = p < 0.1 ? '$' + p.toFixed(4) : money(p);
+    const used = c.plan ? q * o : 0;
+    $('#qTotLbl').textContent = c.plan ? 'You pay' : 'You pay at most';
+    $('#qFine').textContent = c.plan ? (used <= c.plan ? 'Extra charge: $0.00. Uses ' + used.toLocaleString('en-US') + ' of your ' + c.plan.toLocaleString('en-US') + ' ' + c.unit + '. ' + c.fine : 'That is more than a Pro month (' + c.plan.toLocaleString('en-US') + ' ' + c.unit + '). Choose a bigger plan or split it across months.') : c.fine;
+    qOk.classList.remove('show'); qRun.disabled = false;
+    qRun.innerHTML = '<i data-lucide="play"></i>Accept price and run'; try { lucide.createIcons(); } catch (e) {}
+  };
+  $$('.type').forEach(b => b.addEventListener('click', () => {
+    qt = b.dataset.t; qo = 0; $$('.type').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    qQty.value = T[qt].def; drawOpts(); calc();
+  }));
+  $$('.stepper button').forEach(b => b.addEventListener('click', () => {
+    const v = Math.max(1, Math.min(10000, (Math.round(+qQty.value) || 0) + (+b.dataset.step) * ((+qQty.value >= 100) ? 10 : 1)));
+    qQty.value = v; calc();
+  }));
+  $$('#qPresets button').forEach(b => b.addEventListener('click', () => { qQty.value = b.dataset.v; calc(); }));
+  qQty.addEventListener('input', calc);
+  qQty.addEventListener('blur', () => { qQty.value = Math.max(1, Math.min(10000, Math.round(+qQty.value) || 1)); calc(); });
+  qRun.addEventListener('click', () => {
+    qRun.disabled = true;
+    qRun.innerHTML = '<i data-lucide="loader" class="ico-run"></i>Checking price…'; try { lucide.createIcons(); } catch (e) {}
+    setTimeout(() => {
+      qRun.innerHTML = '<i data-lucide="circle-check"></i>' + (T[qt].plan ? 'Queued, extra charge $0.00' : 'Queued at ' + $('#qTotal').textContent); try { lucide.createIcons(); } catch (e) {}
+      $('span', qOk).textContent = 'Price locked. Failed parts come off automatically.';
+      qOk.classList.add('show');
+    }, 700);
+  });
+  drawOpts(); calc();
+
+  /* ---------- Spending cap ---------- */
+  const capR = $('#capR'), chart = $('#chart');
+  let rate = 25; // generations a day
+  const drawCap = () => {
+    const cap = +capR.value, perDay = rate * 0.15, days = 30;
+    const pct = (cap - 10) / (300 - 10) * 100; capR.style.setProperty('--p', pct + '%');
+    $('#capV').textContent = '$' + cap;
+    $('#capCover').textContent = 'Covers ' + Math.floor(cap / 0.15 + 1e-9).toLocaleString('en-US') + ' generations at $0.15';
+    const full = perDay * days, hitDay = cap / perDay;
+    $('#capDay').textContent = hitDay >= days ? 'Never' : 'Day ' + Math.ceil(hitDay);
+    $('#capDay').nextElementSibling.textContent = hitDay >= days ? 'your pace stays under the cap' : 'cap reached at this pace';
+    $('#capMax').textContent = money(Math.min(cap, full));
+    $('#capMax').nextElementSibling.textContent = hitDay >= days ? 'charged this month at this pace' : 'most you can be charged';
+    $('#capOver').textContent = money(Math.max(0, full - cap));
+    $('#capOver').nextElementSibling.textContent = 'would have been billed above the cap';
+    const W = Math.round(Math.max(280, chart.clientWidth || 640)), H = W < 480 ? 180 : 210, padL = 40, padB = 22, top = 10;
+    const raw = Math.max(full, cap) * 1.06;
+    const step = [10, 20, 25, 50, 100, 150, 200].find(st => st * 2 >= raw) || 250;
+    const yMax = step * 2;
+    const x = d => padL + (d / days) * (W - padL - 6), y = v => top + (1 - v / yMax) * (H - padB - top);
+    const ux = `M${x(0)},${y(0)} L${x(days)},${y(full)}`;
+    const hd = Math.min(days, hitDay);
+    const cx = `M${x(0)},${y(0)} L${x(hd)},${y(Math.min(cap, full))}` + (hitDay < days ? ` L${x(days)},${y(cap)}` : '');
+    const area = cx + ` L${x(days)},${y(0)} L${x(0)},${y(0)} Z`;
+    const gl = [0, .5, 1].map(f => { const v = yMax * f; return `<line x1="${padL}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(20,20,20,.07)"/><text x="${padL - 8}" y="${y(v) + 4}" text-anchor="end">$${Math.round(v)}</text>`; }).join('');
+    const xl = [1, 10, 20, 30].map(d => `<text x="${x(d)}" y="${H - 4}" text-anchor="middle">${d === 1 ? 'Day 1' : d}</text>`).join('');
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${gl}${xl}
+      <path d="${area}" fill="rgba(var(--acc-rgb),.12)"/>
+      <path d="${ux}" fill="none" stroke="rgba(20,20,20,.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="${padL}" x2="${W - 6}" y1="${y(cap)}" y2="${y(cap)}" stroke="var(--acc-ink)" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="${cx}" fill="none" stroke="var(--acc-ink)" stroke-width="2.25" stroke-linejoin="round"/>
+      ${hitDay < days ? `<circle cx="${x(hd)}" cy="${y(cap)}" r="5" fill="var(--paper)" stroke="var(--acc-ink)" stroke-width="2"/><text x="${Math.min(x(hd) + 10, W - 150)}" y="${y(cap) + 18}" style="fill:var(--acc-ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px">${W < 480 ? 'Cap reached' : 'Cap · new paid jobs stop'}</text>` : `<text x="${W - 10}" y="${y(cap) + 18}" text-anchor="end" style="fill:var(--acc-ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px">Your cap</text>`}
+      <text x="${W - 10}" y="${Math.max(14, y(full) - 8)}" text-anchor="end">Without a cap</text>
+    </svg>`;
+  };
+  capR.addEventListener('input', drawCap);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawCap, 120); });
+  $$('#rateSeg button').forEach(b => b.addEventListener('click', () => { rate = +b.dataset.r; $$('#rateSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawCap(); }));
+  drawCap();
+
+  /* ---------- Cancel moments ---------- */
+  let jp = 46, jt = null;
+  const jBar = $('#mJobBar'), jSt = $('#mJobState'), jBtn = $('#mJobBtn');
+  const jobTick = () => { jp = jp >= 96 ? 22 : jp + 1; jBar.style.width = jp + '%'; jSt.textContent = 'Rendering · ' + jp + '% · ' + Math.max(1, Math.round((100 - jp) * 0.26)) + ' s left'; };
+  const mJob = $('#mJob');
+  const jo = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && !jt && !mJob.classList.contains('cxl') && !reduce) jt = setInterval(jobTick, 260); if (!e.isIntersecting && jt) { clearInterval(jt); jt = null; } }); });
+  jo.observe(mJob);
+  jBtn.addEventListener('click', () => {
+    if (mJob.classList.contains('cxl')) { // restart
+      mJob.classList.remove('cxl'); jp = 22; $('#mJobPrice').textContent = '$0.0088'; jBtn.innerHTML = '<i data-lucide="square"></i>Cancel job';
+      $('#mJobMsg').classList.remove('show'); try { lucide.createIcons(); } catch (e) {}
+      if (!reduce) jt = setInterval(jobTick, 260); return;
+    }
+    clearInterval(jt); jt = null; mJob.classList.add('cxl');
+    jSt.textContent = 'Cancelled at ' + jp + '%';
+    $('#mJobPrice').innerHTML = '<s style="color:var(--ink-4);font-weight:450">$0.0088</s> $0.00';
+    jBtn.innerHTML = '<i data-lucide="rotate-ccw"></i>Start again'; try { lucide.createIcons(); } catch (e) {}
+    $('#mJobMsg').classList.add('show');
+  });
+  const pBtn = $('#mPlanBtn');
+  pBtn.addEventListener('click', () => {
+    const on = pBtn.dataset.c === '1';
+    if (on) { pBtn.dataset.c = '0'; pBtn.textContent = 'Cancel plan'; $('#mPlanState').textContent = 'Active'; $('#mPlanMsg').classList.remove('show'); $('#mPlan .plan-row span').textContent = 'Renews 1 Jan 2027'; return; }
+    pBtn.dataset.c = '1'; pBtn.textContent = 'Undo';
+    $('#mPlanState').textContent = 'Ends 31 Dec · then Free';
+    $('#mPlan .plan-row span').textContent = 'Will not renew';
+    $('#mPlanMsg').classList.add('show');
+  });
+
+  /* ---------- Tabs ---------- */
+  const tabs = $$('.ways [role="tab"]');
+  const selTab = t => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; selTab(n); n.focus(); e.preventDefault(); }
+    });
+  });
+
+  /* ---------- Check it yourself: five tests ---------- */
+  (() => {
+    const tabs = $$('.chk-t'); if (!tabs.length) return;
+    const pre = $('#chkPre'), req = $('#chkReq'), look = $('#chkLook'), cp = $('#chkCopy'), out = $('#chkOut');
+    const K = t => '<span class="k">' + t + '</span>', S = t => '<span class="s">"' + t + '"</span>', V = t => '<span class="v">' + t + '</span>';
+    const L = (k, v, hl, ind) => (ind || '  ') + (hl ? '<span class="hl">' : '') + K('"' + k + '"') + ': ' + v + (hl ? '</span>' : '');
+    const O = rows => K('{') + '\n' + rows.join(',\n') + '\n' + K('}');
+    const AUTH = ' -H "Authorization: Bearer $ACME_KEY"', API = 'curl https://api.acme.example';
+    const T = [
+      { req: 'GET /v1/tasks/tsk_9Qm4Lp2', cp: API + '/v1/tasks/tsk_9Qm4Lp2' + AUTH,
+        body: O([L('id', S('tsk_9Qm4Lp2')), L('status', S('failed')), L('quoted', S('0.15')), L('charged', S('0.00'), 1), L('counted_against_plan', V('false'))]),
+        look: 'The highlighted line. A failed job is never charged and never uses up a video from your plan.' },
+      { req: 'POST /v1/video/generations', cp: API + '/v1/video/generations' + AUTH + ' -H "Content-Type: application/json" -d \'{"model":"clip-lite","prompt":"Drone at dawn over rock towers, mist","aspect_ratio":"9:16"}\'',
+        body: O([L('id', S('tsk_8Pwi3Ra')), L('model', S('clip-lite')), L('status', S('queued')), L('units', V('1')), L('price', S('0.0088'), 1)]),
+        look: 'The price comes back with the task id, before the render starts. On Pro, one 8-second video is $0.0088.' },
+      { req: 'GET /v1/usage', cp: API + '/v1/usage' + AUTH,
+        body: O([L('period', S('2026-12')), L('plan', S('free')), L('pay_per_use', K('{') + '\n' + [L('cap', S('5.00'), 1, '    '), L('spent', S('0.00'), 0, '    '), L('remaining', S('5.00'), 0, '    ')].join(',\n') + '\n  ' + K('}'))]),
+        look: 'Set the cap in your dashboard, then read it back. At the cap, new Scena and avatar jobs stop until you raise it or the month resets.' },
+      { req: 'GET /v1/tasks/tsk_4Hn2Vc8', cp: API + '/v1/tasks/tsk_4Hn2Vc8' + AUTH,
+        body: O([L('id', S('tsk_4Hn2Vc8')), L('status', S('cancelled')), L('quoted', S('0.0088')), L('charged', S('0.00'), 1), L('counted_against_plan', V('false'))]),
+        look: 'Press Cancel in the dashboard while a job renders. It ends as cancelled at $0.00, even halfway through.' },
+      { req: 'GET /v1/account/data-policy', cp: API + '/v1/account/data-policy' + AUTH,
+        body: O([L('prompts_used_for', '[' + S('running_your_job') + ']'), L('outputs_owner', S('you')), L('training', S('none'), 1), L('opt_in', V('null'))]),
+        look: 'Training is "none" for every account. There is no setting to switch off, so there is nothing to forget.' }
+    ];
+    const pick = (i, focus) => {
+      tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      const d = T[i]; req.textContent = d.req; cp.dataset.copy = d.cp; pre.innerHTML = d.body; look.textContent = d.look;
+      out.setAttribute('aria-labelledby', tabs[i].id);
+      pre.classList.remove('swap'); void pre.offsetWidth; pre.classList.add('swap');
+      if (focus) tabs[i].focus();
+      if (!focus && matchMedia('(max-width:980px)').matches) { const r = out.getBoundingClientRect(); if (r.top > innerHeight - 160) out.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); pick(e.key === 'Home' ? 0 : tabs.length - 1, true); }
+      });
+    });
+  })();
+
+  /* ---------- Copy ---------- */
+  $$('.copy').forEach(b => b.addEventListener('click', () => {
+    const txt = b.dataset.copy || ($('#' + b.dataset.copyFrom) || {}).innerText || '';
+    const done = () => { const s = $('span', b); s.textContent = 'Copied ✓'; b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => { s.textContent = 'Copy'; b.classList.remove('ok'); }, 1800); };
+    try { navigator.clipboard.writeText(txt).then(done, done); } catch (e) { done(); }
+  }));
+
+  /* ---------- Pricing view ---------- */
+  $$('#prSeg button').forEach(b => b.addEventListener('click', () => {
+    $$('#prSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const pl = $('.plans'); pl.dataset.view = b.dataset.v; pl.classList.remove('swap'); void pl.offsetWidth; pl.classList.add('swap');
+    $$('.plan .pr').forEach(p => { const [a, s] = p.dataset[b.dataset.v].split('|'); $('b', p).textContent = a; $('span', p).textContent = s; });
+  }));
+
+  /* ---------- Forms ---------- */
+  const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  $('#signup').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#suEmail');
+    if (!okEmail(em.value)) { em.classList.add('bad'); $('#suErr').classList.add('show'); em.focus(); return; }
+    em.classList.remove('bad'); $('#suErr').classList.remove('show');
+    const btn = $('#suBtn'); btn.disabled = true; btn.textContent = 'Creating your key…';
+    setTimeout(() => { $('#suTo').textContent = em.value.trim(); $('#signup').style.display = 'none'; $('#suOk').classList.add('show'); }, 650);
+  });
+  $('#suEmail').addEventListener('input', e => { e.target.classList.remove('bad'); $('#suErr').classList.remove('show'); });
+  ['#eName', '#eMail'].forEach(id => $(id).addEventListener('input', e => { e.target.classList.remove('bad'); if (!document.querySelector('#eform .bad')) $('#eErr').classList.remove('show'); }));
+  $('#eform').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = $('#eName'), m = $('#eMail');
+    const bad = [!n.value.trim() && n, !okEmail(m.value) && m].filter(Boolean);
+    [n, m].forEach(x => x.classList.toggle('bad', bad.includes(x)));
+    if (bad.length) { $('#eErr').classList.add('show'); bad[0].focus(); return; }
+    $('#eErr').classList.remove('show');
+    const first = n.value.trim().split(/\s+/)[0];
+    $('#eOkH').textContent = 'Thanks, ' + first + '. Request received.';
+    $('#eOkTo').textContent = m.value.trim();
+    $('#eRef').textContent = 'ENT-' + String(Math.floor(1000 + Math.random() * 9000));
+    $('#eOkVol').textContent = $('#eVol').value; $('#eOkMix').textContent = $('#eMix').value;
+    $$('#eform > .field, #eform > .foot').forEach(x => x.style.display = 'none');
+    $('#eOk').classList.add('show');
+  });
+
+  /* ---------- FAQ ---------- */
+  $$('.qa-b').forEach((b, i) => {
+    const item = b.closest('.qa-i');
+    b.addEventListener('click', () => { const open = !item.classList.contains('open'); item.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); });
+    if (i === 0) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+
+  if (window.watchVideos) window.watchVideos();
+})();
+</script>
+</body></html>

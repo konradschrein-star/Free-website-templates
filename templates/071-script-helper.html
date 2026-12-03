@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en" data-brandc="slate">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Script Helper" (071). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeCast · Script Helper</title>
+<meta name="description" content="Type a topic. AcmeCast writes the outline and a timed script, and a face reads it to camera. From 25¢ a minute. First 2 minutes free.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
+<style>
+/* ===== System =====
+   Type scale (1.25): 13 · 15 · 17 · 20 · 25 · 31 · 39 · 49 · 61
+   Space (4/8):       4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+   Radius:            6 · 10 · 14 · 20  (nested = outer − padding)
+   Rule of the page:  words that will be SPOKEN are set in Inter regular with a rule beside them. Everything else is Inter at 510-650.
+*/
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+:root{
+  --bg:#F7F7F5; --paper:#FFFFFF; --bg-2:#EFEFEC; --bg-3:#E6E6E2;
+  --ink:#151515; --ink-2:#424240; --ink-3:#51514e; --ink-4:#9B9B97;
+  --line:rgba(21,21,19,.09); --line-2:rgba(21,21,19,.16);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --r1:6px; --r2:10px; --r3:14px; --r4:20px;
+  --t13:13px; --t15:15px; --t17:17px; --t20:20px; --t25:25px; --t31:31px; --t39:39px; --t49:49px; --t61:61px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--t17);line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv11","ss03";overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:640;letter-spacing:-.035em;line-height:1.02}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+.tn,time{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:var(--r1)}
+.wrap{width:min(1312px, calc(100% - 64px));margin-inline:auto}
+@media (max-width:640px){.wrap{width:calc(100% - 32px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:48px;padding:0 22px;border-radius:12px;border:0;font-weight:590;font-size:16px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease),transform .15s var(--ease),box-shadow .2s var(--ease),color .2s var(--ease)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--acc-ink);color:#fff}
+.btn-primary:hover{background:var(--acc-deep)}
+.btn-quiet{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn-quiet:hover{background:var(--bg-2)}
+.btn-sm{height:40px;padding:0 16px;font-size:15px;border-radius:10px}
+.btn .lucide{transition:transform .2s var(--ease)}
+.btn:hover .lucide-arrow-right{transform:translateX(2px)}
+.tlink{color:var(--acc-ink);font-weight:590;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;background:none;border:0;padding:0}
+.tlink:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(247,247,245,.88);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.scrolled{border-bottom-color:var(--line)}
+.hdr-in{display:flex;align-items:center;height:64px;gap:var(--s6)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:18px;letter-spacing:-.025em;min-height:40px}
+.brand svg{width:26px;height:26px;flex:none}
+.nav{display:flex;gap:4px;margin-left:var(--s3)}
+.nav a{font-size:15px;color:var(--ink-2);text-decoration:none;padding:8px 12px;border-radius:8px;transition:background .15s,color .15s}
+.nav a:hover{background:var(--bg-2);color:var(--ink)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:var(--s2)}
+.hdr-r .signin{font-size:15px;color:var(--ink-2);text-decoration:none;padding:8px 12px;border-radius:8px}
+.hdr-r .signin:hover{background:var(--bg-2);color:var(--ink)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:0;background:transparent;align-items:center;justify-content:center}
+.menu-btn:hover{background:var(--bg-2)}
+.menu-btn .lucide{width:22px;height:22px}
+.mnav{display:none}
+@media (max-width:860px){
+  .nav,.hdr-r .signin{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr-r{gap:4px}
+  .hdr.open .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 20px;box-shadow:0 12px 24px rgba(0,0,0,.06)}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:19px;font-weight:540;letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid var(--line)}
+  .mnav a .lucide{color:var(--ink-4)}
+  .mnav .btn{margin-top:16px;width:100%}
+  .hdr.open .hdr-r .btn{display:none}
+}
+@media (max-width:420px){ .hdr-r .btn-sm{padding:0 12px} }
+
+/* ===== hero ===== */
+.hero{padding:24px 0 8px}
+.hero-top{display:grid;grid-template-columns:.7fr 34px 1.15fr 34px 1.25fr;align-items:end}
+.hero-top h1{grid-column:1/4;padding-right:24px}
+.hero-top .hero-side{grid-column:5/6}
+.hero h1{font-size:clamp(40px,4.2vw,60px);line-height:1;letter-spacing:-.045em;font-weight:650}
+.hero h1 .dim{color:var(--ink-3)}
+.hero h1 .s3{display:block}
+@media (max-width:640px){.hero h1 .s1,.hero h1 .s2{display:block}}
+.hero-lead{font-size:var(--t17);color:var(--ink-2);max-width:44ch}
+.hero-cta{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.hero-cta small{font-size:16px;color:var(--ink-2);line-height:1.4}
+.hero-cta small b{color:var(--ink);font-weight:590}
+
+.desk{margin-top:24px;display:grid;grid-template-columns:.7fr 34px 1.15fr 34px 1.25fr;row-gap:20px}
+.desk>.lnk:first-of-type{display:none}
+.lnk{position:relative;align-self:center;height:26px;display:grid;place-items:center}
+.lnk::before,.lnk::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line-2)}
+.lnk::after{background:var(--acc-ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.lnk.wk::after{transform:scaleX(.5)}.lnk.on::after{transform:scaleX(1)}
+.lnk b{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg-2);color:var(--ink-3);box-shadow:0 0 0 3px var(--bg);transition:background .3s var(--ease),color .3s}
+.lnk.on b,.lnk.wk b{background:var(--acc-ink);color:#fff}
+.lnk b .lucide{width:14px;height:14px;stroke-width:2.25}
+.st{position:relative;background:var(--paper);border-radius:var(--r4);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.03);height:484px;display:flex;flex-direction:column;overflow:hidden;--p:0}
+.st::before{content:"";position:absolute;left:0;top:0;height:2px;width:calc(var(--p) * 100%);background:var(--acc-ink);transition:width .35s var(--ease)}
+.st[data-state="idle"] .st-body{opacity:.45}
+.st-head{display:flex;align-items:center;gap:10px;padding:16px 18px 0;min-height:44px}
+.st-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:650;background:var(--bg-2);color:var(--ink-2);font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.st[data-state="work"] .st-n,.st[data-state="done"] .st-n{background:var(--acc-ink);color:#fff}
+.st-t{font-size:15px;font-weight:620;letter-spacing:-.01em}
+.st-s{margin-left:auto;font-size:14px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.st[data-state="work"] .st-s{color:var(--acc-ink)}
+.st-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 18px 18px;transition:opacity .25s}
+
+/* 1 topic: the input bar */
+.st-1{grid-column:1/-1;height:auto;flex-direction:row;align-items:stretch;min-height:112px}
+.st-1 .st-head{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-content:center;width:150px;flex:none;padding:0 0 0 22px;min-height:0}
+.st-1 .st-s{grid-column:1/-1;margin-left:0;font-size:14px}
+.st-1 .st-body{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 32px;align-items:center;padding:18px 22px 18px 8px}
+.tp-field{min-width:0}
+.tp-read{display:flex;flex-direction:column;min-width:0}
+.st-1 .topic{min-height:0;height:84px;font-size:24px;line-height:1.2;padding:12px 16px;font-weight:540;letter-spacing:-.025em}
+.st-1 .faces{margin-top:2px}.st-1 .face-name{margin-top:6px;white-space:nowrap}
+.st-1 .st-go{margin:0;width:auto;height:56px;padding:0 28px;font-size:17px;border-radius:14px}
+.st-1 .st-hint{margin:6px 0 0}
+.lbl{font-size:14px;color:var(--ink-3);font-weight:510;margin-bottom:6px;display:block}
+.topic{width:100%;resize:none;border:0;background:var(--bg);border-radius:var(--r2);padding:12px 14px;font-size:19px;line-height:1.25;font-weight:540;letter-spacing:-.02em;min-height:112px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.topic:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.faces{display:flex;margin-top:4px}
+.face-pick+.face-pick{margin-left:-12px}
+.face-pick[aria-pressed="true"]{z-index:2}
+.face-pick:hover{z-index:3}
+.face-pick{width:40px;height:40px;border-radius:50%;padding:0;border:0;background:none;position:relative;flex:none}
+.face-pick img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--paper);object-fit:cover;object-position:50% 28%;filter:saturate(.9);transition:transform .15s}
+.face-pick:hover img{transform:scale(1.05)}
+.face-pick::after{content:"";position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+.face-pick[aria-pressed="true"]::after{box-shadow:0 0 0 2px var(--acc-ink)}
+.face-name{font-size:14px;color:var(--ink-3);margin-top:8px}
+.face-name b{color:var(--ink);font-weight:590}
+.st-go{margin-top:auto}
+.st-hint{font-size:14px;color:var(--acc-ink);min-height:0;margin-top:6px}
+.st-hint:empty{display:none}
+
+/* 2 outline */
+.beats{display:flex;flex-direction:column}
+.beat{display:grid;grid-template-columns:18px 1fr;gap:1px 8px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35;transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s}
+.beat:first-child{border-top:0;padding-top:2px}
+.beat .bn{grid-area:1/1/3/2;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.beat .bt{grid-area:2/2;color:var(--ink-2);text-wrap:pretty}
+.beat time{grid-area:1/2;font-size:13px;font-weight:560;color:var(--ink-3)}
+.beat.cur .bt{color:var(--ink);font-weight:560}
+.beat.cur .bn,.beat.cur time{color:var(--acc-ink)}
+.beat.hid{opacity:0;transform:translateY(6px)}
+.st-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-3);border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.st-foot .copy{margin-left:auto}
+.copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;border:0;background:var(--bg);font-size:14px;font-weight:560;color:var(--ink-2);transition:background .15s,color .15s}
+.copy:hover{background:var(--bg-2);color:var(--ink)}
+.copy .lucide{width:15px;height:15px}
+.copy.ok{color:var(--acc-ink)}
+
+/* 3 script */
+.script{position:relative;flex:1;min-height:0;overflow:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent);padding-bottom:20px}
+.script::-webkit-scrollbar{display:none}
+.para{margin-bottom:14px}
+.para .tm{display:block;font-size:13px;font-weight:590;color:var(--acc-ink);font-variant-numeric:tabular-nums;margin-bottom:2px;transition:opacity .3s}
+.para .tm.hid{opacity:0}
+.para p{font-size:17px;line-height:1.42;font-weight:400;color:var(--ink-2);letter-spacing:-.006em;padding-left:12px;border-left:2px solid var(--acc-pale);transition:border-color .2s,color .2s}
+.para.cur p{color:var(--ink);border-left-color:var(--acc-ink)}
+.w{transition:opacity .2s,background-color .2s;border-radius:4px;padding:1px 0}
+.w.hid{opacity:0}
+.w.on{background:rgba(var(--acc-rgb),.2);color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.caret{display:inline-block;width:2px;height:1em;background:var(--acc-ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 4 face */
+.st-4 .st-body{padding:10px 8px 8px}
+.st-4 .cap{font-size:17px;bottom:16px}
+.st-4 .fmeta .who{font-size:17px}.st-4 .fmeta .cost b{font-size:26px}
+.frame{position:relative;aspect-ratio:16/9;border-radius:var(--r3);overflow:hidden;background:#d9d9d6;transition:opacity .16s}
+.frame.swap{opacity:0}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:50% var(--oy,35%)}
+.st-4.speaking .frame img{animation:push 26s linear infinite alternate}
+@keyframes push{from{transform:scale(var(--z,1))}to{transform:scale(calc(var(--z,1) * 1.07))}}
+.cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;background:rgba(12,12,12,.66);color:#fff;font-size:15px;font-weight:560;line-height:1.3;padding:6px 10px;border-radius:var(--r1);letter-spacing:-.005em}
+.cap:empty{display:none}
+.cap .cw{transition:opacity .12s}
+.cap .cw.f{opacity:.5}
+.cap .cw.on{color:var(--acc-on-dark)}
+.tag{position:absolute;left:10px;top:10px;font-size:13px;font-weight:560;color:#fff;background:rgba(12,12,12,.5);padding:3px 8px;border-radius:var(--r1);display:flex;align-items:center;gap:6px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--acc-on-dark)}
+.player{display:flex;align-items:center;gap:12px;padding:12px 10px 4px}
+.pp{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none;transition:transform .15s,background .15s}
+.pp:hover{background:var(--acc-deep)}
+.pp:active{transform:scale(.95)}
+.pp .lucide{width:16px;height:16px}
+.wave{flex:1;height:32px;display:flex;align-items:center;gap:2px;min-width:0}
+.wave span{flex:1;height:100%;background:var(--ink-4);opacity:.45;border-radius:2px;transform:scaleY(.12);transition:transform .14s ease-out,background .2s,opacity .2s}
+.wave span.past{background:var(--acc-ink);opacity:.9}
+.ptime{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fmeta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:10px 10px 6px;margin-top:auto;border-top:1px solid var(--line)}
+.fmeta .who{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.fmeta .who small{display:block;font-size:14px;color:var(--ink-3);font-weight:400;letter-spacing:0}
+.fmeta .cost{text-align:right;font-size:14px;color:var(--ink-3);line-height:1.3;font-variant-numeric:tabular-nums}
+.fmeta .cost b{display:block;font-size:20px;color:var(--ink);font-weight:620;letter-spacing:-.02em}
+
+.tryrow{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap;margin-top:18px;font-size:15px;color:var(--ink-3)}
+.tryrow button{background:none;border:0;padding:0;min-height:40px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:5px;transition:color .15s,text-decoration-color .15s}
+.tryrow button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.tryrow button[aria-current="true"]{color:var(--acc-ink);text-decoration-color:var(--acc-ink);font-weight:560}
+
+@media (max-width:1180px){
+  .hero-top{grid-template-columns:1fr;gap:20px;align-items:start}
+  .hero-top h1,.hero-top .hero-side{grid-column:1}
+  .hero-top h1{padding-right:0}
+  .desk{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .lnk{display:none}
+  .st{height:480px}
+  .st-1{height:auto}
+  .st-4{grid-column:1/-1;height:auto}
+  .st-4 .st-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:0 24px;padding:10px 16px 16px 8px}
+  .st-4 .frame{grid-row:1/3}
+  .st-4 .player{align-self:end;padding-top:0}
+  .st-4 .fmeta{margin-top:0;align-self:start}
+}
+@media (max-width:860px){
+  .desk{grid-template-columns:1fr}
+  .st-1{flex-direction:column}
+  .st-1 .st-head{display:flex;width:auto;padding:16px 18px 0;min-height:44px}
+  .st-1 .st-s{margin-left:auto;grid-column:auto}
+  .st-1 .st-body{grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;padding:12px 18px 18px}
+  .st-1 .tp-field{grid-column:1/-1}
+  .st-1 .st-go{justify-self:end}
+  .st-2,.st-3{height:auto}
+  .st-3 .script{max-height:300px}
+}
+@media (max-width:640px){
+  .hero{padding:32px 0 56px}
+  .hero h1{font-size:44px}
+  .desk{margin-top:32px}
+  .st{height:auto}
+  .st-4 .st-body{display:flex;flex-direction:column;padding:10px 8px 8px}.st-4 .player,.st-4 .fmeta{align-self:stretch;padding-top:12px}.st-4 .fmeta{margin-top:auto}
+  .st-1 .st-body{grid-template-columns:1fr;gap:16px}
+  .st-1 .st-go{justify-self:stretch;width:100%}
+  .st-1 .topic{height:auto;min-height:96px;font-size:21px}
+  .script{max-height:230px}
+  .st-2 .st-foot{margin-top:12px}
+  .cap,.st-4 .cap{font-size:14px;bottom:8px}
+}
+
+/* ===== sections common ===== */
+.sec{padding:120px 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end;margin-bottom:56px}
+.sec-h h2{font-size:clamp(34px,3.6vw,52px)}
+.sec-h p{color:var(--ink-2);max-width:52ch;font-size:var(--t17)}
+.sec-h.stack{grid-template-columns:1fr;gap:18px}.sec-h.stack h2{max-width:18ch}
+.sec-h.center{grid-template-columns:1fr;gap:16px;text-align:center;justify-items:center}.sec-h.center h2{max-width:18ch}
+.len-h{margin-bottom:48px}.len-k{font-size:17px;color:rgba(255,255,255,.82);margin-bottom:18px;max-width:46ch}
+.len-big{font-size:clamp(46px,9.4vw,136px);line-height:.96;letter-spacing:-.06em;font-weight:650;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:0 .2em;align-items:baseline}
+.len-big #lhPrice{color:var(--acc-on-dark)}.lh-for{color:rgba(255,255,255,.4);font-weight:400}
+.len-ctl{display:flex;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:28px}
+.len-h p.len-s{color:rgba(255,255,255,.8);margin:0;max-width:52ch;font-size:var(--t17)}
+@media (max-width:860px){.sec{padding:88px 0}.sec-h{grid-template-columns:1fr;gap:16px;margin-bottom:40px}}
+@media (max-width:640px){.sec{padding:72px 0}.sec-h h2{font-size:34px}}
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html.js .rv{opacity:1;transform:none;transition:none}.st-4.speaking .frame img{animation:none}.caret{animation:none}}
+
+/* ===== contents (stories) ===== */
+.idx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:start}
+.idx-list{border-bottom:1px solid var(--line)}
+.idx-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:20px 0;color:var(--ink);transition:color .15s}
+.idx-row .n{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.idx-row .t{display:flex;align-items:baseline;gap:14px;font-size:clamp(21px,2.1vw,29px);font-weight:560;letter-spacing:-.025em;line-height:1.15;min-width:0}
+.idx-row .t::after{content:"";flex:1;min-width:24px;border-bottom:1.5px dotted var(--line-2);transform:translateY(-5px)}
+.idx-row .m{font-size:15px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.idx-row:hover .t{color:var(--acc-ink)}
+.idx-row[aria-selected="true"] .t{color:var(--acc-ink)}
+.idx-row[aria-selected="true"] .n{color:var(--acc-ink)}
+.idx-row[aria-selected="true"] .m{color:var(--ink)}
+.idx-prev{position:sticky;top:96px}
+.ip-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r4);overflow:hidden;background:var(--bg-3);transition:opacity .16s}
+.ip-frame.swap{opacity:0}
+.ip-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ip-frame .bg{display:none}
+.ip-frame.tall .bg{display:block;filter:blur(22px) saturate(1.1) brightness(.95);transform:scale(1.2)}
+.ip-frame.tall img:not(.bg){left:50%;width:auto;height:100%;aspect-ratio:9/16;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 12px 40px rgba(0,0,0,.3)}
+.ip-frame .tag{z-index:2}
+.ip-frame .tag{left:12px;top:12px}
+.ip-line{font-size:clamp(21px,1.9vw,27px);line-height:1.28;font-weight:400;letter-spacing:-.028em;margin-top:24px;color:var(--ink);text-wrap:balance;padding-left:18px;border-left:3px solid var(--acc-pale)}
+.ip-meta{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-3)}
+.ip-meta b{color:var(--ink);font-weight:590}
+@media (max-width:960px){.idx{grid-template-columns:1fr;gap:40px}.idx-prev{position:static;order:0;padding:8px 0 28px}.idx-row{scroll-margin-top:76px}}
+@media (max-width:640px){.idx-row{grid-template-columns:32px minmax(0,1fr);padding:16px 0}.idx-row .m{grid-column:2;margin-top:-2px}.idx-row .t::after{display:none}.ip-line{margin-top:18px}}
+
+/* ===== tones ===== */
+.tones{background:var(--paper);border-block:1px solid var(--line);padding:96px 0}
+.tn-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.tn-l{display:flex;flex-direction:column}
+.tn-l h2{font-size:clamp(34px,3.5vw,50px)}
+.tn-l h2 span{display:block}
+.tn-l > p{margin-top:20px;color:var(--ink-2);max-width:42ch}
+.tone-list{display:flex;flex-direction:column;gap:4px;padding-top:36px}
+.tone-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:none;border:0;border-left:4px solid var(--line);border-radius:0 var(--r3) var(--r3) 0;padding:19px 20px 19px 22px;transition:border-color .2s,background-color .2s}
+.tone-b b{font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--ink-3);transition:color .2s}
+.tone-b span{font-size:16px;color:var(--ink-3);line-height:1.35}
+.tone-b:hover{background:var(--bg)}
+.tone-b:hover b{color:var(--ink)}
+.tone-b[aria-selected="true"]{border-left-color:var(--acc-ink);background:var(--acc-tint)}
+.tone-b[aria-selected="true"] b{color:var(--ink)}
+.tone-b[aria-selected="true"] span{color:var(--ink-2)}
+.tn-stage{position:relative;display:flex;flex-direction:column;gap:12px;transition:opacity .16s}
+.tn-stage.swap{opacity:0}
+.tn-pic{position:relative;border-radius:var(--r4);overflow:hidden;background:var(--bg-3);aspect-ratio:16/10}
+.tn-pic > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn-stage .tag{left:16px;top:16px;font-size:14px;padding:4px 10px}
+.tn-card{background:var(--bg);border-radius:var(--r4);padding:28px 32px 30px}
+.tone-pace{display:flex;gap:6px 28px;flex-wrap:wrap;font-size:16px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tone-pace b{color:var(--ink);font-weight:600}
+.tone-text{font-size:clamp(24px,2.3vw,32px);line-height:1.2;font-weight:400;letter-spacing:-.03em;margin-top:18px;color:var(--ink);text-wrap:pretty;padding-left:20px;border-left:3px solid var(--acc-ink)}
+.tone-note{margin-top:18px;font-size:17px;color:var(--ink-2);max-width:56ch}
+@media (max-width:1100px){.tn-grid{gap:40px}.tone-b b{font-size:24px}}
+@media (max-width:860px){
+  .tones{padding:72px 0}
+  .tn-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .tone-list{margin-top:0;padding-top:28px;flex-direction:row;overflow-x:auto;gap:0;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent);padding-right:48px;scroll-padding-inline:16px}
+  .tone-list::-webkit-scrollbar{display:none}
+  .tone-b{border-left:0;border-bottom:3px solid var(--line);border-radius:0;padding:10px 16px 10px 0;flex:none;scroll-snap-align:start}
+  .tone-b:hover,.tone-b[aria-selected="true"]{background:none}
+  .tone-b span{display:none}
+  .tone-b[aria-selected="true"]{border-bottom-color:var(--acc-ink)}
+  .tone-b b{font-size:20px;white-space:nowrap}
+  .tn-pic{aspect-ratio:4/3}
+  .tn-card{padding:22px 20px 24px}
+  .tone-text{font-size:24px}
+}
+
+/* ===== length & price (dark) ===== */
+.len{background:var(--acc-deep);color:#fff;padding:88px 0 80px}
+.len .sec-h p{color:rgba(255,255,255,.74)}
+.read4{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.15fr;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.r4{padding:28px 28px 28px 0;border-left:1px solid rgba(255,255,255,.14);padding-left:28px}
+.r4:first-child{border-left:0;padding-left:0}
+.r4 small{display:block;font-size:16px;color:rgba(255,255,255,.92);margin-bottom:10px}
+.r4 .big{font-size:clamp(34px,3.6vw,52px);font-weight:620;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r4 .sub{font-size:16px;color:rgba(255,255,255,.9);margin-top:10px;font-variant-numeric:tabular-nums}
+.r4 .big.acc{color:var(--acc-on-dark);font-size:clamp(40px,4.6vw,66px)}
+.r4 s{color:rgba(255,255,255,.66);font-size:.6em;font-weight:500;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.5)}
+.ruler{position:relative;margin-top:36px;padding:0 4px 40px}
+.ruler::before{content:"";position:absolute;left:4px;right:4px;top:0;height:44px;background:rgba(255,255,255,.08);border-radius:4px}
+.ruler input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;position:relative;z-index:2;margin:0;cursor:pointer}
+.ruler input::-webkit-slider-runnable-track{height:44px;background:transparent}
+.ruler input::-moz-range-track{height:44px;background:transparent}
+.ruler input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:44px;border-radius:2px;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.ruler input::-moz-range-thumb{width:4px;height:44px;border:0;border-radius:2px;background:#fff}
+.ruler input:focus-visible{outline:none}
+.ruler input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(255,255,255,.3)}
+.ticks{position:absolute;left:4px;right:4px;top:0;height:44px;pointer-events:none;border-bottom:1px solid rgba(255,255,255,.7)}
+.ticks i{position:absolute;bottom:0;width:1px;height:12px;background:rgba(255,255,255,.45)}
+.ticks i.mj{height:26px;background:rgba(255,255,255,.8)}
+.fill{position:absolute;left:4px;top:0;height:44px;background:rgba(var(--acc-rgb),.6);pointer-events:none;border-radius:4px 0 0 4px;width:15%}
+.marks{position:absolute;left:4px;right:4px;top:54px;height:24px;font-size:16px;font-weight:540;color:rgba(255,255,255,.95);font-variant-numeric:tabular-nums}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.marks span:first-child{transform:none}
+.marks span:last-child{transform:translateX(-100%)}
+.marks span .u{position:static;transform:none}
+.len-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:12px}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:rgba(255,255,255,.08);gap:2px}
+.seg button{height:40px;padding:0 16px;border-radius:8px;border:0;background:transparent;color:rgba(255,255,255,.75);font-size:15px;font-weight:560;transition:background .15s,color .15s}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.fit{font-size:17px;color:rgba(255,255,255,.86);max-width:62ch}
+.fit b{color:#fff;font-weight:600}
+.checked{font-size:15px;color:rgba(255,255,255,.88);margin-top:20px}
+@media (max-width:960px){.read4{grid-template-columns:1fr 1fr}.r4:nth-child(3){border-left:0;padding-left:0}.r4:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+@media (max-width:640px){.r4{padding:20px 0 20px 16px}.r4 .big{font-size:30px}.marks span.odd,.marks span.half{display:none}.marks span .u{display:none;position:static;transform:none}.marks span:last-child .u{display:inline}.len-foot .seg{width:100%}.len-foot .seg button{flex:1;padding:0 8px}}
+
+/* ===== proof band ===== */
+.proof{background:var(--paper);border-bottom:1px solid var(--line);padding:104px 0}
+.proof-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.proof h2{font-size:clamp(34px,3.4vw,48px)}
+.proof h2 span{display:block}
+.pr-in{margin-top:40px;padding-top:28px;border-top:1px solid var(--line-2)}
+.pr-in .lbl{font-size:15px}
+.pr-line{font-size:clamp(26px,2.5vw,34px);line-height:1.18;font-weight:400;letter-spacing:-.034em;padding-left:20px;border-left:3px solid var(--acc-ink);text-wrap:balance}
+.pr-sub{margin-top:14px;color:var(--ink-3);font-size:16px}
+.pr-steps{margin-top:28px;border-top:1px solid var(--line)}
+.pr-steps li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink-2)}
+.pr-steps li .n{font-size:15px;color:var(--ink-3);font-variant-numeric:tabular-nums;width:20px;flex:none}
+.pr-steps li b{color:var(--ink);font-weight:600}
+.pr-use{margin-top:20px}
+.pr-out{position:relative}
+.pr-frame{position:relative;aspect-ratio:16/10;border-radius:var(--r4);overflow:hidden;background:var(--bg-3)}
+.pr-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pr-frame .cap{font-size:19px;bottom:18px;max-width:80%}
+.pr-meta{display:flex;align-items:center;gap:16px;margin-top:16px}
+.pr-meta .wave{height:36px}
+.pr-meta .ptime{font-size:15px}
+.pr-facts{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pr-facts b{color:var(--ink);font-weight:600}
+.pr-facts .pr-price{font-size:26px;font-weight:620;letter-spacing:-.025em;color:var(--ink)}
+@media (max-width:960px){.proof{padding:80px 0}.proof-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:640px){.proof{padding:64px 0}.pr-frame{aspect-ratio:4/3}.pr-frame .cap{font-size:15px}}
+
+/* ===== studio mock ===== */
+.app{background:var(--paper);border-radius:var(--r4);box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(0,0,0,.14);overflow:hidden}
+.app-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.app-bar .doc{font-size:15px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;min-width:0}
+.app-bar .doc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-bar .doc small{font-size:14px;color:var(--ink-3);font-weight:400}
+.app-bar .x-status{margin-left:auto;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.app-bar .x-status.ok{color:var(--acc-ink)}
+.app-main{display:grid;grid-template-columns:340px minmax(0,1fr)}
+.lines{border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column}
+.lines-foot{margin-top:auto;padding:12px}
+.lines-foot p{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.addsc{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border-radius:var(--r2);border:1px dashed var(--line-2);background:none;font-size:14px;font-weight:540;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
+.addsc:hover{background:var(--bg);color:var(--ink);border-color:var(--ink-4)}
+.addsc .lucide{width:16px;height:16px}
+.line{display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--r2);padding:12px 12px 14px;transition:background .15s}
+.line:hover{background:var(--bg)}
+.line[aria-selected="true"]{background:var(--acc-tint)}
+.line .lt{display:flex;justify-content:space-between;font-size:13px;font-weight:590;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.line .lt span{color:var(--ink-3);font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.line .lt .lucide{width:13px;height:13px}
+.line p{font-size:15.5px;line-height:1.4;font-weight:400;letter-spacing:-.006em;margin-top:6px;color:var(--ink);padding-left:10px;border-left:2px solid var(--acc-pale)}
+.line[aria-selected="true"] p{border-left-color:var(--acc-ink)}
+.stage{padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ctrls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg.lt{background:var(--bg-2)}
+.seg.lt button{color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:36px}
+.seg.lt button .lucide{width:15px;height:15px}
+.seg.lt button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.05)}
+.sel{position:relative;display:inline-flex;align-items:center}
+.sel select{-webkit-appearance:none;appearance:none;height:44px;border-radius:10px;border:0;background:var(--bg-2);padding:0 34px 0 12px;font-size:15px;font-weight:540;cursor:pointer}
+.sel .lucide{position:absolute;right:10px;width:15px;height:15px;pointer-events:none;color:var(--ink-3)}
+.sw{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:10px;border:0;background:var(--bg-2);font-size:15px;font-weight:540}
+.sw i{width:30px;height:18px;border-radius:9px;background:var(--ink-4);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.sw[aria-pressed="true"] i{background:var(--acc-ink)}
+.sw[aria-pressed="true"] i::after{transform:translateX(12px)}
+.ctrls .pw:last-child{margin-left:auto}
+.screen{position:relative;background:var(--bg-2);border-radius:var(--r3);display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden}
+.pv{position:relative;width:100%;height:100%;overflow:hidden;background:#111;transition:width .35s var(--ease)}
+.screen.v .pv{width:auto;height:100%;aspect-ratio:9/16}
+.pv img,.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.pv .hide{opacity:0}
+.pv .cap{bottom:16px;font-size:17px;max-width:84%}
+.screen.v .pv .cap{font-size:14px;bottom:40px}
+.pv .tag{z-index:2}
+.pv .res{position:absolute;right:10px;top:10px;font-size:13px;font-weight:560;color:#fff;background:rgba(12,12,12,.5);padding:3px 8px;border-radius:var(--r1);font-variant-numeric:tabular-nums}
+.tl{padding:14px 16px 16px;border-top:1px solid var(--line);display:flex;gap:6px;align-items:stretch;overflow-x:auto;scrollbar-width:thin}
+.tl-b{position:relative;border:0;border-radius:var(--r2);height:56px;padding:0;overflow:hidden;background:var(--bg-3);flex:var(--d) 1 0;min-width:84px;box-shadow:inset 0 0 0 1px var(--line)}
+.tl-b img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.tl-b span{position:absolute;left:6px;bottom:5px;font-size:13px;font-weight:600;color:#fff;background:rgba(12,12,12,.55);padding:1px 6px;border-radius:4px;white-space:nowrap;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis}
+.tl-b::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .15s}
+.tl-b[aria-selected="true"]::after{box-shadow:inset 0 0 0 2.5px var(--acc-ink)}
+.tl-b:hover::after{box-shadow:inset 0 0 0 2px var(--line-2)}
+.tl-b[aria-selected="true"]:hover::after{box-shadow:inset 0 0 0 2.5px var(--acc-ink)}
+.pw{position:relative;display:inline-flex}.pw.blk{display:block;width:100%}
+.pin{position:absolute;top:-8px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--acc-ink);color:#fff;font:600 12px/20px Inter,sans-serif;text-align:center;font-style:normal;pointer-events:none;box-shadow:0 0 0 2px var(--paper);z-index:3}
+.legend{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 28px}
+.legend li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:16px}
+.legend li b{display:block;color:var(--ink);font-weight:620;font-size:17px;margin-bottom:2px}
+.legend .pin{position:static;flex:none;width:26px;height:26px;font-size:14px;line-height:26px;box-shadow:none}
+@media (max-width:1024px){.app-main{grid-template-columns:1fr}.lines{border-right:0;border-top:1px solid var(--line);order:2}.lines-l{display:grid;grid-template-columns:1fr 1fr;gap:4px}.legend{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lines-l{grid-template-columns:1fr}.stage{padding:14px}.ctrls{padding-top:6px}.tl-b{min-width:96px}.tl{padding:10px;gap:4px}.tl-b{height:48px}.tl-b span{font-size:12px;left:4px;padding:1px 4px}.legend{grid-template-columns:1fr}.pv .cap{font-size:14px;bottom:10px}.app-bar .doc small{display:none}}
+
+/* ===== own face ===== */
+.own{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.own h2{font-size:clamp(38px,4.4vw,62px);max-width:13ch}
+.own-copy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.own-copy h2{grid-column:1;grid-row:1}
+.own-copy p{grid-column:1;grid-row:2;color:var(--ink-2);margin-top:0;max-width:48ch;font-size:18px}
+.own-copy ul{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line-2)}
+.own-copy li{display:flex;gap:12px;align-items:center;font-size:18px;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+.own-copy li .lucide{color:var(--acc-ink)}
+.own-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.fl{background:var(--paper);border-radius:var(--r4);box-shadow:0 0 0 1px var(--line);padding:8px;display:flex;flex-direction:column}
+.fl-pic{aspect-ratio:4/3;border-radius:var(--r3);overflow:hidden;position:relative;background:var(--bg-2)}
+.fl-pic img{width:100%;height:100%;object-fit:cover}
+.fl-pic .tag{font-variant-numeric:tabular-nums}
+.fl-in{padding:16px 12px 10px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fl-in h3{font-size:20px;letter-spacing:-.015em;font-weight:620;display:flex;align-items:center;gap:8px}
+.fl-in h3 .st-n{width:24px;height:24px;font-size:13px}
+.fl-in p{font-size:16px;color:var(--ink-2);line-height:1.45}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink-2);cursor:pointer;padding:12px;border-radius:var(--r2);background:var(--bg)}
+.consent input{width:20px;height:20px;margin:0;accent-color:var(--acc-ink);flex:none}
+.fl-cons{justify-content:flex-start}
+.fl-cons .fl-in{gap:12px}
+.fl-res .fl-pic{display:grid;place-items:center}
+.fl-res .fl-pic img{transition:opacity .3s,filter .4s}
+.fl-res:not(.done) .fl-pic img{opacity:.92;filter:grayscale(.85) contrast(.95)}
+.fl-res .ov{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:var(--r1);font-size:14px;font-weight:560;color:#fff;background:rgba(12,12,12,.62)}
+.fl-res.done .ov{display:none}
+.mk-steps{font-size:14px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
+.mk-steps li{display:flex;align-items:center;gap:8px}
+.mk-steps li .lucide{width:15px;height:15px}
+.mk-steps li.done{color:var(--ink)}
+.mk-steps li.done .lucide{color:var(--acc-ink)}
+.mk-steps li.now{color:var(--acc-ink)}
+.fl .btn{width:100%;margin-top:auto}
+.hint{font-size:14px;color:var(--acc-ink);display:none}
+.hint.on{display:block}
+@media (max-width:1024px){.own-copy{grid-template-columns:1fr}.own-copy ul{grid-column:1;grid-row:auto}.own-steps{grid-template-columns:1fr 1fr}.fl-res{grid-column:1/-1}}
+@media (max-width:640px){.own-steps{grid-template-columns:1fr}.fl-pic{aspect-ratio:16/10}.own-copy li{font-size:17px}}
+
+/* ===== promise: receipt + guarantees ===== */
+.sec-pm{background:var(--bg)}
+.pm-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
+.rcpt{background:var(--paper);border-radius:var(--r4);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.04);padding:32px;position:relative}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.rc-k{font-size:15px;font-weight:560;color:var(--ink-3);margin-bottom:4px}
+.rcpt h3{font-size:25px;letter-spacing:-.03em;line-height:1.1}
+.rc-len{font-size:15px;color:var(--ink-3);text-align:right}
+.rc-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0}
+.rc-step{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
+.rc-step button{width:40px;height:40px;border:0;border-radius:var(--r2);background:var(--paper);display:grid;place-items:center;color:var(--ink);box-shadow:0 0 0 1px var(--line);transition:background .15s,transform .15s var(--ease)}
+.rc-step button:hover{background:var(--bg-2)}
+.rc-step button:active{transform:scale(.96)}
+.rc-step button:disabled{opacity:.4;cursor:default}
+.rc-step output{min-width:112px;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rc-q.seg{background:var(--bg);border-radius:12px;padding:4px;display:inline-flex;gap:2px}
+.rc-q.seg button{height:40px;padding:0 14px;border:0;border-radius:var(--r2);background:none;font-size:15px;font-weight:560;color:var(--ink-2);transition:background .15s,color .15s}
+.rc-q.seg button:hover{color:var(--ink)}
+.rc-q.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.rc-lines{border-top:1px solid var(--line)}
+.rc-lines li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px dotted var(--line-2);font-size:16px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rc-lines li b{font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc-lines li b.free,.rc-lines .rc-off b{color:var(--acc-ink)}
+.rc-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:20px}
+.rc-total span{font-size:17px;font-weight:600}
+.rc-total b{font-size:clamp(38px,4vw,52px);font-weight:640;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.rc-foot{margin-top:14px;font-size:15px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pms li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line-2)}
+.pms li:first-child{border-top:0;padding-top:4px}
+.pms .lucide{width:22px;height:22px;color:var(--acc-ink);margin-top:5px}
+.pms h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.15}
+.pms p{margin-top:8px;font-size:17px;color:var(--ink-2);max-width:48ch}
+.pm-count{margin-top:8px;padding:28px 0 0 48px;border-top:1px solid var(--line-2);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pm-n{font-size:clamp(40px,4.4vw,60px);font-weight:640;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.pm-l{font-size:17px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px}
+.pm-l .ok{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-3)}
+.pm-l .ok i{width:8px;height:8px;border-radius:50%;background:var(--acc-ink)}
+@media (max-width:1024px){.pm-grid{grid-template-columns:1fr;gap:48px}.rcpt{max-width:640px}}
+@media (max-width:640px){.rcpt{padding:24px 20px}.rc-top{flex-direction:column;align-items:flex-start;gap:6px}.rc-len{text-align:left}.rc-ctl{flex-direction:column;align-items:stretch}.rc-step{justify-content:space-between}.rc-q.seg button{flex:1}.rc-lines li{font-size:15px}.pms li{gap:16px;grid-template-columns:24px minmax(0,1fr)}.pm-count{padding-left:0}}
+
+/* ===== plans ===== */
+.plans{padding-bottom:80px;background:var(--paper);border-block:1px solid var(--line)}
+.p-ctrl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-size:15px;color:var(--ink-2)}
+.p-ctrl .seg{background:var(--bg-2)}
+.p-ctrl .seg button{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.p-ctrl .seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.05)}
+.ledger{border-top:1px solid var(--ink)}
+.lg-h,.lg-r{display:grid;grid-template-columns:1.5fr .8fr 1fr 1.1fr .9fr 170px;gap:20px;align-items:center}
+.lg-h{padding:16px 0;font-size:16px;color:var(--ink-2);font-weight:560;border-bottom:1px solid var(--line)}
+.lg-r{padding:28px 0;border-bottom:1px solid var(--line);position:relative}
+.lg-name b{display:block;font-size:27px;font-weight:620;letter-spacing:-.025em}
+.lg-name span{display:block;font-size:16px;line-height:1.4;color:var(--ink-2);margin-top:4px}
+.lg-name em{font-style:normal;font-size:15px;font-weight:600;color:var(--acc-ink);margin-left:8px;letter-spacing:0}
+.lg-price{white-space:nowrap;font-size:40px;font-weight:620;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1}
+.lg-c .lg-price small{display:inline;font-size:16px;color:var(--ink-3);font-weight:450;letter-spacing:0}
+.lg-c{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.lg-c small{display:block;font-size:15px;color:var(--ink-2);margin-top:2px}
+.lg-c .mk{font-weight:620;font-size:27px;letter-spacing:-.02em;transition:opacity .15s}
+.lg-r .btn{width:100%}
+.lg-k{display:none}
+.plans .hp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) 220px;gap:24px 56px;align-items:center;padding:44px 48px;margin-bottom:28px;border-radius:var(--r4);background:var(--acc-deep);color:#fff;border:0;box-shadow:none}
+.hp-k{font-size:16px;font-weight:620;color:var(--acc-on-dark);margin-bottom:10px}
+.hp-n{font-size:clamp(38px,4vw,56px);line-height:1;letter-spacing:-.04em;font-weight:640}
+.hp-d{margin-top:12px;font-size:17px;line-height:1.4;color:rgba(255,255,255,.85);max-width:28ch}
+.hp-eq{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 20px;font-variant-numeric:tabular-nums}
+.hp-eq .lg-price{font-size:clamp(48px,5.6vw,80px);font-weight:640;letter-spacing:-.05em}
+.hp-eq .lg-price small{font-size:20px;color:rgba(255,255,255,.8);font-weight:450;letter-spacing:0}
+.hp-eq .eqs{font-size:clamp(34px,3.6vw,52px);color:rgba(255,255,255,.55);font-weight:400}
+.hp-eq .mkw{font-size:clamp(48px,5.6vw,80px);line-height:1;font-weight:640;letter-spacing:-.05em;color:var(--acc-on-dark)}
+.hp-eq .mkw .mk{font-size:1em;font-weight:640;letter-spacing:-.05em}
+.hp-eq .mkw .mkl{font-size:.4em;letter-spacing:-.02em;font-weight:560;color:#fff;margin-left:8px}
+.hp-sub{margin-top:14px;font-size:17px;color:rgba(255,255,255,.9);line-height:1.45;max-width:54ch}
+.hp-sub b{color:#fff;font-weight:620}
+.hp .btn{height:56px;font-size:17px;background:#fff;color:var(--ink)}
+.hp .btn:hover{background:var(--acc-pale)}
+.hp .mks{font-weight:620;color:#fff}
+.biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;margin-top:0;padding:36px 0 0}
+.biz h3{font-size:clamp(34px,3.4vw,46px);letter-spacing:-.035em}
+.biz h3 small{display:block;font-size:17px;font-weight:510;letter-spacing:0;color:var(--ink-2);margin-top:10px}
+.biz .bd{margin-top:14px;color:var(--ink-2);font-size:18px;max-width:46ch}
+.biz form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.biz #bizMail{grid-column:1/-1}
+.biz .field{height:52px;flex:none;background:var(--bg)}
+.biz .btn{height:52px}
+.field{height:48px;border-radius:12px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);padding:0 14px;font-size:16px;min-width:0;flex:1 1 200px;transition:box-shadow .15s}
+.field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.ok-box{display:none;align-items:center;gap:10px;font-size:16px;color:var(--ink);padding:12px 16px;border-radius:12px;background:var(--acc-tint)}
+.ok-box .lucide{color:var(--acc-ink)}
+.done-form form{display:none}
+.done-form .ok-box{display:flex}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.promise div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.promise b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+.promise .lucide{color:var(--acc-ink);margin-top:2px}
+@media (max-width:1100px){
+  .lg-h{display:none}
+  .ledger{border-top:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lg-r,.lg-r.pick{grid-template-columns:1fr 1fr;gap:14px 16px;margin:0;padding:20px;border-radius:var(--r4);box-shadow:0 0 0 1px var(--line);border:0;align-items:start}
+  .lg-name,.lg-r .btn{grid-column:1/-1}
+  .lg-k{display:block;font-size:14px;color:var(--ink-3);margin-bottom:2px}
+  .biz{grid-template-columns:1fr;gap:24px}
+  .promise{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:1100px){.plans .hp{grid-template-columns:1fr;padding:32px 28px;margin-bottom:12px}.plans .hp .btn{width:100%}.hp-eq{gap:0 14px}}
+@media (max-width:640px){.plans .hp{padding:28px 20px}.ledger{grid-template-columns:1fr}.lg-price{font-size:34px}.biz{padding:32px 0 0}.biz form{grid-template-columns:1fr}.biz h3{font-size:28px}}
+
+/* ===== faq ===== */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.faq-h{position:sticky;top:96px}
+.faq-h h2{font-size:clamp(34px,3.6vw,52px)}
+.faq-h p{margin-top:20px;color:var(--ink-2);max-width:36ch}
+.qa{border-bottom:1px solid var(--line)}
+.qa:first-child{border-top:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;font-size:19px;font-weight:560;letter-spacing:-.015em;cursor:pointer;min-height:44px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .lucide{color:var(--ink-3);transition:transform .25s var(--ease)}
+.qa[open] summary .lucide{transform:rotate(45deg);color:var(--acc-ink)}
+.qa summary:hover{color:var(--acc-ink)}
+.qa .ans{padding:0 48px 24px 0;color:var(--ink);font-size:17px;max-width:64ch}
+.qa[open] .ans{animation:fadein .3s var(--ease)}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (max-width:960px){.faq{grid-template-columns:1fr;gap:32px}.faq-h{position:static}.qa .ans{padding-right:0}.qa summary{font-size:17px;padding:18px 0}}
+
+/* ===== start ===== */
+.start{padding:140px 0 120px;text-align:center}
+.start h2{font-size:clamp(38px,4.6vw,66px);letter-spacing:-.045em;max-width:16ch;margin-inline:auto}
+.start > .wrap > p{color:var(--ink-2);margin:20px auto 0;max-width:46ch}
+.sform{max-width:760px;margin:48px auto 0;text-align:left}
+.sform .lineinput{width:100%;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font-family:inherit;font-weight:480;letter-spacing:-.035em;font-size:clamp(24px,2.8vw,38px);line-height:1.2;padding:8px 0 12px;color:var(--ink);border-radius:0}
+.sform .lineinput::placeholder{color:var(--ink-4)}
+.sform .lineinput:focus{outline:none;border-bottom-color:var(--acc-ink)}
+.sform .row{display:flex;gap:8px;margin-top:20px}
+.sform .row .field{flex:1}
+.sform small{display:block;margin-top:14px;font-size:14px;color:var(--ink-3);text-align:center}
+.s-ok{display:none;max-width:640px;margin:48px auto 0;padding:32px;border-radius:var(--r4);background:var(--paper);box-shadow:0 0 0 1px var(--line);text-align:left}
+.s-ok h3{font-size:25px;letter-spacing:-.025em;display:flex;gap:10px;align-items:center}
+.s-ok h3 .lucide{color:var(--acc-ink);width:22px;height:22px}
+.s-ok p{margin-top:10px;color:var(--ink-2)}
+.s-ok ol{margin-top:20px;display:flex;flex-direction:column;gap:0;counter-reset:b}
+.s-ok li{counter-increment:b;display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.s-ok li::before{content:counter(b);font-size:14px;color:var(--ink-4);width:16px;font-variant-numeric:tabular-nums;padding-top:1px}
+.start.sent .sform{display:none}
+.start.sent .s-ok{display:block}
+@media (max-width:640px){.start{padding:96px 0 88px}.sform .row{flex-direction:column}.sform .row .btn{width:100%}.sform .row .field{flex:none;width:100%}}
+
+/* ===== footer ===== */
+.ft{border-top:1px solid var(--line);padding:64px 0 32px;background:var(--bg)}
+.ft-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px}
+.ft-top p{font-size:16px;color:var(--ink-2);margin-top:14px;max-width:30ch}
+.ft h4{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:0;margin-bottom:10px}
+.ft ul a{display:inline-flex;min-height:32px;align-items:center;font-size:16px;color:var(--ink-2);text-decoration:none}
+.ft ul a:hover{color:var(--ink)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ft-bot .ok{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2)}
+.ft-bot .ok i{width:8px;height:8px;border-radius:50%;background:var(--acc-ink)}
+.ft-bot nav{display:flex;gap:20px}
+.ft-bot nav a{color:var(--ink-3);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.ft-bot nav a:hover{color:var(--ink)}
+@media (max-width:860px){.ft-top{grid-template-columns:1fr 1fr}.ft-top > div:first-child{grid-column:1/-1}}
+.sk{display:block;height:12px;border-radius:6px;margin:9px 0;background:linear-gradient(90deg,var(--bg-2) 25%,var(--line) 50%,var(--bg-2) 75%);background-size:300% 100%;animation:skm 1.2s linear infinite}
+.beat.skel .bt{display:block}.beat.skel{padding:12px 0}.para.skel p{border-left-color:var(--line)}
+@keyframes skm{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.hero h1 .dim{color:var(--acc-ink)}
+.tn-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.tn-grid .tn-l{order:2}
+.tone-cmp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:0 32px;margin-top:20px}
+.tc-k{display:block;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--ink-3);margin-bottom:8px}
+.tc-b .tc-k{color:var(--acc-ink)}
+.tc-a p{font-size:17px;line-height:1.4;color:var(--ink-3)}
+.tc-b .tone-text{margin-top:0}
+.tone-cmp .tone-text{font-size:clamp(21px,1.9vw,28px)}
+@media (max-width:1100px){.tone-cmp{grid-template-columns:1fr;gap:20px}}
+@media (max-width:860px){.tn-grid{grid-template-columns:minmax(0,1fr)}.tn-grid .tn-l{order:0}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="AcmeCast home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7.5" fill="var(--acc-ink)"/><path d="M7 9h12M7 13h12M7 17h6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.6" cy="17" r="1.9" fill="var(--acc-pale)"/></svg>
+      AcmeCast
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#stories">Stories</a>
+      <a href="#tones">Tones</a>
+      <a href="#length">Length &amp; price</a>
+      <a href="#video">Script to video</a>
+      <a href="#plans">Plans</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="signin" href="#start">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="#start">Start free</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#stories">Stories <i data-lucide="arrow-right"></i></a>
+    <a href="#tones">Tones <i data-lucide="arrow-right"></i></a>
+    <a href="#length">Length &amp; price <i data-lucide="arrow-right"></i></a>
+    <a href="#video">Script to video <i data-lucide="arrow-right"></i></a>
+    <a href="#plans">Plans <i data-lucide="arrow-right"></i></a>
+    <a href="#faq">FAQ <i data-lucide="arrow-right"></i></a>
+    <a class="btn btn-primary" href="#start">Start free: 2 minutes on us</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="h1"><span class="s1">Type a topic.</span> <span class="s2">We write it.</span> <span class="s3 dim">A face reads it.</span></h1>
+      <div class="hero-side">
+        <p class="hero-lead">One line becomes an outline, a timed script and a talking-head video you can post today. Made for storytellers, churches, shops and teachers.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#start">Start free <i data-lucide="arrow-right"></i></a>
+          <small><b>First 2 minutes free, no card.</b><br>You pay only for minutes of video. Writing&nbsp;is&nbsp;free.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="desk" id="desk">
+      <!-- 1 topic -->
+      <article class="st st-1" data-state="done" style="--p:1" aria-labelledby="st1t">
+        <div class="st-head"><span class="st-n">1</span><span class="st-t" id="st1t">Topic</span><span class="st-s" data-s>Set ✓</span></div>
+        <div class="st-body">
+          <div class="tp-field">
+            <label class="sr" for="topic">What is it about?</label>
+            <textarea class="topic" id="topic" rows="2" maxlength="90" spellcheck="false">Why my grandfather kept a pocket knife</textarea>
+            <p class="st-hint" id="topicHint" aria-live="polite"></p>
+          </div>
+          <div class="tp-read">
+            <span class="lbl" id="readby">Read by</span>
+            <div class="faces" role="group" aria-labelledby="readby" id="facePick"></div>
+            <p class="face-name" id="faceName"><b>Fred</b> · steady, warm</p>
+          </div>
+          <button class="btn btn-primary st-go" id="writeBtn" type="button"><i data-lucide="pen-line"></i>Write it</button>
+        </div>
+      </article>
+      <span class="lnk on" aria-hidden="true"><b><i data-lucide="chevron-right"></i></b></span>
+      <!-- 2 outline -->
+      <article class="st st-2" data-state="done" style="--p:1" aria-labelledby="st2t">
+        <div class="st-head"><span class="st-n">2</span><span class="st-t" id="st2t">Outline</span><span class="st-s" data-s>5 beats ✓</span></div>
+        <div class="st-body">
+          <ol class="beats" id="beats">
+            <li class="beat"><span class="bn">1</span><span class="bt">The knife in his pocket, every day</span><time>0:00</time></li>
+            <li class="beat"><span class="bn">2</span><span class="bt">Where it came from: 1952, the farm</span><time>0:15</time></li>
+            <li class="beat"><span class="bn">3</span><span class="bt">Apples, string and letters</span><time>0:30</time></li>
+            <li class="beat"><span class="bn">4</span><span class="bt">The day he gave it to me</span><time>0:46</time></li>
+            <li class="beat"><span class="bn">5</span><span class="bt">What I carry now</span><time>1:02</time></li>
+          </ol>
+          <div class="st-foot"><i data-lucide="list-ordered" style="width:15px;height:15px"></i><span id="beatFoot">Beginning, middle, end</span></div>
+        </div>
+      </article>
+      <span class="lnk on" aria-hidden="true"><b><i data-lucide="chevron-right"></i></b></span>
+      <!-- 3 script -->
+      <article class="st st-3" data-state="done" style="--p:1" aria-labelledby="st3t">
+        <div class="st-head"><span class="st-n">3</span><span class="st-t" id="st3t">Script</span><span class="st-s" data-s>Timed ✓</span></div>
+        <div class="st-body">
+          <div class="script" id="script" tabindex="0" aria-label="Generated script">
+            <div class="para"><span class="tm">0:00</span><p>My grandfather never left the house without his pocket knife. Not to church, not to the doctor. It lived in his left pocket, next to a handkerchief and two peppermints.</p></div>
+            <div class="para"><span class="tm">0:15</span><p>He bought it in 1952, the summer he worked the Miller farm. It cost a dollar and a half. He said it was the first thing he owned that nobody had owned before him.</p></div>
+            <div class="para"><span class="tm">0:30</span><p>He used it for everything. He peeled apples in one long ribbon. He cut string for the tomato plants. He opened every letter my grandmother wrote him, slowly, so the envelope stayed whole.</p></div>
+          </div>
+          <div class="st-foot"><span id="scriptFoot">147 words · 1 min 10 s</span><button class="copy" type="button" id="copyScript"><i data-lucide="copy"></i><span>Copy</span></button></div>
+        </div>
+      </article>
+      <span class="lnk on" aria-hidden="true"><b><i data-lucide="chevron-right"></i></b></span>
+      <!-- 4 face -->
+      <article class="st st-4" data-state="done" style="--p:1" aria-labelledby="st4t">
+        <div class="st-head"><span class="st-n">4</span><span class="st-t" id="st4t">Face</span><span class="st-s" data-s>Ready ✓</span></div>
+        <div class="st-body">
+          <div class="frame" id="frame">
+            <img id="faceImg" style="--z:1.32;--oy:100%" src="../assets/people/person_fred.jpg" alt="Fred, an older man in a veteran’s cap, talking to camera on his porch" width="960" height="536">
+            <span class="tag"><i></i>Preview</span>
+            <p class="cap" id="cap">My grandfather never left the house without his pocket knife.</p>
+          </div>
+          <div class="player">
+            <button class="pp" id="pp" type="button" aria-label="Pause"><i data-lucide="pause"></i></button>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <span class="ptime" id="ptime">0:00 / 1:10</span>
+          </div>
+          <div class="fmeta">
+            <p class="who" id="who">Fred<small>English (US) · Standard face</small></p>
+            <p class="cost">This video<b id="costB">29¢</b></p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="tryrow" id="tryrow">
+      <span>Other topics to try:</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORIES (contents page) ============ -->
+<section class="sec" id="stories" aria-labelledby="stories-h">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 id="stories-h">Whatever you would tell at the kitchen table.</h2>
+      <p>Most people arrive with a memory, a lesson or a bit of shop news. Pick a kind of story to see who could read it, how it opens and what a typical one costs.</p>
+    </div>
+    <div class="idx rv">
+      <div class="idx-list" role="tablist" aria-label="Kinds of story" id="idxList"></div>
+      <div class="idx-prev" id="idxPrev" role="tabpanel" aria-live="polite">
+        <div class="ip-frame" id="ipFrame"><img class="bg" id="ipBg" src="../assets/people/person_marcus.jpg" alt="" aria-hidden="true"><img id="ipImg" src="../assets/people/person_sophie.jpg" alt="Sophie, an elderly storyteller at home" width="960" height="536"><span class="tag"><i></i><span id="ipTag">Sophie · 16:9</span></span></div>
+        <p class="ip-line" id="ipLine">“The winter the river froze, my sister and I walked to school on it. Mother never found out.”</p>
+        <div class="ip-meta"><span id="ipMeta"><b>Sophie</b> · about 4 min · $1.00 on Standard</span><button class="tlink" type="button" id="ipUse" style="white-space:nowrap">Use this topic <i data-lucide="arrow-right"></i></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TONES ============ -->
+<section class="sec tones" id="tones" aria-labelledby="tones-h">
+  <div class="wrap tn-grid">
+    <div class="tn-l rv">
+      <h2 id="tones-h"><span>Same story.</span> <span>Five ways to tell it.</span></h2>
+      <p>Pick a tone and the script helper changes the words, the pace and the face it suggests. Every line stays yours to change.</p>
+      <div class="tone-list" role="tablist" aria-label="Tones" id="toneList"></div>
+    </div>
+    <div class="tn-stage rv" id="toneFace">
+      <div class="tn-pic">
+        <img id="toneImg" src="../assets/people/person_marge.jpg" alt="Marge, an elderly woman in a red cardigan on her porch" width="960" height="536" style="object-position:50% 28%">
+        <span class="tag"><i></i><span id="toneName">Marge</span><span id="toneVoice"> · suggested face</span></span>
+      </div>
+      <div class="tn-card" role="tabpanel" id="tonePanel" aria-live="polite">
+        <div class="tone-pace" id="tonePace"><span><b>130</b> words a minute</span><span>Pauses: <b>long</b></span><span>Best length: <b>2–5 min</b></span></div>
+        <div class="tone-cmp"><div class="tc-a"><span class="tc-k">Your plain draft</span><p>My grandfather had a pocket knife and used it every day. He carried it for sixty years.</p></div><div class="tc-b"><span class="tc-k" id="toneKey">Warm</span>
+        <p class="tone-text" id="toneText">My grandfather never left the house without his pocket knife. It lived in his left pocket, next to a handkerchief and two peppermints.</p></div></div>
+        <p class="tone-note" id="toneNote">Soft, slow and close. Good for family stories and memories you want to keep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LENGTH & PRICE ============ -->
+<section class="sec len" id="length" aria-labelledby="len-h">
+  <div class="wrap">
+    <div class="len-h rv">
+      <p class="len-k">Pick a length. See the price before a single word is written.</p>
+      <h2 id="len-h" class="len-big"><span id="lhPrice">38¢</span><span class="lh-for">for</span><span id="lhLen">1 min 30 s</span></h2>
+      <div class="len-ctl">
+        <div class="seg" role="group" aria-label="Face quality">
+          <button type="button" aria-pressed="true" data-q="std">Standard 25¢/min</button>
+          <button type="button" aria-pressed="false" data-q="stu">Studio 55¢/min</button>
+        </div>
+        <p class="len-s">Drag the ruler. The script helper writes to that length, and you pay for the minutes of video, nothing for the writing.</p>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="read4" aria-live="polite">
+        <div class="r4"><small>Video length</small><div class="big" id="rLen">1 min 30 s</div><div class="sub" id="rLenSub">A short family story</div></div>
+        <div class="r4"><small>Script we write</small><div class="big" id="rWords">≈ 200</div><div class="sub" id="rWordsSub">words in 5 paragraphs</div></div>
+        <div class="r4"><small id="rPriceK">Your price on Standard</small><div class="big acc" id="rPrice">38¢</div><div class="sub" id="rPriceSub">25¢ a minute</div></div>
+        <div class="r4"><small>Typical avatar apps</small><div class="big"><s id="rTyp">$1.50–$4.50</s></div><div class="sub" id="rSave">for the same length</div></div>
+      </div>
+      <div class="ruler">
+        <div class="fill" id="rFill"></div>
+        <div class="ticks"></div>
+        <label class="sr" for="lenRange">Video length in minutes</label>
+        <input type="range" id="lenRange" min="0.5" max="10" step="0.5" value="1.5" aria-valuetext="1 minute 30 seconds">
+        <div class="marks" id="marks"></div>
+      </div>
+      <div class="len-foot">
+        <p class="fit" id="fit">On <b>Creator</b> ($50 a month, 3 h 20 min) that is <b>133 stories</b> like this every month.</p>
+      </div>
+      <p class="checked">Prices checked on 2 December 2026. Typical apps: $1–$3 a minute on monthly plans with minute caps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF: one line in, a video out ============ -->
+<section class="proof" id="proof" aria-labelledby="proof-h">
+  <div class="wrap proof-grid">
+    <div class="rv">
+      <h2 id="proof-h"><span>One line in.</span> <span>A finished video out.</span></h2>
+      <div class="pr-in">
+        <span class="lbl">What you type</span>
+        <p class="pr-line" id="prLine">What Sunday dinner taught me about grace</p>
+        <p class="pr-sub">7 words. That is all you write.</p>
+      </div>
+      <ol class="pr-steps">
+        <li><span class="n">1</span><span><b>5 beats</b> found for you, from beginning to end</span></li>
+        <li><span class="n">2</span><span><b id="prWords">100 words</b> written to a calm pace, with timing marks</span></li>
+        <li><span class="n">3</span><span><b>Charlotte</b> reads it, with captions you can switch off</span></li>
+      </ol>
+      <button class="tlink pr-use" type="button" id="prUse">Start with this topic <i data-lucide="arrow-right"></i></button>
+    </div>
+    <div class="pr-out rv">
+      <div class="pr-frame"><img src="../assets/people/person_charlotte.jpg" alt="Charlotte, in her armchair, reading a script about Sunday dinner" width="1376" height="768" loading="lazy" style="object-position:50% 24%"><span class="tag"><i></i>Preview · Charlotte · 16:9</span><p class="cap">Grace, in our house, was not only the words before the meal.</p></div>
+      <div class="pr-meta"><div class="wave" id="prWave" aria-hidden="true"></div><span class="ptime" id="prTime">0:21 / 0:52</span></div>
+      <p class="pr-facts"><span><b id="prLen">52 s</b> · <span id="prWc">100 words</span> · Standard face</span><span class="pr-price" id="prPrice">22¢</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCRIPT TO VIDEO ============ -->
+<section class="sec" id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <div class="sec-h center rv">
+      <h2 id="video-h">From script to video, on one screen.</h2>
+      <p>Each line of your script becomes a shot. Put a scene between lines, switch to 9:16 for Shorts, change the language. Export in 1080p.</p>
+    </div>
+    <div class="app rv" id="app">
+      <div class="app-bar">
+        <i data-lucide="file-text" style="color:var(--ink-3)"></i>
+        <p class="doc"><span>Grandpa’s pocket knife</span><small>· draft 2 · saved</small></p>
+        <span class="x-status" id="xStatus" aria-live="polite">0:28 · 6 shots</span>
+      </div>
+      <div class="app-main">
+        <div class="lines"><div class="lines-l" id="lines" role="tablist" aria-label="Script lines"></div>
+          <div class="lines-foot"><div class="pw blk"><button class="addsc" type="button" id="addSc"><i data-lucide="plus"></i>Add a scene between lines</button><i class="pin">4</i></div><p><span>6 lines · 0:28</span><span>Standard · 12¢</span></p></div></div>
+        <div class="stage">
+          <div class="ctrls">
+            <div class="pw"><div class="seg lt" role="group" aria-label="Format">
+              <button type="button" aria-pressed="true" data-f="h"><i data-lucide="rectangle-horizontal"></i>16:9</button>
+              <button type="button" aria-pressed="false" data-f="v"><i data-lucide="rectangle-vertical"></i>9:16</button>
+            </div><i class="pin">1</i></div>
+            <span class="pw"><span class="sel"><label class="sr" for="lang">Language</label>
+              <select id="lang">
+                <option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="it">Italiano</option>
+              </select><i data-lucide="chevron-down"></i></span><i class="pin">2</i></span>
+            <span class="pw"><button class="sw" type="button" id="capSw" aria-pressed="true"><i></i>Captions</button><i class="pin">3</i></span>
+            <span class="pw"><button class="btn btn-primary btn-sm" type="button" id="exportBtn"><i data-lucide="download"></i>Export 1080p</button><i class="pin">5</i></span>
+          </div>
+          <div class="screen" id="screen">
+            <div class="pv" id="pv">
+              <img id="pvImg" src="../assets/people/person_herb.jpg" alt="Herb reading line one" width="960" height="536" style="object-position:45% 30%">
+              <video id="pvVid" class="hide" muted playsinline loop preload="none" poster="../assets/clips/pines.jpg" aria-hidden="true"></video>
+              <span class="tag"><i></i><span id="pvTag">Herb · line 1</span></span>
+              <span class="res">1080p</span>
+              <p class="cap" id="pvCap">My grandfather never left the house without his pocket knife.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tl" id="tl" role="tablist" aria-label="Timeline"></div>
+    </div>
+    <ol class="legend rv" aria-label="What the numbers on the editor point at">
+      <li><i class="pin">1</i><span><b>16:9 and 9:16.</b> One script, both shapes.</span></li>
+      <li><i class="pin">2</i><span><b>40+ languages.</b> Many voices, matched to the face.</span></li>
+      <li><i class="pin">3</i><span><b>Word-by-word captions.</b> Off for a clean cut.</span></li>
+      <li><i class="pin">4</i><span><b>Scenes between lines</b> to show the place.</span></li>
+      <li><i class="pin">5</i><span><b>1080p export.</b> A finished file.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ OWN FACE ============ -->
+<section class="sec" id="face" aria-labelledby="face-h" style="padding-top:24px">
+  <div class="wrap own">
+    <div class="own-copy rv">
+      <h2 id="face-h">Or let your own face read it.</h2>
+      <p>One clear photo is enough. We only make an avatar of a real person with their consent, and only your account can use it.</p>
+      <ul>
+        <li><i data-lucide="check"></i>Works from a phone photo in good light</li>
+        <li><i data-lucide="check"></i>Pick a voice in any of 40+ languages</li>
+        <li><i data-lucide="check"></i>Delete it any time, and it is gone</li>
+      </ul>
+    </div>
+    <div class="own-steps rv" id="flow">
+      <div class="fl">
+        <div class="fl-pic"><img src="../assets/people/person_sarah.jpg" alt="A photo of Sarah, smiling, in a light jacket" width="960" height="960" style="object-position:50% 30%"><span class="tag"><i></i>sarah.jpg · 960 × 960</span></div>
+        <div class="fl-in"><h3><span class="st-n">1</span>One photo</h3><p>Face the camera, shoulders in frame, no sunglasses.</p></div>
+      </div>
+      <div class="fl fl-cons">
+        <div class="fl-in">
+          <h3><span class="st-n">2</span>Your consent</h3>
+          <p>We ask every time. No consent, no avatar.</p>
+          <label class="consent"><input type="checkbox" id="consent"> This is me, and I agree to have an avatar made of my face.</label>
+          <ol class="mk-steps" id="mkSteps">
+            <li data-k="0"><i data-lucide="circle"></i>Checking the photo</li>
+            <li data-k="1"><i data-lucide="circle"></i>Finding the face</li>
+            <li data-k="2"><i data-lucide="circle"></i>Matching light and colour</li>
+          </ol>
+          <p class="hint" id="consentHint" role="status">Tick the box first. We only make avatars with consent.</p>
+          <button class="btn btn-primary" type="button" id="mkBtn"><i data-lucide="scan-face"></i>Make my avatar</button>
+        </div>
+      </div>
+      <div class="fl fl-res" id="flRes">
+        <div class="fl-pic"><img src="../assets/people/person_sarah.jpg" alt="" width="960" height="960" style="object-position:50% 30%"><span class="ov" id="resOv">Preview · unlocks after consent</span></div>
+        <div class="fl-in"><h3><span class="st-n">3</span>Ready to read</h3><p id="resText">Sarah can read any script you write, in 16:9 or 9:16.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section class="sec sec-pm" id="promise" aria-labelledby="pm-h">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 id="pm-h">What you pay for, line by line.</h2>
+      <p>Writing is free. You pay for minutes of finished video, and only when the video is made. Change the length here or on the ruler above and the receipt counts again.</p>
+    </div>
+    <div class="pm-grid">
+      <div class="rcpt rv" aria-labelledby="rc-t">
+        <div class="rc-top">
+          <div><p class="rc-k">Receipt</p><h3 id="rc-t">Your first story</h3></div>
+          <p class="rc-len" id="rcNote">A short family story</p>
+        </div>
+        <div class="rc-ctl">
+          <div class="rc-step" role="group" aria-label="Video length">
+            <button type="button" id="rcMinus" aria-label="Shorter by 30 seconds"><i data-lucide="minus"></i></button>
+            <output id="rcLen" aria-live="polite">1 min 30 s</output>
+            <button type="button" id="rcPlus" aria-label="Longer by 30 seconds"><i data-lucide="plus"></i></button>
+          </div>
+          <div class="seg rc-q" role="group" aria-label="Face quality">
+            <button type="button" aria-pressed="true" data-q="std">Standard</button>
+            <button type="button" aria-pressed="false" data-q="stu">Studio</button>
+          </div>
+        </div>
+        <ul class="rc-lines" aria-live="polite">
+          <li><span>Outline from your one line</span><b class="free">Free</b></li>
+          <li><span>Script, <span id="rcWords">≈ 200 words</span>, with timing marks</span><b class="free">Free</b></li>
+          <li><span>Rewrites, tone changes, your edits</span><b class="free">Free</b></li>
+          <li><span>Video, <span id="rcVid">1 min 30 s at 25¢ a minute</span></span><b id="rcSub">38¢</b></li>
+          <li class="rc-fail"><span>If the video fails or you cancel it</span><b>$0.00</b></li>
+          <li class="rc-off"><span id="rcFreeK">First 2 minutes on the free plan</span><b id="rcFree">−38¢</b></li>
+        </ul>
+        <div class="rc-total"><span>You pay</span><b id="rcTotal">$0.00</b></div>
+        <p class="rc-foot" id="rcFoot">Typical avatar apps: $1.50–$4.50 for the same length.</p>
+      </div>
+
+      <div class="pm-side">
+        <ol class="pms">
+          <li class="rv"><i data-lucide="pen-line"></i><div><h3>Writing costs nothing.</h3><p>Outlines, scripts, rewrites and tone changes are free, as many times as you like.</p></div></li>
+          <li class="rv"><i data-lucide="rotate-ccw"></i><div><h3>Failed videos are never charged.</h3><p>If a video fails or you cancel it, the minutes go straight back to your balance.</p></div></li>
+          <li class="rv"><i data-lucide="gift"></i><div><h3>Your first 2 minutes are free.</h3><p>No card. Enough for one short story with any Standard face.</p></div></li>
+          <li class="rv"><i data-lucide="calendar-x"></i><div><h3>Cancel any month.</h3><p>No contract and no phone call. Your plan simply ends with the month you paid for.</p></div></li>
+        </ol>
+        <div class="pm-count rv">
+          <p class="pm-n">2.4 million</p>
+          <p class="pm-l">videos made with AcmeCast so far<span class="ok"><i></i>All systems normal</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="sec plans" id="plans" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <h2 id="plans-h">Plans counted in stories, not credits.</h2>
+      <p>Every plan shows its minutes as time. Writing is included. Pick a story length to see how many videos each plan makes in a month.</p>
+    </div>
+    <div class="p-ctrl rv">
+      <span id="pLenLbl">Stories of</span>
+      <div class="seg" role="group" aria-labelledby="pLenLbl" id="pLen">
+        <button type="button" aria-pressed="false" data-m="1">1 min</button>
+        <button type="button" aria-pressed="true" data-m="1.5">1 min 30 s</button>
+        <button type="button" aria-pressed="false" data-m="3">3 min</button>
+        <button type="button" aria-pressed="false" data-m="5">5 min</button>
+      </div>
+    </div>
+    <div class="lg-r hp rv" data-min="200">
+      <div><p class="hp-k">Our pick for regular channels</p><h3 class="hp-n">Creator</h3><p class="hp-d">A channel that posts most days.</p></div>
+      <div>
+        <div class="hp-eq"><span class="lg-price">$50<small> /mo</small></span><span class="eqs" aria-hidden="true">=</span><span class="mkw"><span class="mk">133</span><span class="mkl">stories</span></span></div>
+        <p class="hp-sub"><b>3 h 20 min</b> of Standard video a month, 25¢ a minute. Counted as stories <span class="mks">of 1 min 30 s</span>. Typical apps charge $1 to $3 a minute.</p>
+      </div>
+      <a class="btn" href="#start">Choose Creator</a>
+    </div>
+    <div class="ledger rv" id="ledger">
+      <div class="lg-h"><span>Plan</span><span>Price</span><span>Video included</span><span>Makes</span><span>Per minute</span><span></span></div>
+      <div class="lg-r" data-min="2" data-free="1">
+        <div class="lg-name"><b>Free trial</b><span>Try the whole thing once</span></div>
+        <div class="lg-c"><span class="lg-k">Price</span><span class="lg-price">$0</span></div>
+        <div class="lg-c"><span class="lg-k">Video included</span>2 min, one time<small>Standard face, no card</small></div>
+        <div class="lg-c"><span class="lg-k">Makes</span><span class="mk">1</span> <span class="mkl">story</span><small class="mks">of 1 min 30 s</small></div>
+        <div class="lg-c"><span class="lg-k">Per minute</span>Free<small>No card needed</small></div>
+        <a class="btn btn-quiet" href="#start">Start free</a>
+      </div>
+      <div class="lg-r" data-min="80">
+        <div class="lg-name"><b>Starter</b><span>A weekly story or shop update</span></div>
+        <div class="lg-c"><span class="lg-k">Price</span><span class="lg-price">$20<small> /mo</small></span></div>
+        <div class="lg-c"><span class="lg-k">Video included</span>1 h 20 min<small>Standard face</small></div>
+        <div class="lg-c"><span class="lg-k">Makes</span><span class="mk">53</span> <span class="mkl">stories</span><small class="mks">of 1 min 30 s</small></div>
+        <div class="lg-c"><span class="lg-k">Per minute</span>25¢<small>per minute of video</small></div>
+        <a class="btn btn-quiet" href="#start">Choose Starter</a>
+      </div>
+      <div class="lg-r" data-min="200">
+        <div class="lg-name"><b>Pro</b><span>Studio face: more expressive face and hands</span></div>
+        <div class="lg-c"><span class="lg-k">Price</span><span class="lg-price">$110<small> /mo</small></span></div>
+        <div class="lg-c"><span class="lg-k">Video included</span>3 h 20 min<small>Studio face</small></div>
+        <div class="lg-c"><span class="lg-k">Makes</span><span class="mk">133</span> <span class="mkl">stories</span><small class="mks">of 1 min 30 s</small></div>
+        <div class="lg-c"><span class="lg-k">Per minute</span>55¢<small>per minute of video</small></div>
+        <a class="btn btn-quiet" href="#start">Choose Pro</a>
+      </div>
+    </div>
+    <div class="biz rv" id="biz">
+      <div><h3>Business<small>For teams and agencies</small></h3><p class="bd">Team seats, shared faces and scripts, API access. Custom price for your volume.</p></div>
+      <div>
+        <form id="bizForm" novalidate>
+          <label class="sr" for="bizMail">Work email</label>
+          <input class="field" id="bizMail" type="email" placeholder="Work email" autocomplete="email" required>
+          <label class="sr" for="bizSeats">Team size</label>
+          <input class="field" id="bizSeats" type="text" inputmode="numeric" placeholder="Team size, e.g. 6">
+          <button class="btn btn-primary" type="submit">Get the price list</button>
+        </form>
+        <p class="ok-box" role="status"><i data-lucide="check"></i><span id="bizOk">Sent. The Business price list is on its way.</span></p>
+      </div>
+    </div>
+    <div class="promise rv">
+      <div><i data-lucide="clock"></i><p><b>Minutes shown as time</b>Your account says “2 h 40 min left”, never a credit count.</p></div>
+      <div><i data-lucide="receipt"></i><p><b>Price before you press make</b>Every video shows its cost while you write.</p></div>
+      <div><i data-lucide="shield-check"></i><p><b>Not used for training</b>Your topics, scripts and videos are never used to train anything.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div class="faq-h rv">
+      <h2 id="faq-h">Questions, answered plainly.</h2>
+      <p>Still unsure? Write to help@acmecast.example.</p>
+    </div>
+    <div class="rv">
+      <details class="qa" open><summary>Do I need to be a good writer?<i data-lucide="plus"></i></summary><p class="ans">No. Type one line about your topic, the way you would say it to a friend. The script helper finds the beginning, middle and end, and writes it to the length you picked. You fix anything that does not sound like you.</p></details>
+      <details class="qa"><summary>Can I change the script before the video is made?<i data-lucide="plus"></i></summary><p class="ans">Yes, every word. Edit a line, move a paragraph, or ask for a new version of one part. The timing marks and the price update as you type.</p></details>
+      <details class="qa"><summary>What is the difference between Standard and Studio?<i data-lucide="plus"></i></summary><p class="ans">Both read your script with matching lips and captions. Studio has a more expressive face and hands, which suits storytelling and longer videos. Standard is 25¢ a minute, Studio 55¢ a minute.</p></details>
+      <details class="qa"><summary>Which languages can it speak?<i data-lucide="plus"></i></summary><p class="ans">More than 40, with many voices in each. You can write in one language and make the video in another, and the captions follow.</p></details>
+      <details class="qa"><summary>Can I use my own face?<i data-lucide="plus"></i></summary><p class="ans">Yes, from one clear photo. You confirm it is you and that you agree. We never make an avatar of someone without their consent, and you can delete yours any time.</p></details>
+      <details class="qa"><summary>Do you use my stories to train anything?<i data-lucide="plus"></i></summary><p class="ans">No. Your topics, scripts and videos are not used for training. They are yours.</p></details>
+      <details class="qa"><summary>What happens when my minutes run out?<i data-lucide="plus"></i></summary><p class="ans">Nothing breaks and nothing is charged by surprise. Your scripts and videos stay. You can wait for next month, when minutes reset, or move to a bigger plan.</p></details>
+      <details class="qa"><summary>How long can a video be?<i data-lucide="plus"></i></summary><p class="ans">Most stories here run 1 to 5 minutes. Longer works the same way, and you only pay for the minutes you make. The ruler above shows the price for up to 10 minutes.</p></details>
+      <details class="qa"><summary>What if a video fails, or I want to stop?<i data-lucide="plus"></i></summary><p class="ans">A video that fails, or that you cancel, is never charged: the minutes go back to your balance. You can cancel your plan any month. There is no contract.</p></details>
+      <details class="qa"><summary>Is there an API?<i data-lucide="plus"></i></summary><p class="ans">Yes, on the Business plan, for teams that want to make videos from their own tools. Most people never need it.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ START ============ -->
+<section class="start" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <h2 id="start-h">What is your first story about?</h2>
+    <p>Type it the way you would say it. We will have the outline ready when you sign in. The first 2 minutes of video are free.</p>
+    <form class="sform" id="sForm" novalidate>
+      <label class="sr" for="sTopic">Your topic</label>
+      <input class="lineinput" id="sTopic" type="text" maxlength="90" placeholder="The summer we drove to the coast" autocomplete="off">
+      <div class="row">
+        <label class="sr" for="sMail">Email</label>
+        <input class="field" id="sMail" type="email" placeholder="Your email" autocomplete="email" required>
+        <button class="btn btn-primary" type="submit">Write my first story <i data-lucide="arrow-right"></i></button>
+      </div>
+      <small id="sHint">No card needed.</small>
+    </form>
+    <div class="s-ok" role="status" aria-live="polite">
+      <h3><i data-lucide="check"></i>Your outline is being written.</h3>
+      <p id="sOkText">We sent a sign-in link to your email. Open it to see the five beats for your story.</p>
+      <ol>
+        <li>Open the link and read the outline</li>
+        <li>Pick a face and a tone</li>
+        <li>Make your first 2 minutes, free</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a class="brand" href="#top" aria-label="AcmeCast home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7.5" fill="var(--acc-ink)"/><path d="M7 9h12M7 13h12M7 17h6.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.6" cy="17" r="1.9" fill="var(--acc-pale)"/></svg>AcmeCast</a>
+        <p>Talking-head videos from a topic, a script, or your own words. Made by Acme Inc..</p>
+      </div>
+      <div><h4>Make</h4><ul><li><a href="#top">Script helper</a></li><li><a href="#tones">Tones</a></li><li><a href="#video">Script to video</a></li><li><a href="#face">Your own face</a></li></ul></div>
+      <div><h4>For</h4><ul><li><a href="#stories">Family stories</a></li><li><a href="#stories">Faith and Sunday notes</a></li><li><a href="#stories">Small shops</a></li><li><a href="#stories">Teachers and how-tos</a></li></ul></div>
+      <div><h4>Plans</h4><ul><li><a href="#plans">Free trial</a></li><li><a href="#plans">Starter · Creator · Pro</a></li><li><a href="#biz">Business</a></li><li><a href="#length">Price ruler</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#faq">Help and FAQ</a></li><li><a href="#">Contact</a></li><li><a href="#">Consent policy</a></li><li><a href="#">Status</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <span class="ok"><i></i>All systems normal · 2.4 million videos made</span>
+      <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></nav>
+      <span>© 2026 Acme Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const icons = () => { try { window.lucide && lucide.createIcons(); } catch (e) {} };
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+const mmss = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const human = s => { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return m ? (m + ' min' + (r ? ' ' + r + ' s' : '')) : r + ' s'; };
+const money = d => d < 1 ? Math.round(d * 100) + '¢' : '$' + d.toFixed(2);
+if ('IntersectionObserver' in window && !RM) document.documentElement.classList.add('js');
+
+/* ---------- header ---------- */
+const hdr = $('#hdr'), mb = $('.menu-btn');
+addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
+const setMenu = open => { hdr.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); mb.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '"></i>'; icons(); };
+mb.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
+$$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('open')) { setMenu(false); mb.focus(); } });
+addEventListener('resize', () => { if (innerWidth > 860 && hdr.classList.contains('open')) setMenu(false); });
+
+/* ---------- data ---------- */
+const FACES = {
+  fred: { name: 'Fred', img: '../assets/people/person_fred.jpg', w: 960, h: 536, pos: '50% 30%', z: 1.32, oy: '100%', voice: 'steady, warm', alt: 'Fred, an older man in a veteran’s cap, talking to camera on his porch' },
+  herb: { name: 'Herb', img: '../assets/people/person_herb.jpg', w: 960, h: 536, pos: '45% 30%', voice: 'plain, friendly', alt: 'Herb, a man in glasses on a porch' },
+  charlotte: { name: 'Charlotte', img: '../assets/people/person_charlotte.jpg', w: 1376, h: 768, pos: '50% 26%', voice: 'calm, reflective', alt: 'Charlotte, an elderly woman in her armchair at home' },
+  thomas: { name: 'Thomas', img: '../assets/people/person_thomas.jpg', w: 960, h: 536, pos: '50% 25%', voice: 'bright, clear', alt: 'Thomas in front of bookshelves' },
+  karen: { name: 'Karen', img: '../assets/people/person_karen.jpg', w: 960, h: 536, pos: '50% 30%', voice: 'clear, patient', alt: 'Karen on her porch' }
+};
+const STORIES = [
+  { short: 'Grandpa’s pocket knife', topic: 'Why my grandfather kept a pocket knife', face: 'fred', wpm: 132,
+    beats: ['The knife in his pocket, every day', 'Where it came from: 1952, the farm', 'Apples, string and letters', 'The day he gave it to me', 'What I carry now'],
+    paras: ['My grandfather never left the house without his pocket knife. Not to church, not to the doctor. It lived in his left pocket, next to a handkerchief and two peppermints.',
+      'He bought it in 1952, the summer he worked the Miller farm. It cost a dollar and a half. He said it was the first thing he owned that nobody had owned before him.',
+      'He used it for everything. He peeled apples in one long ribbon. He cut string for the tomato plants. He opened every letter my grandmother wrote him, slowly, so the envelope stayed whole.',
+      'On my sixteenth birthday he put it in my hand and closed my fingers around it. He said, a knife is not for fighting. It is for fixing things, and for sharing an apple.',
+      'I keep it in my left pocket now. Some days I still reach for the peppermints.'] },
+  { short: 'Late Thursdays at the bookshop', topic: 'Why our bookshop stays open late on Thursdays', face: 'thomas', wpm: 150,
+    beats: ['Hello from Hollis Lane Books', 'How late Thursdays started', 'Who comes in after eight', 'What’s new this month', 'Come by this week'],
+    paras: ['Hi, I’m Thomas from Hollis Lane Books. Most shops on our street close at six. On Thursdays, we stay open until ten.',
+      'It started three winters ago. A nurse came in at nine, still in her scrubs, and said it was the only time all week she could browse in peace.',
+      'Now Thursday nights have regulars. Night-shift nurses, students after class, and a dad who reads picture books to his twins on the floor by the window.',
+      'This month we’re adding tea at eight and a short reading at nine. Twenty minutes, one chapter, no sign-up.',
+      'So if your week only has room after dark, we’re here. Thursdays, until ten. The kettle will be on.'] },
+  { short: 'Sunday dinner and grace', topic: 'What Sunday dinner taught me about grace', face: 'charlotte', wpm: 124,
+    beats: ['My mother’s long table', 'One more place than we needed', 'The empty chair', 'Grace, during the meal', 'Your table this week'],
+    paras: ['Every Sunday of my childhood ended at my mother’s long table. Twelve chairs, and somehow never enough.',
+      'She always set one more place than we needed. A neighbor, a widower from church, once a stranger whose car broke down on our road.',
+      'I asked her why, once. She said, the empty chair is a prayer you can sit in.',
+      'Grace, in our house, was not only the words before the meal. It was who we made room for while we ate it.',
+      'So this week, look around your table. Who is missing? Set one more place, and see who comes.'] },
+  { short: 'How to read a seed packet', topic: 'How to read the back of a seed packet', face: 'karen', wpm: 145,
+    beats: ['Turn the packet over', 'Days to sprout', 'Depth and spacing', 'Sun and water', 'Plant your first row'],
+    paras: ['Most of what you need to grow something is printed on the back of the seed packet. Let’s read one together.',
+      'First, days to sprout. These beans say seven to ten. If nothing shows up by day twelve, the soil was probably too cold.',
+      'Next, depth and spacing. One inch deep, four inches apart. Use your finger: the first knuckle is about an inch.',
+      'Then sun and water. Full sun means six hours or more. Water the row gently, like rain, not like a hose.',
+      'That’s it. Turn the packet over, read four lines, and plant your first row this weekend.'] }
+];
+const generic = (topic, face) => {
+  const t = topic.replace(/[.?!\s]+$/, '');
+  return { short: t, topic: t, face, wpm: 140, custom: true,
+    beats: ['Say what it is about', 'Set the scene', 'The moment that matters', 'What it taught you', 'Close with a thank-you'],
+    paras: [t + '. That is what today’s story is about, and I have wanted to tell it for a long time.',
+      'Picture where it starts. An ordinary day, a familiar place, and nobody expecting anything to change.',
+      'Then came the moment that mattered. It was small and easy to miss, but I have never forgotten it.',
+      'Here is what it taught me: the small things are usually the big things, if you give them time.',
+      'Thank you for listening. If this story reminded you of someone, call them today.'] };
+};
+
+/* timing: per-word durations, paragraph start marks */
+function timeStory(s) {
+  const base = 60 / s.wpm; let t = 0; const words = [], starts = [];
+  s.paras.forEach((p, pi) => {
+    starts.push(t);
+    p.split(/\s+/).forEach(w => {
+      let d = base * (0.78 + Math.min(w.length, 12) * 0.035);
+      if (/[.?!]["”’]?$/.test(w)) d += 0.34; else if (/[,;:]$/.test(w)) d += 0.16;
+      words.push({ w, pi, t, d }); t += d;
+    });
+    t += 0.35;
+  });
+  s.words = words; s.starts = starts; s.total = t; return s;
+}
+STORIES.forEach(timeStory);
+
+/* ---------- hero ---------- */
+const desk = $('#desk'), topicEl = $('#topic'), beatsEl = $('#beats'), scriptEl = $('#script'), cap = $('#cap'), frame = $('#frame'), faceImg = $('#faceImg');
+const cards = [0, ...$$('.st', desk)], lnks = $$('.lnk', desk);
+const ppBtn = $('#pp'), ptime = $('#ptime'), wave = $('#wave');
+let selFace = 'fred', cur = STORIES[0], runId = 0, auto = !RM, playing = false, wi = 0, timer = 0, heroVis = true, ended = false;
+const BARS = 40; for (let i = 0; i < BARS; i++) wave.appendChild(el('span'));
+const bars = $$('span', wave);
+
+function setStage(n, state, text, p) {
+  const c = cards[n]; c.dataset.state = state;
+  $('[data-s]', c).textContent = text;
+  c.style.setProperty('--p', p != null ? p : state === 'done' ? 1 : state === 'idle' ? 0 : 0.15);
+  const L = lnks[n - 2]; if (L) { L.classList.toggle('on', state === 'done'); L.classList.toggle('wk', state === 'work'); }
+}
+
+// face picker
+Object.entries(FACES).forEach(([k, f]) => {
+  const b = el('button', 'face-pick'); b.type = 'button'; b.dataset.face = k; b.setAttribute('aria-pressed', String(k === selFace)); b.setAttribute('aria-label', 'Read by ' + f.name);
+  const im = el('img'); im.src = f.img; im.alt = ''; im.width = 40; im.height = 40; im.loading = 'lazy'; b.appendChild(im);
+  b.addEventListener('click', () => { auto = false; pickFace(k, true); });
+  $('#facePick').appendChild(b);
+});
+function pickFace(k, swapNow) {
+  selFace = k;
+  $$('.face-pick').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.face === k)));
+  const f = FACES[k];
+  $('#faceName').innerHTML = '<b></b> · ' + f.voice; $('#faceName b').textContent = f.name;
+  if (swapNow) showFace(k);
+}
+function showFace(k) {
+  const f = FACES[k];
+  if (faceImg.dataset.face === k) return Promise.resolve();
+  frame.classList.add('swap');
+  return sleep(RM ? 0 : 170).then(() => {
+    // image, name and caption change in the same frame
+    faceImg.src = f.img; faceImg.alt = f.alt; faceImg.style.objectPosition = f.pos; faceImg.style.setProperty('--z', f.z || 1); faceImg.style.setProperty('--oy', f.oy || '35%'); faceImg.dataset.face = k;
+    $('#who').innerHTML = ''; $('#who').append(f.name, Object.assign(el('small'), { textContent: 'English (US) · Standard face' }));
+    frame.classList.remove('swap');
+  });
+}
+faceImg.dataset.face = 'fred';
+
+// sample topics row
+const tryrow = $('#tryrow');
+STORIES.forEach((s, i) => {
+  const b = el('button', null, s.short); b.type = 'button'; b.dataset.i = i;
+  b.addEventListener('click', () => { auto = false; run(STORIES[i], { speed: 0.7 }); });
+  tryrow.appendChild(b);
+});
+const markTry = s => $$('button', tryrow).forEach(b => b.setAttribute('aria-current', String(STORIES[+b.dataset.i] === s)));
+
+function renderBeats(s, hidden) {
+  beatsEl.innerHTML = '';
+  s.beats.forEach((t, i) => {
+    const li = el('li', 'beat' + (hidden ? ' hid' : ''));
+    li.append(el('span', 'bn', String(i + 1)), el('span', 'bt', t), Object.assign(el('time'), { textContent: mmss(s.starts[i]) }));
+    beatsEl.appendChild(li);
+  });
+}
+function renderScript(s, hidden) {
+  scriptEl.innerHTML = ''; const spans = [];
+  s.paras.forEach((p, pi) => {
+    const d = el('div', 'para'); const tm = el('span', 'tm' + (hidden ? ' hid' : ''), mmss(s.starts[pi])); const pe = el('p');
+    s.words.filter(w => w.pi === pi).forEach((w, j) => { const sp = el('span', 'w' + (hidden ? ' hid' : ''), w.w); spans.push(sp); if (j) pe.append(' '); pe.append(sp); });
+    d.append(tm, pe); scriptEl.appendChild(d);
+  });
+  return spans;
+}
+const wordCount = s => s.words.length;
+const costOf = s => money(s.total / 60 * 0.25);
+function feet(s) {
+  $('#scriptFoot').textContent = wordCount(s) + ' words · ' + human(s.total);
+  $('#beatFoot').textContent = s.custom ? 'A first draft from your line' : 'Beginning, middle, end';
+  $('#costB').textContent = costOf(s);
+}
+
+// captions: chunks of up to 7 words, broken at sentence ends
+function chunks(s) {
+  const out = []; let c = [];
+  s.words.forEach((w, i) => { c.push(i); if (c.length >= 7 || /[.?!]["”’]?$/.test(w.w) || (c.length >= 4 && /,$/.test(w.w))) { out.push(c); c = []; } });
+  if (c.length) out.push(c); return out;
+}
+let CH = [], chOf = [], spansNow = [];
+function prepRead(s) {
+  CH = chunks(s); chOf = []; CH.forEach((c, ci) => c.forEach(i => (chOf[i] = ci)));
+}
+function drawCap(i) {
+  const ci = chOf[i]; cap.innerHTML = '';
+  CH[ci].forEach((wi2, j) => { const sp = el('span', 'cw' + (wi2 > i ? ' f' : wi2 === i ? ' on' : ''), cur.words[wi2].w); if (j) cap.append(' '); cap.append(sp); });
+}
+function highlight(i) {
+  spansNow.forEach((sp, k) => sp.classList.toggle('on', k === i));
+  const pi = cur.words[i].pi;
+  $$('.para', scriptEl).forEach((p, k) => p.classList.toggle('cur', k === pi));
+  $$('.beat', beatsEl).forEach((b, k) => b.classList.toggle('cur', k === pi));
+  const para = $$('.para', scriptEl)[pi];
+  if (para) { const top = para.offsetTop - 4; if (Math.abs(scriptEl.scrollTop - top) > 4) scriptEl.scrollTo({ top, behavior: RM ? 'auto' : 'smooth' }); }
+}
+function waveTo(i) {
+  const frac = cur.words[i].t / cur.total;
+  bars.forEach((b, k) => {
+    const seed = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; const r = seed - Math.floor(seed);
+    b.style.transform = 'scaleY(' + (playing ? (0.25 + r * 0.75 * (0.6 + 0.4 * Math.sin(k / 3 + i))) : 0.14).toFixed(3) + ')';
+    b.classList.toggle('past', k / BARS < frac);
+  });
+  ptime.textContent = mmss(cur.words[i].t) + ' / ' + mmss(cur.total);
+  cards[4].style.setProperty('--p', Math.max(0.02, frac).toFixed(3));
+}
+function setPP() { ppBtn.innerHTML = '<i data-lucide="' + (playing ? 'pause' : ended ? 'rotate-ccw' : 'play') + '"></i>'; ppBtn.setAttribute('aria-label', playing ? 'Pause' : ended ? 'Play again' : 'Play'); icons(); }
+function tick() {
+  clearTimeout(timer);
+  if (!playing) return;
+  if (!heroVis || document.hidden) { timer = setTimeout(tick, 400); return; }
+  if (wi >= cur.words.length) { playing = false; ended = true; cards[4].classList.remove('speaking'); setStage(4, 'done', 'Ready · ' + mmss(cur.total)); waveTo(cur.words.length - 1); bars.forEach(b => (b.style.transform = 'scaleY(.14)')); setPP(); return; }
+  drawCap(wi); highlight(wi); waveTo(wi);
+  const w = cur.words[wi];
+  // demo loop: after two paragraphs, move on to the next sample topic
+  if (auto && w.pi >= 2) { playing = false; cards[4].classList.remove('speaking'); const nx = STORIES[(STORIES.indexOf(cur) + 1) % STORIES.length]; if (STORIES.includes(cur)) { timer = setTimeout(() => auto && run(nx, { speed: 1, type: true }), 900); } return; }
+  wi++;
+  timer = setTimeout(tick, w.d * 1000);
+}
+function startReading(from = 0) {
+  wi = from; playing = true; ended = false; cards[4].classList.add('speaking');
+  setStage(4, 'work', FACES[selFace].name + ' is reading…', 0.02); setPP(); tick();
+}
+function stopReading() { playing = false; clearTimeout(timer); cards[4].classList.remove('speaking'); }
+ppBtn.addEventListener('click', () => {
+  auto = false;
+  if (playing) { stopReading(); setStage(4, 'done', 'Paused · ' + mmss(cur.words[Math.max(0, wi - 1)].t)); waveTo(Math.max(0, wi - 1)); setPP(); }
+  else if (ended || wi >= cur.words.length) startReading(0);
+  else startReading(wi);
+});
+
+function skeleton() {
+  beatsEl.innerHTML = '';
+  [78, 64, 70, 58, 66].forEach((w, i) => { const li = el('li', 'beat skel'); li.append(el('span', 'bn', String(i + 1)), Object.assign(el('span', 'bt'), { innerHTML: '<i class="sk" style="width:' + w + '%"></i>' }), el('time')); beatsEl.appendChild(li); });
+  scriptEl.innerHTML = '';
+  [[100, 92, 70], [96, 88, 52], [100, 84, 60]].forEach(ws => { const d = el('div', 'para skel'); const p = el('p'); p.innerHTML = ws.map(w => '<i class="sk" style="width:' + w + '%"></i>').join(''); d.append(el('span', 'tm'), p); scriptEl.appendChild(d); });
+}
+async function run(s, { speed = 1, type = false } = {}) {
+  const id = ++runId, alive = () => id === runId;
+  if (RM) speed = 0;
+  stopReading(); cur = s; ended = false; markTry(STORIES.includes(s) ? s : null);
+  $('#topicHint').textContent = ''; $('#costB').textContent = '—';
+  pickFace(s.face, false);
+  // stage 1
+  setStage(1, 'work', 'Reading your topic…'); [2, 3, 4].forEach(n => setStage(n, 'idle', 'Waiting'));
+  if (speed) skeleton();
+  cap.textContent = ''; ptime.textContent = '0:00 / 0:00'; bars.forEach(b => { b.style.transform = 'scaleY(.12)'; b.classList.remove('past'); });
+  if (type && speed) { topicEl.value = ''; for (const ch of s.topic) { if (!alive()) return; topicEl.value += ch; await sleep(30 * speed); } }
+  else topicEl.value = s.topic;
+  await sleep(250 * speed); if (!alive()) return;
+  setStage(1, 'done', 'Set ✓');
+  showFace(s.face);
+  // stage 2
+  renderBeats(s, !!speed); setStage(2, 'work', 'Finding the story beats…', 0.3);
+  await sleep(650 * speed); if (!alive()) return;
+  const lis = $$('.beat', beatsEl);
+  for (let i = 0; i < lis.length; i++) { lis[i].classList.remove('hid'); cards[2].style.setProperty('--p', (0.3 + 0.7 * (i + 1) / lis.length).toFixed(2)); await sleep(150 * speed); if (!alive()) return; }
+  setStage(2, 'done', s.beats.length + ' beats ✓');
+  // stage 3
+  spansNow = renderScript(s, !!speed); scriptEl.scrollTop = 0;
+  setStage(3, 'work', 'Writing ' + human(s.total) + '…', 0.1);
+  $('#scriptFoot').textContent = 'Writing…';
+  if (speed) {
+    const D = 1900 * speed, t0 = performance.now(); let shown = 0; const caret = el('span', 'caret');
+    await new Promise(res => {
+      const f = now => {
+        if (!alive()) return res();
+        const k = Math.min(spansNow.length, Math.ceil((now - t0) / D * spansNow.length));
+        for (let i = shown; i < k; i++) spansNow[i].classList.remove('hid');
+        shown = k; if (spansNow[k - 1]) spansNow[k - 1].after(caret);
+        cards[3].style.setProperty('--p', (0.1 + 0.75 * k / spansNow.length).toFixed(2));
+        scriptEl.scrollTop = scriptEl.scrollHeight;
+        if (k < spansNow.length) setTimeout(() => f(performance.now()), 24); else { caret.remove(); res(); }
+      };
+      f(performance.now());
+    });
+    if (!alive()) return;
+    setStage(3, 'work', 'Adding timing marks…', 0.9);
+    $$('.tm', scriptEl).forEach(t => t.classList.remove('hid'));
+    await sleep(450 * speed); if (!alive()) return;
+  }
+  scriptEl.scrollTo({ top: 0, behavior: 'auto' });
+  feet(s); setStage(3, 'done', 'Timed ✓');
+  // stage 4
+  await showFace(s.face); if (!alive()) return;
+  prepRead(s); await sleep(200 * speed); if (!alive()) return;
+  startReading(0);
+}
+
+$('#writeBtn').addEventListener('click', () => {
+  auto = false;
+  const v = topicEl.value.trim();
+  if (v.length < 4) { $('#topicHint').textContent = 'Type a topic first, even a few words.'; topicEl.focus(); return; }
+  const known = STORIES.find(s => s.topic.toLowerCase() === v.toLowerCase());
+  if (known) { const s = Object.assign({}, known, { face: selFace }); timeStory(s); run(s === known ? known : s, { speed: 0.8 }); }
+  else run(timeStory(generic(v, selFace)), { speed: 0.8 });
+});
+topicEl.addEventListener('input', () => { auto = false; $('#topicHint').textContent = ''; if (playing) { stopReading(); setStage(4, 'done', 'Paused'); setPP(); } setStage(1, 'work', 'Press Write it'); });
+topicEl.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#writeBtn').click(); } });
+
+$('#copyScript').addEventListener('click', async e => {
+  const b = e.currentTarget; const txt = cur.paras.map((p, i) => '[' + mmss(cur.starts[i]) + '] ' + p).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); } catch (err) {}
+  b.classList.add('ok'); b.innerHTML = '<i data-lucide="check"></i><span>Copied ✓</span>'; icons();
+  setTimeout(() => { b.classList.remove('ok'); b.innerHTML = '<i data-lucide="copy"></i><span>Copy</span>'; icons(); }, 1800);
+});
+
+if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => (heroVis = e.isIntersecting)), { threshold: 0.15 }).observe(desk);
+
+// first run: brisk, so the first view is already complete and reading
+pickFace('fred', false);
+run(STORIES[0], { speed: RM ? 0 : 0.15 });
+
+/* ---------- stories index ---------- */
+const IDX = [
+  { t: 'Family stories', img: '../assets/people/person_sophie.jpg', name: 'Sophie', pos: '50% 30%', line: 'The winter the river froze, my sister and I walked to school on it. Mother never found out.', min: 4, topic: 'The winter the river froze' },
+  { t: 'Life lessons', img: '../assets/people/person_peggy.jpg', name: 'Peggy', pos: '62% 28%', line: 'Forty years of teaching taught me one thing: nobody remembers the test. They remember who was kind.', min: 3, topic: 'What forty years of teaching taught me' },
+  { t: 'Faith and Sunday notes', img: '../assets/people/person_madison.jpg', name: 'Madison', pos: '55% 26%', line: 'Before you rush into this week, sit with one verse for one minute. I will sit with you.', min: 2, topic: 'One verse for a busy week' },
+  { t: 'Shop news', img: '../assets/people/person_thomas.jpg', name: 'Thomas', pos: '50% 25%', line: 'This Thursday we are open until ten, and the kettle goes on at eight.', min: 1, topic: 'Late Thursdays at Hollis Lane Books' },
+  { t: 'How-tos and training', img: '../assets/people/person_karen.jpg', name: 'Karen', pos: '50% 30%', line: 'Today: how to read the back of a seed packet in four lines.', min: 2, topic: 'How to read the back of a seed packet' },
+  { t: 'Shorts, in 9:16', img: '../assets/people/person_marcus.jpg', name: 'Marcus', pos: '50% 26%', tall: true, line: 'Three things I wish I knew at twenty. Number one will annoy you.', min: 0.75, topic: 'Three things I wish I knew at twenty' },
+  { t: 'Other languages', img: '../assets/people/person_elena.jpg', name: 'Elena', pos: '50% 18%', tall: true, line: 'En dos minutos: cómo leer la factura de la luz sin perderse.', min: 2, topic: 'How to read your electricity bill, in Spanish', lang: 'Spanish' }
+];
+const idxList = $('#idxList');
+let idxCur = 0;
+IDX.forEach((it, i) => {
+  const b = el('button', 'idx-row'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0)); b.id = 'ix' + i; b.setAttribute('aria-controls', 'idxPrev');
+  b.append(el('span', 'n', String(i + 1).padStart(2, '0')), el('span', 't', it.t), el('span', 'm', human(it.min * 60) + ' · ' + money(it.min * 0.25)));
+  b.addEventListener('click', () => showIdx(i));
+  b.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) showIdx(i); });
+  idxList.appendChild(b);
+});
+let idxT = 0;
+const idxWrap = $('.idx'), idxPrevEl = $('#idxPrev'), mqIdx = matchMedia('(max-width:960px)');
+function placePrev() { if (mqIdx.matches) $$('.idx-row')[idxCur].after(idxPrevEl); else if (idxPrevEl.parentNode !== idxWrap) idxWrap.appendChild(idxPrevEl); }
+if (mqIdx.addEventListener) mqIdx.addEventListener('change', placePrev);
+placePrev();
+function showIdx(i) {
+  if (i === idxCur) return; idxCur = i; placePrev();
+  if (mqIdx.matches) $$('.idx-row')[i].scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  $$('.idx-row').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  const it = IDX[i], fr = $('#ipFrame'); fr.classList.add('swap'); clearTimeout(idxT);
+  idxT = setTimeout(() => {
+    const im = $('#ipImg'); $('#ipBg').src = it.img; im.src = it.img; im.alt = it.name + ', reading a ' + it.t.toLowerCase() + ' script'; im.style.objectPosition = it.pos;
+    fr.classList.toggle('tall', !!it.tall);
+    $('#ipTag').textContent = it.name + ' · ' + (it.tall ? '9:16' : '16:9') + (it.lang ? ' · ' + it.lang : '');
+    $('#ipLine').textContent = '“' + it.line + '”';
+    const m = $('#ipMeta'); m.innerHTML = ''; const bb = el('b', null, it.name); m.append(bb, ' · about ' + human(it.min * 60) + ' · ' + money(it.min * 0.25) + ' on Standard');
+    fr.classList.remove('swap');
+  }, RM ? 0 : 160);
+}
+$('#ipUse').addEventListener('click', () => { $('#sTopic').value = IDX[idxCur].topic; $('#start').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => $('#sMail').focus({ preventScroll: true }), 600); });
+
+/* ---------- proof band ---------- */
+(() => {
+  const s = STORIES[2];
+  $('#prWords').textContent = wordCount(s) + ' words'; $('#prWc').textContent = wordCount(s) + ' words';
+  $('#prLen').textContent = human(s.total); $('#prPrice').textContent = costOf(s);
+  const at = s.total * 0.4; $('#prTime').textContent = mmss(at) + ' / ' + mmss(s.total);
+  const w = $('#prWave'); for (let i = 0; i < 44; i++) { const b = el('span'); const r = Math.abs(Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1; b.style.transform = 'scaleY(' + (0.22 + r * 0.78 * (0.6 + 0.4 * Math.sin(i / 3))).toFixed(2) + ')'; if (i / 44 < 0.4) b.classList.add('past'); w.appendChild(b); }
+  $('#prUse').addEventListener('click', () => { $('#sTopic').value = s.topic; $('#start').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => $('#sMail').focus({ preventScroll: true }), 600); });
+})();
+
+/* ---------- tones ---------- */
+const TONES = [
+  { n: 'Warm', d: 'Family stories, memories', wpm: 130, pause: 'long', best: '2–5 min', face: 'Marge', img: '../assets/people/person_marge.jpg', alt: 'Marge, an elderly woman in a red cardigan on her porch', pos: '50% 28%', text: 'My grandfather never left the house without his pocket knife. It lived in his left pocket, next to a handkerchief and two peppermints.', note: 'Soft, slow and close. Good for family stories and memories you want to keep.' },
+  { n: 'Plain', d: 'How-tos, shop news', wpm: 150, pause: 'short', best: '1–3 min', face: 'Linda', img: '../assets/people/person_linda.jpg', alt: 'Linda, an elderly woman in a rocking chair on her porch', pos: '45% 30%', text: 'My grandfather carried the same pocket knife for sixty years. Here is why, and what he used it for.', note: 'Clear and direct. Says the point first, then the details. Good for explainers and updates.' },
+  { n: 'Light-hearted', d: 'Podcasts, fun facts', wpm: 160, pause: 'short', best: '1–4 min', face: 'Maddie', img: '../assets/people/person_maddie.jpg', alt: 'Maddie, an elderly woman on her porch', pos: '50% 28%', text: 'My grandfather took his pocket knife everywhere. Church. The dentist. My cousin’s wedding. He was ready for any apple emergency.', note: 'A smile in the voice and a little timing. Good for podcasts, lists and anything you want shared.' },
+  { n: 'Reflective', d: 'Faith, life lessons', wpm: 120, pause: 'long', best: '2–6 min', face: 'Regina', img: '../assets/people/person_regina.jpg', alt: 'Regina, an elderly woman at home', pos: '50% 30%', text: 'My grandfather carried two things every day: a small knife and a quiet faith. Both, he said, were for helping, never for harm.', note: 'Slow, with room to think between lines. Good for Sunday notes, devotions and life lessons.' },
+  { n: 'Short and punchy', d: 'Shorts in 9:16', wpm: 168, pause: 'very short', best: '30–60 s', face: 'Marcus', img: '../assets/people/person_marcus.jpg', alt: 'Marcus, a man in a dark blazer', pos: '50% 24%', text: 'One knife. Sixty years. One rule: fix things, and share the apple.', note: 'Every word earns its place. Good for vertical Shorts, where the first second decides.' }
+];
+const toneList = $('#toneList');
+TONES.forEach((t, i) => {
+  const b = el('button', 'tone-b'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0)); b.setAttribute('aria-controls', 'tonePanel');
+  b.append(el('b', null, t.n), el('span', null, t.d));
+  b.addEventListener('click', () => showTone(i));
+  toneList.appendChild(b);
+});
+let toneCur = 0, toneT = 0;
+function showTone(i) {
+  if (i === toneCur) return; toneCur = i;
+  $$('.tone-b').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  const t = TONES[i]; $('#toneFace').classList.add('swap'); clearTimeout(toneT);
+  toneT = setTimeout(() => {
+    $('#toneText').textContent = t.text; $('#toneKey').textContent = t.n; $('#toneNote').textContent = t.note;
+    const p = $('#tonePace'); p.innerHTML = '';
+    [['', t.wpm, ' words a minute'], ['Pauses: ', t.pause, ''], ['Best length: ', t.best, '']].forEach(([a, b, c]) => { const s = el('span'); s.append(a, el('b', null, String(b)), c); p.append(s); });
+    const im = $('#toneImg'); im.src = t.img; im.alt = t.alt; im.style.objectPosition = t.pos; $('#toneName').textContent = t.face;
+    $('#toneFace').classList.remove('swap');
+  }, RM ? 0 : 200);
+}
+
+/* ---------- length & price ---------- */
+const rng = $('#lenRange'); let q = 'std';
+const marks = $('#marks');
+const ticks = $('.ticks');
+for (let m = 0.5; m <= 10; m += 0.5) { const t = el('i', Number.isInteger(m) ? 'mj' : ''); t.style.left = ((m - 0.5) / 9.5 * 100) + '%'; ticks.appendChild(t); }
+marks.appendChild(Object.assign(el('span', 'half', '30 s'), { style: 'left:0' }));
+for (let m = 1; m <= 10; m++) { const s = el('span', ![1,2,5,10].includes(m) ? 'odd' : '', m + ' min'); s.innerHTML = m + '<span class="u"> min</span>'; s.style.left = ((m - 0.5) / 9.5 * 100) + '%'; marks.appendChild(s); }
+const lenNote = m => m <= 1 ? 'A Short or a shop update' : m <= 2 ? 'A short family story' : m <= 4 ? 'A story with room to breathe' : m <= 6 ? 'A full how-to or reflection' : 'A long-form episode';
+function calc() {
+  const m = +rng.value, sec = m * 60, rate = q === 'std' ? 0.25 : 0.55;
+  const words = Math.round(m * 135 / 10) * 10, paras = Math.max(2, Math.round(words / 42));
+  $('#lhLen').textContent = human(sec); $('#lhPrice').textContent = money(m * rate);
+  $('#rLen').textContent = human(sec); $('#rLenSub').textContent = lenNote(m);
+  $('#rWords').textContent = '≈ ' + words.toLocaleString('en-US'); $('#rWordsSub').textContent = 'words in ' + paras + ' paragraphs';
+  $('#rPriceK').textContent = 'Your price on ' + (q === 'std' ? 'Standard' : 'Studio');
+  $('#rPrice').textContent = money(m * rate); $('#rPriceSub').textContent = (q === 'std' ? '25¢' : '55¢') + ' a minute';
+  $('#rTyp').textContent = money(m * 1) + '–' + money(m * 3);
+  const plan = q === 'std' ? ['Creator', '$50', 200] : ['Pro', '$110', 200];
+  const n = Math.floor(plan[2] / m);
+  $('#fit').innerHTML = 'On <b></b> (' + plan[1] + ' a month, 3 h 20 min) that is <b></b> like this every month.';
+  const bs = $$('#fit b'); bs[0].textContent = plan[0]; bs[1].textContent = n + (n === 1 ? ' story' : ' stories');
+  $('#rFill').style.width = ((m - 0.5) / 9.5 * 100) + '%';
+  rng.setAttribute('aria-valuetext', human(sec).replace('min', 'minutes').replace(' s', ' seconds'));
+  // receipt
+  $('#rcLen').textContent = human(sec); $('#rcNote').textContent = lenNote(m);
+  $('#rcWords').textContent = '≈ ' + words.toLocaleString('en-US') + ' words';
+  $('#rcVid').textContent = human(sec) + ' at ' + (q === 'std' ? '25¢' : '55¢') + ' a minute';
+  $('#rcSub').textContent = money(m * rate);
+  const freeOff = q === 'std' ? Math.min(m, 2) * 0.25 : 0;
+  $('#rcFreeK').textContent = q === 'std' ? 'First 2 minutes on the free plan' : 'First 2 minutes free (Standard face only)';
+  $('#rcFree').textContent = freeOff ? '−' + money(freeOff) : '$0.00';
+  const tot = m * rate - freeOff;
+  $('#rcTotal').textContent = tot <= 0.001 ? '$0.00' : money(tot);
+  $('#rcFoot').textContent = 'Typical avatar apps: ' + money(m * 1) + '–' + money(m * 3) + ' for the same length.';
+  $('#rcMinus').disabled = m <= 0.5; $('#rcPlus').disabled = m >= 10;
+  $$('.rc-q button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.q === q)));
+}
+rng.addEventListener('input', calc);
+$$('.len .seg button').forEach(b => b.addEventListener('click', () => { q = b.dataset.q; $$('.len .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); calc(); }));
+$$('.rc-q button').forEach(b => b.addEventListener('click', () => { q = b.dataset.q; $$('.len .seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.q === q))); calc(); }));
+const rcStep = d => { rng.value = Math.min(10, Math.max(0.5, +rng.value + d)); calc(); };
+$('#rcMinus').addEventListener('click', () => rcStep(-0.5)); $('#rcPlus').addEventListener('click', () => rcStep(0.5));
+calc();
+
+/* ---------- studio mock ---------- */
+const LINES = {
+  en: ['My grandfather never left the house without his pocket knife.', 'He bought it in 1952, the summer he worked the Miller farm.', 'He peeled apples in one long ribbon.', 'He said a knife is for fixing things, and for sharing an apple.', 'I keep it in my left pocket now.', 'Some days I still reach for the peppermints.'],
+  es: ['Mi abuelo nunca salía de casa sin su navaja.', 'La compró en 1952, el verano que trabajó en la granja Miller.', 'Pelaba manzanas en una sola tira larga.', 'Decía que una navaja es para arreglar cosas y para compartir una manzana.', 'Ahora la llevo en mi bolsillo izquierdo.', 'Algunos días todavía busco las pastillas de menta.'],
+  de: ['Mein Großvater ging nie ohne sein Taschenmesser aus dem Haus.', 'Er kaufte es 1952, im Sommer auf der Miller-Farm.', 'Er schälte Äpfel in einem einzigen langen Band.', 'Er sagte, ein Messer ist zum Reparieren da und zum Teilen eines Apfels.', 'Heute trage ich es in meiner linken Tasche.', 'An manchen Tagen greife ich noch nach den Pfefferminzbonbons.'],
+  fr: ['Mon grand-père ne sortait jamais sans son couteau de poche.', 'Il l’a acheté en 1952, l’été où il travaillait à la ferme Miller.', 'Il pelait les pommes en un seul long ruban.', 'Il disait qu’un couteau sert à réparer les choses et à partager une pomme.', 'Aujourd’hui, je le garde dans ma poche gauche.', 'Certains jours, je cherche encore les pastilles de menthe.'],
+  pt: ['Meu avô nunca saía de casa sem o seu canivete.', 'Ele o comprou em 1952, no verão em que trabalhou na fazenda Miller.', 'Ele descascava maçãs numa só tira comprida.', 'Ele dizia que um canivete serve para consertar coisas e para dividir uma maçã.', 'Hoje eu o carrego no bolso esquerdo.', 'Alguns dias ainda procuro as balas de hortelã.'],
+  it: ['Mio nonno non usciva mai di casa senza il suo coltellino.', 'Lo comprò nel 1952, l’estate in cui lavorava alla fattoria Miller.', 'Sbucciava le mele in un’unica lunga striscia.', 'Diceva che un coltello serve per aggiustare le cose e per dividere una mela.', 'Ora lo tengo nella tasca sinistra.', 'Certi giorni cerco ancora le caramelle alla menta.']
+};
+const SHOTS = [
+  { kind: 'face', at: 0, d: 5, label: 'Herb', img: '../assets/people/person_herb.jpg', pos: '45% 30%' },
+  { kind: 'scene', at: 5, d: 5, label: 'Scene: pines', src: '../assets/clips/pines.mp4', poster: '../assets/clips/pines.jpg' },
+  { kind: 'face', at: 10, d: 4, label: 'Herb', img: '../assets/people/person_herb.jpg', pos: '45% 30%' },
+  { kind: 'face', at: 14, d: 6, label: 'Herb', img: '../assets/people/person_herb.jpg', pos: '45% 30%' },
+  { kind: 'scene', at: 20, d: 3, label: 'Scene: canyon', src: '../assets/clips/sandstone.mp4', poster: '../assets/clips/sandstone.jpg' },
+  { kind: 'face', at: 23, d: 5, label: 'Herb', img: '../assets/people/person_herb.jpg', pos: '45% 30%' }
+];
+let lang = 'en', shot = 0, capsOn = true;
+const linesEl = $('#lines'), tl = $('#tl'), pvImg = $('#pvImg'), pvVid = $('#pvVid'), pvCap = $('#pvCap');
+SHOTS.forEach((s, i) => {
+  const b = el('button', 'line'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0)); b.dataset.i = i;
+  const lt = el('span', 'lt'); lt.append(mmss(s.at)); const sp = el('span'); sp.innerHTML = '<i data-lucide="' + (s.kind === 'face' ? 'user-round' : 'film') + '"></i>'; sp.append(s.label); lt.append(sp);
+  b.append(lt, el('p', null, LINES.en[i])); b.addEventListener('click', () => setShot(i)); linesEl.appendChild(b);
+  const t = el('button', 'tl-b'); t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', String(i === 0)); t.setAttribute('aria-label', 'Shot ' + (i + 1) + ': ' + s.label); t.style.setProperty('--d', s.d);
+  const ti = el('img'); ti.src = s.kind === 'face' ? s.img : s.poster; ti.alt = ''; ti.loading = 'lazy'; if (s.pos) ti.style.objectPosition = s.pos;
+  t.append(ti, el('span', null, mmss(s.at) + ' ' + (s.kind === 'face' ? s.label : s.label.replace('Scene: ', '')))); t.addEventListener('click', () => setShot(i)); tl.appendChild(t);
+});
+function setShot(i) {
+  shot = i; const s = SHOTS[i];
+  $$('.line', linesEl).forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  $$('.tl-b', tl).forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  if (s.kind === 'face') { pvImg.src = s.img; pvImg.style.objectPosition = s.pos; pvImg.alt = 'Herb reading line ' + (i + 1); pvImg.classList.remove('hide'); pvVid.classList.add('hide'); pvVid.pause(); }
+  else {
+    if (pvVid.getAttribute('src') !== s.src) { pvVid.poster = s.poster; pvVid.src = s.src; }
+    pvVid.classList.remove('hide'); pvImg.classList.add('hide'); const p = pvVid.play(); if (p && p.catch) p.catch(() => {});
+  }
+  $('#pvTag').textContent = (s.kind === 'face' ? 'Herb' : s.label) + ' · line ' + (i + 1);
+  drawPvCap();
+}
+function drawPvCap() { pvCap.textContent = capsOn ? LINES[lang][shot] : ''; }
+$('#lang').addEventListener('change', e => { lang = e.target.value; $$('.line p', linesEl).forEach((p, k) => (p.textContent = LINES[lang][k])); drawPvCap(); });
+$('#capSw').addEventListener('click', e => { capsOn = !capsOn; e.currentTarget.setAttribute('aria-pressed', String(capsOn)); drawPvCap(); });
+$$('.stage .seg button').forEach(b => b.addEventListener('click', () => { $$('.stage .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#screen').classList.toggle('v', b.dataset.f === 'v'); }));
+const xs = $('#xStatus'); let exporting = false;
+$('#exportBtn').addEventListener('click', async e => {
+  if (exporting) return; exporting = true; const b = e.currentTarget; b.disabled = true; xs.classList.remove('ok');
+  const steps = ['Recording the voice…', 'Matching lips to words…', 'Adding captions…', 'Exporting 1080p…'];
+  for (let i = 0; i < steps.length; i++) { xs.textContent = 'Step ' + (i + 1) + ' of 4 · ' + steps[i]; await sleep(RM ? 300 : 750); }
+  xs.textContent = 'Ready ✓ grandpas-pocket-knife.mp4 · 0:28 · 12¢'; xs.classList.add('ok');
+  b.disabled = false; b.innerHTML = '<i data-lucide="check"></i>Exported'; icons(); exporting = false;
+  setTimeout(() => { b.innerHTML = '<i data-lucide="download"></i>Export 1080p'; icons(); }, 2400);
+});
+
+$('#addSc').addEventListener('click', e => { const b = e.currentTarget; b.innerHTML = '<i data-lucide="check"></i>Scene library opens in the Studio'; icons(); setTimeout(() => { b.innerHTML = '<i data-lucide="plus"></i>Add a scene between lines'; icons(); }, 2000); });
+
+/* ---------- own face ---------- */
+let making = false;
+$('#consent').addEventListener('change', e => { if (e.target.checked) $('#consentHint').classList.remove('on'); });
+$('#mkBtn').addEventListener('click', async () => {
+  if (making) return;
+  if (!$('#consent').checked) { $('#consentHint').classList.add('on'); $('#consent').focus(); return; }
+  making = true; const lis = $$('#mkSteps li'); const res = $('#flRes'); res.classList.remove('done');
+  lis.forEach(li => { li.className = ''; li.innerHTML = '<i data-lucide="circle"></i>' + li.textContent; }); icons();
+  for (let i = 0; i < lis.length; i++) {
+    lis[i].className = 'now'; $('#resOv').textContent = lis[i].textContent + '…';
+    await sleep(RM ? 200 : 800);
+    lis[i].className = 'done'; lis[i].innerHTML = '<i data-lucide="check"></i>' + lis[i].textContent; icons();
+  }
+  res.classList.add('done'); $('#resText').textContent = 'Done ✓ Sarah can now read any script you write, in 16:9 or 9:16.';
+  $('#mkBtn').innerHTML = '<i data-lucide="rotate-ccw"></i>Make it again'; icons(); making = false;
+});
+
+/* ---------- plans ---------- */
+$$('#pLen button').forEach(b => b.addEventListener('click', () => {
+  $$('#pLen button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  const m = +b.dataset.m, lab = 'of ' + human(m * 60);
+  $$('.lg-r').forEach(r => {
+    const n = Math.max(1, Math.floor(+r.dataset.min / m)); const mk = $('.mk', r);
+    mk.style.opacity = 0; setTimeout(() => { mk.textContent = n; $('.mkl', r).textContent = n === 1 ? 'story' : 'stories'; $('.mks', r).textContent = lab; mk.style.opacity = 1; }, RM ? 0 : 120);
+  });
+}));
+const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$('#bizForm').addEventListener('submit', e => {
+  e.preventDefault(); const m = $('#bizMail');
+  if (!okMail(m.value.trim())) { m.focus(); m.setAttribute('aria-invalid', 'true'); m.placeholder = 'Please enter a work email'; return; }
+  $('#bizOk').textContent = 'Sent to ' + m.value.trim() + '. The Business price list is on its way.';
+  $('#biz').classList.add('done-form');
+});
+$('#sForm').addEventListener('submit', e => {
+  e.preventDefault(); const m = $('#sMail'), t = $('#sTopic').value.trim();
+  if (!okMail(m.value.trim())) { m.focus(); $('#sHint').textContent = 'Please enter your email so we can send the sign-in link.'; return; }
+  $('#sOkText').textContent = 'We sent a sign-in link to ' + m.value.trim() + '. Open it to see the five beats for “' + (t || 'your first story') + '”.';
+  $('#start').classList.add('sent');
+});
+
+/* ---------- reveal (fail-safe) ---------- */
+if (document.documentElement.classList.contains('js')) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(n => io.observe(n));
+}
+icons();
+if (window.watchVideos) window.watchVideos();
+})();
+</script>
+</body></html>

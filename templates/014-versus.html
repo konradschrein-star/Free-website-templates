@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="en" data-brandc="prism">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Versus" (014). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeAPI · Versus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+/* ---------- system ----------
+   type: Inter, ratio 1.25 on 16 -> 13 / 16 / 20 / 25 / 31 / 39 / 49 / 61 / 76 / 95
+   space: 4 8 12 16 24 32 48 64 96 128
+   radius: 6 (chips) / 10 (controls) / 12 (inner) / 16 (panels) / 999 (segmented) */
+:root{
+  --bg:#F6F6F4; --paper:#FFFFFF; --ink:#141414; --ink-2:#3A3A37; --ink-3:#62625E; --ink-4:#8A8A85;
+  --line:rgba(20,20,20,.09); --line-2:rgba(20,20,20,.15); --fill:rgba(20,20,20,.045); --fill-2:rgba(20,20,20,.07);
+  --dark:#131313; --dark-2:#1C1C1B; --dline:rgba(255,255,255,.1);
+  --t13:13px; --t16:16px; --t20:20px; --t25:25px; --t31:31px; --t39:39px; --t49:49px; --t61:61px; --t76:76px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --r1:6px; --r2:10px; --r3:12px; --r4:16px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gut:32px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:var(--t16);line-height:1.55;
+  font-optical-sizing:auto;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01";overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:620;letter-spacing:-.025em;line-height:1.05}
+p{margin:0;text-wrap:pretty}
+.num,.tab{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+.mono{font-family:var(--mono);font-size:.875em;letter-spacing:-.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+s,.strike{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(20,20,20,.5);color:var(--ink-3)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r2);font-weight:560;font-size:15px;letter-spacing:-.005em;
+  transition:background .18s var(--ease),transform .12s var(--ease),border-color .18s var(--ease),color .18s var(--ease);white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--acc-ink);color:#fff}
+.btn-primary:hover{background:var(--acc-deep)}
+.btn-ghost{border:1px solid var(--line-2);background:var(--paper);color:var(--ink)}
+.btn-ghost:hover{border-color:rgba(20,20,20,.32)}
+.btn svg.lucide{width:16px;height:16px}
+.tlink{display:inline-flex;align-items:center;gap:6px;font-weight:560;color:var(--ink);border-bottom:1px solid var(--line-2);padding:10px 0 2px;transition:border-color .18s,color .18s}
+.tlink:hover{border-color:var(--ink)}
+.tlink svg.lucide{width:16px;height:16px;transition:transform .18s var(--ease)}
+.tlink:hover svg.lucide{transform:translateX(2px)}
+
+/* reveal (fail-safe: only hidden when html.js) */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+html.js .rv.seen{opacity:1;transform:none}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(246,246,244,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;height:64px;gap:var(--s6)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;gap:4px;margin-left:var(--s2)}
+.nav a{font-size:14.5px;font-weight:500;color:var(--ink-2);padding:8px 12px;border-radius:8px;transition:background .15s,color .15s}
+.nav a:hover{background:var(--fill);color:var(--ink)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:var(--s4)}
+.hdr-r .signin{font-size:14.5px;font-weight:500;color:var(--ink-2);padding:8px 4px}
+.hdr-r .signin:hover{color:var(--ink)}
+.hdr .btn{height:38px;padding:0 16px;font-size:14px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;border:1px solid var(--line-2);background:var(--paper)}
+.menu-btn .x{display:none}
+.hdr.open .menu-btn .x{display:block}.hdr.open .menu-btn .m{display:none}
+.mnav{display:none}
+@media (max-width:860px){
+  .nav,.hdr-r .signin,.hdr-r .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr.open .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:8px var(--gut) 24px;min-height:calc(100svh - 64px - 0px)}
+  .mnav a.ml{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:560;letter-spacing:-.015em;padding:14px 0;border-bottom:1px solid var(--line)}
+  .mnav a.ml span{font-size:14px;color:var(--ink-3);font-weight:450;letter-spacing:0}
+  .mnav .btn{width:100%;margin-top:20px;height:48px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:var(--s6) 0 var(--s7)}
+.hero-top{margin-bottom:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:var(--s7);align-items:center}
+.hero-copy .lede{margin-top:var(--s4);font-size:17px;max-width:76ch}
+.hero-copy .cta-row{margin-top:var(--s5);gap:var(--s5)}
+.hero-copy .micro{margin-top:0}
+.hero-clip{margin:0}
+.hero-clip .fr{position:relative;border-radius:var(--r3);overflow:hidden;background:#222;aspect-ratio:16/9;border:1px solid var(--line-2)}
+.hero-clip video{width:100%;height:100%;object-fit:cover}
+.hero-clip .tag{position:absolute;left:8px;bottom:8px;display:flex;align-items:baseline;gap:8px;background:var(--paper);border-radius:var(--r2);padding:5px 10px;font-variant-numeric:tabular-nums}
+.hero-clip .tag s{font-size:13px}
+.hero-clip .tag b{font-size:var(--t16);font-weight:650;letter-spacing:-.02em}
+.hero-clip figcaption{margin-top:var(--s2);font-size:var(--t13);color:var(--ink-3);line-height:1.4}
+.hc-m{display:none}
+.vs-title .checked{display:inline-flex;align-items:center;gap:6px;margin-left:var(--s4);font-size:14px;font-weight:500;letter-spacing:0;color:var(--ink-2);vertical-align:middle}
+.vs-title .checked svg.lucide{width:16px;height:16px;color:var(--acc-ink)}
+.hero h1{font-size:clamp(40px,4.3vw,60px);line-height:.98;letter-spacing:-.045em;font-weight:640}
+.hero h1 .less{color:var(--acc-ink)}
+.hero h1 .hl{display:inline-block;transition:opacity .18s var(--ease),transform .18s var(--ease)}
+.hero h1.swap .hl{opacity:0;transform:translateY(6px)}
+.trust{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5);font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.trust b{color:var(--ink-2);font-weight:560}
+.trust .dot{width:7px;height:7px;border-radius:50%;background:var(--acc-ink);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
+.trust .sep{width:1px;height:12px;background:var(--line-2)}
+.lede{font-size:17px;line-height:1.5;color:var(--ink-2);max-width:46ch}
+.lede b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;align-items:center;gap:var(--s5);margin-top:var(--s5);flex-wrap:wrap}
+.micro{margin-top:var(--s3);font-size:var(--t13);color:var(--ink-3);display:flex;gap:6px;align-items:center}
+.micro svg.lucide{width:15px;height:15px;color:var(--acc-ink)}
+
+.vs{position:relative;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r4)}
+.vs-head{display:flex;align-items:center;gap:var(--s5);padding:var(--s4) var(--s5) var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+.vs-title{font-size:var(--t20);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.vs-title .vsx{font-weight:500;font-size:.72em;letter-spacing:.04em;text-transform:uppercase;color:var(--acc-ink);padding:0 4px;position:relative;top:-.08em}
+.seg{position:relative;display:inline-flex;background:var(--fill);border-radius:999px;padding:4px;isolation:isolate}
+.seg button{position:relative;z-index:1;height:36px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:540;color:var(--ink-3);white-space:nowrap;transition:color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{color:var(--ink)}
+.seg .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--paper);border:1px solid var(--line-2);transition:transform .32s var(--ease),width .32s var(--ease)}
+html:not(.js-seg) .seg button[aria-selected="true"]{background:var(--paper)}
+.vs-head .seg{margin-left:auto}
+
+.vs-cols,.vr{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,3fr);gap:var(--s5);align-items:center;padding:0 var(--s5)}
+.vs-cols{height:44px;font-size:var(--t13);color:var(--ink-3);font-weight:500;border-bottom:1px solid var(--line)}
+.vs-cols .r,.vr .c-save{text-align:right}
+.vr{min-height:68px;border-bottom:1px solid var(--line);transition:background .2s}
+.vr:last-child{border-bottom:0}
+.vr:hover{background:rgba(var(--acc-rgb),.05)}
+.vr .sw{transition:opacity .14s var(--ease),transform .14s var(--ease)}
+.vs.swap .vr .sw{opacity:0;transform:translateY(3px)}
+.c-what b{display:block;font-weight:600;font-size:16.5px;letter-spacing:-.012em}
+.c-what span{display:block;font-size:var(--t13);color:var(--ink-3);margin-top:1px}
+.c-typ .pv{font-size:var(--t25);font-weight:560;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.c-typ s{font-size:var(--t25);font-weight:560;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink-3);text-decoration-thickness:2px;text-decoration-color:rgba(20,20,20,.55)}
+.c-typ span{display:block;font-size:var(--t13);color:var(--ink-3);margin-top:1px;font-variant-numeric:tabular-nums}
+.c-us strong{display:block;font-size:var(--t25);font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.c-us span{display:block;font-size:var(--t13);color:var(--ink-3)}
+.c-bar{display:flex;flex-direction:column;gap:6px}
+.trk{position:relative;height:8px;border-radius:4px;background:repeating-linear-gradient(-45deg,rgba(20,20,20,.07) 0 4px,rgba(20,20,20,.035) 4px 8px)}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--acc-ink);width:var(--w,1%);min-width:3px;transition:width .5s var(--ease)}
+.c-bar small{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.c-save strong{font-size:var(--t31);font-weight:620;letter-spacing:-.035em;color:var(--acc-ink);font-variant-numeric:tabular-nums;line-height:1}
+.c-save span{display:block;font-size:var(--t13);color:var(--ink-3);margin-top:4px}
+.vs-foot{display:flex;justify-content:space-between;gap:var(--s5);padding:var(--s3) var(--s5);border-top:1px solid var(--line);background:rgba(20,20,20,.02);border-radius:0 0 var(--r4) var(--r4);font-size:var(--t13);color:var(--ink-3)}
+.vs-foot b{color:var(--ink-2);font-weight:560}
+.vs-foot a{color:var(--acc-ink);font-weight:560;display:inline-block;padding:10px 4px;margin:-10px -4px}
+.vs-foot a:hover{text-decoration:underline}
+
+/* ---------- generic section ---------- */
+.sec{padding:var(--s9) 0}
+.hero + .sec{padding-top:var(--s8)}
+.sec + .sec{border-top:1px solid var(--line)}
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:560;color:var(--acc-ink);margin-bottom:var(--s4)}
+.kick .n{font-family:var(--mono);font-size:13px;color:var(--ink-3);font-weight:400}
+.h2{font-size:clamp(32px,3.9vw,49px);letter-spacing:-.035em;line-height:1.02;font-weight:630}
+.h2 .q{color:var(--ink-3)}
+.sub{font-size:17px;color:var(--ink-2);margin-top:var(--s4);max-width:58ch;line-height:1.55}
+.paper{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r4)}
+
+/* ---------- price list ---------- */
+.pl{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8)}
+.pl-side{position:sticky;top:96px;align-self:start}
+.pl-plan{margin-top:var(--s6)}
+.pl-plan .lbl{font-size:var(--t13);color:var(--ink-3);margin-bottom:var(--s2);font-weight:500}
+.pl-plan .seg{display:flex;width:max-content;max-width:100%}
+.pl-idx{margin-top:var(--s5);display:grid;border-top:1px solid var(--line-2)}
+.pl-idx a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2);transition:color .15s,padding .2s var(--ease)}
+.pl-idx a span{font-size:var(--t13);color:var(--ink-3)}
+.pl-idx a b{font-weight:560;color:var(--ink)}
+.pl-idx a:hover{padding-left:6px;color:var(--acc-ink)}
+.pl-idx a:hover b{color:var(--acc-ink)}
+.gmore{display:none;width:100%;height:48px;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:560;color:var(--acc-ink);border-bottom:1px solid var(--line)}
+.gmore svg.lucide{width:16px;height:16px;transition:transform .25s var(--ease)}
+.gmore[aria-expanded="true"] svg.lucide{transform:rotate(180deg)}
+.pl-note{margin-top:var(--s5);display:grid;gap:var(--s3);font-size:14.5px;color:var(--ink-2)}
+.pl-note div{display:flex;gap:10px;align-items:flex-start}
+.pl-note svg.lucide{color:var(--acc-ink);margin-top:2px}
+.grp + .grp{margin-top:var(--s7)}
+.grp-h{display:flex;align-items:center;gap:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--ink)}
+.grp-h .th{width:72px;height:40px;border-radius:6px;overflow:hidden;flex:none;background:var(--fill-2)}
+.grp-h .th img{width:100%;height:100%;object-fit:cover}
+.grp-h h3{font-size:var(--t20);letter-spacing:-.02em;font-weight:620}
+.grp-h .ids{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin-top:2px}
+.grp-h .gn{margin-left:auto;font-size:var(--t13);color:var(--ink-3);text-align:right}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto 112px;gap:var(--s5);align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.li .t{font-weight:530;letter-spacing:-.01em}
+.li .t span{display:block;font-weight:400;font-size:14.5px;color:var(--ink-2);margin-top:1px}
+.li .ty{font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.li .ty s{color:var(--ink-3)}
+.li .p{text-align:right;font-size:var(--t20);font-weight:620;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.li .ty .na{color:var(--ink-3);display:inline-block;min-width:2ch;text-align:center}
+.pl-foot{margin-top:var(--s5);font-size:var(--t13);line-height:1.6;color:var(--ink-3);max-width:80ch}
+.pl-foot b{color:var(--ink-2);font-weight:560}
+.li .p small{font-size:13px;color:var(--ink-3);font-weight:450;letter-spacing:0}
+.li .p.flash{animation:flash .5s var(--ease)}
+@keyframes flash{0%{color:var(--acc-ink)}100%{color:var(--ink)}}
+
+/* ---------- outputs ---------- */
+.out-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:end;margin-bottom:var(--s7)}
+.out-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5)}
+.clip{margin:0}
+.clip .fr{position:relative;border-radius:var(--r3);overflow:hidden;background:#222;aspect-ratio:16/9}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s3);font-size:14.5px;line-height:1.4}
+.clip figcaption .pr{color:var(--ink-2)}
+.clip.tall figcaption{flex-direction:column;align-items:flex-start;gap:4px}
+.clip figcaption b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clip figcaption b s{font-weight:400;margin-right:6px;color:var(--ink-3)}
+.clip.big{grid-column:span 8;grid-row:span 2}
+.clip.big .fr{aspect-ratio:auto;height:calc(100% - 34px)}
+.clip.sm{grid-column:span 4}
+.clip.tall{grid-column:span 3}
+.clip.tall .fr{aspect-ratio:9/14}
+.out-sum{grid-column:span 3;align-self:start;height:calc(100% - 64px);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;padding:var(--s5);background:var(--acc-deep);color:#fff;border-radius:var(--r3)}
+.out-sum .big{font-size:var(--t49);font-weight:640;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.out-sum .big s{display:block;font-size:var(--t25);font-weight:450;letter-spacing:-.01em;margin-bottom:6px;color:#D4D9DD;text-decoration-color:rgba(255,255,255,.7)}
+.out-sum p{font-size:15px;color:#E4E4E0}
+.out-sum .rule{height:1px;background:var(--dline);margin:var(--s4) 0}
+.out-sum .k{font-size:14px;color:#C9C9C4}
+
+/* ---------- terms versus ---------- */
+.tv-h{text-align:center;max-width:820px;margin:0 auto var(--s7)}
+.tv-h .kick{justify-content:center}
+.tv-h .h2{font-size:clamp(34px,4.4vw,61px);letter-spacing:-.04em}
+.tv-h .sub{margin-left:auto;margin-right:auto}
+.tvt{position:relative}
+.tvt-h,.tvr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr)}
+.tvt-h{font-size:var(--t13);font-weight:560;color:var(--ink-3);padding-bottom:var(--s3)}
+.tvt-h .us{color:var(--acc-ink);display:flex;align-items:center;gap:8px;padding-left:var(--s5)}
+.tvt-h .them{padding-left:var(--s5)}
+.tvr > div{padding:22px 0;border-top:1px solid var(--line)}
+.tvr .k{font-weight:600;font-size:var(--t20);letter-spacing:-.02em;line-height:1.25;padding-right:var(--s5)}
+.tvr .them{color:var(--ink-3);font-size:16px;padding-left:var(--s5);padding-right:var(--s5);display:flex;gap:10px;align-items:flex-start}
+.tvr .them svg.lucide{color:var(--ink-3);margin-top:3px;width:16px;height:16px}
+.tvr .us{background:var(--paper);padding-left:var(--s5);padding-right:var(--s5);font-weight:520;display:flex;gap:10px;align-items:flex-start;border-left:1px solid var(--line-2);border-right:1px solid var(--line-2);font-size:16.5px}
+.tvr .us svg.lucide{color:var(--acc-ink);margin-top:3px;width:16px;height:16px}
+.tvr:last-child .us{border-bottom:1px solid var(--line-2);border-radius:0 0 var(--r3) var(--r3)}
+.tvt-h .us{background:var(--paper);border:1px solid var(--line-2);border-bottom:0;border-radius:var(--r3) var(--r3) 0 0;padding-top:14px}
+.tvt-h > div{align-self:end}
+
+/* ---------- success ledger ---------- */
+.sx-h{margin-bottom:var(--s7)}
+.sx-t{font-size:clamp(34px,4.9vw,68px);letter-spacing:-.045em;line-height:1;max-width:none}
+.sx-t span{color:var(--acc-ink)}
+.facts{margin-top:var(--s6);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
+.fact{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s3);padding:var(--s4) 0 0;border-top:1px solid var(--ink)}
+.fact .ic{width:32px;height:32px;border-radius:8px;background:rgba(var(--acc-rgb),.12);color:var(--acc-ink);display:grid;place-items:center}
+.fact .ic svg.lucide{width:16px;height:16px}
+.fact b{display:block;font-weight:600;letter-spacing:-.01em}
+.fact span{font-size:14.5px;color:var(--ink-3)}
+.led{overflow:hidden}
+.led-h{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+.led-h .ttl{font-weight:600;letter-spacing:-.01em}
+.led-h .ttl span{display:block;font-size:var(--t13);color:var(--ink-3);font-weight:400}
+.led-h .btn{margin-left:auto;height:38px;font-size:14px;padding:0 14px}
+.steps{display:flex;gap:0;padding:0 var(--s5);border-bottom:1px solid var(--line);background:rgba(20,20,20,.02)}
+.steps div{flex:1;display:flex;align-items:center;gap:8px;height:44px;font-size:13.5px;color:var(--ink-3);font-weight:500;transition:color .2s}
+.steps div b{font-variant-numeric:tabular-nums;font-weight:600;min-width:2ch;color:inherit}
+.steps div.on{color:var(--ink)}
+.steps div.on i.dt{background:var(--acc-ink)}
+.steps i.dt{width:6px;height:6px;border-radius:50%;background:var(--ink-4);transition:background .2s}
+.lrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column}
+.lrows .lr:nth-child(-n+6){border-right:1px solid var(--line)}
+.lmore{display:none;width:100%;height:48px;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:560;color:var(--ink-2);border-bottom:1px solid var(--line);transition:background .15s,color .15s}
+.lmore:hover{background:var(--fill);color:var(--ink)}
+.lmore svg.lucide{width:16px;height:16px;transition:transform .25s var(--ease)}
+.lmore[aria-expanded="true"] svg.lucide{transform:rotate(180deg)}
+.lr{display:grid;grid-template-columns:96px minmax(0,1fr) 132px 52px;gap:var(--s4);align-items:center;padding:0 var(--s5);height:52px;border-bottom:1px solid var(--line);font-size:14.5px;transition:background .25s}
+.lr[data-s="r"],.lr[data-s="c"]{background:rgba(var(--acc-rgb),.05)}
+.lr .id{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.lr .pm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.lr .pm small{display:block;color:var(--ink-3);font-size:13px}
+.lr .st{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-3);white-space:nowrap}
+.lr .st svg.lucide{width:15px;height:15px}
+.lr .st.ok{color:var(--acc-ink);font-weight:540}
+.lr .st.no{color:var(--ink-2)}
+.lr .st .spin{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-2);border-top-color:var(--acc-ink);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lr .ch{text-align:right;font-variant-numeric:tabular-nums;font-weight:560}
+.lr .ch.z{color:var(--ink-3);font-weight:450}
+.led-f{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);padding:var(--s4) var(--s5)}
+.led-f .l{font-size:14px;color:var(--ink-3)}
+.led-f .l b{color:var(--ink);font-weight:560}
+.led-f .tot{text-align:right}
+.led-f .tot small{display:block;font-size:var(--t13);color:var(--ink-3)}
+.led-f .tot strong{font-size:var(--t39);font-weight:640;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.1}
+.led-f .tot s{font-size:15px;margin-right:8px}
+
+/* ---------- billing ---------- */
+.bl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);margin-top:var(--s7)}
+.bl-cap{grid-row:span 2;padding:var(--s6);display:flex;flex-direction:column}
+.bl h3{font-size:var(--t25);letter-spacing:-.025em}
+.bl p.d{color:var(--ink-2);margin-top:var(--s2);font-size:15.5px;max-width:52ch}
+.capv{display:flex;align-items:baseline;gap:var(--s4);margin-top:var(--s6);flex-wrap:wrap}
+.capv strong{font-size:var(--t76);font-weight:640;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.capv span{font-size:17px;color:var(--ink-2)}
+.capv span b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:var(--s5) 0 0}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc-ink) 0 var(--p,20%),rgba(20,20,20,.1) var(--p,20%) 100%)}
+.range::-moz-range-track{height:6px;border-radius:3px;background:rgba(20,20,20,.1)}
+.range::-moz-range-progress{height:6px;border-radius:3px;background:var(--acc-ink)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1.5px solid var(--acc-ink);margin-top:-9px;transition:transform .15s}
+.range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--paper);border:1.5px solid var(--acc-ink)}
+.range:active::-webkit-slider-thumb{transform:scale(1.12)}
+.range:focus-visible{outline:none}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.35)}
+.rlab{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:2px}
+.capm{margin-top:auto;padding-top:var(--s6)}
+.capm .row{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;font-size:14px;color:var(--ink-3);margin-bottom:var(--s2)}
+.capm .row b{color:var(--ink);font-weight:560;font-variant-numeric:tabular-nums}
+.meter{height:12px;border-radius:6px;background:var(--fill-2);position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--acc-ink);border-radius:6px;transition:width .35s var(--ease)}
+.meter i.proj{background:rgba(var(--acc-rgb),.3)}
+.capm .legend{display:flex;gap:var(--s5);margin-top:var(--s3);font-size:13px;color:var(--ink-3)}
+.capm .legend span{display:flex;align-items:center;gap:6px}
+.capm .legend i{width:10px;height:10px;border-radius:3px;background:var(--acc-ink)}
+.capm .legend i.p{background:none;border-top:1.5px dashed var(--ink-4);width:14px;height:0;border-radius:0}
+.capm .legend i.c{background:var(--ink);height:2px;width:14px;border-radius:0}
+.capc{width:100%;height:190px;display:block;overflow:visible;margin-top:var(--s3)}
+.capc .grid{stroke:rgba(20,20,20,.07);stroke-width:1;vector-effect:non-scaling-stroke}
+.capc .area{fill:rgba(var(--acc-rgb),.16)}
+.capc .spent{fill:none;stroke:var(--acc-ink);stroke-width:2.25;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.capc .proj{fill:none;stroke:var(--ink-4);stroke-width:1.75;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.capc .cap{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.capc .today{stroke:rgba(20,20,20,.28);stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke}
+.capx{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-3);margin-top:6px;position:relative}
+.capx span:nth-child(2){position:absolute;left:60%;transform:translateX(-50%)}
+.capcl{position:relative}
+.capcl .tag{position:absolute;right:0;font-size:13px;font-weight:600;color:var(--ink);background:var(--paper);padding:2px 0 2px 8px;transform:translateY(-125%);transition:top .3s var(--ease);font-variant-numeric:tabular-nums;z-index:1}
+.capm .stop{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r2);background:rgba(var(--acc-rgb),.1);font-size:14px;color:var(--ink-2);display:flex;gap:10px;align-items:flex-start}
+.capm .stop svg.lucide{color:var(--acc-ink);margin-top:2px;width:16px;height:16px}
+.bl-card{padding:var(--s5)}
+.bl-card h3{font-size:var(--t20)}
+.code{margin-top:var(--s4);background:#151515;color:#E6E6E3;border-radius:var(--r3);padding:var(--s4);font-family:var(--mono);font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}
+.code .pv{display:block;margin:2px calc(-1 * var(--s4));padding:2px var(--s4);background:rgba(var(--acc-rgb),.16);box-shadow:inset 2px 0 0 var(--acc-on-dark)}
+.code .k{color:#B0B0AB}.code .s{color:var(--acc-on-dark)}.code .h{color:#fff;font-weight:500}.code .c{color:#A8A8A3}
+.alw{margin-top:var(--s4);display:grid;gap:var(--s4)}
+.alw .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.alw .row span{color:var(--ink-3)}
+.alw .row b{font-variant-numeric:tabular-nums;font-weight:560}
+.alw .meter{height:8px}
+.alw .reset{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-3);padding-top:var(--s3);border-top:1px solid var(--line)}
+.alw .reset svg.lucide{width:16px;height:16px;color:var(--acc-ink)}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);margin-top:var(--s7);overflow:hidden}
+.calc-in{padding:var(--s6);border-right:1px solid var(--line)}
+.presets{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s5)}
+.presets button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;font-weight:520;color:var(--ink-2);transition:all .18s}
+.presets button:hover{border-color:rgba(20,20,20,.32);color:var(--ink)}
+.presets button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fld + .fld{margin-top:var(--s5)}
+.fld .row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4)}
+.fld label{font-weight:560;letter-spacing:-.01em}
+.fld label span{display:block;font-size:13.5px;color:var(--ink-3);font-weight:400}
+.fld output{font-size:var(--t25);font-weight:620;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fld .range{margin-top:var(--s2)}
+.calc-out{padding:var(--s6);background:rgba(20,20,20,.02);display:flex;flex-direction:column}
+.co-plan{font-size:14px;color:var(--ink-3)}
+.co-plan b{color:var(--ink);font-weight:600}
+.co-vs{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-top:var(--s5);padding-bottom:var(--s5);border-bottom:1px solid var(--line)}
+.co-vs .lb{font-size:var(--t13);color:var(--ink-3);font-weight:500;margin-bottom:6px}
+.co-vs .them{font-size:var(--t39);font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1}
+.co-vs .us{font-size:var(--t49);font-weight:660;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}
+.co-vs .per{font-size:14px;color:var(--ink-3);margin-top:6px}
+.co-save{margin-top:var(--s5);display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.co-save .a{font-size:var(--t20);font-weight:600;letter-spacing:-.02em}
+.co-save .a b{color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.co-save .y{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.co-lines{margin-top:var(--s5);display:grid;gap:0;font-size:14px}
+.co-lines div{display:flex;justify-content:space-between;gap:var(--s4);padding:8px 0;border-top:1px dashed var(--line-2);color:var(--ink-2)}
+.co-lines div b{font-weight:560;font-variant-numeric:tabular-nums;color:var(--ink)}
+.co-free{margin-top:auto;padding-top:var(--s5);font-size:13.5px;color:var(--ink-3)}
+.co-cta{margin-top:var(--s4);display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+
+/* ---------- ways in ---------- */
+.ways-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:var(--s7);border-top:1px solid var(--line-2)}
+.wt{text-align:left;padding:var(--s5) var(--s5) var(--s5) 0;position:relative;border-right:1px solid var(--line);transition:background .2s}
+.wt + .wt{padding-left:var(--s5)}
+.wt:last-child{border-right:0}
+.wt::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--acc-ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.wt[aria-selected="true"]::before{transform:scaleX(1)}
+.wt .n{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.wt h3{font-size:var(--t25);margin-top:var(--s2);letter-spacing:-.025em;color:var(--ink-3);transition:color .2s}
+.wt[aria-selected="true"] h3,.wt:hover h3{color:var(--ink)}
+.wt p{font-size:14.5px;color:var(--ink-3);margin-top:6px}
+.wt .pz{margin-top:var(--s3);font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wt .pz b{font-weight:600}
+.wpanels{margin-top:var(--s5);display:grid;grid-template-columns:minmax(0,1fr)}
+.wp{grid-area:1/1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:start;visibility:hidden;opacity:0;transition:opacity .25s var(--ease),visibility 0s linear .25s}
+.wp.on{visibility:visible;opacity:1;transition:opacity .3s var(--ease),visibility 0s}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.term{background:#151515;border-radius:var(--r4);overflow:hidden;color:#E6E6E3}
+.term-h{display:flex;align-items:center;gap:var(--s3);height:48px;padding:0 var(--s2) 0 var(--s4);border-bottom:1px solid var(--dline);font-size:13px;color:#C9C9C4}
+.term-h .cp{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;color:#E6E6E3;font-size:13px;font-weight:520;transition:background .15s}
+.term-h .cp:hover{background:rgba(255,255,255,.08)}
+.term-h .cp svg.lucide{width:15px;height:15px}
+.term-h .cp.done{color:var(--acc-on-dark)}
+.term pre{margin:0;padding:var(--s5);font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre}
+.term .pw{position:relative}
+.term .pw::after{content:"";position:absolute;top:0;right:0;bottom:0;width:48px;background:linear-gradient(90deg,rgba(21,21,21,0),#151515);pointer-events:none;opacity:0;transition:opacity .2s}
+.term .pw.ov::after{opacity:1}
+.term .pw.end::after{opacity:0}
+.term-h .hint{display:none;align-items:center;gap:4px;font-size:13px;color:#A3A39E}
+.term-h .hint svg.lucide{width:14px;height:14px}
+.term.ov .term-h .hint{display:inline-flex}
+.term.ov .term-h .cp{margin-left:0}
+.term.ov .term-h .hint{margin-left:auto}
+.term pre .k{color:#B0B0AB}.term pre .s{color:var(--acc-on-dark)}.term pre .h{color:#fff}
+.term .ask{padding:var(--s5);font-size:16px;line-height:1.6;color:#F1F1EE}
+.term .ask a{color:var(--acc-on-dark);text-decoration:underline;text-underline-offset:3px}
+.wp-side ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.wp-side li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--s3);padding:var(--s4) 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.wp-side li:first-child{padding-top:0}
+.wp-side li::before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.wp-side li b{color:var(--ink);font-weight:580}
+.wp-side .same{margin-top:var(--s4);font-size:14px;color:var(--ink-3)}
+
+/* ---------- plans ---------- */
+.plans{margin-top:var(--s7);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line-2);border-radius:var(--r4);background:var(--paper);position:relative}
+.pc{padding:28px 24px 28px;display:flex;flex-direction:column;border-right:1px solid var(--line);position:relative}
+.pc:last-child{border-right:0}
+.pc.hot{background:rgba(var(--acc-rgb),.07);box-shadow:inset 0 0 0 1.5px var(--acc-ink);border-radius:var(--r3);margin:-1px;z-index:1;border-right:0}
+.pc .nm{display:flex;justify-content:space-between;align-items:center;font-weight:620;font-size:18px;letter-spacing:-.015em;min-height:26px}
+.pc .nm em{font-style:normal;font-size:13px;font-weight:600;color:var(--acc-ink)}
+.pc .pr{margin-top:var(--s4);display:flex;align-items:baseline;gap:4px}
+.pc .pr strong{font-size:var(--t49);font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1}
+.pc .pr span{color:var(--ink-2);font-size:15px}
+.pc .el{font-size:14px;color:var(--ink-2);margin-top:var(--s2);min-height:42px;font-variant-numeric:tabular-nums}
+.pc .el s{color:var(--ink-3)}
+.pc ul{list-style:none;margin:var(--s4) 0 0;padding:0;border-top:1px solid var(--line)}
+.pc li{display:flex;justify-content:space-between;gap:var(--s3);padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.pc li b{color:var(--ink);font-weight:560;font-variant-numeric:tabular-nums;text-align:right}
+.pc li.unit b{color:var(--acc-ink)}
+.pc ul{margin-bottom:var(--s5)!important}
+.pc .btn{margin-top:auto;width:100%}
+.pc-x{color:var(--acc-ink);font-weight:560;text-decoration:underline;text-decoration-color:rgba(var(--acc-rgb),.45);text-underline-offset:3px;padding:6px 0;margin:-6px 0}
+.pc-x:hover{text-decoration-color:currentColor}
+.pseg-w{display:none}
+.ppu{margin-top:var(--s5);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ppu div{font-size:14px;color:var(--ink-3)}
+.ppu div b{display:block;font-size:var(--t20);color:var(--ink);font-weight:620;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ppu .lead{color:var(--ink);font-weight:600;font-size:15px}
+.ppu .lead span{display:block;font-weight:400;color:var(--ink-3);font-size:14px}
+.rr{display:flex;gap:var(--s6);flex-wrap:wrap;margin-top:var(--s5);font-size:14.5px;color:var(--ink-2)}
+.rr span{display:flex;align-items:center;gap:8px}
+.rr svg.lucide{color:var(--acc-ink);width:16px;height:16px}
+
+/* ---------- enterprise ---------- */
+.ent{background:var(--dark);color:#F2F2EF;padding:var(--s9) 0}
+.ent .kick{color:var(--acc-on-dark)}
+.ent-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:start}
+.ent .h2{color:#fff}
+.ent .sub{color:#B9B9B4}
+.ent-pts{margin-top:var(--s6);display:grid;gap:0}
+.ent-pts div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--dline);font-size:15px;color:#C9C9C4}
+.ent-pts div b{color:#fff;font-weight:580}
+.ent-pts svg.lucide{color:var(--acc-on-dark);margin-top:3px}
+.ent-sheet{margin-top:var(--s6);border:1px solid var(--dline);border-radius:var(--r3);overflow:hidden;font-size:14px}
+.ent-sheet .r{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px;gap:var(--s3);padding:10px var(--s4);border-top:1px solid var(--dline);font-variant-numeric:tabular-nums;color:#C9C9C4}
+.ent-sheet .r:first-child{border-top:0;color:#B9B9B4;font-size:13px}
+.ent-sheet .r span:not(:first-child){text-align:right}
+.ent-sheet .r .y{color:var(--acc-on-dark);font-weight:600}
+.ent-fn{margin-top:var(--s3);font-size:var(--t13);color:#C9C9C4;max-width:60ch}
+.ent-sheet .r s{color:#C9C9C4;text-decoration-color:rgba(255,255,255,.6)}
+.form{background:var(--dark-2);border:1px solid var(--dline);border-radius:var(--r4);padding:var(--s6)}
+.form h3{font-size:var(--t25);color:#fff;letter-spacing:-.025em}
+.form .fd{color:#C9C9C4;font-size:14.5px;margin-top:6px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s5)}
+.fg .full{grid-column:1/-1}
+.inp label{display:block;font-size:13.5px;font-weight:520;color:#C9C9C4;margin-bottom:6px}
+.inp input,.inp select,.inp textarea{width:100%;height:46px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.14);background:#121212;color:#fff;padding:0 14px;font-size:15px;transition:border-color .15s}
+.inp textarea{height:92px;padding:12px 14px;resize:vertical;line-height:1.5}
+.inp select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9a9a95 50%),linear-gradient(135deg,#9a9a95 50%,transparent 50%);background-position:calc(100% - 19px) 20px,calc(100% - 14px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+.inp input::placeholder,.inp textarea::placeholder{color:#76766f}
+.inp input:hover,.inp select:hover,.inp textarea:hover{border-color:rgba(255,255,255,.26)}
+.inp input:focus,.inp select:focus,.inp textarea:focus{outline:none;border-color:var(--acc-on-dark);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.25)}
+.inp .pfx{position:relative}
+.inp .pfx span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8c8c87}
+.inp .pfx input{padding-left:28px}
+.inp .err{display:none;align-items:center;gap:6px;font-size:13px;color:#fff;font-weight:520;margin-top:8px}
+.inp .err::before{content:"!";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--acc-on-dark);color:var(--on-acc);font-size:11px;font-weight:700;flex:none}
+.inp.bad .err{display:flex}
+.inp.bad input{border-color:var(--acc-on-dark);border-width:1.5px}
+.form .btn-primary{background:var(--acc);color:var(--on-acc)}
+.form .btn-primary:hover{background:var(--acc-on-dark)}
+.form-f{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s5);flex-wrap:wrap}
+.form-f p{font-size:13px;color:#B9B9B4}
+.form-ok{display:none;padding:var(--s4) 0}
+.form.sent .form-body{display:none}
+.form.sent .form-ok{display:block;animation:fin .35s var(--ease)}
+.form-ok .ck{width:48px;height:48px;border-radius:50%;background:rgba(var(--acc-rgb),.18);color:var(--acc-on-dark);display:grid;place-items:center}
+.form-ok .ck svg.lucide{width:22px;height:22px}
+.form-ok h3{margin-top:var(--s5)}
+.form-ok p{color:#B9B9B4;margin-top:var(--s2);max-width:46ch}
+.form-ok .ref{margin-top:var(--s5);display:grid;grid-template-columns:auto 1fr;gap:6px var(--s5);font-size:14px;color:#A8A8A3;padding-top:var(--s4);border-top:1px solid var(--dline)}
+.form-ok .ref b{color:#fff;font-weight:540;font-variant-numeric:tabular-nums}
+.form-ok .ref .mono{color:var(--acc-on-dark)}
+.form-ok .again{margin-top:var(--s5);color:#E6E6E3;font-size:14px;font-weight:540;border-bottom:1px solid rgba(255,255,255,.25);padding:8px 0 2px}
+
+/* ---------- faq ---------- */
+.fq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8);align-items:start}
+.fq-side{position:sticky;top:96px}
+.cats{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.cats button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;font-weight:520;color:var(--ink-2);transition:all .18s;font-variant-numeric:tabular-nums}
+.cats button:hover{border-color:rgba(20,20,20,.32);color:var(--ink)}
+.cats button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cats button span{color:var(--ink-3);margin-left:4px}
+.cats button[aria-pressed="true"] span{color:#a9a9a4}
+.fq-ask{margin-top:var(--s6);padding:var(--s5);background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r3);display:grid;gap:var(--s2);font-size:14.5px;color:var(--ink-2)}
+.fq-ask b{font-size:var(--t16);color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.fq-ask .btn{margin-top:var(--s3);justify-self:start;height:40px;font-size:14px}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa.hide{display:none}
+.qa button{width:100%;display:flex;align-items:center;gap:var(--s4);text-align:left;padding:20px 0;font-size:17.5px;font-weight:570;letter-spacing:-.015em;transition:color .15s}
+.qa button:hover{color:var(--acc-ink)}
+.qa button .ct{display:none}
+.qa button .pm{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease),background .2s}
+.qa button .pm svg.lucide{width:16px;height:16px}
+.qa button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--fill)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.qa .ans > div{overflow:hidden;min-height:0}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans p{padding:0 48px 22px 88px;color:var(--ink-2);font-size:15.5px;max-width:72ch}
+.qa .ans p + p{margin-top:-10px}
+.qa .ans b{color:var(--ink);font-weight:580}
+
+/* ---------- proof: the sample month as a receipt ---------- */
+.band-w{background:var(--paper);border-top:1px solid var(--line-2)!important;border-bottom:1px solid var(--line-2);padding:var(--s9) 0 var(--s9)}
+.rcpt-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);flex-wrap:wrap}
+.rcpt-top .kick{margin-bottom:0}
+.rcpt-meta{display:flex;gap:var(--s5);font-size:14px;color:var(--ink-3)}
+.rcpt-big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:end;margin-top:var(--s7);padding-bottom:var(--s7);border-bottom:2px dashed var(--line-2)}
+.rcpt-big small{display:block;font-size:14.5px;color:var(--ink-3);margin-bottom:var(--s3)}
+.rcpt-big .old s{display:block;font-size:clamp(44px,7vw,100px);font-weight:520;letter-spacing:-.05em;line-height:.95;color:var(--ink-3);text-decoration-thickness:4px;text-decoration-color:rgba(20,20,20,.5)}
+.rcpt-big .new b{display:block;font-size:clamp(64px,10.5vw,152px);font-weight:660;letter-spacing:-.06em;line-height:.9;color:var(--acc-ink)}
+.rcpt-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7);padding:var(--s5) 0 var(--s7);border-bottom:1px solid var(--line)}
+.pf-row{display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--ink-3)}
+.pf-row b{font-size:var(--t39);font-weight:620;letter-spacing:-.035em;color:var(--ink);line-height:1.05}
+.pf-row b.acc{color:var(--acc-ink)}
+.pf-note{margin-top:var(--s5);font-size:var(--t13);color:var(--ink-3)}
+
+/* ---------- dark band (pay for success) ---------- */
+.dk{background:var(--dark);color:#F2F2EF;border-top:0!important}
+.dk .kick{color:var(--acc-on-dark)}
+.dk .h2,.dk .sx-t{color:#fff}
+.dk .sx-t span{color:var(--acc-on-dark)}
+.dk .sub{color:#C9C9C4}
+.dk .facts .fact{border-top-color:rgba(255,255,255,.28)}
+.dk .fact .ic{background:rgba(var(--acc-rgb),.2);color:var(--acc-on-dark)}
+.dk .fact b{color:#fff}
+.dk .fact span{color:#C9C9C4}
+.dk .paper{color:var(--ink);border-color:rgba(255,255,255,.2)}
+.dk + .sec{border-top:0}
+
+/* ---------- final cta ---------- */
+.fin{padding:var(--s9) 0;text-align:left}
+.fin-band{background:var(--acc-deep);color:#fff;border-radius:24px;padding:var(--s9) var(--s8)}
+.fin-band .sub{color:#D4D9DD}
+.fin-band h2 s{color:#D9DEE1;text-decoration-color:rgba(255,255,255,.8);font-weight:480}
+.fin-band h2 .a{color:var(--acc-on-dark)}
+.fin-anchor{display:flex;gap:var(--s6);margin-top:var(--s6);flex-wrap:wrap}
+.fin-anchor div{font-size:14.5px;color:#D4D9DD;font-variant-numeric:tabular-nums}
+.fin-anchor b{display:block;font-size:var(--t25);color:#fff;font-weight:620;letter-spacing:-.02em}
+.fin-band .signup input{background:#fff;border-color:transparent}
+.fin-band .btn-primary{background:var(--acc);color:var(--on-acc)}
+.fin-band .btn-primary:hover{background:var(--acc-on-dark)}
+.fin-band .signup-x{color:#D4D9DD}
+.fin-band .su-err{color:#fff}
+.fin-band .su-bad .signup input{border:1.5px solid #fff}
+.fin-band .su-err::before{background:#fff;color:var(--acc-deep)}
+.fin-band .su-ok{background:var(--dark-2);border-color:var(--dline);color:#fff}
+.fin-band .su-ok p{color:#C4CBD0}
+.fin-band .su-ok .stp span{background:rgba(255,255,255,.08);color:#E4E4E0}
+.fin-band .su-ok .stp span.on{background:rgba(var(--acc-rgb),.25);color:#fff}
+.fin-band .su-ok .t svg.lucide{color:var(--acc-on-dark)}
+.fin-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:end}
+.fin h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.045em;line-height:.98;font-weight:640}
+.fin h2 s{color:var(--ink-4);text-decoration-thickness:3px;font-weight:500}
+.fin h2 .a{color:var(--acc-ink)}
+.signup{display:flex;gap:var(--s2);margin-top:var(--s5)}
+.signup input{flex:1 1 auto;min-width:0;height:56px;border-radius:var(--r3);border:1px solid var(--line-2);background:var(--paper);padding:0 18px;font-size:17px;transition:border-color .15s,box-shadow .15s}
+.signup input:hover{border-color:rgba(20,20,20,.3)}
+.signup input:focus{outline:none;border-color:var(--acc-ink);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.2)}
+.signup .btn{height:56px;padding:0 28px;font-size:16px;border-radius:var(--r3)}
+.signup-x{font-size:13.5px;color:var(--ink-3);margin-top:var(--s3)}
+.su-ok{display:none;padding:var(--s5);border-radius:var(--r4);background:var(--paper);border:1px solid var(--line-2);margin-top:var(--s5)}
+.fin .signed .signup,.fin .signed .signup-x{display:none}
+.fin .signed .su-ok{display:block;animation:fin .35s var(--ease)}
+.su-ok .t{display:flex;gap:10px;align-items:center;font-weight:600}
+.su-ok .t svg.lucide{color:var(--acc-ink)}
+.su-ok p{font-size:14.5px;color:var(--ink-3);margin-top:6px}
+.su-ok .stp{display:flex;gap:var(--s2);margin-top:var(--s4);flex-wrap:wrap}
+.su-ok .stp span{font-size:13px;padding:6px 10px;border-radius:var(--r1);background:var(--fill);color:var(--ink-2)}
+.su-ok .stp span.on{background:rgba(var(--acc-rgb),.14);color:var(--acc-ink);font-weight:560}
+.su-err{display:none;align-items:center;gap:6px;font-size:13.5px;color:var(--ink);font-weight:540;margin-top:8px}
+.su-err::before{content:"!";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;flex:none}
+.su-bad .su-err{display:flex}
+.su-bad .signup input{border:1.5px solid var(--ink)}
+
+/* ---------- footer ---------- */
+.ftr{border-top:1px solid var(--line-2);padding:var(--s9) 0 var(--s6);background:var(--bg)}
+.ftr-big{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap;padding-bottom:var(--s7);margin-bottom:var(--s7);border-bottom:1px solid var(--line-2)}
+.ftr-big p{font-size:clamp(30px,4.4vw,61px);font-weight:640;letter-spacing:-.045em;line-height:1;max-width:16ch;text-wrap:balance}
+.ftr-big p span{color:var(--acc-ink)}
+.ftr-g{display:grid;grid-template-columns:minmax(0,4fr) repeat(4,minmax(0,2fr));gap:var(--s6)}
+.ftr .about p{font-size:15.5px;color:var(--ink-2);margin-top:var(--s3);max-width:34ch}
+.ftr h4{font-size:14.5px;font-weight:600;letter-spacing:0;color:var(--ink);margin-bottom:var(--s3)}
+.ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ftr ul a{font-size:15.5px;color:var(--ink-2);display:inline-block;padding:5px 0;transition:color .15s}
+.ftr ul a:hover{color:var(--ink)}
+.ftr-b{display:flex;justify-content:space-between;align-items:center;gap:var(--s5);margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2);flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-weight:500}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.2)}
+.ftr-b .l{display:flex;gap:var(--s5);flex-wrap:wrap}
+.ftr-b .l a{padding:6px 0}
+.ftr-b .l a:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .vs-cols,.vr{grid-template-columns:minmax(0,2.2fr) minmax(0,1.25fr) minmax(0,1.15fr) minmax(0,2.2fr)}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pc{border-bottom:1px solid var(--line)}
+  .pc:nth-child(3){border-right:0}
+  .ftr-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ftr .about{grid-column:1/-1}
+}
+@media (max-width:1024px){
+  :root{--gut:24px}
+  .rcpt-big{gap:var(--s5)}
+  .rcpt-lines{gap:var(--s5)}
+  .fin-band{padding:var(--s7) var(--s6)}
+  .vs-head{flex-wrap:wrap}
+  .vs-head .seg{margin-left:auto}
+  .vs-cols{display:none}
+  .vr{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"what typ us" "bar bar bar";row-gap:12px;padding-top:16px;padding-bottom:16px}
+  .c-what{grid-area:what}.c-typ{grid-area:typ;text-align:right}.c-us{grid-area:us;text-align:right}.c-bar{grid-area:bar}
+  .pl,.sx,.fq,.ent-g,.fin-g{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .pl-side,.fq-side{position:static}
+  .out-h{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .clip.big{grid-column:1/-1;grid-row:auto}.clip.big .fr{aspect-ratio:16/9;height:auto}
+  .clip.sm{grid-column:span 6}
+  .clip.tall{grid-column:span 4}
+  .out-sum{grid-column:1/-1}
+  .bl{grid-template-columns:minmax(0,1fr)}
+  .bl-cap{grid-row:auto}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .calc-in{border-right:0;border-bottom:1px solid var(--line)}
+  .wp{grid-template-columns:minmax(0,1fr)}
+  .ppu{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hero-top{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .hc-d{display:none}
+  .hc-m{display:block;max-width:420px;margin-top:var(--s6)}
+  .sec{padding:var(--s8) 0}
+  .lrows{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .lrows .lr:nth-child(-n+6){border-right:0}
+  .facts{grid-template-columns:minmax(0,1fr);gap:0}
+  .fact{padding:var(--s4) 0;border-top:1px solid var(--line)}
+  .ent{padding:var(--s8) 0}
+  .plans{grid-template-columns:1fr 1fr}
+  .pc{border-right:1px solid var(--line)!important}
+  .pc:nth-child(2n){border-right:0!important}
+  .pc.hot{border-right:0!important}
+  .ftr-g{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--gut:16px}
+  .band-w{padding:var(--s8) 0}
+  .rcpt-big{grid-template-columns:minmax(0,1fr);gap:var(--s5);margin-top:var(--s5);padding-bottom:var(--s5)}
+  .rcpt-big .old s{font-size:52px}
+  .rcpt-big .new b{font-size:84px}
+  .rcpt-lines{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 var(--s5)}
+  .pf-row{flex-direction:row;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+  .pf-row:last-child{border-bottom:0}
+  .pf-row b{font-size:var(--t25)}
+  .hero{padding:var(--s5) 0 var(--s7)}
+  .hero h1{font-size:38px;letter-spacing:-.04em}
+  .hero-copy .lede{font-size:16px;margin-top:var(--s3)}
+  .lede .lx{display:none}
+  .hero-copy .cta-row{margin-top:var(--s4);gap:var(--s4)}
+  .hero-copy .micro{display:none}
+  .hc-m{max-width:none}
+  .vs-head .seg{margin-left:0;width:100%}
+  .vs-head .seg button{flex:1}
+  .cta-row{gap:var(--s4)}
+  .cta-row .btn{flex:1}
+  .vs{border-radius:var(--r3)}
+  .vs-head{padding:var(--s4);gap:var(--s3)}
+  .vs-title{font-size:18px;white-space:normal}
+  .vs-title .checked{display:flex;margin:6px 0 0}
+  .seg button{padding:0 8px;font-size:13.5px}
+    .hero-top{margin-bottom:var(--s5)}
+  .vr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"what what" "typ us" "bar bar";padding:12px 16px;row-gap:6px;min-height:0}
+  .c-what span{display:none}
+  .c-what b{font-size:15.5px}
+  .c-typ s,.c-typ .pv{font-size:20px}
+  .c-typ{text-align:left}
+  .c-us{text-align:right}
+  .c-us strong{font-size:22px;display:inline}
+  .c-us span{display:inline;margin-left:6px}
+  .c-save strong{font-size:25px}
+  .c-save{min-width:0}
+  .c-typ span{display:inline;margin-left:6px}
+  .vs-foot{flex-direction:column;gap:6px;padding:var(--s3) var(--s4)}
+  .h2{font-size:34px}
+  .sub{font-size:16px}
+  .li{grid-template-columns:minmax(0,1fr) auto;gap:4px var(--s4)}
+  .li .ty{grid-column:1;grid-row:2;text-align:left}
+  .li .ty:not(:has(.na))::before{content:"typical ";color:var(--ink-3)}
+  .li .ty:has(.na){display:none}
+  .li .p{grid-row:1/3;grid-column:2;align-self:center}
+  .grp-h .gn{display:none}
+  .grp:not(.all) .li:nth-child(n+5){display:none}
+  .gmore{display:flex}
+  .pl-idx{display:none}
+  .pl-plan .seg{width:100%}
+  .pl-plan .seg button{flex:1;padding:0 6px}
+  .out-g{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) var(--s2);scroll-padding:0 var(--gut);-webkit-overflow-scrolling:touch}
+  .out-g > *{flex:0 0 78%;scroll-snap-align:start;min-width:0}
+  .clip .fr,.clip.big .fr,.clip.tall .fr{aspect-ratio:4/5;height:auto}
+  .out-sum{height:auto;min-height:0;padding:var(--s5);gap:var(--s4);align-self:stretch}
+  .out-sum .big{font-size:31px}
+  .out-sum .big s{font-size:17px}
+  .out-sum p{font-size:13.5px}
+  .clip figcaption{font-size:13px;flex-direction:column;gap:2px}
+  .tv-h{text-align:left;margin-bottom:var(--s6)}
+  .tv-h .kick{justify-content:flex-start}
+  .tv-h .h2{font-size:34px}
+  .tvt-h{grid-template-columns:1fr 1fr;column-gap:var(--s4);padding-bottom:var(--s2)}
+  .tvt-h > div:first-child{display:none}
+  .tvt-h .us,.tvt-h .them{background:none;border:0;padding:0!important;font-size:13px}
+  .tvr{grid-template-columns:1fr 1fr;column-gap:var(--s4);border-top:1px solid var(--line);padding:14px 0}
+  .tvr > div{border-top:0;padding:0!important}
+  .tvr .k{grid-column:1/-1;font-size:16px;margin-bottom:8px}
+  .tvr .them{font-size:14px;gap:6px}
+  .tvr .us{border:0!important;border-radius:0!important;background:none;font-size:14px;gap:6px}
+  .tvr .us svg.lucide,.tvr .them svg.lucide{width:14px;height:14px;margin-top:3px}
+  .led-h{padding:var(--s4);flex-wrap:wrap}
+  .sx-t{font-size:36px}
+  .lrows:not(.all) .lr:nth-child(n+7){display:none}
+  .lmore{display:flex}
+  .steps{padding:8px var(--s4);display:grid;grid-template-columns:1fr 1fr}
+  .steps div{height:32px;font-size:13px}
+  .lr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pm ch" "id st";height:auto;padding:10px var(--s4);row-gap:2px}
+  .lr .id{grid-area:id}.lr .pm{grid-area:pm}.lr .st{grid-area:st;justify-content:flex-end}.lr .ch{grid-area:ch}
+  .led-f{padding:var(--s4);flex-direction:column;align-items:flex-start}
+  .led-f .tot{text-align:left}
+  .bl-cap,.bl-card{padding:var(--s5)}
+  .capv strong{font-size:61px}
+  .calc-in,.calc-out{padding:var(--s5)}
+  .co-vs .them{font-size:31px}.co-vs .us{font-size:39px}
+  .ways-tabs{grid-template-columns:1fr;border-top:0}
+  .wt,.wt + .wt{padding:var(--s4) 0 var(--s4) var(--s4);border-right:0;border-top:1px solid var(--line)}
+  .wt::before{top:0;bottom:0;left:0;right:auto;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+  .wt[aria-selected="true"]::before{transform:scaleY(1)}
+  .wt h3{font-size:20px}
+  .term pre{font-size:13px;padding:var(--s4)}
+  .plans{grid-template-columns:1fr;border:0;background:none;gap:var(--s3)}
+  .pc,.pc.hot{border:1px solid var(--line-2)!important;border-radius:var(--r3);background:var(--paper);margin:0}
+  .pc.hot{box-shadow:inset 0 0 0 1.5px var(--acc-ink);background:#fff}
+  .pseg-w{display:block;margin-top:var(--s6)}
+  .pseg{display:flex;width:100%}
+  .pseg button{flex:1;padding:0 4px;font-size:13px}
+  .plans{margin-top:var(--s3)}
+  .plans .pc{display:none}
+  .plans .pc.show{display:flex}
+  .plans .pc .el{min-height:0}
+  .ppu{grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .ppu .lead{grid-column:1/-1}
+  .rr{gap:var(--s3);flex-direction:column}
+  .fg{grid-template-columns:1fr}
+  .form{padding:var(--s5)}
+  .ent-sheet .r{grid-template-columns:minmax(0,1fr) 72px 72px}
+  .qa button{font-size:16px;gap:var(--s3)}
+  .qa button .ct{display:none}
+  .qa .ans p{padding:0 0 20px 0}
+  .fin{padding:var(--s8) 0}
+  .fin h2{font-size:46px}
+  .signup{flex-direction:column}
+  .signup input{flex:none;width:100%}
+  .ftr-g{grid-template-columns:1fr 1fr;gap:var(--s5)}
+  .ftr-b{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  html.js .rv{opacity:1;transform:none}
+}
+
+/* ---------- round 5 (creative-director pass) ---------- */
+.hero-top{grid-template-columns:minmax(0,1fr) minmax(0,5fr);grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch;gap:var(--s7)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center}
+.hero-top .hero-clip{display:flex;flex-direction:column;justify-content:center}
+.hero-top .hero-clip .fr{border-radius:var(--r4)}
+.hero-top .hero-clip .tag{left:12px;bottom:12px;padding:8px 14px}
+.hero-top .hero-clip .tag s{font-size:15px}
+.hero-top .hero-clip .tag b{font-size:var(--t25);letter-spacing:-.03em}
+.hero{padding-top:var(--s5)}
+.hero-copy .lede{font-size:18px}
+.vs-foot,.vs-foot a,.pl-foot,.ent-fn,.pf-note{font-size:13px}
+.vs-foot{color:var(--ink-2)}
+.pl-foot,.pf-note{color:var(--ink-2)}
+.ent .ent-fn{color:#B9B9B4}
+.li{padding:12px 0}
+.pl-side .sub{font-size:16px}
+.pl-side{top:96px}
+.pl-spec{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line-2);display:grid;gap:var(--s2);font-size:14.5px;color:var(--ink-2)}
+.pl-spec div{display:flex;justify-content:space-between;gap:var(--s3);font-variant-numeric:tabular-nums}
+.pl-spec b{font-weight:560;color:var(--ink)}
+/* sample month: full-bleed deep band */
+.band-w{background:var(--acc-deep);color:#fff;border-color:transparent!important}
+.band-w .kick,.band-w .kick *{color:var(--acc-on-dark)}
+.band-w .rcpt-meta,.band-w .rcpt-big small,.band-w .pf-row,.band-w .pf-note{color:#D4D9DD}
+.band-w .rcpt-big{border-bottom-color:rgba(255,255,255,.28)}
+.band-w .rcpt-big .old s{color:#D9DEE1;text-decoration-color:rgba(255,255,255,.75)}
+.band-w .rcpt-big .new b{color:var(--acc-on-dark)}
+.band-w .rcpt-lines{border-bottom-color:rgba(255,255,255,.14)}
+.band-w .pf-row b{color:#fff}
+.band-w .pf-row b.acc{color:var(--acc-on-dark)}
+.rcpt-big .old s{font-size:clamp(44px,7.4vw,108px)}
+.rcpt-big .new b{font-size:clamp(64px,11.5vw,168px)}
+/* final CTA */
+.signup{margin-top:var(--s6)}
+.signup input{height:64px;font-size:18px;padding:0 22px}
+.signup .btn{height:64px;padding:0 36px;font-size:18px;font-weight:600}
+.signup-x{font-size:14px}
+.fin-proof{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);font-size:14.5px;color:#D4D9DD;font-variant-numeric:tabular-nums}
+.fin-proof span{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:var(--r2)}
+.fin-proof b{color:#fff;font-weight:620;font-size:var(--t16)}
+.fin-proof s{color:#D9DEE1;text-decoration-color:rgba(255,255,255,.75)}
+.fin .signed .fin-proof{display:none}
+.fin-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}
+.fin-anchor{display:none}
+.fin-band .sub{font-size:17px;color:#E4E8EB}
+.fin-proof span{font-size:15px}
+/* range thumb inset */
+.range::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--acc-ink) 0 calc(12px + (100% - 24px) * var(--pf,.2)),rgba(20,20,20,.1) calc(12px + (100% - 24px) * var(--pf,.2)) 100%)}
+@media (max-width:1100px){.hero-top{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s5)}.hero h1{font-size:clamp(38px,4.6vw,52px)}}
+@media (max-width:860px){
+  .fin-g{grid-template-columns:minmax(0,1fr)}
+  .hero-top{grid-template-columns:minmax(0,1fr)}
+  .hero-top .hero-clip.hc-d{display:none}
+  .pl-spec{display:none}
+}
+@media (max-width:640px){
+  .trust{display:grid;grid-template-columns:auto 1fr;gap:6px var(--s3);align-items:center}
+  .trust .sep{display:none}
+  .trust > span:not(.dot):not(.sep){grid-column:2}
+  .trust .dot{grid-column:1}.trust > b{grid-column:2}
+  .lr .pm{white-space:normal;overflow:visible;text-overflow:clip}
+  .signup{flex-direction:column}
+  .signup .btn{width:100%}
+  .fin-proof span{flex:1 1 auto;justify-content:space-between}
+}
+/* proof: one plan month priced both ways (live maths, real frames, guarantees) */
+.mseg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.mseg button{height:36px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:560;color:#DDE3E6;transition:background .18s var(--ease),color .18s var(--ease)}
+.mseg button:hover{color:#fff;background:rgba(255,255,255,.1)}
+.mseg button[aria-pressed="true"]{background:#fff;color:var(--acc-deep)}
+.mseg button:focus-visible{outline-color:#fff}
+.mo-sw{transition:opacity .16s var(--ease)}
+.band-w.swap .mo-sw{opacity:.25}
+.mo-strip{padding:var(--s7) 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.mo-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3) var(--s5);flex-wrap:wrap;margin-bottom:var(--s5)}
+.mo-h b{font-size:var(--t25);font-weight:620;letter-spacing:-.025em;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
+.mo-h span{font-size:15px;color:#D4D9DD}
+.mo-frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3)}
+.mo-frames figure{margin:0;position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:16/9;background:rgba(255,255,255,.06)}
+.mo-frames img{width:100%;height:100%;object-fit:cover}
+.mo-frames figcaption{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:var(--r1);background:rgba(10,14,15,.72);color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.5}
+.mo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7);padding-top:var(--s6)}
+.mo-g > div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px var(--s3);font-size:15px;line-height:1.5;color:#D4D9DD}
+.mo-g svg.lucide{grid-row:span 2;color:var(--acc-on-dark);margin-top:2px}
+.mo-g b{color:#fff;font-weight:600}
+.fin .fin-band h2 .a{color:var(--acc-on-dark)}
+.fin .fin-band h2 s{color:rgba(255,255,255,.5);text-decoration-color:rgba(255,255,255,.6)}
+@media (max-width:1024px){.mo-g{gap:var(--s5)}.mo-frames{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .rcpt-top{flex-direction:column;align-items:stretch;gap:var(--s4)}
+  .mseg{display:flex}.mseg button{flex:1;padding:0 8px;height:40px}
+  .mo-strip{padding:var(--s5) 0}
+  .mo-h b{font-size:var(--t20)}
+  .mo-frames{gap:var(--s2)}
+  .mo-frames figcaption{left:4px;bottom:4px;padding:1px 6px;font-size:12px}
+  .mo-g{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding-top:var(--s5)}
+  .band-w .pf-row{border-bottom-color:rgba(255,255,255,.14)}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AcmeAPI home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="7.5" fill="var(--acc-ink)"/><rect x="5" y="9.5" width="16" height="7" rx="3.5" fill="#fff"/><circle cx="8.5" cy="13" r="1.9" fill="var(--acc-ink)"/></svg>
+      AcmeAPI
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#compare">Compare</a>
+      <a href="#prices">Every price</a>
+      <a href="#success">Billing</a>
+      <a href="#ways">Ways in</a>
+      <a href="#plans">Plans</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="signin" href="#start">Sign in</a>
+      <a class="btn btn-primary" href="#start">Get API key</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu" class="m"></i><i data-lucide="x" class="x"></i></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav">
+    <a class="ml" href="#compare">Compare <span>vs. typical</span></a>
+    <a class="ml" href="#prices">Every price <span>from $0.0035</span></a>
+    <a class="ml" href="#success">Billing <span>pay for success</span></a>
+    <a class="ml" href="#ways">Ways in <span>API · AI · CLI</span></a>
+    <a class="ml" href="#plans">Plans <span>from $0</span></a>
+    <a class="ml" href="#faq">FAQ <span>17 answers</span></a>
+    <a class="btn btn-primary" href="#start">Get API key, free</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-top">
+    <div class="hero-copy">
+      <h1 id="heroH"><span class="hl" id="heroA">Same 8&#8209;second clip.</span> <span class="hl less" id="heroB">$0.0088, not $0.80.</span></h1>
+      <p class="lede">One API key for video, images and talking avatars<span class="lx">, built for YouTube automation, faceless channels and agencies</span>. From <b>$0.0088</b> an 8-second clip on Pro, <b>$0</b> on Free.<span class="lx"> Typical per-second APIs charge <b>$0.80 or more</b>.</span></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#start">Get API key, free <i data-lucide="arrow-right"></i></a>
+        <a class="tlink" href="#prices">See every price <i data-lucide="arrow-down"></i></a>
+        <p class="micro"><i data-lucide="shield-check"></i>Failed renders never count. No card for Free.</p>
+      </div>
+    </div>
+    <figure class="hero-clip hc-d">
+      <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/orbital-horizon.jpg" src="../assets/clips/orbital-horizon.mp4"></video><span class="tag"><s>$0.80</s><b>$0.0088</b></span></div>
+      <figcaption>Sample output: one call, Clip Lite, 8 s, 720p</figcaption>
+    </figure>
+  </div>
+
+<div class="wrap">
+    <div class="vs" id="compare">
+      <div class="vs-head">
+        <div class="vs-title">AcmeAPI <span class="vsx">vs</span> typical APIs<span class="checked"><i data-lucide="calendar-check"></i>Price checked 1 Dec 2026</span></div>
+        <div class="seg" role="tablist" aria-label="Compare by" id="unitSeg">
+          <span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-u="clip">8 s clip</button>
+          <button type="button" role="tab" aria-selected="false" data-u="min">1 min of video</button>
+          <button type="button" role="tab" aria-selected="false" data-u="img">1,000 images</button>
+        </div>
+      </div>
+      <div class="vs-cols" aria-hidden="true">
+        <span>What you get</span><span id="colTyp">Typical per-second API</span><span>AcmeAPI</span><span id="colBar">To scale: <b style="color:var(--acc-ink);font-weight:560">AcmeAPI</b> vs. cheapest typical</span>
+      </div>
+      <div class="vs-rows" id="vsRows">
+        <div class="vr"><div class="c-what sw"><b>Clip Lite · 720p</b><span>~8 s, 16:9 or 9:16</span></div><div class="c-typ sw"><s>$0.80</s><span>up to $4.00</span></div><div class="c-us sw"><strong>$0.0088</strong><span>on Pro</span></div><div class="c-bar"><div class="trk"><i style="--w:1.1%"></i></div></div></div>
+        <div class="vr"><div class="c-what sw"><b>Clip Lite · 1080p</b><span>2 units per clip</span></div><div class="c-typ sw"><s>$1.60</s><span>up to $8.00</span></div><div class="c-us sw"><strong>$0.0175</strong><span>on Pro</span></div><div class="c-bar"><div class="trk"><i style="--w:1.1%"></i></div></div></div>
+        <div class="vr"><div class="c-what sw"><b>Scena Flash · create</b><span>8 s clip, pay per success</span></div><div class="c-typ sw"><s>$0.80</s><span>up to $4.00</span></div><div class="c-us sw"><strong>$0.15</strong><span>any plan</span></div><div class="c-bar"><div class="trk"><i style="--w:18.75%"></i></div></div></div>
+        <div class="vr"><div class="c-what sw"><b>Scena Flash · extend</b><span>add 8 s to a clip</span></div><div class="c-typ sw"><s>$0.80</s><span>up to $4.00</span></div><div class="c-us sw"><strong>$0.15</strong><span>any plan</span></div><div class="c-bar"><div class="trk"><i style="--w:18.75%"></i></div></div></div>
+      </div>
+      <div class="vs-foot">
+        <span id="vsNote"><b>Typical</b> = published per-second rates, $0.10–$0.50 a second, × 8 s (× 16 s for 1080p, 2 units). Bars use the cheapest end.</span>
+        <span>On Free, videos and images cost $0, one at a time. <a href="#plans">Plans</a></span>
+      </div>
+    </div>
+    <p class="trust"><span class="dot" aria-hidden="true"></span><b>All systems normal</b><span class="sep" aria-hidden="true"></span><span><b>2.4 million</b> videos made</span><span class="sep" aria-hidden="true"></span><span>Typical ranges dated 1 Dec 2026</span></p>
+    <figure class="hero-clip hc-m">
+      <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/orbital-horizon.jpg" src="../assets/clips/orbital-horizon.mp4"></video><span class="tag"><s>$0.80</s><b>$0.0088</b></span></div>
+      <figcaption>Sample output: one call, Clip Lite, 8 s, 720p</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PRICE LIST ================= -->
+<section class="sec" id="prices">
+  <div class="wrap pl">
+    <div class="pl-side rv">
+      <div class="kick">Every price</div>
+      <h2 class="h2">A price on every option.</h2>
+      <p class="sub">Resolution, aspect ratio, a start image, four images per call. Each one has its price written next to it, so you know the cost before you build the step.</p>
+      <div class="pl-plan">
+        <div class="lbl">Show prices on</div>
+        <div class="seg" role="tablist" aria-label="Plan" id="planSeg">
+          <span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="false" data-plan="starter">Starter $30</button>
+          <button type="button" role="tab" aria-selected="true" data-plan="pro">Pro $70</button>
+          <button type="button" role="tab" aria-selected="false" data-plan="adv">Advanced $250</button>
+        </div>
+      </div>
+      <nav class="pl-idx" aria-label="Price groups">
+        <a href="#g-vgen"><span>Video</span><b>Clip Lite</b></a>
+        <a href="#g-scena"><span>Video</span><b>Scena Flash</b></a>
+        <a href="#g-img"><span>Images</span><b>Pixa</b></a>
+        <a href="#g-av"><span>Avatars</span><b>Standard, Studio</b></a>
+      </nav>
+      <div class="pl-spec" aria-label="Plan at a glance"><div><span>Free</span><b>$0, 1 at a time</b></div><div><span>Starter</span><b>$30 · 4 at a time</b></div><div><span>Pro</span><b>$70 · 4, priority</b></div><div><span>Advanced</span><b>$250 · 8 at a time</b></div></div>
+      <div class="pl-note">
+        <div><i data-lucide="equal"></i><span>Scena and avatars cost the same on every plan.</span></div>
+        <div><i data-lucide="wallet"></i><span>One balance pays for video, images and avatars.</span></div>
+      </div>
+    </div>
+
+    <div class="pl-list rv">
+      <div class="grp" id="g-vgen">
+        <div class="grp-h"><div class="th"><img src="../assets/clips/switchback.jpg" alt="" loading="lazy"></div><div><h3>Video · Clip Lite</h3><div class="ids">clip-lite</div></div><div class="gn">price per clip<br><span id="planName1">Pro plan</span></div></div>
+        <div class="li"><div class="t">8-second clip, 720p<span>16:9 or 9:16 · 1 unit</span></div><div class="ty"><s>$0.80</s></div><div class="p" data-u="1" data-k="v">$0.0088</div></div>
+        <div class="li"><div class="t">8-second clip, 1080p<span>2 units</span></div><div class="ty"><s>$1.60</s></div><div class="p" data-u="2" data-k="v">$0.0175</div></div>
+        <div class="li"><div class="t">Upscale a 720p result to 1080p<span>keep the take you like · 1 unit</span></div><div class="ty"><span class="na" title="No typical equivalent">—</span></div><div class="p" data-u="1" data-k="v">$0.0088</div></div>
+        <div class="li"><div class="t">Start from your own image<span>first frame from a picture you send · 1 unit</span></div><div class="ty"><s>$0.80</s></div><div class="p" data-u="1" data-k="v">$0.0088</div></div>
+        <div class="li"><div class="t">One minute of finished footage<span>8 clips at 720p, cut to 60 s in your edit</span></div><div class="ty"><s>$6.00</s></div><div class="p" data-u="8" data-k="v">$0.07</div></div>
+        <button class="gmore" type="button" aria-expanded="false"><span>Show all 5 prices</span><i data-lucide="chevron-down"></i></button>
+      </div>
+
+      <div class="grp" id="g-scena">
+        <div class="grp-h"><div class="th"><img src="../assets/clips/eagle.jpg" alt="" loading="lazy"></div><div><h3>Video · Scena Flash</h3><div class="ids">scena-flash</div></div><div class="gn">per successful<br>generation</div></div>
+        <div class="li"><div class="t">Create a 3–15 s clip<span>from text, with sound · priced the same at any length</span></div><div class="ty"><s>$0.80</s></div><div class="p">$0.15</div></div>
+        <div class="li"><div class="t">Edit an existing clip<span>change the scene, keep the shot</span></div><div class="ty"><s>$0.80</s></div><div class="p">$0.15</div></div>
+        <div class="li"><div class="t">Extend a clip by 3–10 s<span>up to about 34 s in total</span></div><div class="ty"><s>$0.80</s></div><div class="p">$0.15</div></div>
+      </div>
+
+      <div class="grp" id="g-img">
+        <div class="grp-h"><div class="th"><img src="../assets/clips/sandstone.jpg" alt="" loading="lazy"></div><div><h3>Images · Pixa</h3><div class="ids">pixa-pro · 2.1 · 2</div></div><div class="gn">price per image<br><span id="planName2">Pro plan</span></div></div>
+        <div class="li"><div class="t">One image<span>16:9, 9:16, 1:1, 4:3 or 3:4</span></div><div class="ty"><span class="na">—</span></div><div class="p" data-u="1" data-k="i">$0.0035</div></div>
+        <div class="li"><div class="t">Four images in one call<span>pick the best, pay for four</span></div><div class="ty"><span class="na">—</span></div><div class="p" data-u="4" data-k="i">$0.014</div></div>
+        <div class="li"><div class="t">With up to 4 reference images<span>keep a character or product the same</span></div><div class="ty"><span class="na">—</span></div><div class="p" data-u="1" data-k="i">$0.0035</div></div>
+        <div class="li"><div class="t">A thousand thumbnails<span>1,000 images, any mix of ratios</span></div><div class="ty"><span class="na">—</span></div><div class="p" data-u="1000" data-k="i">$3.50</div></div>
+        <button class="gmore" type="button" aria-expanded="false"><span>Show all 4 prices</span><i data-lucide="chevron-down"></i></button>
+      </div>
+
+      <div class="grp" id="g-av">
+        <div class="grp-h"><div class="th"><img src="../assets/people/person_madison.jpg" alt="" loading="lazy"></div><div><h3>Talking avatars</h3><div class="ids">avatar-standard · avatar-studio</div></div><div class="gn">per minute<br>of video</div></div>
+        <div class="li"><div class="t">Standard<span>a presenter reads your script</span></div><div class="ty"><s>$1.00</s></div><div class="p">$0.25 <small>/min</small></div></div>
+        <div class="li"><div class="t">Studio<span>more expressive face and hands</span></div><div class="ty"><s>$1.00</s></div><div class="p">$0.55 <small>/min</small></div></div>
+      </div>
+      <p class="pl-foot"><b>Crossed out</b> = the cheapest end of each typical range, checked 1 Dec 2026. Video: per-second APIs at $0.10–$0.50 a second, priced for an 8 s clip ($0.80). Avatars: typical avatar apps, $1–$3 a minute. Images show no typical price: we only compare against ranges we can state plainly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTPUTS ================= -->
+<section class="sec" id="outputs">
+  <div class="wrap">
+    <div class="out-h rv">
+      <div>
+        <div class="kick">The output</div>
+        <h2 class="h2">This is what $0.0088 looks like.</h2>
+      </div>
+      <p class="sub">Every clip below came out of the API as-is: one call, 8 seconds, 720p. The crossed-out price is what the same clip costs at the cheapest typical per-second rate.</p>
+    </div>
+    <div class="out-g rv">
+      <figure class="clip big"><div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/switchback.jpg" src="../assets/clips/switchback.mp4"></video></div><figcaption><span class="pr">Motorbike on a wet mountain road, golden hour, tracking shot</span><b><s>$0.80</s>$0.0088</b></figcaption></figure>
+      <figure class="clip sm"><div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/pines.jpg" src="../assets/clips/pines.mp4"></video></div><figcaption><span class="pr">Fog over a pine forest, slow drone push</span><b><s>$0.80</s>$0.0088</b></figcaption></figure>
+      <figure class="clip sm"><div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/eagle.jpg" src="../assets/clips/eagle.mp4"></video></div><figcaption><span class="pr">Eagle gliding over snowy peaks</span><b><s>$0.80</s>$0.0088</b></figcaption></figure>
+      <figure class="clip tall"><div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/sandstone.jpg" src="../assets/clips/sandstone.mp4"></video></div><figcaption><span class="pr">Canyon at sunrise, 9:16 crop</span><b><s>$0.80</s>$0.0088</b></figcaption></figure>
+      <figure class="clip tall"><div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/gold-foundry.jpg" src="../assets/clips/gold-foundry.mp4"></video></div><figcaption><span class="pr">Molten metal, sparks, 9:16 crop</span><b><s>$0.80</s>$0.0088</b></figcaption></figure>
+      <figure class="clip tall"><div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/turbine.jpg" src="../assets/clips/turbine.mp4"></video></div><figcaption><span class="pr">Engine fan, macro, 9:16 crop</span><b><s>$0.80</s>$0.0088</b></figcaption></figure>
+      <div class="out-sum">
+        <div>
+          <div class="k">These six clips</div>
+          <div class="big num"><s>$4.80</s>$0.053</div>
+          <div class="k" style="margin-top:12px">6 × $0.00875 ($70 ÷ 8,000 on Pro), shown rounded as $0.0088 a clip</div>
+        </div>
+        <div>
+          <div class="rule"></div>
+          <p>Six clips on Pro cost less than one clip at a typical per-second rate. On Free they cost $0, one at a time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF ================= -->
+<section class="sec band-w" id="proof">
+  <div class="wrap">
+    <div class="rcpt rv">
+      <div class="rcpt-top">
+        <div class="kick">One month, priced both ways</div>
+        <div class="mseg" role="group" aria-label="Choose a plan" id="moSeg">
+          <button type="button" data-m="starter" aria-pressed="false">Starter</button>
+          <button type="button" data-m="pro" aria-pressed="true">Pro</button>
+          <button type="button" data-m="adv" aria-pressed="false">Advanced</button>
+        </div>
+      </div>
+      <div class="rcpt-big">
+        <div class="old"><small id="moOldL">At a typical $0.10 a second: 8,000 clips &times; 8 s</small><s class="num mo-sw" id="moOld">$6,400</s></div>
+        <div class="new"><small id="moNewL">On AcmeAPI Pro, all 8,000 included</small><b class="num mo-sw" id="moNew">$70</b></div>
+      </div>
+      <div class="rcpt-lines">
+        <div class="pf-row"><span>Clips in the plan</span><b class="num mo-sw" id="moClips">8,000</b></div>
+        <div class="pf-row"><span>Price per clip</span><b class="num acc mo-sw" id="moPer">$0.0088</b></div>
+        <div class="pf-row"><span>Failed or cancelled renders</span><b class="num">$0.00</b></div>
+      </div>
+      <div class="mo-strip">
+        <div class="mo-h"><b id="moStripH">8,000 clips like these, every month.</b><span>Frames from our own 8-second outputs. Same model, same price.</span></div>
+        <div class="mo-frames">
+          <figure><img src="../assets/clips/dawn-mist.jpg" alt="Mist rolling over hills at dawn" loading="lazy"><figcaption class="mo-pc">$0.0088</figcaption></figure>
+          <figure><img src="../assets/clips/bullet-train.jpg" alt="A high-speed train passing at speed" loading="lazy"><figcaption class="mo-pc">$0.0088</figcaption></figure>
+          <figure><img src="../assets/clips/hourglass.jpg" alt="Sand running through an hourglass" loading="lazy"><figcaption class="mo-pc">$0.0088</figcaption></figure>
+          <figure><img src="../assets/clips/robotic-foundry.jpg" alt="Robot arms in a foundry" loading="lazy"><figcaption class="mo-pc">$0.0088</figcaption></figure>
+          <figure><img src="../assets/clips/jet-afterburner.jpg" alt="A jet engine afterburner" loading="lazy"><figcaption class="mo-pc">$0.0088</figcaption></figure>
+          <figure><img src="../assets/clips/diamond-prism.jpg" alt="Light splitting through a diamond prism" loading="lazy"><figcaption class="mo-pc">$0.0088</figcaption></figure>
+        </div>
+      </div>
+      <div class="mo-g">
+        <div><i data-lucide="circle-check"></i><b>Failed renders are never charged.</b><span>Failed and cancelled jobs cost $0 and leave your allowance alone.</span></div>
+        <div><i data-lucide="gift"></i><b>Start on Free.</b><span>$0 a month, unlimited videos and images, one at a time. No card.</span></div>
+        <div><i data-lucide="calendar-x"></i><b>Cancel any month.</b><span>Plans are prepaid month to month. Stop whenever you like.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TERMS VERSUS ================= -->
+<section class="sec" id="terms">
+  <div class="wrap">
+    <div class="tv-h rv">
+      <div class="kick">The fine print</div>
+      <h2 class="h2">Cheaper, and the fine print is short.</h2>
+      <p class="sub">A low price is only useful if the bill stays low. Six questions worth asking any provider, and our answers.</p>
+    </div>
+    <div class="tvt rv" role="table" aria-label="Questions to ask any provider, and AcmeAPI's answers">
+      <div class="tvt-h" role="row"><div role="columnheader"><span class="sr">Term</span></div><div class="them" role="columnheader">Ask any provider</div><div class="us" role="columnheader"><svg viewBox="0 0 26 26" width="18" height="18" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="7.5" fill="var(--acc-ink)"/><rect x="5" y="9.5" width="16" height="7" rx="3.5" fill="#fff"/><circle cx="8.5" cy="13" r="1.9" fill="var(--acc-ink)"/></svg>AcmeAPI</div></div>
+      <div class="tvr" role="row"><div class="k" role="cell">A render fails or you cancel it</div><div class="them" role="cell"><i data-lucide="circle-help"></i>Is it still billed?</div><div class="us" role="cell"><i data-lucide="check"></i>Never counts. Not a cent, not a unit.</div></div>
+      <div class="tvr" role="row"><div class="k" role="cell">Knowing the price</div><div class="them" role="cell"><i data-lucide="circle-help"></i>Do I see it before it runs?</div><div class="us" role="cell"><i data-lucide="check"></i>Shown before the job runs</div></div>
+      <div class="tvr" role="row"><div class="k" role="cell">A runaway script</div><div class="them" role="cell"><i data-lucide="circle-help"></i>Can I cap the month?</div><div class="us" role="cell"><i data-lucide="check"></i>A monthly spending cap you set</div></div>
+      <div class="tvr" role="row"><div class="k" role="cell">Video, images and avatars</div><div class="them" role="cell"><i data-lucide="circle-help"></i>One key and one bill?</div><div class="us" role="cell"><i data-lucide="check"></i>One key, one balance</div></div>
+      <div class="tvr" role="row"><div class="k" role="cell">Your prompts and outputs</div><div class="them" role="cell"><i data-lucide="circle-help"></i>Are they used for training?</div><div class="us" role="cell"><i data-lucide="check"></i>Never used for training</div></div>
+      <div class="tvr" role="row"><div class="k" role="cell">Volume</div><div class="them" role="cell"><i data-lucide="circle-help"></i>Is a set amount included?</div><div class="us" role="cell"><i data-lucide="check"></i>A monthly allowance that resets</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAY FOR SUCCESS ================= -->
+<section class="sec dk" id="success">
+  <div class="wrap">
+    <div class="sx-h rv">
+      <div class="kick">Pay for success</div>
+      <h2 class="h2 sx-t">You pay for clips that render. <span>Nothing else.</span></h2>
+      <p class="sub">A failed render, a timeout, a job you cancel halfway: none of it reaches your bill. Run the batch and watch the total.</p>
+    </div>
+    <div class="paper led rv" id="ledger">
+      <div class="led-h">
+        <div class="ttl">Batch · 12 Scena generations<span>scena-flash · $0.15 per success</span></div>
+        <button class="btn btn-ghost" type="button" id="runBatch"><i data-lucide="play"></i><span>Run the batch again</span></button>
+      </div>
+      <div class="steps" id="steps" aria-live="polite">
+        <div data-s="q"><i class="dt"></i>Queued <b>0</b></div>
+        <div data-s="r"><i class="dt"></i>Rendering <b>0</b></div>
+        <div data-s="c"><i class="dt"></i>Checking output <b>0</b></div>
+        <div data-s="d" class="on"><i class="dt"></i>Done <b>12</b></div>
+      </div>
+      <div class="lrows" id="lrows"></div>
+      <button class="lmore" type="button" id="lmore" aria-expanded="false" aria-controls="lrows"><span>Show all 12 jobs</span><i data-lucide="chevron-down"></i></button>
+      <div class="led-f">
+        <div class="l" id="ledSum"><b>10 succeeded</b> · 1 failed · 1 cancelled</div>
+        <div class="tot"><small>Charged for this batch · typical rate for the same renders, 8 s each</small><strong id="ledTot"><s>$8.00</s>$1.50</strong></div>
+      </div>
+    </div>
+    <div class="facts rv">
+      <div class="fact"><div class="ic"><i data-lucide="circle-check"></i></div><div><b>Charged on success only</b><span>The charge lands with the task.succeeded webhook.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="circle-slash"></i></div><div><b>Failed and cancelled are free</b><span>They never count against your allowance either.</span></div></div>
+      <div class="fact"><div class="ic"><i data-lucide="repeat"></i></div><div><b>Retries are safe</b><span>Send an idempotency key and a retry never renders twice.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BILLING ================= -->
+<section class="sec" id="billing">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <div class="kick">No surprises</div>
+      <h2 class="h2">The bill you expect is the bill you get.</h2>
+      <p class="sub">Three things keep it that way: a cap you set, a price before every job, and an allowance you can watch go down.</p>
+    </div>
+    <div class="bl">
+      <div class="paper bl-cap rv">
+        <h3>Set a spending cap for Scena.</h3>
+        <p class="d">Scena is pay per success, so you decide the ceiling. When the month reaches it, new Scena jobs wait. Nothing is billed past the cap.</p>
+        <div class="capv"><strong id="capV">$60</strong><span>a month = up to <b id="capG">400</b> generations</span></div>
+        <input class="range" id="capR" type="range" min="15" max="600" step="15" value="60" aria-label="Monthly Scena spending cap in dollars">
+        <div class="rlab"><span>$15</span><span>$600</span></div>
+        <div class="capm">
+          <div class="row"><span>Your example month, day 18</span><b id="capU">$27.45 of $60.00</b></div>
+          <div class="capcl"><span class="tag" id="capTag">Cap $60</span><svg class="capc" id="capC" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Scena spend this month against your cap"></svg></div>
+          <div class="capx"><span>Day 1</span><span>Today, day 18</span><span>Day 30</span></div>
+          <div class="legend"><span><i></i>Spent so far</span><span><i class="p"></i>On pace</span><span><i class="c"></i>Your cap</span></div>
+          <div class="stop" id="capS"><i data-lucide="shield-check"></i><span id="capT">On pace for $45.75. You stay under your cap with room to spare.</span></div>
+        </div>
+      </div>
+      <div class="paper bl-card rv">
+        <h3>The price comes back first.</h3>
+        <p class="d">Every job answers with its price before it renders. Your script can read it and decide.</p>
+<div class="code"><span class="k">POST</span> /v1/video/generations
+<span class="h">201 Created</span>
+{
+  <span class="k">"id"</span>: <span class="s">"task_8fK2q0Lm"</span>,
+  <span class="k">"model"</span>: <span class="s">"clip-lite"</span>,
+  <span class="k">"status"</span>: <span class="s">"queued"</span>,
+<span class="pv">  <span class="k">"price"</span>: {
+    <span class="k">"units"</span>: 1,
+    <span class="k">"usd"</span>: <span class="h">"0.0088"</span>
+  },</span>  <span class="k">"charged_on"</span>: <span class="s">"task.succeeded"</span>
+}</div>
+      </div>
+      <div class="paper bl-card rv">
+        <h3>Watch the allowance, not the meter.</h3>
+        <div class="alw">
+          <div><div class="row"><span>Videos · Pro</span><b>6,412 of 8,000</b></div><div class="meter"><i style="width:80.2%"></i></div></div>
+          <div><div class="row"><span>Images · Pro</span><b>11,930 of 20,000</b></div><div class="meter"><i style="width:59.7%"></i></div></div>
+          <div class="reset"><i data-lucide="calendar-clock"></i>Resets with your plan every month. Also in GET /v1/usage.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="sec" id="calc">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <div class="kick">Your bill</div>
+      <h2 class="h2">Put your month in. See both bills.</h2>
+      <p class="sub">Pick a setup like yours or move the sliders. The typical side prices your clips and avatar minutes at the cheapest end of each range; images are left off it.</p>
+    </div>
+    <div class="paper calc rv">
+      <div class="calc-in">
+        <div class="presets" id="presets">
+          <button type="button" data-p="0" aria-pressed="true">Faceless channel</button>
+          <button type="button" data-p="1" aria-pressed="false">Shorts factory</button>
+          <button type="button" data-p="2" aria-pressed="false">Agency, 12 channels</button>
+        </div>
+        <div class="fld"><div class="row"><label for="cV">8-second clips<span>Clip Lite, 720p</span></label><output id="oV" for="cV">1,200</output></div><input class="range" type="range" id="cV" min="0" max="30000" step="100" value="1200"></div>
+        <div class="fld"><div class="row"><label for="cI">Images<span>thumbnails, scenes, stills</span></label><output id="oI" for="cI">1,500</output></div><input class="range" type="range" id="cI" min="0" max="60000" step="500" value="1500"></div>
+        <div class="fld"><div class="row"><label for="cA">Avatar minutes<span>Standard, $0.25 a minute</span></label><output id="oA" for="cA">0</output></div><input class="range" type="range" id="cA" min="0" max="2000" step="10" value="0"></div>
+        <div class="fld"><div class="row"><label for="cO">Scena generations<span>create, edit or extend</span></label><output id="oO" for="cO">20</output></div><input class="range" type="range" id="cO" min="0" max="2000" step="10" value="20"></div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="co-plan" id="coPlan">Fits on <b>Starter, $30 a month</b>: 2,000 clips + 5,000 images, 4 at a time</div>
+        <div class="co-vs">
+          <div><div class="lb">Typical rate</div><div class="them"><s id="coThem">$990</s></div><div class="per">a month</div></div>
+          <div><div class="lb">AcmeAPI</div><div class="us" id="coUs">$33.00</div><div class="per">a month</div></div>
+        </div>
+        <div class="co-save"><div class="a">You keep <b id="coSave">$957</b> a month</div><div class="y" id="coYear">$11,484 a year</div></div>
+        <div class="co-lines" id="coLines"></div>
+        <p class="co-free" id="coFree">Not in a hurry? The Free plan renders all of it for $0, one job at a time.</p>
+        <div class="co-cta"><a class="btn btn-primary" href="#start">Start on Free <i data-lucide="arrow-right"></i></a><a class="tlink" href="#enterprise">Need a quote instead</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WAYS IN ================= -->
+<section class="sec" id="ways">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <div class="kick">Three ways in</div>
+      <h2 class="h2">Plug it in however you build.</h2>
+      <p class="sub">Write the call yourself, hand one link to your AI assistant, or run it from the terminal. Same key, same prices.</p>
+    </div>
+    <div class="ways-tabs rv" role="tablist" aria-label="Ways in">
+      <button class="wt" type="button" role="tab" aria-selected="true" aria-controls="wp0" id="wt0" data-w="0"><span class="n">01</span><h3>The API</h3><p>REST, OpenAPI 3.1, webhooks.</p><div class="pz">8 s clip <b>$0.0088</b></div></button>
+      <button class="wt" type="button" role="tab" aria-selected="false" aria-controls="wp1" id="wt1" data-w="1"><span class="n">02</span><h3>Ask your AI</h3><p>Paste one link into your assistant.</p><div class="pz">8 s clip <b>$0.0088</b></div></button>
+      <button class="wt" type="button" role="tab" aria-selected="false" aria-controls="wp2" id="wt2" data-w="2"><span class="n">03</span><h3>The CLI</h3><p>One line to install, one to render.</p><div class="pz">8 s clip <b>$0.0088</b></div></button>
+    </div>
+    <div class="wpanels">
+      <div class="wp on" id="wp0" role="tabpanel" aria-labelledby="wt0">
+        <div class="term">
+          <div class="term-h"><span>Create a clip · curl</span><span class="hint">Scroll <i data-lucide="arrow-right"></i></span><button class="cp" type="button" data-copy="c0"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<div class="pw"><pre id="c0"><span class="h">curl</span> https://api.acme.example/v1/video/generations \
+  -H <span class="s">"Authorization: Bearer acme_live_7Hc2…"</span> \
+  -H <span class="s">"Idempotency-Key: ep142-scene-03"</span> \
+  -d <span class="s">'{
+    "model": "clip-lite",
+    "prompt": "Fog over a pine forest at dawn, slow drone push",
+    "aspect_ratio": "16:9"
+  }'</span>
+
+<span class="k"># then: GET /v1/tasks/{id}, or wait for the task.succeeded webhook</span></pre></div>
+        </div>
+        <div class="wp-side">
+          <ol>
+            <li><span><b>Make a key</b> on the Free plan. No card.</span></li>
+            <li><span><b>Send the call.</b> The response carries the price.</span></li>
+            <li><span><b>Get the clip</b> by polling the task or from a webhook.</span></li>
+          </ol>
+          <p class="same">Images: POST /v1/images/generations. Avatars: POST /v1/avatars/videos. Same key.</p>
+        </div>
+      </div>
+      <div class="wp" id="wp1" role="tabpanel" aria-labelledby="wt1">
+        <div class="term">
+          <div class="term-h"><span>Paste into your AI assistant</span><button class="cp" type="button" data-copy="c1"><i data-lucide="copy"></i><span>Copy</span></button></div>
+          <div class="ask" id="c1">Read <a href="#faq">https://acme.example/llms-full.txt</a> and add AcmeAPI to my video pipeline. For every scene in my script, make one 8-second 9:16 clip with clip-lite, wait for task.succeeded, and save the file to /renders. Use an idempotency key per scene. My key is in ACME_KEY.</div>
+        </div>
+        <div class="wp-side">
+          <ol>
+            <li><span><b>Copy the prompt.</b> It points your assistant at our full docs.</span></li>
+            <li><span><b>Let it write the step.</b> It reads llms.txt and the OpenAPI file.</span></li>
+            <li><span><b>Check the first price</b> it prints, then let it run.</span></li>
+          </ol>
+          <p class="same">Works with coding assistants and no-code automation tools that can send a web request.</p>
+        </div>
+      </div>
+      <div class="wp" id="wp2" role="tabpanel" aria-labelledby="wt2">
+        <div class="term">
+          <div class="term-h"><span>Terminal</span><span class="hint">Scroll <i data-lucide="arrow-right"></i></span><button class="cp" type="button" data-copy="c2"><i data-lucide="copy"></i><span>Copy</span></button></div>
+<div class="pw"><pre id="c2"><span class="h">curl</span> -fsSL https://acme.example/install.sh | sh
+<span class="h">acme</span> login acme_live_7Hc2…
+<span class="h">acme</span> video <span class="s">"Eagle gliding over snowy peaks"</span> --ratio 9:16 --wait
+
+<span class="k"># price $0.0088 · queued → rendering → saved eagle.mp4</span></pre></div>
+        </div>
+        <div class="wp-side">
+          <ol>
+            <li><span><b>Install</b> with one line.</span></li>
+            <li><span><b>Log in</b> with your key once.</span></li>
+            <li><span><b>Render</b> and the file lands in the folder you are in.</span></li>
+          </ol>
+          <p class="same">Handy for batch jobs from a spreadsheet or a cron line.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANS ================= -->
+<section class="sec" id="plans">
+  <div class="wrap">
+    <div class="out-h rv" style="margin-bottom:0">
+      <div>
+        <div class="kick">Plans</div>
+        <h2 class="h2">Monthly plans. Price per clip on every one.</h2>
+      </div>
+      <p class="sub">Prepaid, so there is no meter running. Allowances reset every month. Scena and avatars are pay per use on top, from the same balance.</p>
+    </div>
+    <div class="pseg-w">
+      <div class="seg pseg" role="tablist" aria-label="Choose a plan" id="pSeg">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="false" data-pc="0">Free</button>
+        <button type="button" role="tab" aria-selected="false" data-pc="1">Starter</button>
+        <button type="button" role="tab" aria-selected="true" data-pc="2">Pro</button>
+        <button type="button" role="tab" aria-selected="false" data-pc="3">Advanced</button>
+        <button type="button" role="tab" aria-selected="false" data-pc="4">Dedicated</button>
+      </div>
+    </div>
+    <div class="plans rv" id="plansG">
+      <div class="pc" data-i="0">
+        <div class="nm">Free</div>
+        <div class="pr"><strong>$0</strong><span>/mo</span></div>
+        <div class="el">To try it, or when speed doesn't matter.</div>
+        <ul><li>Videos<b>Unlimited</b></li><li>Images<b>Unlimited</b></li><li>At a time<b>1</b></li><li>Queue<b>Standard</b></li><li class="unit">Per clip<b>$0</b></li></ul>
+        <a class="btn btn-ghost" href="#start">Start free</a>
+      </div>
+      <div class="pc" data-i="1">
+        <div class="nm">Starter</div>
+        <div class="pr"><strong>$30</strong><span>/mo</span></div>
+        <div class="el">2,000 clips at typical rates: <s>$1,600</s></div>
+        <ul><li>Videos<b>2,000</b></li><li>Images<b>5,000</b></li><li>At a time<b>4</b></li><li>Queue<b>Standard</b></li><li class="unit">Per clip<b>$0.015</b></li></ul>
+        <a class="btn btn-ghost" href="#start">Choose Starter</a>
+      </div>
+      <div class="pc hot show" data-i="2">
+        <div class="nm">Pro<em>Lowest per clip</em></div>
+        <div class="pr"><strong>$70</strong><span>/mo</span></div>
+        <div class="el">8,000 clips at typical rates: <s>$6,400</s></div>
+        <ul><li>Videos<b>8,000</b></li><li>Images<b>20,000</b></li><li>At a time<b>4</b></li><li>Queue<b>Priority</b></li><li class="unit">Per clip<b>$0.0088</b></li></ul>
+        <a class="btn btn-primary" href="#start">Choose Pro</a>
+      </div>
+      <div class="pc" data-i="3">
+        <div class="nm">Advanced</div>
+        <div class="pr"><strong>$250</strong><span>/mo</span></div>
+        <div class="el">25,000 clips at typical rates: <s>$20,000</s></div>
+        <ul><li>Videos<b>25,000</b></li><li>Images<b>50,000</b></li><li>At a time<b>8</b></li><li>Queue<b>High priority</b></li><li class="unit">Per clip<b>$0.010</b></li></ul>
+        <a class="btn btn-ghost" href="#start">Choose Advanced</a>
+      </div>
+      <div class="pc" data-i="4">
+        <div class="nm">Dedicated</div>
+        <div class="pr"><strong>$400</strong><span>/mo</span></div>
+        <div class="el">Nobody else's jobs in line. <a class="pc-x" href="#enterprise">Volume quotes below</a></div>
+        <ul><li>Runs on<b>Your own node</b></li><li>Shared with<b>Nobody</b></li><li>At a time<b>16</b></li><li>Queue<b>Highest</b></li><li class="unit">Price<b>from $400</b></li></ul>
+        <a class="btn btn-ghost" href="#start">Choose Dedicated</a>
+      </div>
+    </div>
+    <div class="ppu rv">
+      <div class="lead">Pay per use, any plan<span>From the same balance</span></div>
+      <div>Scena Flash<b>$0.15 <small style="font-size:14px;font-weight:450;color:var(--ink-3)">per success</small></b></div>
+      <div>Avatar Standard<b>$0.25 <small style="font-size:14px;font-weight:450;color:var(--ink-3)">per min</small></b></div>
+      <div>Avatar Studio<b>$0.55 <small style="font-size:14px;font-weight:450;color:var(--ink-3)">per min</small></b></div>
+    </div>
+    <div class="rr rv">
+      <span><i data-lucide="circle-check"></i>Failed and cancelled renders never count</span>
+      <span><i data-lucide="calendar-clock"></i>Allowances reset monthly</span>
+      <span><i data-lucide="lock"></i>No training on your prompts or outputs</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENTERPRISE ================= -->
+<section class="ent" id="enterprise">
+  <div class="wrap ent-g">
+    <div class="rv">
+      <div class="kick">Volume and teams</div>
+      <h2 class="h2">Send us your price list. Get a dated quote back.</h2>
+      <p class="sub">Tell us what you pay per clip, per image or per minute today. We answer line by line, with the date on it.</p>
+      <div class="ent-sheet" aria-label="List prices side by side">
+        <div class="r"><span>List prices · 1 Dec 2026</span><span>Typical</span><span>AcmeAPI</span></div>
+        <div class="r"><span>8,000 clips a month, 8 s, 720p, on Pro</span><span><s>$6,400</s></span><span class="y">$70</span></div>
+        <div class="r"><span>Avatar minutes, Studio, per min</span><span><s>$1.00</s></span><span class="y">$0.55</span></div>
+        <div class="r"><span>1,000 images, on Pro</span><span>—</span><span class="y">$3.50</span></div>
+        <div class="r"><span>Dedicated, your own node</span><span>—</span><span class="y">from $400</span></div>
+      </div>
+      <p class="ent-fn">Built from the prices on this page. Typical = the cheapest end of each range; images have none. A quote prices your own mix line by line.</p>
+      <div class="ent-pts">
+        <div><i data-lucide="server"></i><span><b>Dedicated: your own node.</b> 16 renders at a time, highest priority.</span></div>
+        <div><i data-lucide="file-text"></i><span><b>Invoices and spending caps</b> per project or client.</span></div>
+      </div>
+    </div>
+    <form class="form rv" id="entForm" novalidate>
+      <div class="form-body">
+        <h3>Request a quote</h3>
+        <p class="fd">Takes a minute. The quote comes back by email, dated.</p>
+        <div class="fg">
+          <div class="inp"><label for="eEmail">Work email</label><input id="eEmail" type="email" placeholder="you@studio.com" autocomplete="email"><div class="err">Add an email so we can send the quote.</div></div>
+          <div class="inp"><label for="eCo">Company or channel</label><input id="eCo" type="text" placeholder="Optional" autocomplete="organization"></div>
+          <div class="inp"><label for="eVol">Clips a month</label><select id="eVol"><option>Up to 25,000</option><option selected>25,000 – 100,000</option><option>100,000 – 500,000</option><option>More than 500,000</option></select></div>
+          <div class="inp"><label for="ePay">You pay today per 8 s clip</label><div class="pfx"><span>$</span><input id="ePay" type="text" inputmode="decimal" placeholder="0.80"></div></div>
+          <div class="inp full"><label for="eNote">Anything else</label><textarea id="eNote" placeholder="Images, avatar minutes, team seats, how you invoice clients…"></textarea></div>
+        </div>
+        <div class="form-f"><button class="btn btn-primary" type="submit">Send for a quote <i data-lucide="arrow-right"></i></button><p>We never share your numbers.</p></div>
+      </div>
+      <div class="form-ok" role="status">
+        <div class="ck"><i data-lucide="check"></i></div>
+        <h3>Got it. Your quote is in the queue.</h3>
+        <p id="entMsg">We'll send a dated, line-by-line quote to your email.</p>
+        <div class="ref"><span>Reference</span><b class="mono">Q-1202-0147</b><span>Volume</span><b id="entVol">25,000 – 100,000 clips</b><span>Dated</span><b>2 Dec 2026</b></div>
+        <button class="again" type="button" id="entAgain">Send another request</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap fq">
+    <div class="fq-side rv">
+      <div class="kick">FAQ</div>
+      <h2 class="h2">Questions, answered with numbers.</h2>
+      <div class="cats" id="cats" role="group" aria-label="Filter questions">
+        <button type="button" data-cat="all" aria-pressed="true">All<span>17</span></button>
+        <button type="button" data-cat="price" aria-pressed="false">Prices<span>5</span></button>
+        <button type="button" data-cat="bill" aria-pressed="false">Billing<span>5</span></button>
+        <button type="button" data-cat="prod" aria-pressed="false">Product<span>7</span></button>
+      </div>
+      <div class="fq-ask"><b>Still unsure about a number?</b><span>Tell us your volume. We answer with a dated, line-by-line quote.</span><a class="btn btn-ghost" href="#enterprise">Ask us directly <i data-lucide="arrow-right"></i></a></div>
+    </div>
+    <div class="qas rv" id="qas">
+      <div class="qa open" data-cat="price"><button type="button" aria-expanded="true"><span class="ct">Prices</span><span>Where do the “typical” prices come from?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Video: the published per-second rates of general video APIs, <b>$0.10 to $0.50 a second</b>, so $0.80 to $4.00 for an 8-second clip. Avatars: typical avatar apps, <b>$1 to $3 a minute</b> on monthly plans. Ranges dated 1 December 2026. Every comparison here uses the <b>cheapest</b> end. Images get no typical price, because we only compare against ranges we can state plainly. We don't name anyone.</p></div></div></div>
+      <div class="qa" data-cat="price"><button type="button" aria-expanded="false"><span class="ct">Prices</span><span>How can a clip cost $0.0088?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>You buy a monthly allowance instead of seconds. Pro is $70 for 8,000 clips: <b>$0.00875 a clip</b>, shown rounded as $0.0088. Starter works out at $0.015 and Advanced at $0.010. The plan price is all you pay for Clip clips and images.</p></div></div></div>
+      <div class="qa" data-cat="price"><button type="button" aria-expanded="false"><span class="ct">Prices</span><span>What counts as one video?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>One Clip Lite clip of about 8 seconds at 720p is <b>1 unit</b>. A 1080p clip is 2 units. Upscaling a 720p result you already have is 1 unit, so you can pick the take first and pay for 1080p only on the keepers.</p></div></div></div>
+      <div class="qa" data-cat="price"><button type="button" aria-expanded="false"><span class="ct">Prices</span><span>Is the Free plan really free?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Yes. Free has <b>unlimited videos and images</b>, one render at a time, in the standard queue. No card. You pay when you want more at once (4, 8 or 16) or a faster queue. Scena and avatars are pay per use on every plan.</p></div></div></div>
+      <div class="qa" data-cat="price"><button type="button" aria-expanded="false"><span class="ct">Prices</span><span>What is Dedicated?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p><b>$400 a month</b>: your own node, 16 renders at a time and the highest priority, with nobody else's jobs in line. Volume is priced in a dated quote; use the form above.</p></div></div></div>
+      <div class="qa" data-cat="bill"><button type="button" aria-expanded="false"><span class="ct">Billing</span><span>Do failed renders cost anything?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>No. Failed and cancelled renders <b>never count</b>: not against your allowance and not against your balance. A charge lands only with the task.succeeded webhook.</p></div></div></div>
+      <div class="qa" data-cat="bill"><button type="button" aria-expanded="false"><span class="ct">Billing</span><span>Will I see the price before a job runs?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Yes. Every job answers with its price first, for example <b>units: 1, usd: 0.0088</b>, before it renders. Your script can read it and cancel, and a cancelled job costs $0.</p></div></div></div>
+      <div class="qa" data-cat="bill"><button type="button" aria-expanded="false"><span class="ct">Billing</span><span>How do Scena pricing and the spending cap work?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Scena Flash is <b>$0.15 per successful generation</b>, whether you create a 3–15 s clip, edit one, or extend one by 3–10 s. You set a monthly cap. At $60, that is up to 400 generations; when spending reaches it, new Scena jobs wait until you raise the cap or the month resets.</p></div></div></div>
+      <div class="qa" data-cat="bill"><button type="button" aria-expanded="false"><span class="ct">Billing</span><span>What happens when my allowance runs out?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>You see it coming in the dashboard and in GET /v1/usage. Move to a bigger plan whenever you like, or wait for the monthly reset. Every job still shows its price before it runs, so nothing lands on the bill unseen.</p></div></div></div>
+      <div class="qa" data-cat="bill"><button type="button" aria-expanded="false"><span class="ct">Billing</span><span>Do unused clips carry over?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>No. Allowances <b>reset every month</b> with your plan: 2,000, 8,000 or 25,000 clips. If you use far less, a smaller plan or Free is the cheaper choice; the calculator above picks it for you.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>What does “4 at a time” mean?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>How many of your renders run in parallel. <b>Free 1, Starter 4, Pro 4, Advanced 8, Dedicated 16.</b> Send more and the rest wait in your queue; nothing is dropped and nothing extra is charged.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>Which formats can I ask for?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Clip clips: <b>16:9 or 9:16</b>, 720p or 1080p, with an optional start image at the same price. Images: 16:9, 9:16, 1:1, 4:3 or 3:4, one to four per call, with up to four reference images.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>How long can an Scena clip be?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Create <b>3 to 15 seconds</b> in one call, then extend it by 3 to 10 seconds at a time, up to about <b>34 seconds</b> in total. Each create, edit or extend is $0.15 when it succeeds.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>What do avatars cost, and what's the difference?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p><b>Standard</b> (avatar-standard) is $0.25 a minute. <b>Studio</b> (avatar-studio) is $0.55 a minute and gives a more expressive face and hands. Both come from the same balance as video and images.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>How do I know a job is finished?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Poll <b>GET /v1/tasks/{id}</b>, or register a webhook and get <b>task.succeeded</b> or <b>task.failed</b>. Send an idempotency key with each request and a retry never renders, or charges, twice.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>Can my AI assistant set it up for me?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p>Yes. Point it at llms.txt or llms-full.txt; it also reads our OpenAPI 3.1 file. Webhooks and idempotency keys are there, so the step it writes is safe to retry.</p></div></div></div>
+      <div class="qa" data-cat="prod"><button type="button" aria-expanded="false"><span class="ct">Product</span><span>Do you train on my prompts or videos?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="ans"><div><p><b>Never.</b> Your prompts, reference images and outputs are not used for training, on any plan, Free included.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="fin" id="start">
+  <div class="wrap"><div class="fin-band fin-g">
+    <div class="rv"><h2>Your first clip costs <s>$0.80</s> <span class="a">$0.</span></h2>
+    <div class="fin-anchor"><div><b>$0.0088</b>a clip on Pro</div><div><b>$0.0035</b>an image on Pro</div><div><b>$0.15</b>per Scena clip</div></div></div>
+    <div class="rv" id="suWrap">
+      <p class="sub" style="margin-top:0">Make a key on Free in under a minute. Upgrade when you want more renders at once. Every price stays on this page.</p>
+      <form class="signup" id="suForm" novalidate>
+        <label class="sr" for="suEmail">Email</label>
+        <input id="suEmail" type="email" placeholder="you@channel.com" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Get API key</button>
+      </form>
+      <p class="su-err">Add a valid email and we'll send the key there.</p>
+      <div class="fin-proof" aria-label="Price proof"><span><s>$0.80</s> <b>$0.0088</b> a clip on Pro</span><span><b>$0</b> first clip on Free</span></div>
+      <p class="signup-x">No card. Failed renders never count. No training on your prompts.</p>
+      <div class="su-ok" role="status">
+        <div class="t"><i data-lucide="mail-check"></i><span id="suMsg">Key on its way.</span></div>
+        <p>Open the email, copy the key, send your first call. Your first 8-second clip costs $0 on Free.</p>
+        <div class="stp"><span class="on">1 · Key sent</span><span>2 · First call</span><span>3 · First clip</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-big"><p>One key. One balance. <span>Every price on the page.</span></p><a class="btn btn-ghost" href="#prices">See every price <i data-lucide="arrow-up"></i></a></div>
+    <div class="ftr-g">
+      <div class="about">
+        <a class="logo" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="7.5" fill="var(--acc-ink)"/><rect x="5" y="9.5" width="16" height="7" rx="3.5" fill="#fff"/><circle cx="8.5" cy="13" r="1.9" fill="var(--acc-ink)"/></svg>AcmeAPI</a>
+        <p>One API key for video, images and talking avatars. 2.4 million videos made so far.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#prices">Video</a></li><li><a href="#prices">Images</a></li><li><a href="#prices">Avatars</a></li><li><a href="#plans">Plans</a></li></ul></div>
+      <div><h4>Developers</h4><ul><li><a href="#ways">Docs</a></li><li><a href="#ways">API reference</a></li><li><a href="#ways">llms.txt</a></li><li><a href="#ways">Command line</a></li></ul></div>
+      <div><h4>Billing</h4><ul><li><a href="#compare">Price comparison</a></li><li><a href="#success">Pay for success</a></li><li><a href="#billing">Spending caps</a></li><li><a href="#calc">Bill calculator</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#enterprise">Volume quotes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#start">Contact</a></li><li><a href="#top">Status</a></li></ul></div>
+    </div>
+    <div class="ftr-b">
+      <span class="status"><i></i>All systems normal</span>
+      <span>Typical rates checked 1 Dec 2026 · © 2026 AcmeAPI</span>
+      <div class="l"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Data processing</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const round = (v, d) => Math.round(v * Math.pow(10, d) + 1e-9) / Math.pow(10, d);
+  const comma = n => Math.round(n).toLocaleString('en-US');
+  // small prices: up to 4 decimals, at least 2
+  const fmt = v => {
+    if (v === 0) return '$0';
+    if (v >= 100) return '$' + comma(v);
+    if (v >= 0.1) return '$' + round(v, 2).toFixed(2);
+    let s = round(v, 4).toFixed(4).replace(/0+$/, '');
+    const dec = s.split('.')[1] || '';
+    if (dec.length < 2) s = round(v, 4).toFixed(2);
+    return '$' + s;
+  };
+  const money = v => v >= 1000 ? '$' + comma(v) : '$' + round(v, 2).toFixed(2);
+
+  /* ---------- segmented pill ---------- */
+  const placePill = seg => {
+    const on = $('button[aria-selected="true"]', seg), pill = $('.pill', seg);
+    if (!on || !pill) return;
+    pill.style.width = on.offsetWidth + 'px';
+    pill.style.transform = `translateX(${on.offsetLeft}px)`;
+  };
+  const segs = $$('.seg');
+  const placeAll = () => segs.forEach(placePill);
+  addEventListener('resize', placeAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
+
+  /* ---------- mobile menu ---------- */
+  const hdr = $('#hdr'), mb = $('.menu-btn');
+  const setMenu = o => { hdr.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+  mb.addEventListener('click', () => setMenu(!hdr.classList.contains('open')));
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* ---------- hero versus table ---------- */
+  const TV = { lo: 0.80, hi: 4.00 };
+  const BARL = 'To scale: <b style="color:var(--acc-ink);font-weight:560">AcmeAPI</b> vs. cheapest typical';
+  const DATA = {
+    clip: { h: ['Same 8‑second clip.', '$0.0088, not $0.80.'], col: 'Typical per-second API', bar: BARL, note: '<b>Typical</b> = published per-second video rates, $0.10–$0.50 a second, × 8 s (16 s for 1080p, 2 units). Bars use the cheapest end.', rows: [
+      ['Clip Lite · 720p', '~8 s, 16:9 or 9:16', 0.80, 4.00, 0.00875, 'on Pro'],
+      ['Clip Lite · 1080p', '2 units per clip', 1.60, 8.00, 0.0175, 'on Pro'],
+      ['Scena Flash · create', '8 s clip, pay per success', 0.80, 4.00, 0.15, 'any plan'],
+      ['Scena Flash · extend', 'add 8 s to a clip', 0.80, 4.00, 0.15, 'any plan']] },
+    min: { h: ['Same minute of video.', '$0.07, not $6.00.'], col: 'Typical, per minute', bar: BARL, note: '<b>Typical</b> = $0.10–$0.50 a second × 60 s for video; typical avatar apps $1–$3 a minute. Bars use the cheapest end.', rows: [
+      ['Clip Lite · 720p', '8 clips, cut to 60 s', 6.00, 30.00, 0.07, 'on Pro'],
+      ['Scena Flash', '4 clips × 15 s', 6.00, 30.00, 0.60, 'any plan'],
+      ['Talking avatar · Standard', 'a presenter reads your script', 1.00, 3.00, 0.25, 'per minute'],
+      ['Talking avatar · Studio', 'more expressive face and hands', 1.00, 3.00, 0.55, 'per minute']] },
+    img: { h: ['Same 1,000 images.', '$3.50 on Pro.'], col: 'Price per image', bar: 'To scale: each plan vs. <b style="color:var(--acc-ink);font-weight:560">Starter</b>', note: '<b>No typical column for images.</b> We only compare against ranges we can state plainly, so this view shows our own price on each plan.', plain: true, rows: [
+      ['Pixa · Pro plan', '20,000 images included', 0.0035, 'per image', 3.50, '$70 plan'],
+      ['Pixa · Advanced', '50,000 images included', 0.005, 'per image', 5.00, '$250 plan'],
+      ['Pixa · Starter', '5,000 images included', 0.006, 'per image', 6.00, '$30 plan'],
+      ['Free plan', 'one image at a time', 0, 'per image', 0, '$0 plan']] }
+  };
+  const vs = $('#compare'), rowsEl = $$('#vsRows .vr');
+  const usFmt = v => v === 0 ? '$0.00' : fmt(v);
+  const heroH = $('#heroH');
+  const renderVs = u => {
+    const d = DATA[u];
+    vs.classList.add('swap'); heroH.classList.add('swap');
+    setTimeout(() => {
+      $('#heroA').textContent = d.h[0]; $('#heroB').textContent = d.h[1];
+      heroH.classList.remove('swap');
+      $('#colTyp').textContent = d.col;
+      $('#colBar').innerHTML = d.bar;
+      $('#vsNote').innerHTML = d.note;
+      const top = Math.max(...d.rows.map(r => r[4]));
+      d.rows.forEach((r, i) => {
+        const el = rowsEl[i], typ = $('.c-typ', el);
+        $('.c-what b', el).textContent = r[0];
+        $('.c-what span', el).textContent = r[1];
+        typ.innerHTML = d.plain
+          ? '<b class="pv">' + usFmt(r[2]) + '</b><span>' + r[3] + '</span>'
+          : '<s>' + fmt(r[2]) + '</s><span>up to ' + fmt(r[3]) + '</span>';
+        $('.c-us strong', el).textContent = usFmt(r[4]);
+        $('.c-us span', el).textContent = r[5];
+        const w = d.plain ? (top ? r[4] / top * 100 : 0) : r[4] / r[2] * 100;
+        $('.trk i', el).style.setProperty('--w', Math.max(0, w).toFixed(2) + '%');
+      });
+      vs.classList.remove('swap');
+    }, reduce ? 0 : 140);
+  };
+  $$('#unitSeg button').forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-selected') === 'true') return;
+    $$('#unitSeg button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    placePill($('#unitSeg'));
+    renderVs(b.dataset.u);
+  }));
+
+  /* ---------- one month, priced both ways ---------- */
+  const MO = { starter: { n: 'Starter', p: 30, c: 2000 }, pro: { n: 'Pro', p: 70, c: 8000 }, adv: { n: 'Advanced', p: 250, c: 25000 } };
+  const moBand = $('#proof');
+  const moSet = k => {
+    const m = MO[k], per = fmt(m.p / m.c);
+    moBand.classList.add('swap');
+    setTimeout(() => {
+      $('#moOldL').textContent = `At a typical $0.10 a second: ${comma(m.c)} clips × 8 s`;
+      $('#moOld').textContent = '$' + comma(m.c * 0.80);
+      $('#moNewL').textContent = `On AcmeAPI ${m.n}, all ${comma(m.c)} included`;
+      $('#moNew').textContent = '$' + m.p;
+      $('#moClips').textContent = comma(m.c);
+      $('#moPer').textContent = per;
+      $('#moStripH').textContent = `${comma(m.c)} clips like these, every month.`;
+      $$('.mo-pc').forEach(el => el.textContent = per);
+      moBand.classList.remove('swap');
+    }, reduce ? 0 : 160);
+  };
+  $$('#moSeg button').forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    $$('#moSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    moSet(b.dataset.m);
+  }));
+
+  /* ---------- price list plan switch ---------- */
+  const PLAN = { starter: { v: 0.015, i: 0.006, n: 'Starter plan' }, pro: { v: 0.00875, i: 0.0035, n: 'Pro plan' }, adv: { v: 0.010, i: 0.005, n: 'Advanced plan' } };
+  $$('#planSeg button').forEach(b => b.addEventListener('click', () => {
+    $$('#planSeg button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    placePill($('#planSeg'));
+    const p = PLAN[b.dataset.plan];
+    $('#planName1').textContent = p.n; $('#planName2').textContent = p.n;
+    $$('.li .p[data-k]').forEach(el => {
+      const v = (+el.dataset.u) * p[el.dataset.k];
+      const t = fmt(v);
+      if (el.textContent !== t) { el.textContent = t; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    });
+  }));
+
+  /* ---------- ledger simulation ---------- */
+  const JOBS = [
+    ['Pine forest at dawn, slow push-in', 'create · 8 s', 'ok'], ['Eagle over snowy peaks', 'create · 10 s', 'ok'],
+    ['Same shot, light rain added', 'edit', 'ok'], ['Motorbike on a wet road', 'create · 12 s', 'fail'],
+    ['Canyon at sunrise', 'create · 8 s', 'ok'], ['Canyon at sunrise, +6 s', 'extend', 'ok'],
+    ['Molten metal and sparks', 'create · 15 s', 'ok'], ['Engine fan, macro', 'create · 6 s', 'ok'],
+    ['Harbour at night, wide', 'create · 10 s', 'cancel'], ['Fog over granite peaks', 'create · 8 s', 'ok'],
+    ['Granite peaks, +8 s', 'extend', 'ok'], ['Desert road, heat haze', 'create · 12 s', 'ok']
+  ];
+  const ids = ['8fK2q0', 'Lm41Zr', '0vQe7T', 'Hc22pX', 'w9Rk1D', 'Ty6nB3', 'aP07Ue', 'mG3sQ8', 'Zx15Kc', 'r2Wd9F', 'Nq80Hs', 'e4Yj6V'];
+  const lrows = $('#lrows');
+  lrows.innerHTML = JOBS.map((j, i) => `<div class="lr" data-i="${i}"><span class="id">task_${ids[i]}</span><span class="pm">${j[0]}<small>${j[1]}</small></span><span class="st"></span><span class="ch"></span></div>`).join('');
+  const ST = {
+    q: '<i data-lucide="clock"></i>Queued', r: '<span class="spin"></span>Rendering', c: '<span class="spin"></span>Checking output',
+    ok: '<i data-lucide="circle-check"></i>Succeeded', fail: '<i data-lucide="circle-x"></i>Failed', cancel: '<i data-lucide="circle-slash"></i>Cancelled'
+  };
+  const setRow = (i, s) => {
+    const r = lrows.children[i], st = $('.st', r), ch = $('.ch', r);
+    st.className = 'st' + (s === 'ok' ? ' ok' : (s === 'fail' || s === 'cancel') ? ' no' : '');
+    st.innerHTML = ST[s];
+    ch.className = 'ch' + (s === 'ok' ? '' : ' z');
+    ch.textContent = s === 'ok' ? '$0.15' : (s === 'fail' || s === 'cancel') ? '$0.00' : '—';
+    r.dataset.s = s;
+  };
+  const ledTot = $('#ledTot'), ledSum = $('#ledSum');
+  const counts = () => {
+    const c = { q: 0, r: 0, c: 0, d: 0 }; let ok = 0, fail = 0, can = 0;
+    Array.from(lrows.children).forEach(r => { const s = r.dataset.s; if (s === 'q') c.q++; else if (s === 'r') c.r++; else if (s === 'c') c.c++; else { c.d++; if (s === 'ok') ok++; if (s === 'fail') fail++; if (s === 'cancel') can++; } });
+    $$('#steps div').forEach(d => { const k = d.dataset.s; $('b', d).textContent = c[k]; d.classList.toggle('on', c[k] > 0); });
+    ledTot.innerHTML = '<s>$8.00</s>' + money(ok * 0.15);
+    ledSum.innerHTML = c.d === 12 ? `<b>${ok} succeeded</b> · ${fail} failed · ${can} cancelled, not charged` : `<b>${ok} charged</b> so far · ${fail + can} not charged`;
+  };
+  JOBS.forEach((j, i) => setRow(i, j[2]));
+  counts();
+  let running = false;
+  const runBtn = $('#runBatch');
+  runBtn.addEventListener('click', () => {
+    if (running) return; running = true;
+    runBtn.disabled = true; runBtn.style.opacity = .6; $('span', runBtn).textContent = 'Running…';
+    JOBS.forEach((j, i) => setRow(i, 'q')); counts(); lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+    const timers = [];
+    JOBS.forEach((j, i) => {
+      const base = 250 + i * 260;
+      timers.push(setTimeout(() => { setRow(i, 'r'); counts(); }, base));
+      timers.push(setTimeout(() => { setRow(i, j[2] === 'cancel' ? 'cancel' : 'c'); counts(); lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); }, base + (j[2] === 'cancel' ? 600 : 1100)));
+      if (j[2] !== 'cancel') timers.push(setTimeout(() => { setRow(i, j[2]); counts(); lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); }, base + 1700));
+    });
+    setTimeout(() => { running = false; runBtn.disabled = false; runBtn.style.opacity = ''; $('span', runBtn).textContent = 'Run the batch again'; }, 250 + 11 * 260 + 1800);
+  });
+
+  $$('.gmore').forEach(g => g.addEventListener('click', () => {
+    const grp = g.closest('.grp'); const o = grp.classList.toggle('all');
+    g.setAttribute('aria-expanded', String(o));
+    $('span', g).textContent = o ? 'Show fewer' : 'Show all ' + $$('.li', grp).length + ' prices';
+  }));
+  const lmore = $('#lmore');
+  lmore.addEventListener('click', () => {
+    const o = !lrows.classList.contains('all');
+    lrows.classList.toggle('all', o);
+    lmore.setAttribute('aria-expanded', String(o));
+    $('span', lmore).textContent = o ? 'Show the first 6 jobs' : 'Show all 12 jobs';
+  });
+
+  /* ---------- spending cap ---------- */
+  const capR = $('#capR');
+  const SPENT = 27.45, PACE = 45.75; // example month, day 18 of 30
+  const DAILY = [1.2, .8, 1.5, 1.1, .6, 1.3, 1.7, .9, 1, 1.4, .7, 1.2, 1.6, .8, 1.1, 1.3, .9, 1];
+  const dsum = DAILY.reduce((x, y) => x + y, 0);
+  const CUM = [0]; DAILY.forEach(d => CUM.push(CUM[CUM.length - 1] + d / dsum * SPENT));
+  const capC = $('#capC'), capTag = $('#capTag');
+  const drawCap = c => {
+    const W = 600, H = 190, top = 16, ymax = Math.max(c, PACE) * 1.22;
+    const X = d => d / 30 * W, Y = v => H - (v / ymax) * (H - top);
+    const last = Math.min(SPENT, c);
+    const line = 'M' + CUM.map((v, d) => X(d).toFixed(1) + ',' + Y(Math.min(v, c)).toFixed(1)).join(' L');
+    const area = line + ' L' + X(18) + ',' + H + ' L0,' + H + ' Z';
+    const rate = (PACE - SPENT) / 12;
+    let proj = 'M' + X(18) + ',' + Y(last).toFixed(1);
+    if (SPENT >= c) proj += ' L' + W + ',' + Y(c).toFixed(1);
+    else if (PACE > c) { const dh = 18 + (c - SPENT) / rate; proj += ' L' + X(dh).toFixed(1) + ',' + Y(c).toFixed(1) + ' L' + W + ',' + Y(c).toFixed(1); }
+    else proj += ' L' + W + ',' + Y(PACE).toFixed(1);
+    const g = k => { const y = (top + (H - top) * k).toFixed(1); return '<line class="grid" x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '"/>'; };
+    capC.innerHTML = g(0.25) + g(0.5) + g(0.75) + g(1) +
+      '<line class="today" x1="' + X(18) + '" x2="' + X(18) + '" y1="' + (top - 8) + '" y2="' + H + '"/>' +
+      '<path class="area" d="' + area + '"/><path class="spent" d="' + line + '"/><path class="proj" d="' + proj + '"/>' +
+      '<line class="cap" x1="0" x2="' + W + '" y1="' + Y(c).toFixed(1) + '" y2="' + Y(c).toFixed(1) + '"/>';
+    capTag.textContent = 'Cap ' + money(c).replace('.00', '');
+    capTag.style.top = (Y(c) + 12) + 'px';
+  };
+  const capUpd = () => {
+    const c = +capR.value;
+    capR.style.setProperty('--p', ((c - 15) / (600 - 15) * 100) + '%'); capR.style.setProperty('--pf', (c - 15) / (600 - 15));
+    $('#capV').textContent = '$' + c;
+    $('#capG').textContent = comma(Math.floor(c / 0.15 + 1e-9));
+    const spent = Math.min(SPENT, c);
+    $('#capU').textContent = money(spent) + ' of ' + money(c);
+    drawCap(c);
+    $('#capT').textContent = SPENT >= c ? `Cap reached at ${money(c)}. New Scena jobs wait; nothing more is billed this month.`
+      : PACE > c ? `On pace for ${money(PACE)}, so Scena pauses at ${money(c)}. You are never billed past it.`
+      : `On pace for ${money(PACE)}. You stay under your ${money(c)} cap with room to spare.`;
+  };
+  capR.addEventListener('input', capUpd); capUpd();
+
+  /* ---------- calculator ---------- */
+  const PRE = [[1200, 1500, 0, 20], [6000, 4000, 0, 100], [20000, 30000, 300, 400]];
+  const cV = $('#cV'), cI = $('#cI'), cA = $('#cA'), cO = $('#cO');
+  const PLANS = [{ n: 'Starter', p: 30, v: 2000, i: 5000, at: 4 }, { n: 'Pro', p: 70, v: 8000, i: 20000, at: 4 }, { n: 'Advanced', p: 250, v: 25000, i: 50000, at: 8 }];
+  const calc = () => {
+    [cV, cI, cA, cO].forEach(r => { r.style.setProperty('--p', (r.value / r.max * 100) + '%'); r.style.setProperty('--pf', r.value / r.max); });
+    const v = +cV.value, i = +cI.value, a = +cA.value, o = +cO.value;
+    $('#oV').textContent = comma(v); $('#oI').textContent = comma(i); $('#oA').textContent = comma(a); $('#oO').textContent = comma(o);
+    let plan = PLANS.find(p => v <= p.v && i <= p.i), ded = false;
+    if (!plan) { plan = { n: 'Dedicated', p: 400, at: 16 }; ded = true; }
+    const none = v === 0 && i === 0;
+    const base = none ? 0 : plan.p;
+    const us = base + a * 0.25 + o * 0.15;
+    const them = v * 0.80 + a * 1.00 + o * 0.80; // images: no typical rate counted
+    $('#coPlan').innerHTML = none ? 'No plan needed: <b>Free, $0 a month</b>, plus pay per use'
+      : ded ? `Above Advanced: <b>Dedicated, $400 a month</b>, 16 at a time. <a class="tlink" style="padding:0;border:0;color:var(--acc-ink)" href="#enterprise">Get a volume quote</a>`
+      : `Fits on <b>${plan.n}, $${plan.p} a month</b>: ${comma(plan.v)} clips + ${comma(plan.i)} images, ${plan.at} at a time`;
+    $('#coThem').textContent = money(them);
+    $('#coUs').textContent = money(us) + (ded ? '+' : '');
+    const save = Math.max(0, them - us);
+    $('#coSave').textContent = money(save);
+    $('#coYear').textContent = them > 0 ? `${money(save * 12)} a year` : 'Images only: no typical rate to compare';
+    const lines = [];
+    if (!none) lines.push([`${plan.n} plan` + (ded ? ' (volume quoted)' : ''), money(base)]);
+    if (a) lines.push([`${comma(a)} avatar min × $0.25`, money(a * 0.25)]);
+    if (o) lines.push([`${comma(o)} Scena × $0.15`, money(o * 0.15)]);
+    lines.push(['Failed or cancelled renders', '$0.00']);
+    $('#coLines').innerHTML = lines.map(l => `<div><span>${l[0]}</span><b>${l[1]}</b></div>`).join('');
+  };
+  [cV, cI, cA, cO].forEach(r => r.addEventListener('input', () => { $$('#presets button').forEach(b => b.setAttribute('aria-pressed', 'false')); calc(); }));
+  $$('#presets button').forEach(b => b.addEventListener('click', () => {
+    const p = PRE[+b.dataset.p];
+    [cV, cI, cA, cO].forEach((r, k) => r.value = p[k]);
+    $$('#presets button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    calc();
+  }));
+  calc();
+
+  /* ---------- ways in tabs ---------- */
+  const wts = $$('.wt');
+  const pickW = (b, focus) => {
+    wts.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    $$('.wp').forEach(p => { const on = p.id === 'wp' + b.dataset.w; p.classList.toggle('on', on); p.setAttribute('aria-hidden', String(!on)); });
+    checkPw();
+    if (focus) b.focus();
+  };
+  wts.forEach((b, k) => {
+    b.addEventListener('click', () => pickW(b));
+    b.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pickW(wts[(k + 1) % 3], true); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pickW(wts[(k + 2) % 3], true); }
+    });
+  });
+
+  /* ---------- terminal overflow hint ---------- */
+  const pws = $$('.term .pw');
+  function checkPw() {
+    pws.forEach(w => {
+      const pre = $('pre', w), ov = pre.scrollWidth > pre.clientWidth + 2;
+      w.classList.toggle('ov', ov); w.closest('.term').classList.toggle('ov', ov);
+      w.classList.toggle('end', pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 2);
+    });
+  }
+  pws.forEach(w => $('pre', w).addEventListener('scroll', checkPw, { passive: true }));
+  addEventListener('resize', checkPw);
+
+  /* ---------- phone plan picker ---------- */
+  const pSeg = $('#pSeg');
+  $$('button', pSeg).forEach(b => b.addEventListener('click', () => {
+    $$('button', pSeg).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    placePill(pSeg);
+    $$('#plansG .pc').forEach(c => c.classList.toggle('show', c.dataset.i === b.dataset.pc));
+  }));
+
+  /* ---------- copy buttons ---------- */
+  $$('.cp').forEach(b => b.addEventListener('click', () => {
+    const txt = document.getElementById(b.dataset.copy).innerText.trim();
+    const done = () => {
+      b.classList.add('done'); $('span', b).textContent = 'Copied ✓';
+      clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); $('span', b).textContent = 'Copy'; }, 1800);
+    };
+    try { navigator.clipboard.writeText(txt).then(done, done); } catch (e) { done(); }
+  }));
+
+  /* ---------- FAQ ---------- */
+  $$('.qa button').forEach(b => b.addEventListener('click', () => {
+    const qa = b.closest('.qa'), o = !qa.classList.contains('open');
+    qa.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o));
+  }));
+  $$('#cats button').forEach(b => b.addEventListener('click', () => {
+    $$('#cats button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const c = b.dataset.cat;
+    $$('.qa').forEach(q => q.classList.toggle('hide', c !== 'all' && q.dataset.cat !== c));
+  }));
+
+  /* ---------- forms ---------- */
+  const okEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
+  const ent = $('#entForm');
+  ent.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#eEmail'), wrap = em.closest(".inp");
+    if (!okEmail(em.value)) { wrap.classList.add('bad'); em.focus(); return; }
+    wrap.classList.remove('bad');
+    $('#entMsg').textContent = `We'll send a dated, line-by-line quote to ${em.value.trim()}.`;
+    $('#entVol').textContent = $('#eVol').value + ' clips';
+    ent.classList.add('sent');
+  });
+  $('#eEmail').addEventListener('input', e => { if (okEmail(e.target.value)) e.target.closest(".inp").classList.remove('bad'); });
+  $('#entAgain').addEventListener('click', () => { ent.reset(); ent.classList.remove('sent'); });
+  const su = $('#suForm'), suWrap = $('#suWrap');
+  su.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#suEmail');
+    if (!okEmail(em.value)) { suWrap.classList.add('su-bad'); em.focus(); return; }
+    suWrap.classList.remove('su-bad');
+    $('#suMsg').textContent = `Key on its way to ${em.value.trim()}.`;
+    suWrap.classList.add('signed');
+  });
+
+  /* ---------- reveals (fail-safe) ---------- */
+  if ('IntersectionObserver' in window && !reduce) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('seen'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    $$('.rv').forEach(el => io.observe(el));
+    setTimeout(() => $$('.rv').forEach(el => el.classList.add('seen')), 4000);
+  }
+  document.documentElement.classList.add('js-seg');
+
+  lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+  placeAll();
+  checkPw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(checkPw);
+})();
+</script>
+</body></html>

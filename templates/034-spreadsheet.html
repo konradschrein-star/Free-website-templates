@@ -1,0 +1,2022 @@
+<!doctype html>
+<html lang="en" data-brandc="prism">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Spreadsheet" (034). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeAPI · Spreadsheet</title>
+<meta name="description" content="Upload a CSV, get a folder of videos. AcmeAPI renders every row of your sheet from $0.0088 per video.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+:root{
+  --bg:#F8F8F6; --paper:#FFFFFF; --sunk:#F2F2EF; --ink:#121212; --ink-2:#3C3C3A; --ink-3:#55554F; --ink-4:#6E6E69;
+  --line:rgba(18,18,18,.085); --line-2:rgba(18,18,18,.15); --line-3:rgba(18,18,18,.24);
+  --grid-a:rgba(18,18,18,.032); --grid-b:rgba(18,18,18,.055);
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  /* type scale, ratio 1.25 */
+  --fs-xs:13px; --fs-sm:14px; --fs-base:16px; --fs-md:20px; --fs-lg:25px;
+  --fs-xl:clamp(26px,2.6vw,31px); --fs-2xl:clamp(30px,3.4vw,39px); --fs-3xl:clamp(34px,4.2vw,49px); --fs-4xl:clamp(40px,5.4vw,76px);
+  /* spacing 4/8 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  /* radius */
+  --r1:4px; --r2:8px; --r3:12px;
+  --gut:32px; --max:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:0s!important;animation-duration:0s!important}}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-base);line-height:1.55;font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid-b) 1px,transparent 1px),linear-gradient(90deg,var(--grid-b) 1px,transparent 1px),linear-gradient(var(--grid-a) 1px,transparent 1px),linear-gradient(90deg,var(--grid-a) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+td,th,input,.num,.cell,.v,.pp,.per,.rn,.sinfo,.qr,.tr .m,.clip .cap,.who .u,.fbar,.dur,.lrow .v,#tot-s{font-variant-numeric:tabular-nums}
+code,kbd,.mono{font-family:var(--mono);font-size:.9em;font-variant-ligatures:none}
+h1,h2,h3,h4{margin:0;font-weight:620;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px;border-radius:var(--r1)}
+.wrap{max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:18px;height:18px;stroke-width:1.75;flex:none}
+.ico-s{width:16px;height:16px;stroke-width:1.75;flex:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border-radius:var(--r2);border:1px solid transparent;font-weight:560;font-size:15px;letter-spacing:-.005em;
+  transition:background .18s var(--ease),border-color .18s var(--ease),transform .12s var(--ease),color .18s var(--ease);white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--acc-ink);color:#fff}
+.btn-pri:hover{background:var(--acc-deep)}
+.btn-ghost{background:var(--paper);border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--line-3);background:var(--sunk)}
+.btn-sm{min-height:36px;padding:0 var(--s4);font-size:14px}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--acc-ink);font-weight:560;min-height:40px}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(248,248,246,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:var(--s6);height:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.02em;font-size:17px;min-height:40px}
+.logo svg{width:24px;height:24px}
+.nav{display:flex;gap:var(--s1);margin-right:auto}
+.nav a{padding:8px 12px;border-radius:var(--r2);font-size:14.5px;color:var(--ink-2);font-weight:500;transition:background .15s,color .15s}
+.nav a:hover{background:rgba(18,18,18,.05);color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:var(--s2)}
+.hdr-r .signin{font-size:14.5px;color:var(--ink-2);padding:8px 12px;border-radius:var(--r2);font-weight:500}
+.hdr-r .signin:hover{background:rgba(18,18,18,.05)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r2);border:1px solid var(--line-2);background:var(--paper);align-items:center;justify-content:center}
+.mnav{display:none}
+@media (max-width:860px){
+  .nav,.hdr-r .signin,.hdr-r .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr-in{justify-content:space-between}
+  .mnav.open{display:block;border-top:1px solid var(--line);padding:var(--s2) var(--gut) var(--s5)}
+  .mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line);font-weight:520;font-size:17px}
+  .mnav .btn{margin-top:var(--s4);width:100%}
+}
+
+/* section scaffolding */
+.sec{padding:var(--s9) 0;border-top:1px solid var(--line)}
+.sec-hd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5);align-items:end;margin-bottom:var(--s7)}
+.sec-hd .hd{grid-column:1 / span 8}
+.sec-hd h2,.h2{font-size:var(--fs-3xl);letter-spacing:-.035em;line-height:1.02}
+.sec-hd p{grid-column:9 / span 4;color:var(--ink-3);font-size:17px;max-width:44ch}
+.ref{display:block;font-family:var(--mono);font-size:13.5px;color:var(--ink-3);margin-bottom:var(--s3);letter-spacing:0;line-height:1;padding-left:10px;border-left:2px solid var(--acc)}
+.ref b{color:var(--ink-3);font-weight:500}
+.ref{display:none}
+@media (min-width:1024px){#bulk .ref,#columns .ref{display:block}}
+.paper{background:var(--paper)}
+
+/* reveal (fail-safe) */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ================= HERO ================= */
+.hero{padding:var(--s3) 0 var(--s8)}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s4) var(--s7);align-items:end;margin-bottom:var(--s3)}
+.hero h1{font-size:clamp(44px,5.2vw,76px);letter-spacing:-.045em;line-height:.98;font-weight:640}
+.hero h1 .ac{color:var(--acc-ink)}
+.hero .lede{font-size:16.5px;color:var(--ink-2);max-width:52ch;line-height:1.5}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s5);margin-top:var(--s3)}
+.hero-cta .btn-pri{min-height:48px;padding:0 var(--s5);font-size:15.5px}
+.hero-price{margin:var(--s2) 0 0;font-size:15px;color:var(--ink-3)}
+.hero-price b{color:var(--ink);font-weight:620}
+.hero-note{margin-top:var(--s3);font-size:13.5px;color:var(--ink-3);display:flex;gap:var(--s2) var(--s4);flex-wrap:wrap}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.hero-note svg{color:var(--acc-ink)}
+/* sheet body: grid + cell preview dock */
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) 348px}
+.gcol{min-width:0}
+.dock{border-left:1px solid var(--line-2);background:#FCFCFB;display:flex;flex-direction:column;min-width:0}
+.dk-h{height:24px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3);background:var(--sunk);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.dk-h .mono{color:var(--acc-deep);font-weight:500;font-size:13px}
+.dk-v{position:relative;margin:var(--s2) var(--s3) 0;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:var(--sunk) repeating-linear-gradient(135deg,rgba(18,18,18,.05) 0 6px,transparent 6px 12px);border:1px solid var(--line-2)}
+.dk-v.tall{aspect-ratio:auto;height:290px;width:163px;margin-left:auto;margin-right:auto}
+.dk-v video,.dk-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.dk-v.face img{object-position:50% 22%}
+.dk-v.m-v video,.dk-v.m-i img{display:block}
+.dk-v .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--ink-3)}
+.dk-v.m-v .ph,.dk-v.m-i .ph{display:none}
+.dk-v .ph .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--acc-ink);border-top-color:transparent;animation:spin .8s linear infinite}
+.dk-v.bad .ph .dot{display:none}
+.dk-m{padding:var(--s2) var(--s3) var(--s3)}
+.dk-m .fn{display:block;font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-m .pr{margin-top:6px;font-size:15px;line-height:1.4;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dk-m .sp{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--ink-3)}
+.dk-m .sp b{color:var(--acc-ink);font-weight:600}
+.dk-m .nt{margin-top:6px;font-size:13.5px;color:var(--ink-3)}
+.dk-m .nt:empty{display:none}
+/* price ledger (inside the dock) */
+.ledger{margin-top:auto;border-top:1px solid var(--line-2);background:var(--paper)}
+.ledger-h{display:flex;justify-content:space-between;align-items:center;padding:6px var(--s3);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.lrow{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:var(--s3);padding:7px var(--s3);border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow .k{font-size:13.5px;color:var(--ink-2);line-height:1.3}
+.lrow .k small{display:block;color:var(--ink-3);font-size:13.5px}
+.lrow .v{font-size:var(--fs-md);font-weight:600;letter-spacing:-.02em}
+.lrow.us .v{color:var(--acc-ink);font-size:30px;letter-spacing:-.03em}
+.lrow.them .v{color:var(--ink-3);font-weight:450;text-decoration:line-through;text-decoration-thickness:1.5px;font-size:17px;white-space:nowrap}
+.lrow.save{background:rgba(var(--acc-rgb),.1)}
+.lrow.save .v{font-size:17px;white-space:nowrap;color:var(--acc-deep)}
+
+/* ---- the sheet window (shared) ---- */
+.pstrip{display:none}
+.sheet{background:var(--paper);border:1px solid var(--line-3);border-radius:var(--r3);overflow:hidden;box-shadow:0 1px 0 rgba(18,18,18,.04),0 24px 48px -32px rgba(18,18,18,.18)}
+.tbar{display:flex;align-items:center;gap:var(--s3);height:40px;padding:0 var(--s2) 0 var(--s4);border-bottom:1px solid var(--line)}
+.tbar .fname{display:flex;align-items:center;gap:var(--s2);font-weight:560;font-size:14.5px;min-width:0}
+.tbar .fname span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar .fname svg{color:var(--acc-ink)}
+.tbar .meta{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.tbar .sp{margin-left:auto;display:flex;gap:var(--s1)}
+.tb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 var(--s3);border-radius:var(--r2);border:1px solid transparent;background:none;font-size:13.5px;font-weight:520;color:var(--ink-2);transition:background .15s,border-color .15s,color .15s}
+.tb:hover{background:var(--sunk)}
+.tb[disabled]{color:var(--ink-4);cursor:default;background:none}
+.tb.ok{color:var(--acc-ink);border-color:rgba(var(--acc-rgb),.35);background:rgba(var(--acc-rgb),.08)}
+.fbar{display:flex;align-items:stretch;height:32px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px}
+.fbar .nb{width:72px;flex:none;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);color:var(--ink);font-weight:500}
+.fbar .fx{width:40px;flex:none;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);color:var(--ink-3);font-style:italic;font-family:var(--font);font-size:13px}
+.fbar .ft{flex:1;min-width:0;display:flex;align-items:center;padding:0 var(--s3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-family:var(--font);font-size:14px}
+.fbar .ft.mono{font-family:var(--mono);font-size:13px}
+.fbar .ft span{overflow:hidden;text-overflow:ellipsis}
+.fbar .fh{flex:none;display:flex;align-items:center;padding:0 var(--s4);color:var(--ink-3);font-family:var(--font);font-size:13px;white-space:nowrap}
+
+/* hero grid */
+.g{--cols:40px minmax(0,1fr) 56px 110px 122px 150px 80px;position:relative}
+.g:focus-visible{outline:none}
+.g:focus-visible .cell.sel{box-shadow:inset 0 0 0 2px var(--acc-ink)}
+.r{display:grid;grid-template-columns:var(--cols);border-bottom:1px solid var(--line)}
+.r > *{min-width:0}
+.cell{position:relative;display:flex;align-items:center;padding:0 var(--s3);border-right:1px solid var(--line);font-size:15px;cursor:cell}
+.cell:last-child{border-right:0}
+.cell.sel{box-shadow:inset 0 0 0 2px var(--acc-ink);background:rgba(var(--acc-rgb),.05);z-index:1}
+.cell.sel::after{content:"";position:absolute;right:-4px;bottom:-4px;width:7px;height:7px;background:var(--acc-ink);border:1.5px solid var(--paper);z-index:2}
+.r.letters{height:24px;background:var(--sunk)}
+.r.letters .cell{justify-content:center;font-size:13px;color:var(--ink-3);cursor:default;font-weight:500}
+.r.letters .cell.on{background:rgba(var(--acc-rgb),.16);color:var(--acc-deep)}
+.r.fields{height:28px;background:#FBFBFA}
+.r.fields .cell{font-family:var(--mono);font-size:13.5px;color:var(--ink-2)}
+.rn{display:flex;align-items:center;justify-content:center;background:var(--sunk);border-right:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.rn.on{background:rgba(var(--acc-rgb),.16);color:var(--acc-deep)}
+.r.d{height:70px;transition:background .3s}
+.r.d.flash{background:rgba(var(--acc-rgb),.07)}
+.c-a .pt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.38;color:var(--ink)}
+.c-a .pm{display:none}
+.c-c code{font-size:13.5px;color:var(--ink-2)}
+.c-d{justify-content:flex-start}
+.th{position:relative;width:104px;height:58px;border-radius:var(--r1);background:var(--sunk);overflow:hidden;flex:none;
+  background-image:repeating-linear-gradient(135deg,rgba(18,18,18,.05) 0 6px,transparent 6px 12px)}
+.th.tall{width:28px;height:48px}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.th.tall img{object-position:center}
+.th.face img{object-position:50% 25%}
+.done .th img{opacity:1;transform:none}
+.th .dur{position:absolute;right:3px;bottom:3px;padding:1px 4px;border-radius:3px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:550;line-height:1.3;opacity:0;transition:opacity .3s}
+.done .th .dur{opacity:1}
+.th.tall .dur{display:none}
+.c-e{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--ink-3);white-space:nowrap}
+.st svg{width:15px;height:15px;stroke-width:2}
+.st .dot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink-4)}
+.run .st{color:var(--ink)}
+.run .st .dot{border-color:var(--acc-ink);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done .st{color:var(--acc-ink);font-weight:560}
+.fail .st{color:var(--ink-2);font-weight:560}
+.bar{width:100%;max-width:136px;height:4px;border-radius:2px;background:rgba(18,18,18,.07);overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--acc-ink);border-radius:2px}
+.run .bar{display:block}
+.c-f{justify-content:flex-end;font-weight:560;font-size:15.5px}
+.c-f .z{color:var(--ink-4);font-weight:400}
+.fail .c-f{color:var(--ink-3);font-weight:450}
+.cost-m{display:none}
+.r.add{height:38px}
+.r.add .cell{cursor:text}
+.addin{width:100%;height:32px;border:0;background:none;outline:0;font-size:14px;color:var(--ink)}
+.addin::placeholder{color:var(--ink-3)}
+.r.add .c-a{grid-column:2 / span 6;gap:var(--s2);border-right:0}
+.r.add .c-a svg{color:var(--ink-3)}
+.r.tot{height:46px;background:#FBFBFA;border-bottom:0;border-top:1px solid var(--line-2)}
+.r.tot .cell{font-weight:600}
+.r.tot .c-a{grid-column:2 / span 4;gap:var(--s3)}
+.r.tot .c-a small{font-weight:450;color:var(--ink-3);font-size:13.5px}
+.r.tot .c-f{font-size:var(--fs-md);letter-spacing:-.02em;color:var(--acc-ink)}
+.sbar{display:flex;align-items:stretch;justify-content:space-between;gap:var(--s4);border-top:1px solid var(--line-2);background:var(--sunk);min-height:40px}
+.tabs{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs{scroll-snap-type:x proximity}.tab{scroll-snap-align:start}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:0 var(--s4);min-height:40px;border:0;border-right:1px solid var(--line);background:none;font-size:13.5px;font-weight:520;color:var(--ink-3);white-space:nowrap;transition:color .15s,background .15s}
+.tab:hover{color:var(--ink);background:rgba(18,18,18,.035)}
+.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:inset 0 2px 0 var(--acc-ink)}
+.tab .mono{font-family:var(--font);font-size:13.5px}
+.sinfo{display:flex;align-items:center;gap:var(--s5);padding:0 var(--s4);font-size:13px;color:var(--ink-3);white-space:nowrap}
+.sinfo b{color:var(--ink);font-weight:560}
+.sinfo .cmp s{color:var(--ink-3)}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.hero-cap{display:flex;justify-content:space-between;gap:var(--s5);margin-top:var(--s4);font-size:14px;color:var(--ink-3)}
+.hero-cap kbd{font-family:var(--mono);font-size:13px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--paper);color:var(--ink-2)}
+
+/* ================= STRIP (sheet summary row) ================= */
+.strip{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);background:var(--paper)}
+.sum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);align-items:stretch}
+.sm{display:flex;align-items:center;gap:var(--s4);min-height:76px;padding:0 var(--s5);border-right:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.sm:first-child{padding-left:0}
+.sm:last-child{border-right:0;padding-right:0}
+.sm .rf{font-family:var(--mono);font-size:13.5px;color:var(--ink-4);min-width:34px}
+.sm b{font-size:var(--fs-xl);font-weight:620;letter-spacing:-.035em;color:var(--ink);line-height:1;margin-right:6px}
+.sm b.z{color:var(--acc-ink)}
+
+/* ================= THREE WAYS ================= */
+.ways{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:start}
+.ways-l{position:sticky;top:96px}
+.wl{margin:var(--s6) 0 0;border-top:1px solid var(--line-2)}
+.wb{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:var(--s3);align-items:start;width:100%;padding:var(--s4) var(--s3);border:0;border-bottom:1px solid var(--line);background:none;text-align:left;transition:background .15s}
+.wb:hover{background:rgba(18,18,18,.03)}
+.wb .n{font-family:var(--mono);font-size:13px;color:var(--ink-4);padding-top:3px}
+.wb b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.wb .tx > span{color:var(--ink-3);font-size:15px;display:block;margin-top:2px}
+.wb em{font-style:normal;font-family:var(--mono);font-size:13.5px;color:var(--ink-3);padding-top:4px}
+.wb[aria-pressed="true"]{background:var(--paper);box-shadow:inset 3px 0 0 var(--acc-ink)}
+.wb[aria-pressed="true"] .n,.wb[aria-pressed="true"] em{color:var(--acc-ink)}
+.wl-n{margin-top:var(--s3);font-size:13.5px;color:var(--ink-3)}
+.steps{list-style:none;margin:0;padding:var(--s3) var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);border-bottom:1px solid var(--line);background:#FCFCFB;font-size:14px;color:var(--ink-2)}
+.steps li{display:inline-flex;align-items:center;gap:8px}
+.steps b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(var(--acc-rgb),.16);color:var(--acc-deep);font-size:13.5px;font-weight:600}
+.qr-note{padding:0 var(--s4) var(--s3);font-size:13px;color:var(--ink-3)}
+.seg{display:inline-flex;padding:4px;border-radius:var(--r3);background:var(--sunk);border:1px solid var(--line);gap:2px}
+.seg button{min-height:40px;padding:0 var(--s4);border-radius:var(--r2);border:0;background:none;font-size:14.5px;font-weight:540;color:var(--ink-3);display:inline-flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line-2),0 1px 2px rgba(18,18,18,.06)}
+.panel{margin-top:var(--s4)}
+.panel[hidden]{display:none}
+.win{background:var(--paper);border:1px solid var(--line-3);border-radius:var(--r3);overflow:hidden}
+.win-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:44px;padding:0 var(--s2) 0 var(--s4);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+.win-h .mono{font-size:13.5px}
+.code{margin:0;padding:var(--s5);font-family:var(--mono);font-size:13.5px;line-height:1.75;color:var(--ink-2);overflow-x:auto;white-space:pre;background:#FCFCFB}
+.code .k{color:var(--acc-ink)}
+.code .s{color:var(--ink)}
+.code .c{color:var(--ink-4)}
+.copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--s3);border-radius:var(--r2);border:1px solid var(--line-2);background:var(--paper);font-size:13px;font-weight:540;color:var(--ink-2);transition:border-color .15s,color .15s,background .15s}
+.copy:hover{border-color:var(--line-3);color:var(--ink)}
+.copy.ok{color:var(--acc-ink);border-color:rgba(var(--acc-rgb),.4);background:rgba(var(--acc-rgb),.08)}
+.drop{margin:var(--s5);border:1.5px dashed var(--line-3);border-radius:var(--r2);padding:var(--s6);display:grid;grid-template-columns:auto 1fr auto;gap:var(--s5);align-items:center;background:#FCFCFB}
+.drop .ic{width:48px;height:48px;border-radius:var(--r2);background:rgba(var(--acc-rgb),.12);display:flex;align-items:center;justify-content:center;color:var(--acc-ink)}
+.drop b{display:block;font-weight:600}
+.drop span{font-size:14px;color:var(--ink-3)}
+.quote-run{margin:0 var(--s5) var(--s5);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.qr{display:grid;grid-template-columns:1fr auto;gap:var(--s4);padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);font-size:14.5px}
+.qr:last-child{border-bottom:0;background:rgba(var(--acc-rgb),.08);font-weight:600}
+.qr span:first-child{color:var(--ink-2)}
+.qr:last-child span:first-child{color:var(--ink)}
+.qr .run-btn{justify-self:end}
+.prompt{padding:var(--s5);font-size:16px;line-height:1.65;color:var(--ink);background:#FCFCFB}
+.prompt .mono{color:var(--acc-ink);font-size:14px}
+.panel-foot{display:flex;gap:var(--s5);flex-wrap:wrap;padding:var(--s3) var(--s4);border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+.panel-foot span{display:inline-flex;align-items:center;gap:6px}
+
+/* ================= COLUMNS ================= */
+.colhead{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line-3);border-radius:var(--r3) var(--r3) 0 0;background:var(--paper);overflow:hidden}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:var(--s3) var(--s4);border:0;border-right:1px solid var(--line);background:none;text-align:left;min-height:72px;transition:background .15s}
+.ch:last-child{border-right:0}
+.ch:hover{background:var(--sunk)}
+.ch .l{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+.ch .nm{font-family:var(--mono);font-size:14.5px;font-weight:500;color:var(--ink)}
+.ch .req{font-size:13px;color:var(--acc-ink);font-weight:560}
+.ch[aria-selected="true"]{background:rgba(var(--acc-rgb),.12);box-shadow:inset 0 -2px 0 var(--acc-ink)}
+.ch[aria-selected="true"] .l{color:var(--acc-deep)}
+.coldet{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--line-3);border-top:0;border-radius:0 0 var(--r3) var(--r3);background:var(--paper);overflow:hidden}
+.cd-l{padding:var(--s6)}
+.cd-l h3{font-size:var(--fs-xl);font-weight:620;letter-spacing:-.025em;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.cd-l h3 .tag{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:0;padding:2px 8px;border:1px solid var(--line-2);border-radius:var(--r1);color:var(--acc-ink);background:var(--paper)}
+.cd-l .what{margin-top:var(--s3);font-size:17px;color:var(--ink-2);max-width:52ch}
+.dl{margin:var(--s5) 0 0;display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--line)}
+.dl dt,.dl dd{margin:0;padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dl dt{color:var(--ink-3)}
+.dl dd{color:var(--ink)}
+.dl dd code{font-size:13px;background:var(--sunk);padding:1px 6px;border-radius:var(--r1);margin:2px 4px 2px 0;display:inline-block}
+.cd-r{border-left:1px solid var(--line);background:#FCFCFB;display:flex;flex-direction:column}
+.cd-r .vh{height:36px;display:flex;align-items:center;padding:0 var(--s4);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13.5px;color:var(--ink-3);background:var(--sunk)}
+.vc{display:grid;grid-template-columns:44px 1fr;border-bottom:1px solid var(--line);min-height:52px}
+.vc:last-child{border-bottom:0}
+.vc .rn{font-family:var(--font)}
+.vc .v{display:flex;align-items:center;padding:0 var(--s4);font-family:var(--mono);font-size:13.5px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc .v.empty{color:var(--ink-4)}
+.vc .v.prose{font-family:var(--font);font-size:14.5px}
+
+/* ================= OUTPUTS ================= */
+.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5)}
+.clip{margin:0;grid-column:span 4;display:flex;flex-direction:column;gap:var(--s2)}
+.clip.big{grid-column:span 8;grid-row:span 2}
+.clip .fr{position:relative;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:#DADAD6;border:1px solid var(--line)}
+.clip.big .fr{aspect-ratio:auto;flex:1;min-height:0}
+.clip video{width:100%;height:100%;object-fit:cover}
+.clip .cap{display:flex;justify-content:space-between;gap:var(--s3);font-size:13px;color:var(--ink-3)}
+.clip .cap .mono{color:var(--ink);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .cap span:last-child{white-space:nowrap}
+.clip .p{font-size:14.5px;color:var(--ink-2)}
+
+/* ================= EXPORT ================= */
+.pipe{display:grid;grid-template-columns:minmax(0,.8fr) repeat(4,minmax(0,1fr));gap:var(--s7) 0;margin-bottom:var(--s5);column-gap:36px}
+.pipe > *{position:relative;display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;padding:var(--s4);border:1px solid var(--line-2);border-radius:var(--r3);background:var(--paper);text-align:left}
+.pipe > *:not(:first-child)::before{content:"";position:absolute;right:100%;top:50%;width:36px;height:1.5px;background:var(--line-3)}
+.pipe > *:not(:first-child)::after{content:"";position:absolute;right:calc(100% - 1px);top:calc(50% - 4px);width:7px;height:7px;border-top:1.5px solid var(--line-3);border-right:1.5px solid var(--line-3);transform:rotate(45deg)}
+.pipe b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.pipe span{font-size:13.5px;color:var(--ink-3)}
+.pn0{background:var(--sunk)!important;border-style:dashed!important}
+.pn0 .pi{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.xo{transition:border-color .15s,box-shadow .15s,background .15s}
+.xo:hover{border-color:var(--line-3)}
+.xo svg{color:var(--ink-3)}
+.xo[aria-selected="true"]{border-color:var(--acc-ink);box-shadow:inset 0 0 0 1px var(--acc-ink)}
+.xo[aria-selected="true"] svg{color:var(--acc-ink)}
+.xwin{min-height:432px}
+.tree{padding:var(--s4) 0;font-family:var(--mono);font-size:13.5px;background:#FCFCFB}
+.tr{display:grid;grid-template-columns:1fr auto auto;gap:var(--s5);align-items:center;padding:7px var(--s5);color:var(--ink)}
+.tr:hover{background:rgba(var(--acc-rgb),.06)}
+.tr .nm{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden}
+.tr .nm svg{width:16px;height:16px;color:var(--ink-3);flex:none}
+.tr .fnm{overflow:hidden;text-overflow:ellipsis}
+.tr.dir .nm{font-weight:500}
+.tr.ind .nm{padding-left:24px}
+.tr .m{color:var(--ink-3);font-size:13.5px}
+.tr.hl .nm{color:var(--acc-ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-family:var(--mono)}
+.tblwrap{overflow-x:auto}
+.tblwrap + .tfade{display:none}
+.tbl th,.tbl td{padding:9px var(--s3);border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{background:var(--sunk);font-weight:500;color:var(--ink-3);font-size:13.5px}
+.tbl th.new{background:rgba(var(--acc-rgb),.16);color:var(--acc-deep)}
+.tbl td.new{background:rgba(var(--acc-rgb),.05)}
+.tbl td{color:var(--ink-2)}
+.tbl td.num{text-align:right}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th:last-child,.tbl td:last-child{border-right:0}
+
+/* ================= COST ================= */
+.cband{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr);border-top:1px solid var(--line-3);border-bottom:1px solid var(--line-3);margin-bottom:var(--s8);background:var(--paper)}
+.cb{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s5);padding:var(--s5) var(--s5) var(--s6);border-right:1px solid var(--line)}
+.cb:first-child{padding-left:0}
+.cb:last-child{border-right:0;padding-right:0}
+.cb .lab{font-size:14px;color:var(--ink-3);max-width:none}
+.cb .num{font-weight:640;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.cb.us .num{font-size:clamp(76px,11.5vw,168px);color:var(--acc-ink)}
+.cb.them .num{font-size:clamp(34px,4.1vw,60px);color:var(--ink-3);font-weight:460;white-space:nowrap}
+.cb.them .num s{text-decoration-thickness:3px;text-decoration-color:var(--ink-3)}
+.cb.them .num small{font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;font-weight:460;text-decoration:inherit}
+.cb.diff .num{font-size:clamp(34px,3.6vw,52px);color:var(--ink);white-space:nowrap}
+.cb .dated{margin-top:0}
+.cost{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:start}
+.cost-l .h3{font-size:var(--fs-2xl);letter-spacing:-.03em;line-height:1.05;font-weight:620}
+.cost-l > p{margin-top:var(--s4);font-size:17px;color:var(--ink-3);max-width:40ch}
+.dated{margin-top:var(--s4);font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:6px}
+.calc .r{--cols:48px minmax(0,1fr) 180px}
+.calc .r.d{height:52px}
+.calc .cell{font-size:14.5px}
+.calc .c-a{color:var(--ink-2)}
+.calc .c-v{justify-content:flex-end;font-weight:560}
+.calc .r.sep{height:12px;background:var(--sunk)}
+.calc .r.sep > *{border-right:0}
+.calc .in .c-v{padding:0;background:rgba(var(--acc-rgb),.05)}
+.calc input[type=text]{width:100%;height:100%;border:0;background:none;text-align:right;padding:0 var(--s3);font-weight:560;font-size:15px;outline:0;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.calc input::-webkit-outer-spin-button,.calc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc .c-v .unit{color:var(--ink-3);font-weight:400;margin-left:6px}
+.calc .par{display:flex;gap:2px;padding:0 6px;justify-content:flex-end}
+.calc .par button{min-width:36px;height:36px;border-radius:var(--r1);border:1px solid transparent;background:none;font-weight:560;font-size:14px;color:var(--ink-3)}
+.calc .par button:hover{background:var(--sunk);color:var(--ink)}
+.calc .par button[aria-pressed="true"]{background:var(--paper);border-color:var(--acc-ink);color:var(--acc-ink)}
+.calc .res .c-v{font-weight:600}
+.calc .r.final{height:64px;background:rgba(var(--acc-rgb),.08)}
+.calc .r.final .c-a{color:var(--ink);font-weight:600}
+.calc .r.final .c-v{font-size:var(--fs-lg);letter-spacing:-.02em;color:var(--acc-ink);font-weight:640}
+.calc .muted s{color:var(--ink-3)}
+.calc .r:last-child{border-bottom:0}
+.planpill{display:inline-flex;align-items:center;gap:6px}
+.planpill small{color:var(--ink-3);font-weight:450;font-size:13px}
+
+/* ================= PRICING ================= */
+.ptable{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line-3);border-radius:var(--r3);overflow:hidden}
+.ptable th,.ptable td{padding:0 var(--s4);height:72px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;vertical-align:middle}
+.ptable thead th{height:44px;background:var(--sunk);font-size:13px;font-weight:520;color:var(--ink-3)}
+.ptable thead th .mono{font-size:13px;color:var(--ink-4);margin-right:6px}
+.ptable td.num,.ptable th.num{text-align:right}
+.ptable tbody tr{cursor:pointer;transition:background .15s}
+.ptable tbody tr:hover{background:#FBFBFA}
+.ptable tbody tr:last-child td{border-bottom:0}
+.ptable .pn{font-weight:620;font-size:17px;letter-spacing:-.01em}
+.ptable .pn small{display:block;font-weight:420;font-size:13.5px;color:var(--ink-3);letter-spacing:0}
+.ptable .pp{font-size:var(--fs-lg);font-weight:620;letter-spacing:-.025em}
+.ptable .pp small{font-size:13.5px;font-weight:420;color:var(--ink-3);letter-spacing:0}
+.ptable .per{color:var(--acc-ink);font-weight:600}
+.ptable .dim{color:var(--ink-3)}
+.ptable tr.sel td{background:rgba(var(--acc-rgb),.09);border-bottom-color:rgba(var(--acc-rgb),.35)}
+.ptable tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--acc-ink)}
+.ptable td.act{text-align:right;width:1%;white-space:nowrap}
+.pfb{margin-bottom:var(--s4)}
+.pk{display:none}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--s5);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.ex{padding:var(--s5) var(--s5) var(--s5) 0;border-right:1px solid var(--line)}
+.ex + .ex{padding-left:var(--s5)}
+.ex:last-child{border-right:0}
+.ex .v{font-size:var(--fs-lg);font-weight:620;letter-spacing:-.025em}
+.ex .v small{font-size:14px;color:var(--ink-3);font-weight:420;letter-spacing:0}
+.ex p{margin-top:6px;font-size:14px;color:var(--ink-3)}
+.ex code{font-size:13.5px;color:var(--ink-2)}
+.promise{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);margin-top:var(--s5);font-size:14.5px;color:var(--ink-2)}
+.promise span{display:inline-flex;align-items:center;gap:8px}
+.promise svg{color:var(--acc-ink)}
+.ent{margin-top:var(--s7);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:center;padding:var(--s6);background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r3)}
+.ent h3{font-size:var(--fs-lg);letter-spacing:-.025em}
+.ent p{margin-top:var(--s2);color:var(--ink-3);font-size:15px}
+.ent form{display:grid;grid-template-columns:1fr 180px auto;gap:var(--s2)}
+.fld{height:44px;border-radius:var(--r2);border:1px solid var(--line-2);background:var(--paper);padding:0 var(--s3);font-size:15px;width:100%;transition:border-color .15s,box-shadow .15s}
+.fld:hover{border-color:var(--line-3)}
+.fld:focus{outline:0;border-color:var(--acc-ink);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.2)}
+select.fld{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.okmsg{display:none;align-items:center;gap:var(--s3);font-size:15px;color:var(--ink)}
+.okmsg .ic{width:36px;height:36px;border-radius:50%;background:rgba(var(--acc-rgb),.14);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.sent form{display:none}
+.sent .okmsg{display:flex}
+
+/* ================= NOTES ================= */
+.notes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5)}
+.note{position:relative;background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r3);padding:var(--s6)}
+.note::before{content:"";position:absolute;top:10px;right:10px;width:0;height:0;border-style:solid;border-width:0 9px 9px 0;border-color:transparent var(--acc-ink) transparent transparent}
+.note .cr{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.note blockquote{margin:var(--s4) 0 0;font-size:var(--fs-md);line-height:1.45;letter-spacing:-.012em;color:var(--ink)}
+.note.lg blockquote{font-size:clamp(22px,2.2vw,28px);line-height:1.3;letter-spacing:-.022em;font-weight:480}
+.note .who{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
+.note .who b{display:block;font-weight:600;font-size:15px}
+.note .who span{font-size:14px;color:var(--ink-3)}
+.note .who .u{text-align:right;font-size:13.5px;color:var(--ink-3)}
+.note .who .u b{color:var(--acc-ink);font-size:var(--fs-md);letter-spacing:-.02em}
+.notes-r{display:grid;gap:var(--s5);grid-template-rows:1fr 1fr}
+.notes-r .note .who{margin-top:auto;padding-top:var(--s4)}
+.notes-r .note blockquote{margin-bottom:var(--s5)}
+.mini{margin-top:var(--s6);border:1px solid var(--line-2);border-radius:var(--r2);overflow:hidden;font-variant-numeric:tabular-nums}
+.mr{display:grid;grid-template-columns:1fr 52px 140px;border-bottom:1px solid var(--line);font-size:14px}
+.mr span{padding:8px var(--s3);border-right:1px solid var(--line)}
+.mr span:last-child{border-right:0}
+.mr span + span{text-align:right}
+.mr.mh{background:var(--sunk);font-family:var(--mono);font-size:13.5px;color:var(--ink-3)}
+.mr.mt{border-bottom:0;background:rgba(var(--acc-rgb),.08);font-weight:600}
+.mr.mt span:last-child{color:var(--acc-ink)}
+.note.lg{display:flex;flex-direction:column;justify-content:space-between}
+
+/* ================= FAQ ================= */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:start}
+.faq-l{position:sticky;top:96px}
+.faq-l h2{font-size:var(--fs-3xl);letter-spacing:-.035em;line-height:1.02}
+.faq-l p{margin-top:var(--s4);color:var(--ink-3);font-size:16px;max-width:34ch}
+.acc{border-top:1px solid var(--line-2)}
+.qa{border-bottom:1px solid var(--line-2)}
+.qa h3{font-size:inherit;letter-spacing:0;line-height:inherit;font-weight:inherit}
+.qa button{display:grid;grid-template-columns:52px 1fr 24px;gap:var(--s3);align-items:center;width:100%;min-height:64px;padding:var(--s3) 0;border:0;background:none;text-align:left;font-size:17px;font-weight:560;letter-spacing:-.01em}
+.qa button .mono{font-size:13.5px;color:var(--ink-3);font-weight:400}
+.qa button svg{transition:transform .25s var(--ease);color:var(--ink-3)}
+.qa button:hover{color:var(--acc-ink)}
+.qa button[aria-expanded="true"] svg{transform:rotate(45deg);color:var(--acc-ink)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.qa .ans > div{overflow:hidden}
+.qa .ans p{padding:0 0 var(--s5) 64px;color:var(--ink-2);font-size:16px;max-width:66ch}
+.qa.open .ans{grid-template-rows:1fr}
+
+/* ================= START ================= */
+.start{padding:var(--s9) 0 var(--s10);border-top:1px solid var(--line)}
+.start-hd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:end;margin-bottom:var(--s7)}
+.start h2{font-size:var(--fs-4xl);letter-spacing:-.045em;line-height:.98;max-width:12ch}
+.start .lede{font-size:18px;color:var(--ink-2);max-width:46ch}
+.start .lede + .promise{margin-top:var(--s4)}
+.up{background:var(--paper);border:1px solid var(--line-3);border-radius:var(--r3);overflow:hidden;box-shadow:0 24px 48px -32px rgba(18,18,18,.18)}
+.up .ur{display:grid;grid-template-columns:48px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.up .ur.letters{height:28px;background:var(--sunk)}
+.up .ur.letters .uc{display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--acc-deep);background:rgba(var(--acc-rgb),.16)}
+.up .rn{align-items:flex-start;padding-top:20px;justify-content:center}
+.up .ur.letters .rn{padding:0}
+.upzone{position:relative;display:flex;align-items:center;gap:var(--s5);min-height:120px;margin:var(--s3);border:1.5px dashed var(--line-3);border-radius:var(--r2);background:#FCFCFB;padding:var(--s4) var(--s5);cursor:pointer;transition:border-color .15s,background .15s}
+.upzone:hover,.upzone.drag{border-color:var(--acc-ink);background:rgba(var(--acc-rgb),.05)}
+.upzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.upzone:focus-within{border-color:var(--acc-ink);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.2)}
+.upzone .ic{width:56px;height:56px;border-radius:var(--r2);background:rgba(var(--acc-rgb),.14);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.upzone .ut{display:flex;flex-direction:column;gap:2px;min-width:0}
+.upzone b{font-weight:600;font-size:clamp(19px,2vw,25px);letter-spacing:-.02em}
+.upzone .ut > span{font-size:15px;color:var(--ink-3)}
+.upres{display:none;margin:0;border-bottom:1px solid var(--line)}
+.upres.show{display:block}
+.upres .qr{font-size:14.5px;padding-left:calc(48px + var(--s4))}
+.upform{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3) var(--s4);padding:var(--s4) var(--s4)}
+.upform .fld{flex:0 1 420px;min-width:0}
+.upform .btn{min-height:44px}
+.upform .uh{font-size:14px;color:var(--ink-3)}
+.up .okmsg{padding:var(--s5) var(--s4);align-items:flex-start}
+.up .okmsg b{display:block}
+.up .okmsg span{color:var(--ink-3);font-size:14.5px}
+.up.sent .upform,.up.sent .upalt{display:none}
+.fin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--line-3)}
+.fin .fx1 b{display:block;font-size:clamp(28px,3vw,44px);font-weight:620;letter-spacing:-.04em;line-height:1;color:var(--acc-ink);font-variant-numeric:tabular-nums}
+.fin .fx1 span{display:block;margin-top:var(--s2);font-size:15px;line-height:1.4;color:var(--ink-2);max-width:26ch}
+@media (max-width:860px){.fin{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s4)}}
+@media (max-width:420px){.fin .fx1 b{font-size:28px}}
+.up .upzone{padding-top:var(--s7);padding-bottom:var(--s7)}
+.up .upzone .ut b{font-size:22px}
+.up-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s2) var(--s4);background:var(--sunk);border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+.tpl{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--acc-ink);font-weight:560;font-size:13.5px;min-height:36px;padding:0}
+.tpl:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ================= FOOTER ================= */
+.ftr{border-top:1px solid var(--line-2);background:var(--paper);padding:var(--s8) 0 var(--s6)}
+.ftr-g{display:grid;grid-template-columns:minmax(0,4fr) repeat(4,minmax(0,2fr));gap:var(--s5)}
+.ftr-g h4{font-size:13px;font-weight:560;color:var(--ink-3);letter-spacing:0;margin-bottom:var(--s3)}
+.ftr-g ul{list-style:none;margin:0;padding:0}
+.ftr-g li a{display:inline-flex;min-height:32px;align-items:center;font-size:14.5px;color:var(--ink-2)}
+.ftr-g li a:hover{color:var(--acc-ink)}
+.ftr-g .about p{margin-top:var(--s3);color:var(--ink-3);font-size:15px;max-width:34ch}
+.ftr-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:var(--s7);padding:var(--s4);border:1px solid var(--line-2);border-radius:var(--r3);background:var(--sunk)}
+.ftr-s b{display:inline-flex;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.ftr-s small{display:block;margin-top:2px;font-size:13.5px;color:var(--ink-3)}
+@media (max-width:860px){.ftr-s{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ftr-b .lg a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+.ftr-b{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s5);font-size:13.5px;color:var(--ink-3)}
+.ftr-b .lg{display:flex;gap:var(--s5)}
+.ftr-b a:hover{color:var(--ink)}
+
+
+/* ================= SHEET RAIL (row numbers as section structure) ================= */
+.sec,.start{position:relative}
+.rail{display:none}
+@media (min-width:1400px){
+  .rail{display:block;position:absolute;left:0;top:0;bottom:0;width:44px;border-right:1px solid var(--line-2);background:var(--sunk);overflow:hidden;pointer-events:none}
+  .rail i{display:flex;align-items:center;justify-content:center;height:56px;border-bottom:1px solid var(--line);font-style:normal;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .rail i.on{background:rgba(var(--acc-rgb),.18);color:var(--acc-deep);font-weight:560}
+}
+.sec-hd.title{display:block;max-width:760px}
+.sec-hd.title .hd{margin:0}
+.sec-hd.title p{margin-top:var(--s4);padding-left:var(--s4);border-left:2px solid var(--acc);max-width:56ch}
+.sec-hd.solo{display:block;margin-bottom:var(--s6)}
+.cap-row{margin-top:var(--s5);display:flex;justify-content:space-between;gap:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line-2);font-size:15px;color:var(--ink-3)}
+.xsplit{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:start}
+.xsplit .xl{position:sticky;top:96px}
+.xsplit .pipe{display:flex;flex-direction:column;gap:0;margin:var(--s6) 0 0;border-top:1px solid var(--line-2)}
+.xsplit .pipe > *{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:var(--s4) var(--s3);width:100%}
+.xsplit .pipe > *::before,.xsplit .pipe > *::after{display:none!important}
+.xsplit .pipe .pn0{background:var(--sunk)!important;padding:var(--s3)}
+.xsplit .pipe .xo[aria-selected="true"]{background:var(--paper);box-shadow:inset 3px 0 0 var(--acc-ink)}
+.xsplit .pipe .xo:hover{background:rgba(18,18,18,.03)}
+.xsplit .pipe span{font-size:14px}
+.note{border:0;border-top:1px solid var(--line-3);border-radius:0;background:none;padding:var(--s5) 0 0}
+.note::before{top:-1px;right:0;border-width:0 14px 14px 0}
+.notes{gap:var(--s5);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.notes-r{display:contents}
+.note{display:flex;flex-direction:column;padding:var(--s6) var(--s6) var(--s5)}
+.note blockquote,.note.lg blockquote{font-size:clamp(21px,1.9vw,26px);line-height:1.3;letter-spacing:-.022em;font-weight:480;margin-bottom:var(--s5)}
+.note .who{margin-top:auto;padding-top:var(--s4)}
+.note .mini{margin:0 0 var(--s5)}
+.note .mini .mr{grid-template-columns:1fr 48px 60px}
+.note .mini .mr span{padding:8px var(--s2)}
+.note .mini .mr span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1100px){.notes{grid-template-columns:1fr}.notes-r{display:grid;gap:var(--s5);grid-template-rows:auto}}
+.mini{background:var(--paper)}
+.extras{border:0;margin-top:var(--s7);gap:var(--s5);grid-template-columns:repeat(4,minmax(0,1fr))}
+.ex{border:0;border-top:2px solid var(--ink);padding:var(--s4) 0 0}
+.ex + .ex{padding-left:0}
+.ex .v{font-size:var(--fs-2xl);letter-spacing:-.035em;line-height:1.05;font-weight:640}
+.ex .v small{display:block;margin-top:4px;font-size:14.5px;color:var(--ink-2);font-weight:500;letter-spacing:0}
+.ex p{margin-top:var(--s2);font-size:14.5px;max-width:30ch}
+.ent{border:0;border-top:1px solid var(--line-3);border-radius:0;background:none;padding:var(--s6) 0 0}
+.ptable .flat{white-space:nowrap}
+.ptable .flat b{font-weight:620}
+.upzone .pbtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s5);border-radius:var(--r2);background:var(--acc-ink);color:#fff;font-weight:560;font-size:15.5px;white-space:nowrap;transition:background .18s var(--ease)}
+.upzone:hover .pbtn{background:var(--acc-deep)}
+.upalt{display:flex;align-items:center;padding:var(--s2) var(--s4)}
+.upalt .link{min-height:44px;font-size:15px;border:0;background:none;padding:0}
+.upform[hidden]{display:none}
+.up .ur.letters{grid-template-columns:48px repeat(3,minmax(0,1fr))}
+.up .ur.letters .uc + .uc{background:none;color:var(--ink-3);border-left:1px solid var(--line)}
+.up .ur.one,.up .ur.two{grid-template-columns:48px minmax(0,1fr)}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1180px){
+  .sbody{grid-template-columns:minmax(0,1fr) 300px}
+  .g{--cols:36px minmax(0,1fr) 52px 108px 84px 140px 68px}
+  .dk-v.tall{height:240px;width:135px}
+}
+@media (max-width:1024px){
+  :root{--gut:24px}
+  .pstrip{display:flex;align-items:baseline;gap:var(--s2) var(--s5);flex-wrap:wrap;padding:8px var(--s4);border-bottom:1px solid var(--line);background:rgba(var(--acc-rgb),.1);font-size:14px;color:var(--ink-2)}
+  .pstrip b{color:var(--acc-deep);font-weight:620;font-size:17px;letter-spacing:-.02em}
+  .pstrip .x s{color:var(--ink-3)}
+  .hero h1{font-size:clamp(44px,5.2vw,56px)}
+  .hero-top{margin-bottom:var(--s2)}
+  .hero-cta{margin-top:var(--s2)}
+  .hero-cap{display:none}
+  #hs .fbar,#hs .r.letters,#hs .r.add{display:none}
+  .sec-hd .hd{grid-column:1 / -1}
+  .sec-hd p{grid-column:1 / -1}
+  .hero-top{align-items:start}
+  .sbody{grid-template-columns:1fr}
+  .dock{border-left:0;border-top:1px solid var(--line-2)}
+  .g{--cols:40px minmax(0,1fr) 120px 148px 84px}
+  .g .c-b,.g .c-c{display:none}
+  .r.d{height:64px}
+  .th{width:84px;height:47px}
+  .th.tall{width:28px;height:48px}
+  .g .c-a .pm{display:block;margin-top:2px;font-size:13.5px;color:var(--ink-3);font-family:var(--mono)}
+  .r.add .c-a{grid-column:2 / span 4}
+  .r.tot .c-a{grid-column:2 / span 2}
+  .ways,.cost,.faq,.xsplit{grid-template-columns:1fr}
+  .xsplit .xl{position:static}
+  .xsplit .pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);border-top:0;margin-top:var(--s5)}
+  .xsplit .pipe > *{border:1px solid var(--line-2);border-radius:var(--r3);background:var(--paper)}
+  .xsplit .pipe .pn0{grid-column:1 / -1}
+  .cband{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cb.us{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line)}
+  .cb.diff{padding-left:var(--s5)}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+  .pipe > *::before,.pipe > *::after{display:none!important}
+  .pn0{grid-column:1 / -1}
+  .ways-l,.faq-l{position:static}
+  .colhead{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ch{border-bottom:1px solid var(--line)}
+  .ch:last-child{grid-column:span 2}
+  .notes{grid-template-columns:1fr}
+  .start-hd{grid-template-columns:1fr;gap:var(--s5)}
+  .ent{grid-template-columns:1fr}
+  .ftr-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ftr-g .about{grid-column:1 / -1}
+  .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex:nth-child(2){border-right:0}
+  .ex:nth-child(3){padding-left:0}
+  .ex:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .sinfo .cmp,.hero-cap .kb{display:none}
+  .hero-top{grid-template-columns:1fr;margin-bottom:var(--s5)}
+  .pk{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);gap:2px;padding:4px;margin-bottom:var(--s3);border-radius:var(--r3);background:var(--sunk);border:1px solid var(--line)}
+  .pk button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:var(--r2);background:none;font-size:13px;font-weight:540;color:var(--ink-3)}
+  .pk button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--acc-ink)}
+  .ptable tbody tr:not(.sel){display:none}
+  .ptable thead{display:none}
+  .ptable,.ptable tbody,.ptable tr,.ptable td{display:block;width:100%}
+  .ptable{border:0;background:none;border-radius:0;overflow:visible}
+  .ptable tbody{display:grid;gap:var(--s3)}
+  .ptable tbody tr{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r3);padding:var(--s2) var(--s4) var(--s4);overflow:hidden}
+  .ptable td{height:auto;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:10px 0;border-bottom:1px solid var(--line);text-align:right}
+  .ptable td::before{content:attr(data-l);color:var(--ink-3);font-size:14px;text-align:left;font-weight:420}
+  .ptable td.num{text-align:right}
+  .ptable td:first-child{padding-top:var(--s3)}
+  .ptable td:first-child::before,.ptable td.act::before{content:none}
+  .ptable td:first-child{text-align:left}
+  .ptable td.act{width:100%;border-bottom:0;padding-top:var(--s4)}
+  .ptable td.act .btn{width:100%}
+  .ptable tr.sel td{background:none;border-bottom-color:var(--line)}
+  .ptable tr.sel td:first-child{box-shadow:none}
+  .ptable tr.sel{border-color:var(--acc-ink);box-shadow:inset 0 0 0 1px var(--acc-ink)}
+  .ptable tbody tr:hover{background:var(--paper)}
+}
+@media (max-width:640px){
+  :root{--gut:16px}
+  .sec{padding:var(--s8) 0}
+  .sec-hd{margin-bottom:var(--s6)}
+  .hero{padding:var(--s4) 0 var(--s8)}
+  .hero .lede{font-size:16.5px}
+  .hero-cta{gap:0;margin-top:var(--s4)}
+  .hero-cta .link{min-height:44px}
+  .hero-price{margin-top:0}
+  .tab{padding:0 10px;font-size:13px}
+  .hero-cta .btn-pri{width:100%;white-space:normal;text-align:center;padding:0 var(--s4)}
+  .dk-v.tall{height:260px;width:146px}
+  .tbar{padding:0 var(--s1) 0 var(--s3);gap:var(--s2)}
+  .tbar .meta{display:none}
+  .tb .lbl{display:none}
+  .tb{width:40px;height:40px;justify-content:center;padding:0}
+  .fbar .fh{display:none}
+  .fbar .nb{width:56px}
+  .fbar .fx{width:32px}
+  .g{--cols:32px minmax(0,1fr) 72px 96px}
+  .g .c-f{display:none}
+  .g .cell{padding:0 var(--s2)}
+  .r.d{height:auto;min-height:66px}
+  .g .c-a .pm{display:block;margin-top:3px;font-size:12.5px;font-family:var(--font);white-space:nowrap}
+  .g .c-a{padding:var(--s2)}
+  .th{width:60px;height:34px}
+  .th .dur{display:none}
+  .th.tall{width:24px;height:42px}
+  .c-a .pt{font-size:15px;display:block;overflow:visible;line-height:1.35}
+  .st{font-size:13.5px}
+  .st .lbl-l{display:none}
+  .cost-m{display:block;font-size:13.5px;color:var(--ink-2);font-weight:560}
+  .r.add .c-a{grid-column:2 / span 3}
+  .r.tot .c-a{grid-column:2 / span 1}
+  .r.tot .c-e{flex-direction:column}
+  .r.tot .c-f{display:flex}
+  .g .r.tot{--cols:32px minmax(0,1fr) 92px}
+  .g .r.tot .c-d,.g .r.tot .c-e{display:none}
+  .sinfo .cmp,.sinfo .cnt{display:none}
+  .tabs:not(.end){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  .sbar{flex-direction:column;gap:0}
+  .sinfo{min-height:40px;border-top:1px solid var(--line);justify-content:space-between;width:100%}
+  .hero-cap{flex-direction:column;gap:var(--s1)}
+  .hero-cap .kb{display:none}
+  .sum{grid-template-columns:1fr}
+  .sm,.sm:first-child,.sm:last-child{padding:var(--s3) 0;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+  .sm:last-child{border-bottom:0}
+  .sm b{display:block;margin:0 0 2px}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;justify-content:center;padding:0 var(--s2);font-size:14px}
+  .seg button svg{display:none}
+  .drop{grid-template-columns:auto 1fr;padding:var(--s4);margin:var(--s3);gap:var(--s4)}
+  .drop .btn{grid-column:1 / -1}
+  .quote-run{margin:0 var(--s3) var(--s3)}
+  .code{font-size:13.5px;padding:var(--s4)}
+  .colhead{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch{min-height:60px}
+  .ch:nth-child(2n){border-right:0}
+  .ch:last-child{grid-column:1 / -1}
+  .coldet{grid-template-columns:1fr}
+  .cd-l{padding:var(--s5) var(--s4)}
+  .cd-r{border-left:0;border-top:1px solid var(--line)}
+  .dl{grid-template-columns:104px 1fr}
+  .contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3)}
+  .clip{grid-column:auto;grid-row:auto}
+  .clip.big{grid-column:1 / -1;grid-row:auto}
+  .clip.big .fr{aspect-ratio:16/9;flex:none}
+  .clip:not(.big) .cap span:last-child{display:none}
+  .tr{padding:7px var(--s4);grid-template-columns:1fr auto}
+  .tr .m.sz{display:none}
+  .tbl th:nth-child(2),.tbl td:nth-child(2),.tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+  .tblwrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .pipe{gap:var(--s2)}
+  .pipe > *{padding:var(--s3)}
+  .pipe .xo{grid-template-columns:1fr;gap:var(--s2)}
+  .pipe .xo span{display:none}
+  .xwin{min-height:0}
+  .calc .r{--cols:32px minmax(0,1fr) 128px}
+  .calc .r.par-row{--cols:32px minmax(0,1fr) 168px}
+  .calc .cell{font-size:14px;padding:0 var(--s2)}
+  .calc .par{padding:0 2px}
+  .calc .par button{min-width:36px;height:40px}
+  .calc .r.final .c-v{font-size:var(--fs-md)}
+  .cband{grid-template-columns:1fr;margin-bottom:var(--s7)}
+  .cb,.cb:first-child,.cb:last-child{padding:var(--s5) 0;border-right:0;border-bottom:1px solid var(--line);gap:var(--s4)}
+  .cb:last-child{border-bottom:0}
+  .cb.us .num{font-size:clamp(72px,24vw,110px)}
+  .cb.them .num{font-size:clamp(30px,10vw,44px)}
+  .extras{grid-template-columns:1fr;margin-top:var(--s6);gap:var(--s4)}
+  .cap-row{flex-direction:column;gap:var(--s1)}
+  .upzone .pbtn{margin-left:0;width:100%}
+  .up .ur.letters{grid-template-columns:32px repeat(3,minmax(0,1fr))}
+  .up .ur.one,.up .ur.two{grid-template-columns:32px minmax(0,1fr)}
+  .ex,.ex + .ex{padding:var(--s4) 0;border-right:0;border-bottom:1px solid var(--line)}
+  .ex:last-child{border-bottom:0}
+  .ent{padding:var(--s5) var(--s4)}
+  .ent form{grid-template-columns:1fr}
+  .note{padding:var(--s5) var(--s4)}
+  .qa button{grid-template-columns:36px 1fr 24px;font-size:16px}
+  .qa .ans p{padding-left:48px;font-size:15.5px}
+  .start{padding:var(--s8) 0 var(--s9)}
+  .upform .fld{flex:1 1 100%}
+  .upform .btn{width:100%}
+  .upzone{flex-direction:column;align-items:flex-start;gap:var(--s3);padding:var(--s4);margin:var(--s2)}
+  .up .ur{grid-template-columns:32px minmax(0,1fr)}
+  .upres .qr{padding-left:var(--s3)}
+  .ftr-g{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s6)}
+  .ftr-b{flex-direction:column}
+}
+
+/* ================= PASS 5 (review 4) ================= */
+/* shared grid paper under every mid-page section; paper sections carry the same grid on white */
+.sec.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid-b) 1px,transparent 1px),linear-gradient(90deg,var(--grid-b) 1px,transparent 1px),linear-gradient(var(--grid-a) 1px,transparent 1px),linear-gradient(90deg,var(--grid-a) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.sec{border-top:1px solid var(--line-3)}
+@media (min-width:1025px){.sec{padding:var(--s8) 0 calc(var(--s8) + var(--s2))}}
+/* light, continuous row gutter */
+@media (min-width:1400px){
+  .rail{width:40px;background:transparent;border-right:1px solid var(--line)}
+  .rail i{border-bottom:1px solid var(--line);color:var(--ink-4);opacity:.7;font-size:13px}
+  .rail i.on{background:none;color:var(--ink-4);font-weight:400}
+}
+/* cost band: equal inner padding on all three cells */
+@media (min-width:1025px){
+  .cband{border:1px solid var(--line-3)}
+  .cb:first-child{padding-left:var(--s5)}
+  .cb:last-child{padding-right:var(--s5)}
+}
+/* add-on strip: same 1px system as the rest */
+.ex{border-top:1px solid var(--line-3);transition:border-color .2s var(--ease)}
+.ex:hover{border-top-color:var(--acc-ink);box-shadow:inset 0 1px 0 var(--acc-ink)}
+.ex p{font-size:14px;color:var(--ink-2)}
+.ex code{font-size:13px;color:var(--ink-2)}
+/* comment cards: one type size, tables anchored to the bottom */
+.note .mini{margin:auto 0 var(--s5)}
+.note .mini .mr{grid-template-columns:minmax(0,1fr) 84px 72px}
+.note .mini{margin:0 0 var(--s5)}
+.note .mini.two .mr{grid-template-columns:minmax(0,1fr) 112px}
+.note .rq{margin:var(--s4) 0 var(--s5);font-size:clamp(21px,1.9vw,26px);line-height:1.25;letter-spacing:-.022em;font-weight:560;color:var(--ink);text-wrap:balance}
+.note .who{align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.note .who > span{font-size:14px;color:var(--ink-3)}
+.note .who .link{min-height:40px}
+.note .who .btn{gap:6px}
+.mr .bad{color:var(--ink-3)}
+.mr .ok{color:var(--acc-ink);font-weight:560}
+#r7-rows .mr{animation:r7in .32s var(--ease) both}
+#r7-rows .mr.run span:nth-child(2){color:var(--ink-3)}
+@keyframes r7in{from{opacity:0;transform:translateY(-4px)}}
+.note .mini .mr span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* sheet -> folder transition */
+.gcol{position:relative}
+.gcol .g{transition:opacity .45s var(--ease)}
+.gcol.folding .g{opacity:.08}
+.fold{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.fold::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:0;transition:opacity .45s var(--ease)}
+.fold.go::before{opacity:1}
+.fold.go{pointer-events:auto}
+.fold-h{position:absolute;left:0;right:0;top:0;height:44px;z-index:2;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);border-bottom:1px solid var(--line-2);background:var(--sunk);opacity:0;transform:translateY(-8px);transition:opacity .35s var(--ease) .15s,transform .35s var(--ease) .15s}
+.fold.go .fold-h{opacity:1;transform:none}
+.fold-h .fi{display:flex;color:var(--acc-ink)}
+.fold-h .fi svg{width:18px;height:18px}
+.fold-h b{font-family:var(--mono);font-weight:500;font-size:13.5px}
+.fold-h .fc{font-size:13.5px;color:var(--ink-2);margin-left:auto}
+.fold-x{height:30px;padding:0 var(--s3);border-radius:var(--r2);border:1px solid var(--line-3);background:var(--paper);font-size:13.5px;font-weight:520;cursor:pointer;transition:background .15s,border-color .15s}
+.fold-x:hover{background:var(--sunk);border-color:var(--ink-4)}
+.fold-x:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+.ff{position:absolute;left:0;right:0;z-index:1;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;
+  transition:top .62s var(--ease) calc(var(--k)*55ms),height .62s var(--ease) calc(var(--k)*55ms),background .3s}
+.ff img{width:48px;height:27px;object-fit:cover;border-radius:var(--r1);flex:none}
+.ff .fn{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ff .fm{margin-left:auto;font-size:13px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ff .fn,.ff .fm{transition:opacity .3s var(--ease) .25s}
+.fold:not(.go) .ff .fn,.fold:not(.go) .ff .fm{opacity:0}
+@media (max-width:640px){.ff .fm{display:none}}
+/* phone: pricing formula bar wraps instead of cutting the $ per 1,000 */
+@media (max-width:640px){
+  .fbar:has(#pr-ft){height:auto;min-height:36px}
+  .fbar:has(#pr-ft) .ft{white-space:normal;padding:6px var(--s3);line-height:1.35;font-size:13px}
+  #pr-ft{white-space:normal;overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="AcmeAPI home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="22.5" rx="5.25" stroke="currentColor" stroke-width="1.5"/><path d="M1 9h22M1 15.5h22M9 1v22" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="14" height="6.5" fill="var(--acc-ink)"/><path d="M14.5 10.6v3.3l2.9-1.65z" fill="#fff"/></svg>
+      AcmeAPI
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#bulk">Bulk jobs</a><a href="#columns">Columns</a><a href="#export">Export</a><a href="#cost">Cost</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="signin" href="#start">Sign in</a>
+      <a class="btn btn-ghost btn-sm" href="#start">Get API key</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu" class="ico"></i></button>
+    </div>
+  </div>
+  <div class="wrap mnav" id="mnav">
+    <a href="#bulk">Bulk jobs <i data-lucide="arrow-right" class="ico-s"></i></a>
+    <a href="#columns">Columns <i data-lucide="arrow-right" class="ico-s"></i></a>
+    <a href="#export">Export <i data-lucide="arrow-right" class="ico-s"></i></a>
+    <a href="#cost">Cost per 1,000 <i data-lucide="arrow-right" class="ico-s"></i></a>
+    <a href="#pricing">Pricing <i data-lucide="arrow-right" class="ico-s"></i></a>
+    <a href="#faq">FAQ <i data-lucide="arrow-right" class="ico-s"></i></a>
+    <a class="btn btn-pri" href="#start">Get API key</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="h1">Every row becomes <span class="ac">a video.</span></h1>
+      <div class="hero-l">
+        <p class="lede">One topic per row. AcmeAPI renders each one, fills in the thumbnail, status and cost, and hands back a folder of MP4s. Free plan, no card.</p>
+        <div class="hero-cta">
+          <a class="btn btn-pri" href="#start"><i data-lucide="upload" class="ico"></i>Upload a CSV, get a folder of videos</a>
+          <a class="link" href="#pricing">See plans <i data-lucide="arrow-right" class="ico-s"></i></a>
+        </div>
+        <p class="hero-price"><b>$0.0088</b> per video on Pro: 8 seconds, 720p. Checked 2 Dec 2026.</p>
+      </div>
+    </div>
+
+    <div class="sheet" id="hs">
+      <div class="tbar">
+        <div class="fname"><i data-lucide="file-spreadsheet" class="ico"></i><span id="hs-file">broll_week48.csv</span></div>
+        <span class="meta" id="hs-meta">Pro plan · 4 rows at a time</span>
+        <div class="sp">
+          <button class="tb" type="button" id="hs-run"><i data-lucide="rotate-ccw" class="ico-s"></i><span class="lbl">Run again</span></button>
+          <button class="tb" type="button" id="hs-dl" disabled><i data-lucide="folder-down" class="ico-s"></i><span class="lbl">Download folder</span></button>
+        </div>
+      </div>
+      <div class="pstrip" aria-label="Price per video"><span><b>$0.0088</b> per 8 s video</span><span class="x">typical <s>$0.80–$4.00</s></span><span class="k">failed rows <b>$0</b></span></div>
+      <div class="fbar" aria-live="polite">
+        <span class="nb" id="hs-nb">A2</span><span class="fx">fx</span><span class="ft"><span id="hs-ft">Morning fog rolling over a pine forest</span></span><span class="fh" id="hs-fh">prompt</span>
+      </div>
+      <div class="sbody">
+      <div class="gcol"><div class="g" id="hs-g" role="grid" tabindex="0" aria-label="Demo sheet: arrow keys move between cells">
+        <!-- built by script -->
+      </div></div>
+      <aside class="dock" id="hs-dock" aria-label="Cell preview" aria-live="polite">
+        <div class="dk-h"><span class="mono" id="dk-ref">D2</span><span>Cell preview</span></div>
+        <div class="dk-v" id="dk-v"><video muted playsinline loop id="dk-vid" aria-label="Selected clip"></video><img id="dk-img" alt=""><span class="ph"><span class="dot"></span><span id="dk-ph">Rendering…</span></span></div>
+        <div class="dk-m"><span class="fn" id="dk-fn">001_morning-fog.mp4</span><p class="pr" id="dk-pr"></p><div class="sp" id="dk-sp"></div><p class="nt" id="dk-nt"></p></div>
+        <div class="ledger" aria-label="Price per 8-second video">
+                    <div class="lrow us"><span class="k">One 8 s video, AcmeAPI Pro<small>$70 / 8,000 = $0.00875, rounded</small></span><span class="v">$0.0088</span></div>
+          <div class="lrow them"><span class="k">Typical per-second API<small>$0.10–$0.50 × 8 s</small></span><span class="v">$0.80–$4.00</span></div>
+          <div class="lrow save"><span class="k">Failed or cancelled row</span><span class="v">$0</span></div>
+        </div>
+      </aside>
+      </div>
+      <div class="sbar">
+        <div class="tabs" role="tablist" aria-label="Sheets" id="hs-tabs">
+          <button class="tab" role="tab" aria-selected="true" data-s="broll"><span class="mono">broll_16x9</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-s="shorts"><span class="mono">shorts_9x16</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-s="thumbs"><span class="mono">thumbnails</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-s="avatars"><span class="mono">explainers</span></button>
+        </div>
+        <div class="sinfo"><span class="cnt" id="hs-cnt">Done <b>0 of 8</b></span><span class="cmp" id="hs-cmp"></span><span class="live"><i></i>All systems normal</span></div>
+      </div>
+    </div>
+    <div class="hero-cap"><span>A live demo sheet. Click any cell to see what’s inside it, or type a topic into the empty row.</span><span class="kb">Move with <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd></span></div>
+  </div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<div class="strip">
+  <div class="wrap sum">
+    <div class="sm"><div><b>2.4 million</b>videos made with AcmeAPI so far</div></div>
+    <div class="sm"><div><b class="z">$0</b>for a failed or cancelled row</div></div>
+    <div class="sm"><span class="live"><i></i>All systems normal</span></div>
+  </div>
+</div>
+
+<!-- ================= BULK JOBS ================= -->
+<section class="sec" id="bulk" aria-labelledby="bulk-h">
+  <div class="wrap ways">
+    <div class="ways-l rv">
+      <span class="ref" aria-hidden="true"><b>B1</b></span>
+      <h2 id="bulk-h" class="h2">Three ways to run a sheet. Same price in all three.</h2>
+      <div class="wl" role="group" aria-label="Pick a way to run a sheet">
+        <button type="button" class="wb" data-way="studio" aria-pressed="true"><span class="n">01</span><span class="tx"><b>Studio</b><span>Drop the CSV, check the price, press Run.</span></span><em>$0.0088</em></button>
+        <button type="button" class="wb" data-way="api" aria-pressed="false"><span class="n">02</span><span class="tx"><b>API</b><span>One request per row. A webhook tells you when each one is done.</span></span><em>$0.0088</em></button>
+        <button type="button" class="wb" data-way="ai" aria-pressed="false"><span class="n">03</span><span class="tx"><b>Ask your AI</b><span>Give your agent llms.txt and the CSV. It writes the loop.</span></span><em>$0.0088</em></button>
+      </div>
+      <p class="wl-n">Per video on Pro, whichever way you choose.</p>
+    </div>
+    <div class="rv">
+      <div class="seg" role="tablist" aria-label="Ways to run a sheet">
+        <button role="tab" aria-selected="true" aria-controls="w-studio" id="wt-studio"><i data-lucide="layout-grid" class="ico-s"></i>Studio</button>
+        <button role="tab" aria-selected="false" aria-controls="w-api" id="wt-api"><i data-lucide="terminal" class="ico-s"></i>API</button>
+        <button role="tab" aria-selected="false" aria-controls="w-ai" id="wt-ai"><i data-lucide="message-square" class="ico-s"></i>Ask your AI</button>
+      </div>
+
+      <div class="panel" id="w-studio" role="tabpanel" aria-labelledby="wt-studio">
+        <div class="win">
+          <div class="win-h"><span>Studio · New bulk job</span><span class="mono">videos.csv</span></div>
+          <ol class="steps"><li><b>1</b>Upload a CSV</li><li><b>2</b>See the price</li><li><b>3</b>Get the folder and a results sheet</li></ol>
+          <div class="drop">
+            <span class="ic"><i data-lucide="file-up" class="ico"></i></span>
+            <div><b>videos.csv · 240 rows</b><span>Read 3 columns: prompt, aspect, model</span></div>
+            <a class="btn btn-ghost btn-sm" href="#start">Replace file</a>
+          </div>
+          <div class="quote-run" aria-label="Price before running">
+            <div class="qr"><span>240 × <code>clip-lite</code>, 720p</span><span>240 videos</span></div>
+            <div class="qr"><span>Comes out of your Pro allowance</span><span>240 of 8,000</span></div>
+            <div class="qr"><span>Extra cost: $0, inside your allowance</span><span>$0</span></div>
+          </div>
+          <p class="qr-note">Worth $2.10 at the Pro rate (240 × $0.0088).</p>
+          <div class="panel-foot"><span><i data-lucide="shield-check" class="ico-s"></i>Rows that fail are taken back off</span><span><i data-lucide="gauge" class="ico-s"></i>Set a monthly cap for pay-per-use</span></div>
+        </div>
+      </div>
+
+      <div class="panel" id="w-api" role="tabpanel" aria-labelledby="wt-api" hidden>
+        <div class="win">
+          <div class="win-h"><span class="mono">render-sheet.sh</span><button class="copy" type="button" data-copy="code-api"><i data-lucide="copy" class="ico-s"></i><span>Copy</span></button></div>
+<pre class="code" id="code-api"><span class="c"># one POST per row; the idempotency key makes re-runs safe</span>
+tail -n +2 videos.csv | <span class="k">while</span> IFS=, read -r n prompt aspect; <span class="k">do</span>
+  curl -s https://api.acme.example<span class="s">/v1/video/generations</span> \
+    -H <span class="s">"Authorization: Bearer $ACME_KEY"</span> \
+    -H <span class="s">"Idempotency-Key: week48-$n"</span> \
+    -H <span class="s">"Content-Type: application/json"</span> \
+    -d <span class="s">"{\"model\":\"clip-lite\",\"prompt\":\"$prompt\",\"aspect_ratio\":\"$aspect\"}"</span>
+<span class="k">done</span>
+<span class="c"># results arrive on your webhook as task.succeeded / task.failed</span></pre>
+          <div class="panel-foot"><span><i data-lucide="file-code" class="ico-s"></i>OpenAPI 3.1 spec</span><span><i data-lucide="webhook" class="ico-s"></i>Webhooks per row</span><span><i data-lucide="search" class="ico-s"></i><code>GET /v1/tasks/{id}</code></span></div>
+        </div>
+      </div>
+
+      <div class="panel" id="w-ai" role="tabpanel" aria-labelledby="wt-ai" hidden>
+        <div class="win">
+          <div class="win-h"><span>Paste this into your AI agent</span><button class="copy" type="button" data-copy="ai-prompt"><i data-lucide="copy" class="ico-s"></i><span>Copy</span></button></div>
+          <div class="prompt" id="ai-prompt">Read <span class="mono">acme.example/llms.txt</span>. Then render every row of <span class="mono">videos.csv</span> with <span class="mono">clip-lite</span>, save each MP4 to <span class="mono">./out</span> named after its row number, and write <span class="mono">results.csv</span> with the url, status and cost of each row. Use my key from <span class="mono">ACME_KEY</span> and stop if the total goes over $5.</div>
+          <div class="panel-foot"><span><i data-lucide="book-open" class="ico-s"></i><code>llms.txt</code> and <code>llms-full.txt</code></span><span><i data-lucide="terminal-square" class="ico-s"></i>One-line CLI install</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COLUMNS ================= -->
+<section class="sec paper" id="columns" aria-labelledby="col-h">
+  <div class="wrap">
+    <div class="sec-hd title rv">
+      <div class="hd"><span class="ref" aria-hidden="true"><b>C1</b></span><h2 id="col-h">Seven columns. Only the prompt is required.</h2></div>
+      <p>Leave a cell empty and the default fills in. Click a column to see what it takes.</p>
+    </div>
+    <div class="rv">
+      <div class="colhead" role="tablist" aria-label="CSV columns" id="colhead"></div>
+      <div class="coldet" id="coldet" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTPUTS ================= -->
+<section class="sec" id="outputs" aria-labelledby="out-h">
+  <div class="wrap">
+    <div class="sec-hd solo rv">
+      <div class="hd"><span class="ref" aria-hidden="true"><b>D1</b></span><h2 id="out-h">What lands in the folder.</h2></div>
+    </div>
+    <div class="contact rv">
+      <figure class="clip big">
+        <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/eagle.jpg" src="../assets/clips/eagle.mp4" aria-label="Eagle over snowy mountains"></video></div>
+        <figcaption class="cap"><span class="mono">004_eagle-peaks.mp4</span><span>8 s · 720p · $0.0088</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/dawn-mist.jpg" src="../assets/clips/dawn-mist.mp4" aria-label="Sandstone pinnacles at first light"></video></div>
+        <figcaption class="cap"><span class="mono">002_pinnacles.mp4</span><span>$0.0088</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/orbital-horizon.jpg" src="../assets/clips/orbital-horizon.mp4" aria-label="Earth from orbit"></video></div>
+        <figcaption class="cap"><span class="mono">005_earth-network.mp4</span><span>$0.0088</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/switchback.jpg" src="../assets/clips/switchback.mp4" aria-label="Motorcycle on a wet road"></video></div>
+        <figcaption class="cap"><span class="mono">006_wet-road.mp4</span><span>$0.0088</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/turbine.jpg" src="../assets/clips/turbine.mp4" aria-label="Jet engine fan"></video></div>
+        <figcaption class="cap"><span class="mono">007_jet-engine.mp4</span><span>$0.0088</span></figcaption>
+      </figure>
+      <figure class="clip">
+        <div class="fr"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/gold-foundry.jpg" src="../assets/clips/gold-foundry.mp4" aria-label="Molten metal pouring"></video></div>
+        <figcaption class="cap"><span class="mono">008_foundry-pour.mp4</span><span>$0.0088</span></figcaption>
+      </figure>
+    </div>
+    <div class="cap-row rv"><span>Real clips from rows like the ones above.</span><span>Each one 8 seconds, 720p, $0.0088 on Pro.</span></div>
+  </div>
+</section>
+
+<!-- ================= EXPORT ================= -->
+<section class="sec paper" id="export" aria-labelledby="exp-h">
+  <div class="wrap xsplit">
+    <div class="xl rv">
+      <h2 id="exp-h" class="h2">Get it back the way your pipeline wants it.</h2>
+      <p style="margin-top:var(--s4);color:var(--ink-3);font-size:17px;max-width:40ch">Same rows, four shapes. Pick the one your next step reads.</p>
+    <div class="pipe" role="tablist" aria-label="Export formats" id="xlist">
+      <div class="pn0"><span class="pi"><i data-lucide="table-2" class="ico"></i></span><div><b>Row 7</b><span>prompt · model · aspect</span></div></div>
+      <button class="xo" role="tab" aria-selected="true" data-x="folder"><i data-lucide="folder" class="ico"></i><div><b>A folder of MP4s</b><span>Zipped, named by row and topic</span></div></button>
+      <button class="xo" role="tab" aria-selected="false" data-x="csv"><i data-lucide="sheet" class="ico"></i><div><b>Your sheet, filled in</b><span>Your columns plus url, status, cost</span></div></button>
+      <button class="xo" role="tab" aria-selected="false" data-x="json"><i data-lucide="braces" class="ico"></i><div><b>JSON per task</b><span><code>GET /v1/tasks/{id}</code></span></div></button>
+      <button class="xo" role="tab" aria-selected="false" data-x="hook"><i data-lucide="webhook" class="ico"></i><div><b>A webhook per row</b><span>Sent the moment a row finishes</span></div></button>
+    </div>
+    </div>
+    <div class="win xwin rv" id="xwin" role="tabpanel" aria-live="polite">
+      <div class="win-h"><span class="mono" id="x-title">week48_broll.zip</span><span id="x-meta">9 files · 41.6 MB</span></div>
+      <div id="x-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COST ================= -->
+<section class="sec" id="cost" aria-labelledby="cost-h">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div class="hd"><span class="ref" aria-hidden="true"><b>F1</b></span><h2 id="cost-h">$8.75 per 1,000 videos. Not per second.</h2></div>
+      <p>Per-second pricing punishes volume. A flat allowance rewards it. The same 1,000 clips, priced both ways.</p>
+    </div>
+    <div class="cband rv" aria-label="Price of 1,000 clips">
+      <div class="cb us"><span class="lab">AcmeAPI Pro · $70 ÷ 8,000 × 1,000</span><div class="num">$8.75</div></div>
+      <div class="cb them"><span class="lab">Typical per-second API · 1,000 × 8 s × $0.10–$0.50</span><div class="num"><s>$800–$4,000</s></div></div>
+      <div class="cb diff"><span class="lab">Same clips at 1080p · 2 units each</span><div class="num">$17.50</div><p class="dated"><i data-lucide="calendar-check" class="ico-s"></i>Prices checked 2 Dec 2026</p></div>
+    </div>
+    <div class="cost">
+    <div class="cost-l rv">
+      <span class="ref" aria-hidden="true"><b>F8</b></span>
+      <h3 class="h3">Now try your own month.</h3>
+      <p>Fill the Pro plan (8,000 videos) and you land on $8.75 per 1,000. Fewer videos spread the same plan price over fewer clips, so the number rises. The plan price never does.</p>
+    </div>
+
+    <div class="sheet calc rv" id="cs">
+      <div class="tbar">
+        <div class="fname"><i data-lucide="calculator" class="ico"></i><span>my_month.xlsx</span></div>
+        <span class="meta">Edit the shaded cells</span>
+      </div>
+      <div class="fbar" aria-live="polite">
+        <span class="nb" id="cs-nb">C2</span><span class="fx">fx</span><span class="ft mono"><span id="cs-ft">8,000</span></span>
+      </div>
+      <div class="g" id="cs-g">
+        <div class="r letters"><span class="rn"></span><span class="cell">A</span><span class="cell">B</span></div>
+        <div class="r d in"><span class="rn">2</span><span class="cell c-a" data-ref="A2">Videos per month</span><label class="cell c-v" data-ref="B2"><span class="sr">Videos per month</span><input type="text" inputmode="numeric" autocomplete="off" id="i-v" value="8,000"></label></div>
+        <div class="r d in"><span class="rn">3</span><span class="cell c-a" data-ref="A3">Images per month</span><label class="cell c-v" data-ref="B3"><span class="sr">Images per month</span><input type="text" inputmode="numeric" autocomplete="off" id="i-i" value="10,000"></label></div>
+        <div class="r d in par-row"><span class="rn">4</span><span class="cell c-a" data-ref="A4">Rows at a time</span><span class="cell c-v" data-ref="B4"><span class="par" role="group" aria-label="Rows at a time" id="i-par"><button type="button" aria-pressed="false" data-p="1">1</button><button type="button" aria-pressed="true" data-p="4">4</button><button type="button" aria-pressed="false" data-p="8">8</button><button type="button" aria-pressed="false" data-p="16">16</button></span></span></div>
+        <div class="r d in"><span class="rn">5</span><span class="cell c-a" data-ref="A5">Scena generations</span><label class="cell c-v" data-ref="B5"><span class="sr">Scena generations</span><input type="text" inputmode="numeric" autocomplete="off" id="i-o" value="100"></label></div>
+        <div class="r d in"><span class="rn">6</span><span class="cell c-a" data-ref="A6">Avatar minutes, Standard</span><label class="cell c-v" data-ref="B6"><span class="sr">Avatar minutes, Standard</span><input type="text" inputmode="numeric" autocomplete="off" id="i-a" value="20"></label></div>
+        <div class="r d in"><span class="rn">7</span><span class="cell c-a" data-ref="A7">Avatar minutes, Studio</span><label class="cell c-v" data-ref="B7"><span class="sr">Avatar minutes, Studio</span><input type="text" inputmode="numeric" autocomplete="off" id="i-s" value="0"></label></div>
+        <div class="r sep"><span class="rn"></span><span class="cell"></span><span class="cell"></span></div>
+        <div class="r d res"><span class="rn">9</span><span class="cell c-a" data-ref="A9">Plan that fits</span><span class="cell c-v" data-ref="B9" id="o-plan">Pro · $70</span></div>
+        <div class="r d res"><span class="rn">10</span><span class="cell c-a" data-ref="A10">Pay-per-use on top</span><span class="cell c-v" data-ref="B10" id="o-ppu">$20.00</span></div>
+        <div class="r d res"><span class="rn">11</span><span class="cell c-a" data-ref="A11">Your cost per 1,000 videos</span><span class="cell c-v" data-ref="B11" id="o-k">$14.00</span></div>
+        <div class="r d res muted"><span class="rn">12</span><span class="cell c-a" data-ref="A12">Same videos, per-second API</span><span class="cell c-v" data-ref="B12" id="o-t"><s>$6.4k–$32k</s></span></div>
+        <div class="r d final"><span class="rn">13</span><span class="cell c-a" data-ref="A13">Your month</span><span class="cell c-v" data-ref="B13" id="o-tot">$90.00</span></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="sec paper" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div class="hd"><span class="ref" aria-hidden="true"><b>G1</b></span><h2 id="pr-h">Pay for how many rows run at once.</h2></div>
+      <p>Every plan is prepaid monthly. Click a row to see its math. Scena and avatars are pay-per-use on top.</p>
+    </div>
+    <div class="rv">
+      <div class="sheet pfb" style="box-shadow:none">
+        <div class="fbar" style="border-bottom:0" aria-live="polite"><span class="nb" id="pr-nb">G4</span><span class="fx">fx</span><span class="ft"><span id="pr-ft">=70/8000 → $0.00875 per video, $8.75 per 1,000</span></span></div>
+      </div>
+      <div class="pk" role="tablist" aria-label="Choose a plan" id="pk">
+        <button type="button" role="tab" aria-selected="false" data-i="0">Free</button><button type="button" role="tab" aria-selected="false" data-i="1">Starter</button><button type="button" role="tab" aria-selected="true" data-i="2">Pro</button><button type="button" role="tab" aria-selected="false" data-i="3">Advanced</button><button type="button" role="tab" aria-selected="false" data-i="4">Dedicated</button>
+      </div>
+      <table class="ptable" id="ptable">
+        <thead><tr><th><span class="mono">A</span>Plan</th><th class="num"><span class="mono">B</span>Per month</th><th class="num"><span class="mono">C</span>Videos</th><th class="num"><span class="mono">D</span>Images</th><th class="num"><span class="mono">E</span>At a time</th><th><span class="mono">F</span>Queue</th><th class="num"><span class="mono">G</span>Per 1,000 videos</th><th><span class="sr">Choose</span></th></tr></thead>
+        <tbody>
+          <tr data-f="=0 → unlimited videos and images, one row at a time"><td data-l="Plan"><div class="pn">Free<small>Try a real sheet</small></div></td><td class="num" data-l="Per month"><span class="pp">$0</span></td><td class="num" data-l="Videos">Unlimited</td><td class="num" data-l="Images">Unlimited</td><td class="num" data-l="At a time">1</td><td data-l="Queue" class="dim">Standard</td><td class="num" data-l="Per 1,000 videos"><span class="per">$0</span></td><td class="act"><a class="btn btn-ghost btn-sm" href="#start">Start free</a></td></tr>
+          <tr data-f="=30/2000 → $0.015 per video, $15.00 per 1,000"><td data-l="Plan"><div class="pn">Starter<small>One channel, daily uploads</small></div></td><td class="num" data-l="Per month"><span class="pp">$30</span></td><td class="num" data-l="Videos">2,000</td><td class="num" data-l="Images">5,000</td><td class="num" data-l="At a time">4</td><td data-l="Queue" class="dim">Standard</td><td class="num" data-l="Per 1,000 videos"><span class="per">$15.00</span></td><td class="act"><a class="btn btn-ghost btn-sm" href="#start">Choose Starter</a></td></tr>
+          <tr class="sel" data-f="=70/8000 → $0.00875 per video, $8.75 per 1,000"><td data-l="Plan"><div class="pn">Pro<small>Lowest price per video</small></div></td><td class="num" data-l="Per month"><span class="pp">$70</span></td><td class="num" data-l="Videos">8,000</td><td class="num" data-l="Images">20,000</td><td class="num" data-l="At a time">4</td><td data-l="Queue">Priority</td><td class="num" data-l="Per 1,000 videos"><span class="per">$8.75</span></td><td class="act"><a class="btn btn-pri btn-sm" href="#start">Choose Pro</a></td></tr>
+          <tr data-f="=250/25000 → $0.01 per video, $10.00 per 1,000, 8 rows at a time"><td data-l="Plan"><div class="pn">Advanced<small>Agencies, many channels</small></div></td><td class="num" data-l="Per month"><span class="pp">$250</span></td><td class="num" data-l="Videos">25,000</td><td class="num" data-l="Images">50,000</td><td class="num" data-l="At a time">8</td><td data-l="Queue">High priority</td><td class="num" data-l="Per 1,000 videos"><span class="per">$10.00</span></td><td class="act"><a class="btn btn-ghost btn-sm" href="#start">Choose Advanced</a></td></tr>
+          <tr data-f="=400 → Dedicated: your own node, 16 rows at a time"><td data-l="Plan"><div class="pn">Dedicated<small>Your own node</small></div></td><td class="num" data-l="Per month"><span class="pp">$400</span></td><td class="num flat" colspan="2" data-l="Includes"><b>$400 flat</b>, your own node</td><td class="num" data-l="At a time">16</td><td data-l="Queue">Highest</td><td class="num" data-l="Per 1,000 videos"><span class="per dim">Flat rate</span></td><td class="act"><a class="btn btn-ghost btn-sm" href="#enterprise">Ask for a quote</a></td></tr>
+        </tbody>
+      </table>
+      <div class="extras">
+        <div class="ex"><div class="v">$0.15 <small>per generation</small></div><p><code>scena-flash</code>: 3–15 s clips, edit, extend up to ~34 s</p></div>
+        <div class="ex"><div class="v">$0.25 <small>per minute</small></div><p><code>avatar-standard</code> Standard talking avatar</p></div>
+        <div class="ex"><div class="v">$0.55 <small>per minute</small></div><p><code>avatar-studio</code> Studio: more expressive face and hands</p></div>
+        <div class="ex"><div class="v">2 units <small>for 1080p</small></div><p>Or upscale a 720p result later for 1 unit</p></div>
+      </div>
+      <div class="promise">
+        <span><i data-lucide="check" class="ico-s"></i>Failed and cancelled renders never count</span>
+        <span><i data-lucide="check" class="ico-s"></i>Price shown before a job runs</span>
+        <span><i data-lucide="check" class="ico-s"></i>No training on your prompts or outputs</span>
+        <span><i data-lucide="check" class="ico-s"></i>Monthly spending caps</span>
+      </div>
+      <div class="ent" id="enterprise">
+        <div><h3>Need a price list for 100,000+ videos?</h3><p>Tell us your monthly volume. We send a written price list within one business day.</p></div>
+        <div class="entbox">
+          <form id="ent-form" novalidate>
+            <label class="sr" for="ent-mail">Work email</label><input class="fld" id="ent-mail" type="email" placeholder="you@studio.com" autocomplete="email" required>
+            <label class="sr" for="ent-vol">Monthly volume</label>
+            <select class="fld" id="ent-vol"><option>50k–100k videos</option><option selected>100k–250k videos</option><option>250k–1M videos</option><option>Over 1M videos</option></select>
+            <button class="btn btn-ghost" type="submit">Send price list</button>
+          </form>
+          <div class="okmsg"><span class="ic"><i data-lucide="check" class="ico-s"></i></span><span id="ent-ok">Request saved. The price list goes to your inbox within one business day.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section class="sec" id="notes" aria-labelledby="notes-h">
+  <div class="wrap">
+    <div class="sec-hd rv">
+      <div class="hd"><span class="ref" aria-hidden="true"><b>H1</b></span><h2 id="notes-h">Three rules, pinned to the sheet.</h2></div>
+      <p>The terms on every plan, written as cells. Run the first one yourself.</p>
+    </div>
+    <div class="notes rv">
+      <figure class="note lg" style="margin:0">
+        <div><span class="cr">Rule on column F · cost</span>
+        <p class="rq">A row that fails costs $0. So does a row you cancel.</p></div>
+        <div class="mini r7" aria-label="Demo: three tries of row 7">
+          <div class="mr mh"><span>row 7 · demo</span><span>state</span><span>cost</span></div>
+          <div id="r7-rows" aria-live="polite">
+            <div class="mr"><span>Try 1</span><span class="bad">Failed</span><span>$0</span></div>
+            <div class="mr"><span>Try 2</span><span class="bad">Cancelled</span><span>$0</span></div>
+            <div class="mr"><span>Try 3</span><span class="ok">Done</span><span>$0.0088</span></div>
+          </div>
+          <div class="mr mt"><span>Billed for row 7</span><span id="r7-n">3 tries</span><span id="r7-c">$0.0088</span></div>
+        </div>
+        <figcaption class="who"><button class="btn btn-ghost btn-sm" type="button" id="r7-b"><i data-lucide="rotate-ccw" class="ico-s"></i>Run row 7 again</button></figcaption>
+      </figure>
+      <div class="notes-r">
+        <figure class="note" style="margin:0">
+          <span class="cr">Rule on the Run button</span>
+          <p class="rq">You see the whole price before a single row runs.</p>
+          <div class="mini" aria-label="Price shown before Run, mixed sheet">
+            <div class="mr mh"><span>rows</span><span>count</span><span>cost</span></div>
+            <div class="mr"><span>Videos, from your plan</span><span>200</span><span>$0</span></div>
+            <div class="mr"><span>Scena clips, $0.15</span><span>30</span><span>$4.50</span></div>
+            <div class="mr"><span>Avatar minutes, $0.25</span><span>10</span><span>$2.50</span></div>
+            <div class="mr mt"><span>Shown before Run</span><span>240</span><span>$7.00</span></div>
+          </div>
+          <figcaption class="who"><a class="link" href="#cost">Price your own month <i data-lucide="arrow-right" class="ico-s"></i></a></figcaption>
+        </figure>
+        <figure class="note" style="margin:0">
+          <span class="cr">Rule on the plan</span>
+          <p class="rq">Start free, no card. Change or cancel any month.</p>
+          <div class="mini two" aria-label="Plan changes">
+            <div class="mr mh"><span>step</span><span>cost</span></div>
+            <div class="mr"><span>Start on Free, today</span><span>$0</span></div>
+            <div class="mr"><span>Move to Pro, any day</span><span>$70 a month</span></div>
+            <div class="mr mt"><span>Cancel, any month</span><span>$0 after</span></div>
+          </div>
+          <figcaption class="who"><a class="link" href="#pricing">Compare plans <i data-lucide="arrow-right" class="ico-s"></i></a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec paper" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div class="faq-l rv">
+      <span class="ref" aria-hidden="true"><b>I1</b></span>
+      <h2 id="faq-h">Before you upload.</h2>
+      <p>Still unsure about a column or a price? Write to us and a person answers.</p>
+      <a class="link" href="#start" style="margin-top:var(--s3)">Ask a question <i data-lucide="arrow-right" class="ico-s"></i></a>
+    </div>
+    <div class="acc rv" id="acc">
+      <div class="qa open"><h3><button type="button" aria-expanded="true" aria-controls="q1" id="qb1"><span class="mono">01</span><span>What goes in the CSV?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q1" role="region" aria-labelledby="qb1"><div><p>One row per video, image or avatar clip. Only the <code>prompt</code> column is required. Add <code>model</code>, <code>aspect</code>, <code>resolution</code>, <code>start_image</code>, <code>seconds</code> or <code>filename</code> when you want control; empty cells use the default.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q2" id="qb2"><span class="mono">02</span><span>What does one video cost?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q2" role="region" aria-labelledby="qb2"><div><p>On Pro, $70 buys 8,000 videos of about 8 seconds at 720p: $0.0088 each. Starter is $30 for 2,000. A 1080p video uses 2 units. Scena clips are $0.15 per successful generation, avatars $0.25 or $0.55 per minute.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q3" id="qb3"><span class="mono">03</span><span>What happens when a row fails?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q3" role="region" aria-labelledby="qb3"><div><p>It is marked failed in your sheet and costs nothing. Failed and cancelled renders never count against your allowance or your balance. Fix the prompt and run that row again.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q4" id="qb4"><span class="mono">04</span><span>Do I see the price before it runs?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q4" role="region" aria-labelledby="qb4"><div><p>Yes. After upload you see the number of rows, what comes out of your allowance and any pay-per-use cost. Nothing runs until you press Run. You can also set a monthly spending cap.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q5" id="qb5"><span class="mono">05</span><span>How do I get the files back?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q5" role="region" aria-labelledby="qb5"><div><p>As a zipped folder of MP4s named by row, as your own sheet with url, status and cost added, as JSON from <code>GET /v1/tasks/{id}</code>, or as a webhook (<code>task.succeeded</code>, <code>task.failed</code>) the moment each row finishes.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q6" id="qb6"><span class="mono">06</span><span>Can one sheet mix videos, images and avatars?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q6" role="region" aria-labelledby="qb6"><div><p>Yes. Set the <code>model</code> column per row. Videos and images come out of your plan allowance; Scena and avatar rows are paid from the same balance.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q7" id="qb7"><span class="mono">07</span><span>What does “4 at a time” mean?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q7" role="region" aria-labelledby="qb7"><div><p>How many rows of your sheet render side by side. Free renders one row at a time, Starter and Pro four, Advanced eight, Dedicated sixteen on your own node.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q8" id="qb8"><span class="mono">08</span><span>Do unused videos roll over?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q8" role="region" aria-labelledby="qb8"><div><p>No. Allowances reset each month, so pick the plan that fits a normal month. You can change or cancel your plan in any month.</p></div></div></div>
+      <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="q9" id="qb9"><span class="mono">09</span><span>Do you train on my prompts or videos?</span><i data-lucide="plus" class="ico"></i></button></h3><div class="ans" id="q9" role="region" aria-labelledby="qb9"><div><p>No. Your prompts, sheets and outputs are never used for training.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= START ================= -->
+<section class="start" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div class="start-hd rv">
+      <div><span class="ref" aria-hidden="true"><b>J1</b></span>
+      <h2 id="start-h">Upload a CSV, get a folder of videos.</h2></div>
+      <div class="start-r">
+        <p class="lede">Drop your sheet to see what it would cost on each plan. Then get a key and run it. The Free plan needs no card.</p>
+        <div class="promise">
+          <span><i data-lucide="check" class="ico-s"></i>Failed rows cost $0</span>
+          <span><i data-lucide="check" class="ico-s"></i>Price before you press Run</span>
+        </div>
+      </div>
+    </div>
+    <div class="up rv" id="up">
+      <div class="ur letters"><span class="rn"></span><span class="uc">A</span><span class="uc">B</span><span class="uc">C</span></div>
+      <div class="ur one"><span class="rn">1</span>
+        <label class="upzone" id="upzone">
+          <input type="file" accept=".csv,text/csv" id="upfile" aria-label="Choose a CSV file">
+          <span class="ic"><i data-lucide="upload" class="ico"></i></span>
+          <span class="ut"><b id="up-t">Drop your CSV here</b>
+          <span id="up-s">We count the rows in your browser. Nothing is uploaded yet.</span></span>
+          <span class="pbtn">Choose a CSV</span>
+        </label>
+      </div>
+      <div class="upres" id="upres"></div>
+      <div class="ur two"><span class="rn">2</span>
+        <div>
+        <div class="upalt" id="upalt"><button type="button" class="link" id="upaltb" aria-expanded="false" aria-controls="upform">No sheet yet? Just get an API key <i data-lucide="arrow-right" class="ico-s"></i></button></div>
+        <form class="upform" id="upform" novalidate hidden>
+          <label class="sr" for="up-mail">Email</label>
+          <input class="fld" id="up-mail" type="email" placeholder="you@channel.com" autocomplete="email" required>
+          <button class="btn btn-ghost" type="submit">Get API key</button>
+          <span class="uh">Free plan, no card</span>
+        </form>
+        <div class="okmsg" id="up-ok"><span class="ic"><i data-lucide="check" class="ico-s"></i></span><div><b id="up-okt">Key on its way.</b><span id="up-oks">Check your inbox, then press Run in Studio.</span></div></div>
+        </div>
+      </div>
+      <div class="up-foot"><span>Not sure how to format it?</span><button class="tpl" type="button" id="tpl"><i data-lucide="download" class="ico-s"></i>Download the template CSV</button></div>
+    </div>
+    <div class="fin rv" aria-label="Price and guarantee">
+      <div class="fx1"><b>$0.0088</b><span>per video on Pro, $70 a month for 8,000 (rounded from $0.00875)</span></div>
+      <div class="fx1"><b>$0</b><span>for any row that fails or is cancelled</span></div>
+      <div class="fx1"><b>Monthly</b><span>plans, no contract. Change or cancel any month</span></div>
+      <div class="fx1"><b>No card</b><span>to start. The Free plan is a real sheet, one row at a time</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-g">
+      <div class="about">
+        <a class="logo" href="#top" aria-label="AcmeAPI home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="22.5" rx="5.25" stroke="currentColor" stroke-width="1.5"/><path d="M1 9h22M1 15.5h22M9 1v22" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="14" height="6.5" fill="var(--acc-ink)"/><path d="M14.5 10.6v3.3l2.9-1.65z" fill="#fff"/></svg>AcmeAPI</a>
+        <p>One API key for video, images and talking avatars. Built for people who feed content pipelines.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#bulk">Bulk jobs</a></li><li><a href="#outputs">Video</a></li><li><a href="#columns">Images</a></li><li><a href="#pricing">Avatars</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Developers</h4><ul><li><a href="#">Docs</a></li><li><a href="#">API reference</a></li><li><a href="#">OpenAPI 3.1</a></li><li><a href="#">llms.txt</a></li><li><a href="#">CLI install</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#enterprise">Price list</a></li><li><a href="#start">Contact</a></li><li><a href="#">Status</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Data processing</a></li><li><a href="#">Acceptable use</a></li></ul></div>
+    </div>
+    <div class="ftr-s">
+      <div><span class="live"><i></i><b>All systems normal</b></span><small>Video, images and avatars</small></div>
+      <div><b>2.4 million</b><small>videos made with AcmeAPI so far</small></div>
+      <div><b>2 Dec 2026</b><small>Prices last checked</small></div>
+      <div><b>$0</b><small>for failed or cancelled rows</small></div>
+    </div>
+    <div class="ftr-b">
+      <span>© 2026 AcmeAPI · acme.example</span>
+      <span class="lg"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Security</a><a href="#">Cookies</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = (n, d = 2) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const SVG = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ico-s"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+  film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg>'
+};
+
+/* ---------------- mobile menu ---------------- */
+const mb = $('.menu-btn'), mn = $('#mnav');
+mb.addEventListener('click', () => {
+  const o = mn.classList.toggle('open');
+  mb.setAttribute('aria-expanded', o);
+  mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+  mb.innerHTML = `<i data-lucide="${o ? 'x' : 'menu'}" class="ico"></i>`;
+  lucide.createIcons();
+});
+$$('#mnav a').forEach(a => a.addEventListener('click', () => { mn.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.innerHTML = '<i data-lucide="menu" class="ico"></i>'; lucide.createIcons(); }));
+
+/* ---------------- HERO SHEET ---------------- */
+const V = 0.00875, IM = 0.0035, OM = 0.15, STD = 0.25, STU = 0.55;
+const vid = (p, img, out, extra = {}) => ({ p, a: '16:9', m: 'clip-lite', img: '../assets/clips/' + img + '.jpg', out, meta: '8 s', c: V, cd: '$0.0088', f: '=70/8000', fh: 'Pro: $70 ÷ 8,000 videos', k: 'v', ...extra });
+const SHEETS = {
+  broll: { file: 'broll_week48.csv', meta: 'Pro plan · 4 rows at a time', kind: 'v',
+    pool: ['jet-afterburner', 'f1-sparks', 'robotic-foundry', 'diamond-prism'],
+    rows: [
+      vid('Morning fog rolling over a pine forest, slow aerial push', 'pines', '001_morning-fog.mp4'),
+      vid('Drone flight between sandstone pinnacles at first light', 'dawn-mist', '002_pinnacles.mp4'),
+      vid('Dust drifting between desert rock towers at sunrise', 'sandstone', '003_desert-dust.mp4'),
+      vid('A bald eagle gliding over snowy mountains, tracking shot', 'eagle', '004_eagle-peaks.mp4'),
+      vid('Earth from orbit, glowing network lines across the continents', 'orbital-horizon', '005_earth-network.mp4'),
+      vid('A motorcycle leaning into a wet mountain road at sunset', 'switchback', '006_wet-road.mp4'),
+      vid('Slow push into the fan blades of a jet engine', 'turbine', '007_jet-engine.mp4'),
+      vid('Molten metal pouring in a foundry, sparks flying', 'gold-foundry', '008_foundry-pour.mp4')
+    ] },
+  shorts: { file: 'shorts_9x16.csv', meta: 'Pro plan · 4 rows at a time', kind: 'v',
+    pool: ['eagle', 'turbine', 'gold-foundry', 'orbital-horizon'],
+    rows: [
+      vid('Race car in a tunnel throwing sparks, low angle', 'f1-sparks', '001_tunnel-sparks.mp4', { a: '9:16', tall: 1 }),
+      vid('Fighter jet above the clouds, afterburners lit', 'jet-afterburner', '002_afterburner.mp4', { a: '9:16', tall: 1 }),
+      vid('Robot arms welding in a dark factory', 'robotic-foundry', '003_robot-weld.mp4', { a: '9:16', tall: 1, fail: 1, c: 0, cd: '$0', f: '=0', fh: 'Failed renders never count' }),
+      vid('Robot arms welding in a dark factory, wider shot', 'robotic-foundry', '004_robot-weld.mp4', { a: '9:16', tall: 1 }),
+      vid('A beam of light passing through a glass prism, 12 seconds', 'diamond-prism', '005_prism.mp4', { a: '9:16', tall: 1, m: 'scena-flash', meta: '12 s', c: OM, cd: '$0.15', f: '=0.15', fh: 'Scena: per successful generation', k: 'o' }),
+      vid('Sun rising between desert rock towers', 'sandstone', '006_desert-sunrise.mp4', { a: '9:16', tall: 1 }),
+      vid('Fog over pine trees, vertical drone rise', 'pines', '007_pine-rise.mp4', { a: '9:16', tall: 1 }),
+      vid('Rider on a wet road at golden hour', 'switchback', '008_golden-rider.mp4', { a: '9:16', tall: 1 })
+    ] },
+  thumbs: { file: 'thumbnails_week48.csv', meta: 'Pro plan · 4 rows at a time', kind: 'i',
+    pool: ['pines', 'sandstone', 'switchback', 'dawn-mist'],
+    rows: [
+      ['Molten metal and sparks, empty space on the left for a title', 'gold-foundry'],
+      ['Jet engine fan, centred, high contrast', 'turbine'],
+      ['Glass prism on black splitting a beam of light', 'diamond-prism'],
+      ['Fighter jet above the clouds, afterburners lit', 'jet-afterburner'],
+      ['Eagle mid-flight, big and close, snowy peaks behind', 'eagle'],
+      ['Earth from orbit with glowing network lines', 'orbital-horizon'],
+      ['Race car sparks in a tunnel, low angle', 'f1-sparks'],
+      ['Robot arms in a dark factory, blue sparks', 'robotic-foundry']
+    ].map((r, i) => ({ p: r[0], a: '16:9', m: 'pixa-2', img: '../assets/clips/' + r[1] + '.jpg', out: String(i + 1).padStart(3, '0') + '_' + r[1] + '.png', meta: 'PNG', c: IM, cd: '$0.0035', f: '=70/20000', fh: 'Pro: $70 ÷ 20,000 images', k: 'i' })) },
+  avatars: { file: 'explainers.csv', meta: 'Pay-per-use · 4 rows at a time', kind: 'av',
+    pool: ['../assets/people/person_sophie', '../assets/people/person_karen', '../assets/people/person_marge', '../assets/people/person_peggy'],
+    rows: [
+      ['“Compound interest, in one minute.”', 'person_madison', 'avatar-standard', 1, 'madison'],
+      ['“Three mistakes new landlords make.”', 'person_charlotte', 'avatar-standard', 2, 'charlotte'],
+      ['“How to read a nutrition label.”', 'person_herb', 'avatar-standard', 1, 'herb'],
+      ['“Why the library is still worth it.”', 'person_maddie', 'avatar-studio', 1, 'maddie'],
+      ['“A porch-side recipe, in 90 seconds.”', 'person_linda', 'avatar-studio', 1.5, 'linda'],
+      ['“A quick tour of your first-week checklist.”', 'person_regina', 'avatar-standard', 2, 'regina'],
+      ['“How to spot a scam call in ten seconds.”', 'person_peggy', 'avatar-standard', 1, 'peggy'],
+      ['“Five words to learn before your trip.”', 'person_sophie', 'avatar-standard', 1, 'sophie']
+    ].map((r, i) => { const c = r[3] * (r[2] === 'avatar-studio' ? STU : STD); const mm = Math.floor(r[3]), ss = Math.round((r[3] - mm) * 60);
+      return { p: r[0], a: '16:9', m: r[2], img: '../assets/people/' + r[1] + '.jpg', face: 1, out: String(i + 1).padStart(3, '0') + '_' + r[4] + '.mp4', meta: mm + ':' + String(ss).padStart(2, '0'), c, cd: money(c), f: '=' + r[3] + '*' + (r[2] === 'avatar-studio' ? STU : STD), fh: (r[2] === 'avatar-studio' ? 'Studio' : 'Standard') + ': ' + (r[2] === 'avatar-studio' ? '$0.55' : '$0.25') + ' per minute', k: 'av' }; }) }
+};
+const COLS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const FIELDS = ['prompt', 'aspect', 'model', 'output', 'status', 'cost'];
+const g = $('#hs-g');
+let cur = 'broll', rows = [], state = [], timer = null, added = 0, sel = { r: 2, c: 0 };
+
+function rowHTML(d, i) {
+  const n = i + 2;
+  const th = `<span class="th${d.tall ? ' tall' : ''}${d.face ? ' face' : ''}"><img src="${d.img}" alt="" decoding="async"><span class="dur">${esc(d.meta)}</span></span>`;
+  return `<div class="r d" data-i="${i}" role="row">
+    <span class="rn" role="rowheader">${n}</span>
+    <div class="cell c-a" role="gridcell" data-ref="A${n}"><div><span class="pt">${esc(d.p)}</span><span class="pm">${esc(d.a)} · ${esc(d.m)}</span></div></div>
+    <div class="cell c-b" role="gridcell" data-ref="B${n}">${esc(d.a)}</div>
+    <div class="cell c-c" role="gridcell" data-ref="C${n}"><code>${esc(d.m)}</code></div>
+    <div class="cell c-d" role="gridcell" data-ref="D${n}">${th}</div>
+    <div class="cell c-e" role="gridcell" data-ref="E${n}"><span class="st"><span class="dot"></span><span class="sl">Queued</span></span><span class="bar"><i></i></span><span class="cost-m"></span></div>
+    <div class="cell c-f" role="gridcell" data-ref="F${n}"><span class="z">—</span></div>
+  </div>`;
+}
+function build() {
+  const S = SHEETS[cur];
+  rows = S.rows.slice(0, matchMedia('(min-width:641px) and (max-width:1024px)').matches ? 4 : 5);
+  added = 0;
+  const L = `<div class="r letters" role="row"><span class="rn"></span>${COLS.map((c, i) => `<span class="cell c-${'abcdef'[i]}" data-col="${i}">${c}</span>`).join('')}</div>`;
+  const F = `<div class="r fields" role="row"><span class="rn">1</span>${FIELDS.map((f, i) => `<span class="cell c-${'abcdef'[i]}" role="columnheader" data-ref="${COLS[i]}1">${f}</span>`).join('')}</div>`;
+  g.innerHTML = L + F + `<div class="rows">${rows.map(rowHTML).join('')}</div>` + addHTML() + totHTML();
+  $('#hs-file').textContent = S.file;
+  $('#hs-meta').textContent = S.meta;
+  bindAdd();
+}
+const addHTML = () => `<div class="r add" role="row"><span class="rn">${rows.length + 2}</span><label class="cell c-a">${SVG.plus}<span class="sr">Add a row</span><input class="addin" id="addin" maxlength="90" placeholder="${SHEETS[cur].kind === 'av' ? 'Type a script line and press Enter' : 'Type a topic and press Enter'}" autocomplete="off"></label></div>`;
+const totHTML = () => `<div class="r tot" role="row"><span class="rn">${rows.length + 3}</span><div class="cell c-a" data-ref="A${rows.length + 3}">Total <small id="tot-s"></small></div><div class="cell c-e" data-ref="E${rows.length + 3}"><span class="st" id="tot-st"></span></div><div class="cell c-f" data-ref="F${rows.length + 3}" id="tot-f">$0.00</div></div>`;
+
+function bindAdd() {
+  const inp = $('#addin');
+  if (!inp) return;
+  inp.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const t = inp.value.trim();
+    if (!t) { inp.placeholder = 'Type something first, e.g. “storm over the sea”'; return; }
+    if (added >= 4) return;
+    const S = SHEETS[cur], i = rows.length, base = S.rows[0];
+    const KW = [[/train|rail|metro|subway|locomotive/, 'bullet-train'], [/city|neon|skyline|cyber|downtown|street/, 'cyber-metropolis'], [/server|data ?cent|cloud|network|cable/, 'datacenter'], [/fog|mist|dawn|morning|valley|mountain/, 'dawn-mist'], [/prism|glass|crystal|diamond|rainbow|refract/, 'diamond-prism'], [/eagle|bird|hawk|falcon|wing|snow/, 'eagle'], [/race|racing|car\b|f1|tunnel|sparks|speed/, 'f1-sparks'], [/fusion|reactor|energy|plasma|core/, 'fusion-core'], [/foundry|molten|metal|forge|steel|gold|lava/, 'gold-foundry'], [/hourglass|sand ?clock|time\b|clock/, 'hourglass'], [/jet|plane|aircraft|fighter|sky|cloud/, 'jet-afterburner'], [/earth|orbit|planet|space|globe|continent/, 'orbital-horizon'], [/pine|forest|tree|woods/, 'pines'], [/robot|factory|weld|assembly|machine/, 'robotic-foundry'], [/desert|rock|canyon|sandstone|dune|sunrise|sunset/, 'sandstone'], [/road|motor|bike|ride|drive|highway|curve/, 'switchback'], [/engine|turbine|fan|blade|propeller/, 'turbine']];
+    const hit = S.kind === 'av' ? null : KW.find(k => k[0].test(t.toLowerCase()));
+    const img = hit ? hit[1] : S.pool[added % S.pool.length];
+    const slug = t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'row';
+    const d = { ...base, p: t, img: (img.startsWith('../assets/people/') ? img : '../assets/clips/' + img) + '.jpg', out: String(i + 1).padStart(3, '0') + '_' + slug + (S.kind === 'i' ? '.png' : '.mp4'), fail: 0, note: S.kind === 'av' || hit ? '' : 'Demo: a sample clip stands in here. A real render follows your prompt.' };
+    if (S.kind === 'av') { d.c = STD; d.cd = '$0.25'; d.m = 'avatar-standard'; d.meta = '1:00'; d.f = '=1*0.25'; d.fh = 'Standard: $0.25 per minute'; }
+    if (cur === 'shorts') { d.m = 'clip-lite'; d.c = V; d.cd = '$0.0088'; d.f = '=70/8000'; d.fh = 'Pro: $70 ÷ 8,000 videos'; d.meta = '8 s'; }
+    rows.push(d); added++;
+    const wrap = $('.rows', g);
+    wrap.insertAdjacentHTML('beforeend', rowHTML(d, i));
+    state.push({ ph: 'q', p: 0, dur: 1600, t0: 0 });
+    const addRow = $('.r.add', g), totRow = $('.r.tot', g);
+    addRow.querySelector('.rn').textContent = rows.length + 2;
+    totRow.querySelector('.rn').textContent = rows.length + 3;
+    $$('[data-ref]', totRow).forEach(c => c.dataset.ref = c.dataset.ref[0] + (rows.length + 3));
+    inp.value = '';
+    if (added >= 4) { inp.disabled = true; inp.placeholder = 'Demo stops at 12 rows. Upload your own sheet below.'; }
+    paint(i); totals(); kick();
+    select(rows.length + 1, 0, true);
+  });
+}
+
+/* scheduler: 4 at a time, named steps */
+function reset() {
+  clearInterval(timer);
+  state = rows.map((d, i) => ({ ph: 'q', p: 0, dur: (d.k === 'i' ? 700 : d.k === 'av' ? 1700 : 1100) + ((i * 373) % 600) - (i < 2 ? 400 : 0), t0: 0 }));
+  const pre = innerWidth <= 1024 ? 3 : 2;
+  if (!RM) rows.forEach((d, i) => { if (i < pre && !d.fail) { state[i].ph = 'done'; state[i].p = 1; } });
+  rows.forEach((_, i) => paint(i));
+  $('#hs-dl').disabled = true;
+  $('#hs-dl').classList.remove('ok');
+  $('#hs-dl .lbl').textContent = 'Download folder';
+  totals();
+  if (RM) { state.forEach(s => s.ph = 'x'); rows.forEach((d, i) => { state[i].ph = d.fail ? 'fail' : 'done'; paint(i); }); totals(); return; }
+  kick();
+}
+function kick() {
+  clearInterval(timer);
+  timer = setInterval(tick, 90);
+  tick();
+}
+function tick() {
+  const now = performance.now();
+  const PAR = 4;
+  let active = state.filter(s => s.ph === 'run' || s.ph === 'save').length;
+  state.forEach((s, i) => {
+    if (s.ph === 'q' && active < PAR) { s.ph = 'run'; s.t0 = now; active++; paint(i); }
+  });
+  state.forEach((s, i) => {
+    if (s.ph === 'run') {
+      s.p = Math.min(1, (now - s.t0) / s.dur);
+      if (rows[i].fail && s.p >= .62) { s.ph = 'fail'; paint(i); flash(i); totals(); return; }
+      if (s.p >= 1) { s.ph = 'save'; s.t0 = now; }
+      paint(i);
+    } else if (s.ph === 'save' && now - s.t0 > 320) { s.ph = 'done'; paint(i); flash(i); totals(); }
+  });
+  if (state.every(s => s.ph === 'done' || s.ph === 'fail')) { clearInterval(timer); totals(); }
+}
+function flash(i) { const r = g.querySelector(`.r.d[data-i="${i}"]`); if (!r) return; r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 600); }
+function stepName(d, p) {
+  if (d.k === 'av') return p < .35 ? 'Voicing' : 'Rendering';
+  if (d.k === 'i') return 'Generating';
+  return 'Rendering';
+}
+function paint(i) {
+  const r = g.querySelector(`.r.d[data-i="${i}"]`); if (!r) return;
+  const s = state[i], d = rows[i];
+  r.classList.toggle('run', s.ph === 'run' || s.ph === 'save');
+  r.classList.toggle('done', s.ph === 'done');
+  r.classList.toggle('fail', s.ph === 'fail');
+  const st = $('.st', r), bar = $('.bar i', r), f = $('.c-f', r), cm = $('.cost-m', r);
+  if (s.ph === 'q') { st.innerHTML = '<span class="dot"></span><span class="sl">Queued</span>'; f.innerHTML = '<span class="z">—</span>'; cm.textContent = ''; bar.style.width = '0'; }
+  else if (s.ph === 'run') { st.innerHTML = `<span class="dot"></span><span class="sl">${stepName(d, s.p)}</span><span class="lbl-l">${Math.round(s.p * 100)}%</span>`; bar.style.width = (s.p * 100) + '%'; f.innerHTML = '<span class="z">—</span>'; }
+  else if (s.ph === 'save') { st.innerHTML = '<span class="dot"></span><span class="sl">Saving</span>'; bar.style.width = '100%'; }
+  else if (s.ph === 'done') { st.innerHTML = `${SVG.check}<span class="sl">Done</span><span class="lbl-l">· ${esc(d.meta)}</span>`; f.textContent = d.cd; cm.textContent = d.cd; }
+  else if (s.ph === 'fail') { st.innerHTML = `${SVG.x}<span class="sl">Failed</span><span class="lbl-l">· not charged</span>`; f.textContent = '$0'; cm.textContent = '$0 · not charged'; }
+  if (sel.r === i + 2) select(sel.r, sel.c, false);
+}
+function totals() {
+  const done = state.filter(s => s.ph === 'done').length, fail = state.filter(s => s.ph === 'fail').length, n = rows.length;
+  const sum = rows.reduce((a, d, i) => a + (state[i] && state[i].ph === 'done' ? d.c : 0), 0);
+  const S = SHEETS[cur];
+  const unit = S.kind === 'i' ? 'images' : S.kind === 'av' ? 'clips' : 'videos';
+  $('#tot-f').textContent = money(sum);
+  $('#tot-s').textContent = `${n} ${unit}${fail ? ` · ${fail} failed, not charged` : ''}`;
+  const fin = done + fail === n;
+  $('#tot-st').innerHTML = fin ? `${SVG.check}<span>${fail ? `${done} done · ${fail} failed` : `${done} of ${n} done`}</span>` : `<span class="dot"></span><span>${done + fail} of ${n}</span>`;
+  $('#tot-st').parentElement.parentElement.classList.toggle('done', fin);
+  $('#hs-cnt').innerHTML = fail && fin ? `<b>${done} done · ${fail} failed</b> (not charged)` : `Done <b>${done} of ${n}</b>`;
+  const vids = rows.filter((d, i) => d.k === 'v' && state[i] && state[i].ph === 'done').length;
+  $('#hs-cmp').innerHTML = S.kind === 'v' && vids ? `Per-second API: <s>${money(vids * 0.8)}–${money(vids * 4)}</s>` : S.kind === 'av' ? 'Typical avatar apps: <s>$1–$3 per minute</s>' : 'Images: $0.0035 each on Pro';
+  const dl = $('#hs-dl');
+  if (fin && dl.disabled) { dl.disabled = false; if (!autoDone && !touched && !RM && done > 2) { autoDone = true; setTimeout(() => { if (!touched && !foldEl) foldOpen(true); }, 2200); } }
+}
+$('#hs-run').addEventListener('click', () => { foldClose(true); build(); reset(); select(2, 0, false); });
+$('#hs-dl').addEventListener('click', e => {
+  const b = e.currentTarget, ok = state.filter(s => s.ph === 'done').length;
+  b.classList.add('ok');
+  $('.lbl', b).textContent = `Zipped · ${ok} files ✓`;
+  foldOpen(false);
+});
+/* sheet -> folder: finished rows slide into a file list */
+let foldEl = null, foldT = null, touched = false, autoDone = false;
+function foldClose(instant) {
+  clearTimeout(foldT);
+  if (!foldEl) return;
+  const el = foldEl, col = el.parentNode; foldEl = null;
+  if (instant || RM) { el.remove(); col.classList.remove('folding'); return; }
+  el.classList.remove('go'); col.classList.remove('folding');
+  $$('.ff', el).forEach(f => { f.style.top = f.dataset.t0 + 'px'; f.style.height = f.dataset.h + 'px'; });
+  setTimeout(() => el.remove(), 900);
+}
+function foldOpen(auto) {
+  if (foldEl) return;
+  const col = $('.gcol'), cr = col.getBoundingClientRect();
+  const items = $$('.rows .r.d.done', g);
+  if (!items.length) return;
+  const el = document.createElement('div'); el.className = 'fold'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Folder view');
+  const fname = SHEETS[cur].file.replace(/\.csv$/, '') + '/';
+  el.innerHTML = `<div class="fold-h"><span class="fi">${SVG.folder}</span><b>${esc(fname)}</b><span class="fc">${items.length} files</span><button type="button" class="fold-x">Back to sheet</button></div>`;
+  items.forEach((r, k) => {
+    const d = rows[+r.dataset.i], rr = r.getBoundingClientRect();
+    const f = document.createElement('div'); f.className = 'ff'; f.style.setProperty('--k', k);
+    f.dataset.t0 = Math.round(rr.top - cr.top); f.dataset.h = Math.round(rr.height);
+    f.style.top = f.dataset.t0 + 'px'; f.style.height = f.dataset.h + 'px';
+    f.innerHTML = `<img src="${esc(d.img)}" alt=""><span class="fn">${esc(d.out)}</span><span class="fm">${esc(d.meta)} · ${esc(d.cd)}</span>`;
+    el.appendChild(f);
+  });
+  col.appendChild(el);
+  void el.offsetWidth;
+  col.classList.add('folding'); el.classList.add('go');
+  $$('.ff', el).forEach((f, k) => { f.style.top = (44 + k * 40) + 'px'; f.style.height = '40px'; });
+  foldEl = el;
+  $('.fold-x', el).addEventListener('click', () => foldClose());
+  if (auto) foldT = setTimeout(() => foldClose(), 4200);
+}
+['pointerdown', 'keydown'].forEach(t => $('#hs').addEventListener(t, () => { touched = true; if (foldEl) clearTimeout(foldT); }, { passive: true }));
+
+const tabsEl = $('#hs-tabs');
+const tabFade = () => tabsEl.classList.toggle('end', tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 4);
+tabsEl.addEventListener('scroll', tabFade, { passive: true }); addEventListener('resize', tabFade); setTimeout(tabFade, 50);
+$$('#hs-tabs .tab').forEach(t => t.addEventListener('click', () => {
+  $$('#hs-tabs .tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  foldClose(true); cur = t.dataset.s; build(); reset(); select(2, 0, false);
+}));
+
+/* selection + formula bar */
+function cellText(r, c) {
+  const S = SHEETS[cur];
+  if (r === 1) return { f: FIELDS[c], h: 'column name' };
+  const i = r - 2, d = rows[i];
+  if (!d) {
+    if (r === rows.length + 3) return c === 5 ? { f: `=SUM(F2:F${rows.length + 1})`, h: 'only finished rows count' } : { f: 'Total', h: '' };
+    return { f: '', h: '' };
+  }
+  const s = state[i] || { ph: 'q' };
+  switch (c) {
+    case 0: return { f: d.p, h: 'prompt' };
+    case 1: return { f: d.a, h: 'aspect' };
+    case 2: return { f: d.m, h: 'model' };
+    case 3: return s.ph === 'done' ? { f: d.out, h: d.meta + (d.k === 'i' ? ' · 16:9' : ' · 720p') } : s.ph === 'fail' ? { f: '(no file)', h: 'nothing saved' } : { f: '(rendering…)', h: 'file appears when done' };
+    case 4: return { f: s.ph === 'done' ? 'Done' : s.ph === 'fail' ? 'Failed' : s.ph === 'q' ? 'Queued' : 'Rendering', h: 'status' };
+    case 5: return s.ph === 'done' || s.ph === 'fail' ? { f: d.f, h: d.fh } : { f: '(price shown before run: ' + d.cd + ')', h: 'charged only on success' };
+  }
+}
+function select(r, c, focus) {
+  const maxR = rows.length + 3;
+  r = Math.max(1, Math.min(maxR, r)); c = Math.max(0, Math.min(5, c));
+  if (r === rows.length + 2) r = sel.r < r ? r + 1 : r - 1;
+  sel = { r, c };
+  $$('.cell.sel', g).forEach(x => x.classList.remove('sel'));
+  let el = g.querySelector(`[data-ref="${COLS[c]}${r}"]`);
+  if (r === maxR && !el) el = g.querySelector(`[data-ref="A${r}"]`);
+  if (el) el.classList.add('sel');
+  $$('.r.letters .cell', g).forEach((x, i) => x.classList.toggle('on', i === c));
+  $$('.rn', g).forEach(x => x.classList.toggle('on', x.textContent === String(r)));
+  const t = cellText(r, c);
+  $('#hs-nb').textContent = COLS[c] + r;
+  $('#hs-ft').textContent = t.f;
+  $('#hs-ft').parentElement.classList.toggle('mono', r === 1 || c === 2 || c === 3 || c === 5 || String(t.f).startsWith('='));
+  $('#hs-fh').textContent = t.h;
+  preview(r - 2, c);
+}
+/* docked cell preview: plays the selected row's clip at full size */
+let pvKey = '';
+const dkv = $('#dk-v'), dkVid = $('#dk-vid'), dkImg = $('#dk-img');
+function preview(i, c) {
+  const d = rows[i];
+  if (!d) return;
+  const s = state[i] || { ph: 'q' };
+  const ph = s.ph === 'done' ? 'done' : s.ph === 'fail' ? 'fail' : 'wait';
+  const key = cur + ':' + i + ':' + d.img + ':' + ph;
+  $('#dk-ref').textContent = 'D' + (i + 2);
+  if (key === pvKey) return;
+  pvKey = key;
+  const S = SHEETS[cur];
+  dkv.className = 'dk-v' + (d.tall ? ' tall' : '') + (d.face ? ' face' : '');
+  $('#dk-fn').textContent = ph === 'done' ? d.out : ph === 'fail' ? '(no file)' : d.out.replace(/\.\w+$/, '') + ' …';
+  $('#dk-pr').textContent = d.p;
+  if (ph === 'done') {
+    const isVid = (d.k === 'v' || d.k === 'o') && d.img.startsWith('../assets/clips/');
+    if (isVid) {
+      dkv.classList.add('m-v');
+      dkImg.removeAttribute('src');
+      dkVid.poster = d.img;
+      dkVid.src = d.img.replace('.jpg', '.mp4');
+      const pl = dkVid.play(); if (pl && pl.catch) pl.catch(() => {});
+    } else {
+      dkv.classList.add('m-i');
+      dkVid.pause(); dkVid.removeAttribute('src'); dkVid.load();
+      dkImg.src = d.img;
+    }
+    const spec = d.k === 'i' ? 'PNG · ' + d.a : d.k === 'av' ? d.meta + ' · talking avatar' : d.meta + ' · 720p';
+    $('#dk-sp').innerHTML = `<span>${esc(spec)}</span><span>${esc(d.m)}</span><b>${esc(d.cd)}</b>`;
+    $('#dk-nt').textContent = d.note || '';
+  } else {
+    dkVid.pause(); dkVid.removeAttribute('src'); dkVid.load();
+    dkImg.removeAttribute('src');
+    dkv.classList.toggle('bad', ph === 'fail');
+    $('#dk-ph').textContent = ph === 'fail' ? 'Failed: nothing saved' : 'Rendering…';
+    $('#dk-sp').innerHTML = ph === 'fail' ? `<span>${esc(d.m)}</span><b>$0, not charged</b>` : `<span>${esc(d.m)}</span><b>${esc(d.cd)} when done</b>`;
+    $('#dk-nt').textContent = ph === 'fail' ? 'Failed renders never count against your plan.' : '';
+  }
+}
+g.addEventListener('click', e => {
+  const c = e.target.closest('[data-ref]');
+  if (!c || e.target.closest('.r.add')) return;
+  const m = c.dataset.ref.match(/^([A-F])(\d+)$/);
+  if (m) select(+m[2], COLS.indexOf(m[1]), false);
+});
+g.addEventListener('keydown', e => {
+  const k = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (!k) return;
+  e.preventDefault();
+  let c = sel.c + k[1];
+  const hidden = i => { const el = g.querySelector(`.r.letters .cell[data-col="${i}"]`); return el && getComputedStyle(el).display === 'none'; };
+  while (c >= 0 && c <= 5 && hidden(c)) c += k[1] || 1;
+  select(sel.r + k[0], c, true);
+});
+
+build(); reset(); select(2, 0, false);
+
+/* ---------------- three ways tabs ---------------- */
+$$('.seg [role=tab]').forEach(t => t.addEventListener('click', () => {
+  $$('.seg [role=tab]').forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+  $$('.wb').forEach(w => w.setAttribute('aria-pressed', 'wt-' + w.dataset.way === t.id));
+}));
+$$('.wb').forEach(w => w.addEventListener('click', () => $('#wt-' + w.dataset.way).click()));
+
+/* copy buttons */
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const txt = $('#' + b.dataset.copy).innerText;
+  try { await navigator.clipboard.writeText(txt); } catch (e) {}
+  b.classList.add('ok'); $('span', b).textContent = 'Copied ✓';
+  setTimeout(() => { b.classList.remove('ok'); $('span', b).textContent = 'Copy'; }, 1800);
+}));
+
+/* ---------------- columns explained ---------------- */
+const CD = [
+  { n: 'prompt', t: 'What to show', req: 1, what: 'What you want to see. One scene per row, in plain sentences. For avatar rows this is the script.', acc: 'Plain text', def: 'Required', price: 'No', ex: ['Morning fog over a pine forest', 'An eagle over snowy mountains', '“Compound interest, in one minute.”', 'Molten metal pouring in a foundry'] },
+  { n: 'model', t: 'Which engine', what: 'Which engine renders the row. Mix them freely in one sheet; one balance pays for all.', acc: ['clip-lite', 'scena-flash', 'pixa-2', 'pixa-2.1', 'pixa-pro', 'avatar-standard', 'avatar-studio'], def: 'clip-lite', price: 'Yes: $0.0088 video, $0.0035 image (Pro), $0.15 Scena, $0.25 or $0.55 per avatar minute', ex: ['clip-lite', 'scena-flash', 'pixa-2', 'avatar-standard'] },
+  { n: 'aspect', t: 'Shape of the frame', what: 'The shape of the frame. Videos are wide or tall; images can also be square or 4:3.', acc: ['16:9', '9:16', '1:1', '4:3', '3:4'], def: '16:9', price: 'No', ex: ['16:9', '9:16', '', '1:1'] },
+  { n: 'resolution', t: 'How sharp', what: 'Videos render at 720p. Ask for 1080p up front, or upscale a 720p result later.', acc: ['720p', '1080p'], def: '720p', price: '1080p uses 2 units; upscaling a 720p result uses 1', ex: ['', '1080p', '720p', ''] },
+  { n: 'start_image', t: 'A starting frame', what: 'A link to an image the video should start from. For image rows, up to 4 reference images, separated by spaces.', acc: 'Image URL', def: 'Empty: start from the prompt alone', price: 'No', ex: ['', 'https://…/frame-01.jpg', '', 'https://…/brand-ref.png'] },
+  { n: 'seconds', t: 'How long', what: 'Clip length for Scena rows: 3 to 15 seconds. Clip rows are about 8 seconds.', acc: '3–15 (Scena only)', def: '8', price: 'No: Scena is $0.15 per successful generation', ex: ['', '12', '', '6'] },
+  { n: 'filename', t: 'What to call the file', what: 'What the file is called in your folder. Leave it empty and we use the row number and topic.', acc: 'Text, no slashes', def: '001_morning-fog.mp4', price: 'No', ex: ['ep14_intro', '', 'ep14_broll_02', ''] }
+];
+const chEl = $('#colhead'), cdEl = $('#coldet');
+chEl.innerHTML = CD.map((c, i) => `<button class="ch" role="tab" aria-selected="${i === 0}" data-i="${i}"><span class="l">${COLS[i] || 'G'}</span><span class="nm">${c.n}</span>${c.req ? '<span class="req">required</span>' : ''}</button>`).join('');
+function showCol(i) {
+  const c = CD[i];
+  $$('.ch', chEl).forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  const acc = Array.isArray(c.acc) ? c.acc.map(a => `<code>${a}</code>`).join('') : esc(c.acc);
+  cdEl.innerHTML = `<div class="cd-l"><h3>${esc(c.t)}<span class="tag">${c.n}</span></h3><p class="what">${esc(c.what)}</p>
+    <dl class="dl"><dt>Accepts</dt><dd>${acc}</dd><dt>If empty</dt><dd>${esc(c.def)}</dd><dt>Changes price</dt><dd>${esc(c.price)}</dd></dl></div>
+    <div class="cd-r"><div class="vh">${'ABCDEFG'[i]}1 · ${c.n}</div>${c.ex.map((v, k) => `<div class="vc"><span class="rn">${k + 2}</span><span class="v${v ? '' : ' empty'}${i === 0 ? ' prose' : ''}">${v ? esc(v) : '(default)'}</span></div>`).join('')}</div>`;
+}
+chEl.addEventListener('click', e => { const b = e.target.closest('.ch'); if (b) showCol(+b.dataset.i); });
+chEl.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+  const cur = $$('.ch', chEl).findIndex(b => b.getAttribute('aria-selected') === 'true');
+  const n = (cur + k + CD.length) % CD.length; showCol(n); $$('.ch', chEl)[n].focus();
+});
+showCol(0);
+
+/* ---------------- export ---------------- */
+const X = {
+  folder: { t: 'week48_broll.zip', m: '9 files · 41.6 MB', b: () => `<div class="tree">
+    <div class="tr dir"><span class="nm">${SVG.folder}week48_broll/</span><span class="m"></span><span class="m"></span></div>
+    ${SHEETS.broll.rows.map((d, i) => `<div class="tr ind"><span class="nm">${SVG.film}<span class="fnm">${d.out}</span></span><span class="m">8 s · 720p</span><span class="m sz">${(4.1 + ((i * 7) % 13) / 10).toFixed(1)} MB</span></div>`).join('')}
+    <div class="tr ind hl"><span class="nm">${SVG.file}results.csv</span><span class="m">8 rows</span><span class="m sz">2 KB</span></div></div>` },
+  csv: { t: 'results.csv', m: 'your 3 columns + 4 new', b: () => `<div class="tblwrap"><table class="tbl"><thead><tr><th>prompt</th><th>aspect</th><th>model</th><th class="new">url</th><th class="new">status</th><th class="new">cost</th><th class="new">task_id</th></tr></thead><tbody>
+    ${SHEETS.broll.rows.slice(0, 6).map((d, i) => `<tr><td>${esc(d.p.slice(0, 24).trim())}…</td><td>16:9</td><td>clip-lite</td><td class="new">…/${d.out}</td><td class="new">succeeded</td><td class="new num">0.0088</td><td class="new">tsk_8f${(41 + i * 17).toString(16)}c${i}2a</td></tr>`).join('')}
+    </tbody></table></div>` },
+  json: { t: 'GET /v1/tasks/tsk_8f29c02a', m: '200 OK', b: () => `<pre class="code">{
+  <span class="k">"id"</span>: <span class="s">"tsk_8f29c02a"</span>,
+  <span class="k">"status"</span>: <span class="s">"succeeded"</span>,
+  <span class="k">"model"</span>: <span class="s">"clip-lite"</span>,
+  <span class="k">"row"</span>: 2,
+  <span class="k">"output"</span>: {
+    <span class="k">"url"</span>: <span class="s">"https://api.acme.example/files/001_morning-fog.mp4"</span>,
+    <span class="k">"seconds"</span>: 8, <span class="k">"resolution"</span>: <span class="s">"720p"</span>, <span class="k">"aspect_ratio"</span>: <span class="s">"16:9"</span>
+  },
+  <span class="k">"cost"</span>: { <span class="k">"units"</span>: 1, <span class="k">"usd"</span>: 0.00875 }
+}</pre>` },
+  hook: { t: 'POST https://you.example/hooks/acmeapi', m: 'task.succeeded', b: () => `<pre class="code"><span class="c">// sent once per row, the moment it finishes</span>
+{
+  <span class="k">"type"</span>: <span class="s">"task.succeeded"</span>,
+  <span class="k">"task_id"</span>: <span class="s">"tsk_8f29c02a"</span>,
+  <span class="k">"idempotency_key"</span>: <span class="s">"week48-1"</span>,
+  <span class="k">"url"</span>: <span class="s">"https://api.acme.example/files/001_morning-fog.mp4"</span>,
+  <span class="k">"cost_usd"</span>: 0.00875
+}
+<span class="c">// a failed row sends task.failed with "cost_usd": 0</span></pre>` }
+};
+function showX(k) {
+  $$('#xlist .xo').forEach(b => b.setAttribute('aria-selected', b.dataset.x === k));
+  $('#x-title').textContent = X[k].t; $('#x-meta').textContent = X[k].m; $('#x-body').innerHTML = X[k].b();
+}
+$$('#xlist .xo').forEach(b => b.addEventListener('click', () => showX(b.dataset.x)));
+showX('folder');
+
+/* ---------------- cost calculator ---------------- */
+const PLANS = [
+  { n: 'Free', p: 0, v: Infinity, i: Infinity, par: 1 },
+  { n: 'Starter', p: 30, v: 2000, i: 5000, par: 4 },
+  { n: 'Pro', p: 70, v: 8000, i: 20000, par: 4 },
+  { n: 'Advanced', p: 250, v: 25000, i: 50000, par: 8 },
+  { n: 'Dedicated', p: 400, v: Infinity, i: Infinity, par: 16 }
+];
+let par = 4;
+const num = id => Math.max(0, Math.floor(+String($(id).value).replace(/[^0-9.]/g, '') || 0));
+const FORM = {};
+function calc() {
+  const v = num('#i-v'), im = num('#i-i'), o = num('#i-o'), a = num('#i-a'), s = num('#i-s');
+  let plan = PLANS.find(P => P.par >= par && v <= P.v && im <= P.i) || PLANS[4];
+  if (par === 1) plan = PLANS[0];
+  const ppu = o * OM + a * STD + s * STU;
+  const tot = plan.p + ppu;
+  $('#o-plan').innerHTML = `<span class="planpill">${plan.n} <small>· ${money(plan.p, 0)}</small></span>`;
+  $('#o-ppu').textContent = money(ppu);
+  $('#o-k').textContent = v ? money(plan.p / v * 1000) : '—';
+  const kd = x => x >= 1000 ? '$' + (+(x / 1000).toFixed(x < 10000 ? 1 : 0)).toLocaleString('en-US') + 'k' : money(x, 0);
+  $('#o-t').innerHTML = v ? `<s>${kd(v * 0.8)}–${kd(v * 4)}</s>` : '—';
+  $('#o-tot').textContent = money(tot);
+  FORM.B9 = [`=FIT(B2,B3,B4) → ${plan.n}`, plan.n === 'Free' ? 'unlimited, one row at a time' : plan.n === 'Dedicated' ? 'your own node, 16 at a time' : `${plan.v.toLocaleString()} videos, ${plan.i.toLocaleString()} images, ${plan.par} at a time`];
+  FORM.B10 = [`=B5*0.15 + B6*0.25 + B7*0.55`, `${o} × $0.15 + ${a} × $0.25 + ${s} × $0.55`];
+  FORM.B11 = [v ? `=${plan.p}/B2*1000` : '=—', 'plan price spread over your videos'];
+  FORM.B12 = [`=B2*8*0.10 … B2*8*0.50`, 'typical per-second pricing, low to high'];
+  FORM.B13 = [`=${plan.p} + B10`, 'plan + pay-per-use'];
+}
+const cs = $('#cs-g');
+function csSel(ref) {
+  $$('.cell.sel', cs).forEach(x => x.classList.remove('sel'));
+  const el = cs.querySelector(`[data-ref="${ref}"]`); if (el) el.classList.add('sel');
+  const r = +ref.slice(1);
+  $$('.r.letters .cell', cs).forEach((x, i) => x.classList.toggle('on', i === (ref[0] === 'A' ? 0 : 1)));
+  $$('.rn', cs).forEach(x => x.classList.toggle('on', x.textContent === String(r)));
+  $('#cs-nb').textContent = ref;
+  let f = '';
+  if (FORM[ref]) f = FORM[ref][0] + '   ' + FORM[ref][1];
+  else if (ref === 'B4') f = String(par);
+  else if (el && el.querySelector('input')) f = el.querySelector('input').value;
+  else if (el) f = el.textContent;
+  $('#cs-ft').textContent = f;
+}
+cs.addEventListener('click', e => { const c = e.target.closest('[data-ref]'); if (c) csSel(c.dataset.ref); });
+cs.addEventListener('focusin', e => { const c = e.target.closest('[data-ref]'); if (c) csSel(c.dataset.ref); });
+$$('#cs-g input').forEach(i => {
+  i.addEventListener('input', () => { calc(); csSel(i.closest('[data-ref]').dataset.ref); });
+  i.addEventListener('focus', () => { i.value = i.value.replace(/,/g, ''); setTimeout(() => i.select(), 0); });
+  i.addEventListener('blur', () => { const n = Math.max(0, Math.floor(+i.value.replace(/[^0-9.]/g, '') || 0)); i.value = n.toLocaleString('en-US'); });
+});
+$$('#i-par button').forEach(b => b.addEventListener('click', () => {
+  par = +b.dataset.p; $$('#i-par button').forEach(x => x.setAttribute('aria-pressed', x === b)); calc(); csSel('B4');
+}));
+calc(); csSel('B2');
+
+/* ---------------- pricing table ---------------- */
+const pickPlan = i => {
+  const trs = $$('#ptable tbody tr'), tr = trs[i];
+  trs.forEach(x => x.classList.toggle('sel', x === tr));
+  $$('#pk button').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  $('#pr-nb').textContent = 'G' + (i + 2);
+  $('#pr-ft').textContent = tr.dataset.f;
+};
+$$('#ptable tbody tr').forEach((tr, i) => tr.addEventListener('click', () => pickPlan(i)));
+$$('#pk button').forEach((b, i) => b.addEventListener('click', () => pickPlan(i)));
+
+/* ---------------- forms ---------------- */
+const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$('#ent-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = $('#ent-mail');
+  if (!okMail(m.value.trim())) { m.focus(); m.setCustomValidity('Enter an email'); m.style.borderColor = 'var(--ink)'; m.placeholder = 'Enter a work email'; return; }
+  $('#ent-ok').textContent = `Saved. A price list for ${$('#ent-vol').value} goes to ${m.value.trim()} within one business day.`;
+  $('.entbox').classList.add('sent');
+});
+$('#ent-mail').addEventListener('input', e => { e.target.setCustomValidity(''); e.target.style.borderColor = ''; });
+
+/* upload: count rows in the browser */
+let sheetInfo = null;
+const upz = $('#upzone'), upf = $('#upfile');
+function parseCSV(text, name) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  const head = (lines[0] || '').toLowerCase().split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+  const hasHead = head.includes('prompt');
+  const n = Math.max(0, lines.length - (hasHead ? 1 : 0));
+  sheetInfo = { name, n };
+  $('#up-t').textContent = `${name} · ${n.toLocaleString()} row${n === 1 ? '' : 's'}`;
+  $('#up-s').textContent = hasHead ? `Columns found: ${head.slice(0, 5).join(', ')}` : 'No header found: we treat every line as a prompt';
+  const plan = n <= 2000 ? PLANS[1] : n <= 8000 ? PLANS[2] : n <= 25000 ? PLANS[3] : PLANS[4];
+  const ar = $('#upres');
+  ar.innerHTML = `<div class="qr"><span>Free plan · one row at a time</span><span>$0</span></div>
+    <div class="qr"><span>${plan.n} plan · ${plan.par} at a time</span><span>${money(plan.p, 0)} / month</span></div>
+    <div class="qr"><span>At the Pro rate, this sheet</span><span>${money(n * V)}</span></div>`;
+  ar.classList.add('show');
+  openKey(true);
+}
+upf.addEventListener('change', () => {
+  const f = upf.files && upf.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => parseCSV(String(rd.result || ''), f.name);
+  rd.onerror = () => { $('#up-t').textContent = 'Could not read that file'; $('#up-s').textContent = 'Try saving it again as CSV (UTF-8).'; };
+  rd.readAsText(f.slice(0, 5e6));
+});
+['dragenter', 'dragover'].forEach(ev => upz.addEventListener(ev, e => { e.preventDefault(); upz.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => upz.addEventListener(ev, () => upz.classList.remove('drag')));
+upz.addEventListener('drop', e => {
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) return;
+  const rd = new FileReader(); rd.onload = () => parseCSV(String(rd.result || ''), f.name); rd.readAsText(f.slice(0, 5e6));
+});
+function openKey(open) {
+  const f = $('#upform');
+  f.hidden = !open; $('#upaltb').setAttribute('aria-expanded', open);
+  $('#upalt').style.display = open ? 'none' : '';
+}
+$('#upaltb').addEventListener('click', () => { openKey(true); $('#up-mail').focus(); });
+$('#upform').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = $('#up-mail'), v = m.value.trim();
+  if (!okMail(v)) { m.focus(); m.style.borderColor = 'var(--ink)'; m.placeholder = 'Enter your email to get a key'; return; }
+  $('#up-okt').textContent = `Key sent to ${v}.`;
+  $('#up-oks').textContent = sheetInfo ? `${sheetInfo.name} (${sheetInfo.n.toLocaleString()} rows) is waiting in Studio. Press Run when the price looks right.` : 'Open Studio, drop your CSV and press Run when the price looks right.';
+  $('#up').classList.add('sent');
+  $('#up-ok').style.display = 'flex';
+});
+$('#up-mail').addEventListener('input', e => { e.target.style.borderColor = ''; });
+$('#tpl').addEventListener('click', e => {
+  const csv = 'prompt,model,aspect,resolution,start_image,seconds,filename\n"Morning fog over a pine forest, slow aerial push",clip-lite,16:9,720p,,,\n"An eagle gliding over a canyon",clip-lite,9:16,,,,\n"Light through a diamond prism",scena-flash,9:16,,,12,\n';
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'acmeapi_template.csv'; document.body.appendChild(a); a.click(); a.remove();
+  } catch (err) {}
+  e.currentTarget.innerHTML = SVG.check.replace('<svg', '<svg class="ico-s"') + 'Template saved ✓';
+});
+
+/* ---------------- FAQ ---------------- */
+$$('#acc .qa button').forEach(b => b.addEventListener('click', () => {
+  const qa = b.closest('.qa'), o = !qa.classList.contains('open');
+  qa.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
+}));
+
+/* ---------------- reveals (fail-safe) ---------------- */
+const rv = $$('.rv');
+if ('IntersectionObserver' in window && !RM) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  rv.forEach(el => io.observe(el));
+  setTimeout(() => rv.forEach(el => el.classList.add('in')), 2500);
+} else rv.forEach(el => el.classList.add('in'));
+
+/* sheet rail: row numbers down the left edge of every section */
+function rails() {
+  $$('.rail').forEach(r => r.remove());
+  if (innerWidth < 1400) return;
+  let off = 0;
+  $$('.sec, .start').forEach(sec => {
+    const n = Math.ceil(sec.offsetHeight / 56), r = document.createElement('div');
+    r.className = 'rail'; r.setAttribute('aria-hidden', 'true');
+    r.innerHTML = Array.from({ length: n }, (_, i) => `<i>${off + i + 1}</i>`).join('');
+    off += n;
+    sec.prepend(r);
+  });
+}
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(rails, 200); });
+addEventListener('load', rails); rails();
+setTimeout(rails, 1500);
+
+/* rule demo: three tries of one row, billed like a real account */
+(() => {
+  const btn = $('#r7-b'), box = $('#r7-rows'), n = $('#r7-n'), c = $('#r7-c');
+  if (!btn || !box) return;
+  const TRIES = [['Try 1', 'Failed', '$0', 'bad'], ['Try 2', 'Cancelled', '$0', 'bad'], ['Try 3', 'Done', '$0.0088', 'ok']];
+  let busy = false;
+  btn.addEventListener('click', () => {
+    if (busy) return;
+    busy = true; btn.disabled = true;
+    box.innerHTML = ''; n.textContent = '0 tries'; c.textContent = '$0';
+    let i = 0;
+    const step = () => {
+      if (i >= TRIES.length) { busy = false; btn.disabled = false; return; }
+      const t = TRIES[i];
+      const row = document.createElement('div');
+      row.className = 'mr run';
+      row.innerHTML = `<span>${t[0]}</span><span>Rendering…</span><span>—</span>`;
+      box.appendChild(row);
+      setTimeout(() => {
+        row.className = 'mr';
+        row.innerHTML = `<span>${t[0]}</span><span class="${t[3]}">${t[1]}</span><span>${t[2]}</span>`;
+        i++;
+        n.textContent = i + (i === 1 ? ' try' : ' tries');
+        c.textContent = t[3] === 'ok' ? t[2] : '$0';
+        setTimeout(step, RM ? 0 : 260);
+      }, RM ? 0 : 700);
+    };
+    step();
+  });
+})();
+
+lucide.createIcons();
+if (window.watchVideos) window.watchVideos();
+})();
+</script>
+</body>
+</html>

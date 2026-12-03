@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="en" data-brandc="prism">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Ask Your AI" (007). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeAPI · Ask Your AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+:root{
+  --bg:#0A0A0B; --bg2:#0E0E10; --p1:#131315; --p2:#19191C; --p3:#212125;
+  --ln:rgba(255,255,255,.075); --ln2:rgba(255,255,255,.13); --ln3:rgba(255,255,255,.2);
+  --tx:#EDEDEF; --tx2:#B2B2B9; --tx3:#AAAAB2;
+  --f1:13px; --f2:14px; --f3:16px; --f4:20px; --f5:25px; --f6:31px; --f7:39px; --f8:49px; --f9:61px; --f10:76px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --r1:6px; --r2:10px; --r3:16px; --r4:24px;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --gut:32px; --max:1280px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:var(--f3);line-height:1.55;
+  font-feature-settings:"cv11","ss01","ss03";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+.num,td,.tab{font-variant-numeric:tabular-nums}
+code,.mono{font-family:var(--mono);font-size:.88em;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc-on-dark);outline-offset:3px;border-radius:var(--r1)}
+::selection{background:rgba(var(--acc-rgb),.35)}
+.wrap{max-width:calc(var(--max) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+.lucide{width:16px;height:16px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* type */
+.h2{font-size:clamp(32px,3.6vw,var(--f8));line-height:1.04;letter-spacing:-.035em;font-weight:600}
+.h3{font-size:var(--f4);line-height:1.25;letter-spacing:-.015em;font-weight:590}
+.lede{font-size:clamp(16px,1.35vw,var(--f4));line-height:1.5;color:var(--tx2);max-width:60ch;letter-spacing:-.008em}
+.kicker{font-size:var(--f2);color:var(--acc-on-dark);font-weight:510;letter-spacing:-.005em;margin-bottom:var(--s4);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:18px;height:1px;background:currentColor;opacity:.7}
+.muted{color:var(--tx2)}
+.faint{color:var(--tx3)}
+.acc{color:var(--acc-on-dark)}
+s.strike{color:var(--tx3);text-decoration-thickness:1px;text-decoration-color:var(--tx3)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;border-radius:var(--r2);font-weight:560;font-size:15px;letter-spacing:-.01em;
+  transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease);white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-pri{background:var(--acc);color:var(--on-acc)}
+.btn-pri:hover{background:var(--acc-on-dark)}
+.btn-ghost{border:1px solid var(--ln2);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--ln3);background:rgba(255,255,255,.04)}
+.btn-lg{height:52px;padding:0 22px;font-size:16px;border-radius:12px}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--tx);font-weight:510;border-bottom:1px solid var(--ln3);padding-bottom:2px;transition:border-color .2s,color .2s}
+.link:hover{border-color:var(--acc-on-dark);color:var(--acc-on-dark)}
+.copied .lbl-a{display:none}.lbl-b{display:none}.copied .lbl-b{display:inline}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--ln)}
+.hdr .wrap{display:flex;align-items:center;height:64px;gap:var(--s6)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;letter-spacing:-.025em}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;gap:4px;margin-left:var(--s2)}
+.nav a{font-size:var(--f2);color:var(--tx2);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+.hdr-r .signin{font-size:var(--f2);color:var(--tx2);padding:8px 10px;border-radius:8px}
+.hdr-r .signin:hover{color:var(--tx)}
+.hdr .btn{height:38px;font-size:var(--f2);padding:0 14px;border-radius:9px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--r2);align-items:center;justify-content:center;border:1px solid var(--ln2)}
+.menu-btn .lucide{width:20px;height:20px}
+.menu-btn .x{display:none}
+.menu-open .menu-btn .x{display:block}.menu-open .menu-btn .m{display:none}
+.mnav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln2);padding:var(--s3) var(--gut) var(--s5);max-height:calc(100svh - 64px - 0px);overflow-y:auto}
+.scrim{display:none;position:absolute;top:100%;left:0;width:100%;height:100svh;background:rgba(0,0,0,.62)}
+.menu-open .mnav{display:block}.menu-open .scrim{display:block}
+.mnav a{display:flex;align-items:center;justify-content:space-between;height:52px;border-bottom:1px solid var(--ln);font-size:17px;font-weight:510;letter-spacing:-.01em}
+.mnav a .lucide{color:var(--tx3)}
+.mnav .btn{width:100%;margin-top:var(--s5);height:54px;font-size:17px;font-weight:620;border-radius:var(--r2)}
+
+/* hero */
+.hero{position:relative;padding:var(--s6) 0 48px;min-height:calc(100svh - 0px - 64px);max-height:none;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 78% 42%,rgba(var(--acc-rgb),.10),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);align-items:stretch;width:100%;max-width:1440px;padding:0 clamp(24px,3.4vw,48px)}
+.hero-l{display:flex;flex-direction:column;justify-content:space-between;gap:var(--s7)}
+.hero-l .hl-b{display:flex;flex-direction:column}
+.hero h1{font-size:clamp(42px,5.3vw,78px);line-height:.94;letter-spacing:-.05em;font-weight:630}
+.hero h1 .acc{color:var(--acc-on-dark);display:block}
+.hero .lede{margin-top:var(--s5);font-size:clamp(16px,1.5vw,21px);max-width:44ch}
+.hero .forwho{font-size:var(--f3);color:var(--tx2);margin-bottom:var(--s4);display:flex;gap:10px;align-items:center}
+.hero .forwho .dot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.prices-in{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;gap:var(--s2) var(--s4);margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--ln)}
+.prices-in div{display:flex;flex-direction:column;gap:2px}
+.prices-in b{font-size:var(--f5);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prices-in span{font-size:var(--f1);color:var(--tx2)}
+.cta-row{margin-top:var(--s6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
+.cta-row .sub{font-size:15px;color:var(--tx2)}
+.cta-row .sub a{color:var(--tx);border-bottom:1px solid var(--ln3);display:inline-block;line-height:1.9}
+.cta-row .sub a:hover{border-color:var(--acc-on-dark)}
+
+/* chat window */
+.chat{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.chat-top{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:var(--s3);height:52px;padding:0 var(--s4) 0 var(--s5);border-bottom:1px solid var(--ln)}
+.chat-top .ttl{font-size:var(--f2);color:var(--tx);font-weight:560;white-space:nowrap}
+.chat-top .path{color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chat-top .state{margin:0;align-self:center;justify-self:end;max-width:240px;font-size:var(--f1);color:var(--tx2);display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
+.chat-top .state #chatStateTx{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chat-top .state .pip{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+.chat-top .pl{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--acc);transition:width .45s var(--ease),opacity .4s;opacity:0}
+.chat-top .pl.on{opacity:1}
+.chat-top .state.run .pip{animation:pulse 1s ease-in-out infinite}
+.replay{height:32px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;font-size:var(--f1);color:var(--tx2);border:1px solid var(--ln2);transition:background .2s,color .2s,border-color .2s}
+.replay:hover{color:var(--tx);border-color:var(--ln3);background:rgba(255,255,255,.04)}
+.replay .lucide{width:14px;height:14px}
+.iconbtn{width:36px;height:36px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--tx2);transition:background .2s,color .2s}
+.iconbtn:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+@keyframes pulse{50%{opacity:.35}}
+.chat-body{height:600px;overflow-y:auto;padding:20px var(--s5);display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:var(--p3) transparent;scroll-behavior:smooth}
+.st{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.st.wait{display:none}
+.st.enter{opacity:0;transform:translateY(8px)}
+.msg-user{align-self:flex-end;max-width:84%;background:var(--p3);border:1px solid var(--ln);border-radius:18px 18px 6px 18px;padding:12px 16px;font-size:15px;line-height:1.5;letter-spacing:-.005em;transition:outline-color .2s,border-color .2s;outline:2px solid transparent;outline-offset:3px}
+.msg-user.hint{outline-color:rgba(var(--acc-rgb),.6);border-color:rgba(var(--acc-rgb),.4)}
+.msg-user code{color:var(--acc-on-dark)}
+.msg-ai{display:flex;gap:var(--s3);align-items:flex-start}
+.ai-mark{width:28px;height:28px;border-radius:8px;flex:none;background:rgba(var(--acc-rgb),.14);color:var(--acc-on-dark);display:flex;align-items:center;justify-content:center}
+.ai-mark .lucide{width:15px;height:15px}
+.msg-ai .say{font-size:15px;line-height:1.55;color:var(--tx);padding-top:3px}
+.msg-ai .say b{font-weight:590;color:var(--acc-on-dark)}
+.steps{flex:1;min-width:0;border:1px solid var(--ln);border-radius:var(--r3);overflow:hidden}
+.step{display:flex;align-items:center;gap:var(--s3);padding:9px var(--s4);border-top:1px solid var(--ln);font-size:var(--f2);min-height:40px}
+.step:first-child{border-top:0}
+.step .ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--tx2);flex:none}
+.step .ico .lucide{width:15px;height:15px}
+.step .t{font-weight:530;letter-spacing:-.005em;white-space:nowrap}
+.step .m{color:var(--tx3);font-size:var(--f1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.step .ok{margin-left:auto;color:var(--acc-on-dark);flex:none;display:flex}
+.step .spin{margin-left:auto;width:14px;height:14px;border-radius:50%;border:2px solid var(--ln2);border-top-color:var(--acc-on-dark);animation:spin .7s linear infinite;flex:none;display:none}
+.step.pending .spin{display:block}.step.pending .ok{display:none}
+.step.pending .t{color:var(--tx2)}
+.step.pending .m,.step.pending .peek{visibility:hidden}
+@keyframes spin{to{transform:rotate(360deg)}}
+.step .peek{font-size:var(--f1);color:var(--tx2);border:1px solid var(--ln2);border-radius:6px;padding:2px 8px;margin-left:8px;flex:none;height:26px;display:inline-flex;align-items:center}
+.step .peek:hover{color:var(--tx);border-color:var(--ln3)}
+.codepeek{display:none;margin:0;padding:12px var(--s4) 14px 50px;border-top:1px solid var(--ln);background:var(--bg2);font-family:var(--mono);font-size:13px;line-height:1.65;color:var(--tx2);white-space:pre;overflow-x:auto}
+.codepeek.open{display:block}
+.codepeek .k{color:var(--acc-on-dark)}
+.codepeek .s{color:#D9D9DE}
+.codepeek.typing::after{content:"";display:inline-block;width:7px;height:14px;background:var(--acc-on-dark);vertical-align:-2px;margin-left:1px}
+.outs{padding-left:40px}
+.fanrow{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--s5);align-items:center}
+.fan{position:relative;width:280px;height:262px}
+.fan .short{position:absolute;top:14px;width:136px;transform-origin:50% 100%;box-shadow:0 18px 40px -18px rgba(0,0,0,.9);border:1px solid var(--ln2)}
+.fan .short:nth-child(1){left:21px;transform:rotate(-5deg);z-index:1}
+.fan .short:nth-child(2){left:72px;top:4px;z-index:3}
+.fan .short:nth-child(3){left:123px;transform:rotate(5deg);z-index:2}
+.fan .short:not(:nth-child(2)) .cap{display:none}
+.fan-tx .fk{font-size:var(--f2);color:var(--tx3);display:flex;align-items:center;gap:8px}
+.fan-tx .fk .lucide{width:14px;height:14px;color:var(--acc-on-dark)}
+.fan-tx .fh{margin-top:6px;font-size:var(--f5);line-height:1.12;letter-spacing:-.03em;font-weight:620;text-wrap:balance}
+.fan-tx .say{margin-top:var(--s3);font-size:15px;line-height:1.55;color:var(--tx2)}
+.fan-tx .say b{font-weight:590;color:var(--acc-on-dark)}
+.short{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--p2)}
+.short video,.short img{width:100%;height:100%;object-fit:cover}
+.short .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);font-size:var(--f1);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.short .dur{position:absolute;top:8px;left:8px;font-size:13px;font-family:var(--mono);background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--p2)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .tt{position:absolute;left:10px;bottom:9px;right:10px;font-size:clamp(13px,1.3vw,17px);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.thumb .n{position:absolute;top:7px;left:7px;font-size:13px;font-family:var(--mono);background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px}
+.thumb.pick{outline:2px solid var(--acc);outline-offset:2px}
+.player{max-width:420px;border-radius:14px;overflow:hidden;background:var(--p2);border:1px solid var(--ln)}
+.player .frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.player .frame img{width:100%;height:100%;object-fit:cover;transform-origin:50% 35%;animation:push 18s ease-in-out infinite alternate}
+@keyframes push{to{transform:scale(1.08)}}
+.player .capt{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;bottom:10px;max-width:86%;text-align:center;background:rgba(0,0,0,.66);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:560;line-height:1.35}
+.player .capt .w{opacity:.35;transition:opacity .2s}
+.player .capt .w.on{opacity:1}
+.player .bar{display:flex;align-items:center;gap:var(--s3);padding:10px 12px;font-size:var(--f1)}
+.player .who{font-weight:560;white-space:nowrap}
+.player .wave{display:flex;align-items:center;gap:2px;height:20px;flex:1;min-width:0;overflow:hidden}
+.player .wave i{display:block;width:3px;border-radius:2px;background:var(--acc-on-dark);height:30%;opacity:.8}
+.player.speaking .wave i{animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.6)}}
+.player .tm{color:var(--tx3);font-family:var(--mono);font-size:13px}
+.chat-foot{border-top:1px solid var(--ln);padding:var(--s3) var(--s4) var(--s4)}
+.asks{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.ask{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--ln2);font-size:var(--f1);color:var(--tx2);transition:all .2s var(--ease);display:inline-flex;align-items:center;gap:6px}
+.ask:hover{color:var(--tx);border-color:var(--ln3)}
+.ask[aria-pressed="true"]{background:rgba(var(--acc-rgb),.14);border-color:rgba(var(--acc-rgb),.5);color:var(--tx)}
+.composer{display:flex;align-items:center;gap:var(--s3);background:var(--bg2);border:1px solid var(--ln2);border-radius:12px;padding:6px 6px 6px 14px}
+.composer .ph{flex:1;min-width:0;font-size:var(--f2);color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.composer .send{width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--on-acc);display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s}
+.composer .send:hover{background:var(--acc-on-dark)}
+
+/* sections */
+section{position:relative}
+.sec{padding:var(--s9) 0}
+.sec + .sec{border-top:1px solid var(--ln)}
+#compare{padding-top:var(--s8)}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:end;margin-bottom:var(--s8)}
+.sec-head .lede{justify-self:start}
+/* conversation opener: the visitor asks, the assistant answers with the section */
+.conv{display:flex;flex-direction:column;gap:var(--s5);margin-bottom:var(--s8)}
+.conv .u{align-self:flex-end;max-width:min(480px,82%);background:var(--p3);border:1px solid var(--ln);border-radius:20px 20px 6px 20px;padding:14px 20px;font-size:var(--f4);line-height:1.4;letter-spacing:-.015em;font-weight:450}
+.conv .a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--s5);max-width:940px}
+.conv .a .ai-mark{width:36px;height:36px;border-radius:10px;margin-top:4px}
+.conv .a .ai-mark .lucide{width:18px;height:18px}
+.conv .q-lab{font-size:var(--f2);color:var(--acc-on-dark);font-weight:510;margin-bottom:var(--s3)}
+.conv .a .lede{margin-top:var(--s4)}
+.reply-body{margin-left:calc(36px + var(--s5))}
+.cent-head{text-align:center;max-width:900px;margin:0 auto var(--s8)}
+.cent-head .h2{font-size:clamp(36px,4.8vw,var(--f9));letter-spacing:-.04em;line-height:1}
+.cent-head .lede{margin:var(--s5) auto 0}
+.chip-step{display:inline-flex;align-items:center;gap:var(--s3);height:40px;padding:0 14px 0 8px;border:1px solid var(--ln2);border-radius:12px;background:var(--p1);font-size:var(--f2);color:var(--tx);margin-bottom:var(--s5)}
+.chip-step .ico{width:26px;height:26px;border-radius:7px;background:rgba(var(--acc-rgb),.14);color:var(--acc-on-dark);display:flex;align-items:center;justify-content:center}
+.chip-step .ico .lucide{width:15px;height:15px}
+.chip-step .ok{color:var(--acc-on-dark);display:flex}
+.chip-step code{color:var(--tx2)}
+
+/* ledger (us vs typical) */
+.ledger{border-top:1px solid var(--ln2)}
+.lrow{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,2.4fr) minmax(0,2fr);gap:var(--s5);align-items:baseline;padding:var(--s5) 0;border-bottom:1px solid var(--ln)}
+.lrow.headr{padding:var(--s3) 0;font-size:var(--f1);color:var(--tx3);font-weight:500}
+.lrow .what{font-size:var(--f4);letter-spacing:-.015em;font-weight:540}
+.lrow .what small{display:block;font-size:var(--f2);color:var(--tx3);font-weight:400;letter-spacing:0;margin-top:2px}
+.lrow .typ{font-size:var(--f4);font-variant-numeric:tabular-nums}
+.lrow .ours{font-size:var(--f6);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tx)}
+.lrow .ours small{font-size:var(--f2);color:var(--tx3);font-weight:400;letter-spacing:0;margin-left:6px}
+.lrow .ours,.lrow.headr span:last-child{text-align:right}
+.ledger-foot{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;margin-top:var(--s5);font-size:15px;color:var(--tx3)}
+.ledger-foot span{display:flex;gap:8px;align-items:center}
+
+/* reads */
+.reads{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8);align-items:start}
+.reads-l{position:sticky;top:96px}
+.anno{margin-top:var(--s6);border-top:1px solid var(--ln)}
+.anno button{display:grid;grid-template-columns:28px 1fr;gap:var(--s3);width:100%;text-align:left;padding:var(--s4) 0;border-bottom:1px solid var(--ln);transition:color .2s}
+.anno button .i{font-family:var(--mono);font-size:var(--f1);color:var(--tx3);padding-top:2px}
+.anno button b{display:block;font-weight:560;font-size:var(--f3);letter-spacing:-.01em;color:var(--tx2);transition:color .2s}
+.anno button span{display:block;font-size:var(--f2);color:var(--tx3);margin-top:2px}
+.anno button:hover b,.anno button[aria-pressed="true"] b{color:var(--tx)}
+.anno button[aria-pressed="true"] .i{color:var(--acc-on-dark)}
+.doc{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);overflow:hidden}
+.doc-top{display:flex;align-items:center;gap:var(--s3);padding:8px 8px 8px var(--s4);border-bottom:1px solid var(--ln)}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--ln);border-radius:var(--r2);padding:3px;gap:2px}
+.seg button{white-space:nowrap;height:32px;padding:0 12px;border-radius:7px;font-size:var(--f1);color:var(--tx2);font-family:var(--mono);transition:all .2s}
+.seg button[aria-pressed="true"]{background:var(--p3);color:var(--tx)}
+.seg button:hover{color:var(--tx)}
+.doc-top .url{font-size:var(--f1);color:var(--tx3);font-family:var(--mono);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;font-size:var(--f1);color:var(--tx2);border:1px solid var(--ln2);white-space:nowrap;transition:all .2s;flex:none}
+.cbtn:hover{color:var(--tx);border-color:var(--ln3)}
+.cbtn.copied{color:var(--acc-on-dark);border-color:rgba(var(--acc-rgb),.5)}
+.cbtn .lucide{width:14px;height:14px}
+.lines{max-height:560px;overflow:auto;padding:var(--s4) 0;font-family:var(--mono);font-size:13px;line-height:1.75;scrollbar-width:thin;scrollbar-color:var(--p3) transparent}
+.ln{display:grid;grid-template-columns:52px 1fr;padding-right:var(--s5);transition:background .25s,color .25s;color:var(--tx2);border-left:2px solid transparent}
+.ln .no{color:#80808A;text-align:right;padding-right:18px;user-select:none}
+.ln .tx{white-space:pre-wrap;word-break:break-word}
+.ln.lh1 .tx{color:var(--tx);font-weight:500}
+.ln.lh2 .tx{color:var(--acc-on-dark)}
+.ln.lq .tx{color:var(--tx)}
+.ln.hl{background:rgba(var(--acc-rgb),.09);border-left-color:var(--acc);color:var(--tx)}
+.ln.hl .no{color:var(--acc-on-dark)}
+
+/* prompt library */
+.lib{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:start}
+.rail{border-top:1px solid var(--ln)}
+.rail button{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--ln);font-size:var(--f3);color:var(--tx2);letter-spacing:-.01em;transition:color .2s,padding .25s var(--ease)}
+.rail button .lucide{color:var(--tx3);transition:color .2s}
+.rail button .pr{margin-left:auto;font-size:var(--f1);color:var(--tx3);font-variant-numeric:tabular-nums}
+.rail button:hover{color:var(--tx)}
+.rail button[aria-selected="true"]{color:var(--tx);padding-left:10px;box-shadow:inset 2px 0 0 var(--acc)}
+.rail button[aria-selected="true"] .lucide{color:var(--acc-on-dark)}
+.card{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);padding:var(--s2)}
+.card-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border-radius:var(--r3);overflow:hidden;background:var(--p2)}
+.pq{padding:var(--s6)}
+.pq .lab{font-size:var(--f1);color:var(--tx3);margin-bottom:var(--s3)}
+.pq blockquote{margin:0;font-size:var(--f4);line-height:1.45;letter-spacing:-.015em;font-weight:450}
+.pq .acts{display:flex;gap:var(--s3);margin-top:var(--s5);flex-wrap:wrap}
+.pq .calls{margin-top:var(--s6);border-top:1px solid var(--ln)}
+.pq .calls li{display:flex;gap:var(--s3);align-items:baseline;padding:10px 0;border-bottom:1px solid var(--ln);font-size:var(--f2)}
+.pq .calls li code{color:var(--tx);font-size:13px;flex:none}
+.pq .calls li span{color:var(--tx3);margin-left:auto;text-align:right}
+.pv{position:relative;background:var(--bg2);display:flex;flex-direction:column}
+.pv .media{position:relative;flex:1;min-height:240px;overflow:hidden}
+.pv .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv .media .tag{position:absolute;left:12px;top:12px;font-size:13px;font-family:var(--mono);background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+.pv .media.v916 img{left:50%;width:46%;transform:translateX(-50%);border-radius:12px;top:24px;height:calc(100% - 48px)}
+.pv .media.v916{background:radial-gradient(circle at 50% 50%,var(--p3),var(--bg2))}
+.math{padding:var(--s5)}
+.math .r{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--f2);color:var(--tx2);padding:5px 0}
+.math .r b{font-weight:500;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.math .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ln2);margin-top:var(--s2);padding-top:var(--s3)}
+.math .tot b{font-size:var(--f6);letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums}
+.math .tot span{font-size:var(--f2);color:var(--tx2)}
+.math .note{font-size:var(--f2);color:var(--tx3);margin-top:var(--s2)}
+
+/* agents */
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s5)}
+.ptabs button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:var(--s4) var(--s5) var(--s5);border:1px solid var(--ln2);border-radius:var(--r3);transition:background .2s,border-color .2s,color .2s;min-height:112px}
+.ptabs button .lucide{width:20px;height:20px;color:var(--tx3);margin-bottom:var(--s3);transition:color .2s}
+.ptabs button b{font-size:var(--f3);font-weight:590;letter-spacing:-.015em;color:var(--tx2);transition:color .2s}
+.ptabs button span{font-size:var(--f2);color:var(--tx3);line-height:1.4}
+.ptabs button:hover{border-color:var(--ln3);background:rgba(255,255,255,.02)}
+.ptabs button:hover b{color:var(--tx)}
+.ptabs button[aria-selected="true"]{background:var(--p1);border-color:rgba(var(--acc-rgb),.6)}
+.ptabs button[aria-selected="true"] b{color:var(--tx)}
+.ptabs button[aria-selected="true"] .lucide{color:var(--acc-on-dark)}
+.plug{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:start}
+.code{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);padding:var(--s2)}
+.code-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s2) var(--s3) var(--s4)}
+.code-h p{font-size:var(--f2);color:var(--tx2)}
+.code pre{margin:0;background:var(--bg2);border-radius:var(--r3);padding:var(--s5);font-family:var(--mono);font-size:13.5px;line-height:1.75;color:var(--tx2);white-space:pre-wrap;word-break:break-word}
+.code pre + .code-h{padding-top:var(--s4)}
+.code pre .k{color:var(--acc-on-dark)}
+.code pre .s{color:#E2E2E6}
+.code pre .c{color:#8E8E96}
+.plug-r h3{font-size:var(--f5);letter-spacing:-.025em;line-height:1.2;font-weight:600}
+.plug-r p{margin-top:var(--s3);color:var(--tx2)}
+.plug-r ul{margin-top:var(--s5);border-top:1px solid var(--ln)}
+.plug-r li{display:flex;gap:var(--s3);padding:12px 0;border-bottom:1px solid var(--ln);font-size:var(--f2);color:var(--tx2)}
+.plug-r li .lucide{color:var(--acc-on-dark);margin-top:3px}
+.same{margin-top:var(--s5);font-size:var(--f2);color:var(--tx3)}
+
+
+/* plug it in: the reply is a message with the call attached */
+.thread{display:flex;flex-direction:column;gap:var(--s5)}
+.thread .tu{align-self:flex-end;max-width:min(520px,86%);background:var(--p3);border:1px solid var(--ln);border-radius:20px 20px 6px 20px;padding:14px 20px;font-size:var(--f3);line-height:1.4;letter-spacing:-.01em}
+.thread .ta{display:grid;grid-template-columns:36px minmax(0,1fr);gap:var(--s5)}
+.thread .ta .ai-mark{width:36px;height:36px;border-radius:10px;margin-top:4px}
+.thread .ta .ai-mark .lucide{width:18px;height:18px}
+.abub{background:var(--p1);border:1px solid var(--ln2);border-radius:6px 24px 24px 24px;padding:var(--s6)}
+.abub h3{font-size:var(--f6);letter-spacing:-.03em;line-height:1.12;font-weight:600;max-width:24ch}
+.abub .ap{margin-top:var(--s3);color:var(--tx2);max-width:62ch}
+.attach{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s2);margin-top:var(--s6)}
+.att{background:var(--bg2);border:1px solid var(--ln);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
+.att-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:52px;padding:8px 10px 8px var(--s4);border-bottom:1px solid var(--ln);font-size:var(--f2);color:var(--tx2)}
+.att pre{margin:0;flex:1;padding:var(--s5) var(--s5);font-family:var(--mono);font-size:13.5px;line-height:1.8;color:var(--tx2);white-space:pre-wrap;word-break:break-word}
+.att pre .k{color:var(--acc-on-dark)}.att pre .s{color:#E2E2E6}
+.same{margin-top:var(--s4)}
+
+/* guardrails */
+.guard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s8);align-items:start}
+.promises{margin-top:var(--s6);counter-reset:p}
+.promises li{display:grid;grid-template-columns:44px 1fr;gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--ln)}
+.promises li::before{counter-increment:p;content:counter(p,decimal-leading-zero);font-family:var(--mono);font-size:var(--f1);color:var(--tx3);padding-top:3px}
+.promises b{font-weight:580;letter-spacing:-.01em;display:block}
+.promises span{color:var(--tx2);font-size:15px;display:block;margin-top:2px}
+.appr{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);padding:var(--s2);position:sticky;top:96px}
+.appr-in{background:var(--p2);border-radius:var(--r3);padding:var(--s6)}
+.appr .who{display:flex;align-items:center;gap:var(--s3);font-size:var(--f2);color:var(--tx2)}
+.appr h3{margin-top:var(--s4);font-size:var(--f6);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.appr .spec{margin-top:var(--s2);font-size:var(--f2);color:var(--tx3)}
+.appr .rows{margin-top:var(--s5);border-top:1px solid var(--ln)}
+.appr .rows div{display:flex;justify-content:space-between;gap:var(--s3);padding:10px 0;border-bottom:1px solid var(--ln);font-size:var(--f2);color:var(--tx2)}
+.appr .rows b{color:var(--tx);font-weight:540;font-variant-numeric:tabular-nums}
+.capbox{margin-top:var(--s5)}
+.capbox label{display:flex;justify-content:space-between;font-size:var(--f2);color:var(--tx2)}
+.capbox label b{color:var(--tx);font-variant-numeric:tabular-nums;font-weight:560}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--bg2);margin-top:var(--s3);overflow:hidden}
+.meter i{position:absolute;top:0;bottom:0;left:0;background:var(--tx3);border-radius:4px;transition:width .3s var(--ease)}
+.range{width:100%;margin-top:var(--s4);accent-color:var(--acc);height:28px}
+/* one track: spent + this job + draggable cap marker */
+.captrack{position:relative;height:44px;margin-top:var(--s2)}
+.captrack .bar{position:absolute;left:9px;right:9px;top:17px;height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.captrack .bar i{position:absolute;top:0;bottom:0;left:0;transition:width .25s var(--ease),left .25s var(--ease)}
+.captrack #mSpent{background:#5E5E66}
+.captrack #mJob{background:var(--acc)}
+.captrack #mJob.over{background:repeating-linear-gradient(45deg,var(--acc) 0 4px,rgba(255,255,255,.35) 4px 8px)}
+.captrack .beyond{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 3px,transparent 3px 7px);transition:left .25s var(--ease)}
+.capin{position:absolute;inset:0;width:100%;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:ew-resize}
+.capin::-webkit-slider-runnable-track{height:44px;background:transparent}
+.capin::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:34px;margin-top:5px;border-radius:6px;background:var(--tx);border:4px solid var(--p2);box-shadow:0 0 0 1px var(--ln3)}
+.capin::-moz-range-track{height:44px;background:transparent}
+.capin::-moz-range-thumb{width:10px;height:26px;border-radius:6px;background:var(--tx);border:4px solid var(--p2);box-shadow:0 0 0 1px var(--ln3)}
+.capin:focus-visible{outline:none}
+.capin:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--acc-on-dark)}
+.capends{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--f1);color:var(--tx3);font-variant-numeric:tabular-nums}
+.capends .lg{display:flex;gap:var(--s4)}
+.capends .lg span{display:flex;align-items:center;gap:6px}
+.capends .lg i{width:10px;height:10px;border-radius:3px;background:#5E5E66}
+.capends .lg i.j{background:var(--acc)}
+.verdict{margin-top:var(--s5);display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s4);border-radius:12px;background:rgba(var(--acc-rgb),.1);font-size:15px;color:var(--tx);line-height:1.5}
+.verdict .lucide{color:var(--acc-on-dark);margin-top:2px}
+.verdict.block{background:rgba(255,255,255,.05)}
+.verdict.block .lucide{color:var(--tx)}
+.appr .acts{display:flex;gap:var(--s3);margin-top:var(--s5);flex-wrap:wrap}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.run{margin-top:var(--s5);display:none}
+.run.on{display:block}
+.prog{height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s var(--ease)}
+.run .lbl{display:flex;justify-content:space-between;margin-top:var(--s3);font-size:var(--f2);color:var(--tx2)}
+.run .lbl b{color:var(--tx);font-weight:540}
+.run .res{margin-top:var(--s4);font-size:var(--f2);color:var(--tx2);display:none;border-top:1px solid var(--ln);padding-top:var(--s4)}
+.run .res.on{display:block}
+.run .res div{display:flex;justify-content:space-between;padding:4px 0}
+.run .res b{color:var(--tx);font-weight:540;font-variant-numeric:tabular-nums}
+
+/* outputs: one big clip + filmstrip */
+.gal{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s7);align-items:start}
+.gal-v{position:relative;aspect-ratio:16/9;border-radius:var(--r4);overflow:hidden;background:var(--p2)}
+.gal-v video{width:100%;height:100%;object-fit:cover}
+.gal-v .side{position:absolute;top:0;bottom:0;width:0;background:rgba(10,10,11,.78);transition:width .4s var(--ease)}
+.gal-v .side.l{left:0}.gal-v .side.r{right:0}
+.gal-v .win{position:absolute;top:0;bottom:0;left:34.18%;right:34.18%;border-left:1px solid rgba(255,255,255,.55);border-right:1px solid rgba(255,255,255,.55);opacity:0;transition:opacity .4s}
+.gal-v.v916 .side{width:34.18%}
+.gal-v.v916 .win{opacity:1}
+.gal-v .badge{position:absolute;left:16px;top:16px;font-size:13px;font-family:var(--mono);background:rgba(0,0,0,.6);padding:4px 9px;border-radius:7px;z-index:2}
+.gal-r .h2{font-size:clamp(30px,2.9vw,var(--f7));line-height:1.06}
+.gal-r .gl{margin-top:var(--s6);font-size:var(--f2);color:var(--tx3)}
+.gal-r .gq{margin-top:var(--s2);font-size:var(--f4);line-height:1.4;letter-spacing:-.015em;font-weight:480;min-height:3.9em;text-wrap:pretty}
+.gal-r .gp{display:flex;align-items:baseline;gap:var(--s3);margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--ln)}
+.gal-r .gp b{font-size:var(--f8);font-weight:620;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.gal-r .gp span{font-size:var(--f2);color:var(--tx2)}
+.gal-r .gm{margin-top:var(--s3);font-size:var(--f2);color:var(--tx3)}
+.gal-r .gacts{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3) var(--s4);margin-top:var(--s5)}
+.gal-r .glink{margin-top:var(--s4);font-size:var(--f2)}
+.gal-r .glink[hidden]{display:none}
+.gctl{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);margin-top:var(--s3)}
+.gctl .seg button{font-family:inherit;font-size:var(--f3);height:42px;min-width:84px}
+.gctl p{font-size:var(--f2);color:var(--tx2)}
+.film{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3);margin-top:var(--s6)}
+.film button{display:block;text-align:left}
+.film .fi{display:block;position:relative;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:var(--p2);opacity:.6;transition:opacity .25s,outline-color .25s;outline:2px solid transparent;outline-offset:2px}
+.film .fi img{width:100%;height:100%;object-fit:cover}
+.film .ft{display:block;margin-top:var(--s2);font-size:var(--f2);color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.film button:hover .fi{opacity:.9}
+.film button:hover .ft{color:var(--tx2)}
+.film button[aria-pressed="true"] .fi{opacity:1;outline-color:var(--acc)}
+.film button[aria-pressed="true"] .ft{color:var(--tx)}
+
+.gal-att{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);padding:var(--s2)}
+.gal-att .gal-v{border-radius:var(--r2)}
+.att-top{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3) var(--s3);font-size:var(--f2);color:var(--tx2);min-width:0}
+.att-top b{font-weight:560;color:var(--tx);white-space:nowrap}
+.att-top span{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gal-att .gctl{padding:var(--s3) var(--s3) var(--s2)}
+.gal-att .seg{background:var(--bg2)}
+
+/* pricing */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);overflow:hidden;margin-bottom:var(--s7)}
+.calc-l{padding:var(--s6);border-right:1px solid var(--ln)}
+.calc-l .row{margin-bottom:var(--s5)}
+.calc-l .row:last-child{margin-bottom:0}
+.calc-l label,.calc-l .lb{display:flex;justify-content:space-between;font-size:var(--f2);color:var(--tx2);margin-bottom:var(--s2)}
+.calc-l label b{color:var(--tx);font-size:var(--f4);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc-l .seg button{font-family:inherit;min-width:44px;font-size:var(--f2);height:36px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:var(--f2);color:var(--tx2)}
+.toggle{width:44px;height:26px;border-radius:13px;background:var(--p3);position:relative;transition:background .2s;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--tx);transition:transform .25s var(--ease)}
+.toggle[aria-checked="true"]{background:var(--acc)}
+.toggle[aria-checked="true"]::after{transform:translateX(18px);background:var(--on-acc)}
+.calc-r{padding:var(--s6);display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s6);align-content:center}
+.calc-r .big{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--s4);flex-wrap:wrap}
+.calc-r .big b{font-size:clamp(40px,4.4vw,var(--f9));letter-spacing:-.045em;line-height:1;font-weight:620;font-variant-numeric:tabular-nums}
+.calc-r .big span{color:var(--tx2);font-size:var(--f3)}
+.calc-r .k{font-size:var(--f2);color:var(--tx3)}
+.calc-r .v{font-size:var(--f4);font-weight:560;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.calc-r .v s{font-size:var(--f3);font-weight:400;margin-left:6px}
+.calc-r .use{grid-column:1/-1}
+.calc-r .use .meter{margin-top:6px}
+.calc-r .use .meter i{background:var(--acc)}
+.calc-r .free[hidden]{display:none}
+.calc-r .free{grid-column:1/-1;font-size:15px;color:var(--tx2);border-top:1px solid var(--ln);padding-top:var(--s4)}
+.plans{width:100%;border-collapse:collapse}
+.plans th{font-size:var(--f1);color:var(--tx3);font-weight:500;text-align:left;padding:0 var(--s4) var(--s3);border-bottom:1px solid var(--ln2)}
+.plans td{padding:var(--s5) var(--s4);border-bottom:1px solid var(--ln);font-size:var(--f3);color:var(--tx2);vertical-align:middle}
+.plans th:first-child,.plans td:first-child{padding-left:var(--s5)}
+.plans th:last-child,.plans td:last-child{padding-right:var(--s5);text-align:right}
+.plans .pn{color:var(--tx);font-weight:590;font-size:var(--f4);letter-spacing:-.02em}
+.plans .pn small{display:block;font-size:var(--f2);font-weight:400;color:var(--tx3);letter-spacing:0;margin-top:2px}
+.plans .pp{color:var(--tx);font-size:var(--f5);font-weight:600;letter-spacing:-.03em}
+.plans .pp small{font-size:var(--f2);color:var(--tx3);font-weight:400;letter-spacing:0}
+.plans tr{transition:background .3s}
+.plans tbody tr.rec{background:rgba(var(--acc-rgb),.08)}
+.plans tbody tr.rec td:first-child{box-shadow:inset 2px 0 0 var(--acc)}
+.plans .recl{display:none;font-size:var(--f2);color:var(--acc-on-dark);font-weight:500;margin-top:4px;line-height:1.35;max-width:22ch}
+.plans tr.rec .recl{display:block}
+.plans tr.rec .pn small{display:none}
+.plans .btn{height:38px;font-size:var(--f2)}
+.ppu{margin-top:var(--s7);display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,3fr));gap:var(--s5);padding-top:var(--s5);border-top:1px solid var(--ln2)}
+.ppu h3{font-size:var(--f4);font-weight:590;letter-spacing:-.02em}
+.ppu h3 + p{font-size:var(--f2);color:var(--tx2);margin-top:6px}
+.ppu .it b{display:block;font-size:var(--f6);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ppu .it span{display:block;font-size:var(--f2);color:var(--tx2);margin-top:4px;text-wrap:balance}
+.ppu .it code{color:var(--tx3);font-size:13px}
+.plans td.span2{color:var(--tx2)}
+.pband{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);margin-top:var(--s8);padding:var(--s6);background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4)}
+.pband-t p.muted{margin-top:6px;font-size:var(--f3);max-width:52ch}
+.reassure{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);margin-top:var(--s6);font-size:var(--f2);color:var(--tx2)}
+.reassure span{display:flex;gap:8px;align-items:center}
+.reassure .lucide{color:var(--acc-on-dark)}
+
+/* proof */
+.pf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:start}
+.pf-seg{display:inline-grid;grid-template-columns:repeat(3,auto)}
+.pf-seg button{font-family:inherit;font-size:var(--f3);height:40px;padding:0 16px}
+.pf-folder{margin-top:var(--s4);padding:var(--s4);background:var(--p1);border:1px solid var(--ln);border-radius:var(--r4)}
+.pf-h{display:flex;justify-content:space-between;gap:var(--s4);font-size:var(--f2);color:var(--tx2);margin:var(--s1) var(--s1) var(--s4)}
+.pf-h .path{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);color:var(--tx)}
+.pf-h .path .lucide{color:var(--acc-on-dark)}
+.pf-h #pfCount{font-variant-numeric:tabular-nums}
+.pf-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2)}
+.pf-t{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--p2)}
+.pf-t img{width:100%;height:100%;object-fit:cover;transition:opacity .3s var(--ease),filter .3s var(--ease)}
+.pf-t .x{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center;font-size:var(--f1);font-weight:560;line-height:1.3;color:var(--tx);border:1px dashed var(--ln3);border-radius:inherit;opacity:0;transition:opacity .3s var(--ease)}
+.pf-t .x .lucide{color:var(--tx2)}
+.pf-t .x > span{white-space:pre-line}
+.pf-t.off img{opacity:.14;filter:grayscale(1)}
+.pf-t.off .x{opacity:1}
+.pf-cap{margin:var(--s4) var(--s1) var(--s1);font-size:var(--f2);color:var(--tx3)}
+.rcpt{background:var(--p1);border:1px solid var(--ln);border-radius:var(--r4);padding:var(--s5)}
+.rcpt-h{display:flex;justify-content:space-between;gap:var(--s4);font-size:var(--f2);color:var(--tx2);padding-bottom:var(--s3);border-bottom:1px solid var(--ln)}
+.rcpt-h span:first-child{color:var(--tx);font-weight:560}
+.rcpt dl{margin:0}
+.rcpt dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--ln);font-size:var(--f3)}
+.rcpt dt{color:var(--tx2)}
+.rcpt dd{margin:0;font-variant-numeric:tabular-nums;color:var(--tx);white-space:nowrap}
+.rcpt .z dd{color:var(--acc-on-dark)}
+.rcpt .tot{border-bottom:0;padding:var(--s4) 0 var(--s2)}
+.rcpt .tot dt{color:var(--tx);font-weight:560}
+.rcpt .tot dd{font-size:var(--f7);font-weight:600;letter-spacing:-.035em;line-height:1}
+.rcpt-n{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--ln);font-size:15px;line-height:1.5;color:var(--tx2);min-height:4.5em}
+.pf-g{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);border-top:1px solid var(--ln);padding-top:var(--s5)}
+.pf-g li{display:flex;flex-direction:column;gap:var(--s2)}
+.pf-g b{font-size:var(--f6);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.1}
+.pf-g span{font-size:15px;line-height:1.5;color:var(--tx2)}
+.pf-g strong{color:var(--tx);font-weight:560}
+.pf-g .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin:0 6px 1px 2px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s8);align-items:start}
+.faq-l{position:sticky;top:96px}
+.faq-l p{margin-top:var(--s4)}
+.qa{border-top:1px solid var(--ln2)}
+.qa-i{border-bottom:1px solid var(--ln)}
+.qa-i button{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);width:100%;text-align:left;padding:var(--s5) 0;font-size:var(--f4);font-weight:540;letter-spacing:-.018em;line-height:1.35;transition:color .2s}
+.qa-i button:hover{color:var(--acc-on-dark)}
+.qa-i button .pm{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln2);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .3s var(--ease),background .2s}
+.qa-i button[aria-expanded="true"] .pm{transform:rotate(45deg);background:rgba(var(--acc-rgb),.14);border-color:transparent}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.qa-a > div{overflow:hidden}
+.rep{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--s3);padding:0 var(--s8) var(--s5) 0}
+.rep p{color:var(--tx2);max-width:66ch;padding-top:3px}
+.qa-i.open .qa-a{grid-template-rows:1fr}
+
+/* start */
+.start{text-align:center;padding:var(--s9) 0 var(--s8)}
+.start .h2{font-size:clamp(36px,4.6vw,var(--f9));max-width:16ch;margin:0 auto}
+.start .lede{margin:var(--s5) auto 0}
+.start-conv{max-width:820px;margin:var(--s7) auto 0;text-align:left}
+.start-conv .msg-ai{margin-bottom:var(--s4)}
+.start-conv .say{font-size:var(--f3);color:var(--tx2)}
+.cmp{background:var(--p1);border:1px solid var(--ln2);border-radius:var(--r4);transition:border-color .2s}
+.cmp:focus-within,.cmp:hover{border-color:var(--ln3)}
+.cmp-body{padding:var(--s5) var(--s6) var(--s3);font-size:var(--f4);line-height:1.5;letter-spacing:-.015em;color:var(--tx)}
+.cmp-body code{color:var(--acc-on-dark);font-size:.82em}
+.cmp-body .caret{display:inline-block;width:2px;height:1.1em;background:var(--acc-on-dark);vertical-align:-4px;margin-left:3px}
+.cmp-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s6)}
+.cmp-bar .hint{font-size:var(--f2);color:var(--tx3);display:flex;align-items:center;gap:8px}
+.cmp-bar .btn{height:52px;padding:0 24px;font-size:var(--f3)}
+.keyform{max-width:760px;margin:var(--s6) auto 0;display:flex;gap:var(--s3);align-items:center;justify-content:center;flex-wrap:wrap}
+.keyform .lead{font-size:var(--f3);color:var(--tx2);width:100%;margin-bottom:var(--s2)}
+.field{height:52px;min-width:300px;flex:0 1 380px;background:var(--bg2);border:1px solid var(--ln3);border-radius:12px;padding:0 var(--s4);font-size:var(--f3);transition:border-color .2s}
+.field:focus{outline:none;border-color:var(--acc)}
+.field::placeholder{color:var(--tx3)}
+.keyform .btn{height:52px}
+.btn-quiet{border:0;color:var(--tx);padding:0 var(--s3);text-decoration:underline;text-decoration-color:var(--ln3);text-underline-offset:5px}
+.btn-quiet:hover{color:var(--acc-on-dark);text-decoration-color:var(--acc-on-dark)}
+.ok-state{display:none;max-width:560px;margin:var(--s6) auto 0;background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.35);border-radius:var(--r3);padding:var(--s5);text-align:left;gap:var(--s4)}
+.ok-state.on{display:flex}
+.ok-state .lucide{color:var(--acc-on-dark);width:22px;height:22px;margin-top:2px}
+.ok-state b{display:block;font-weight:590;font-size:var(--f3)}
+.ok-state span{display:block;font-size:var(--f2);color:var(--tx2);margin-top:4px}
+.ferr{width:100%;font-size:var(--f2);color:var(--tx);min-height:20px}
+
+/* footer */
+.foot{border-top:1px solid var(--ln);padding:var(--s8) 0 var(--s6);background:var(--bg2)}
+.foot-g{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,2fr));gap:var(--s6)}
+.foot h4{font-size:var(--f2);color:var(--tx3);font-weight:500;margin-bottom:var(--s3)}
+.foot li a{display:inline-block;font-size:var(--f2);color:var(--tx2);padding:6px 0;min-width:40px;min-height:32px;transition:color .2s}
+.foot li a:hover{color:var(--tx)}
+.foot .blurb{font-size:15px;color:var(--tx2);margin-top:var(--s4);max-width:34ch}
+.foot-b{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--ln);font-size:var(--f2);color:var(--tx3)}
+.status{display:flex;align-items:center;gap:8px;color:var(--tx2)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.foot-b .legal{display:flex;gap:var(--s5)}
+.foot-b .legal a{display:inline-flex;align-items:center;min-height:32px}
+.foot-b .legal a:hover{color:var(--tx)}
+
+/* reveal (fail-safe) */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nav a{padding:8px 8px}
+  .hero{min-height:0}
+  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-l,.hero-l .hl-t,.hero-l .hl-b{display:contents}
+  .hero .wrap{padding:0 var(--gut)}
+  .hero .forwho{order:1}
+  .hero h1{order:2;max-width:760px;font-size:clamp(44px,7vw,64px)}
+  .hero .lede{order:3;max-width:640px}
+  .hero .cta-row{order:4}
+  .hero .chat{order:5;margin-top:var(--s6)}
+  .hero .prices-in{order:6}
+  .chat-body{height:auto;max-height:none}
+  .fanrow{grid-template-columns:280px minmax(0,360px);justify-content:center;gap:var(--s6)}
+  .hero-l .lede{font-size:var(--f4)}
+  .ppu{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ppu > div:first-child{grid-column:1/-1}
+}
+@media (max-width:980px){
+  .sec-head,.reads,.lib,.attach,.guard,.pf,.faq,.gal{grid-template-columns:minmax(0,1fr)}
+  .gal{gap:0}
+  .gal-r{display:contents}
+  .gal-r .h2{order:0;margin-bottom:var(--s5)}
+  .gal > .rv:first-child{order:1}
+  .reply-body{margin-left:0}
+  .gal-r .gl{order:2}.gal-r .gq{order:3;min-height:0}.gal-r .gp{order:4}.gal-r .gacts{order:5}.gal-r .glink{order:6}
+  .reads-l,.appr,.faq-l{position:static}
+  .sec-head{gap:var(--s4)}
+  .calc{grid-template-columns:1fr}
+  .pband{flex-direction:column;align-items:flex-start}
+  .calc-l{border-right:0;border-bottom:1px solid var(--ln)}
+}
+@media (max-width:860px){
+  .nav,.hdr-r .signin,.hdr-r .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .ptabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-g{grid-template-columns:1fr 1fr}
+  .foot-g > div:first-child{grid-column:1/-1}
+  .lrow{grid-template-columns:minmax(0,1fr) auto;gap:6px var(--s4)}
+  .lrow.headr{display:none}
+  .lrow .what{grid-column:1/-1}
+  .lrow .typ{font-size:var(--f3);color:var(--tx3)}
+  .lrow .typ::before{content:"Typical: ";}
+}
+@media (max-width:640px){
+  :root{--gut:16px}
+  .sec{padding:56px 0}
+  #compare{padding-top:var(--s6)}
+  .hero{padding:var(--s5) 0 var(--s7)}
+  .hero .forwho{margin-bottom:var(--s4)}
+  .hero h1{font-size:clamp(36px,10.2vw,46px)}
+  .hero .lede{margin-top:var(--s4)}
+  .hero .cta-row{margin-top:var(--s5);gap:10px}
+  .hero .cta-row .sub{display:none}
+  .hero .chat{margin-top:var(--s5)}
+  .fanrow{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .fan{margin:0 auto}
+  .conv{gap:var(--s4);margin-bottom:var(--s7)}
+  .conv .u{font-size:17px;max-width:90%;padding:12px 16px}
+  .conv .a{grid-template-columns:28px minmax(0,1fr);gap:var(--s3)}
+  .conv .a .ai-mark{width:28px;height:28px;border-radius:8px;margin-top:4px}
+  .conv .a .ai-mark .lucide{width:15px;height:15px}
+  .reply-body{margin-left:0}
+  .ptabs{gap:var(--s2)}
+  .ptabs button{min-height:0;padding:var(--s3) var(--s4) var(--s4)}
+  .ptabs button .lucide{margin-bottom:var(--s2)}
+  .ptabs button span{font-size:var(--f1)}
+  .film{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3) var(--s2)}
+  .gctl{flex-wrap:wrap}
+  .gal-r .gp b{font-size:var(--f7)}
+  .chat{border-radius:var(--r3)}
+  .chat-top{padding:0 var(--s2) 0 var(--s4)}
+  .chat-top .path{display:none}
+  .chat-top{grid-template-columns:auto minmax(0,1fr) auto}
+  .chat-top .state{max-width:none}
+  .replay span{display:none}
+  .replay{width:40px;height:40px;justify-content:center;padding:0}
+  .chat-body{padding:var(--s4);gap:var(--s3)}
+  .msg-user{max-width:92%;font-size:15px}
+  .msg-ai{gap:10px}
+  .ai-mark{width:26px;height:26px}
+  .outs{padding-left:0}
+  .step{padding:9px 12px;gap:10px}
+  .step .m{display:none}
+  .codepeek{padding-left:12px}
+  .composer .ph{font-size:var(--f1)}
+  .btn-lg{width:100%}
+  .cta-row{align-items:stretch}
+  .card-in{grid-template-columns:1fr}
+  .pv .media{min-height:220px}
+  .pq{padding:var(--s5)}
+  .pq blockquote{font-size:var(--f3)}
+  .pq .calls li{flex-wrap:wrap}
+  .pq .calls li span{margin-left:0;width:100%;text-align:left}
+  .lines{font-size:13px;max-height:460px}
+  .ln{grid-template-columns:36px 1fr;padding-right:var(--s3)}
+  .ln .no{padding-right:10px}
+  .code pre{font-size:13px;padding:var(--s4)}
+  .code-h{padding-left:var(--s3)}
+  .appr-in{padding:var(--s5)}
+  .calc-l,.calc-r{padding:var(--s5)}
+  .calc-r{grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .plans thead{display:none}
+  .plans,.plans tbody,.plans tr,.plans td{display:block;width:100%}
+  .plans tr{display:grid;grid-template-columns:1fr auto;gap:4px var(--s3);padding:var(--s4);border:1px solid var(--ln);border-radius:var(--r3);margin-bottom:var(--s3)}
+  .plans tbody tr.rec{border-color:rgba(var(--acc-rgb),.5)}
+  .plans tbody tr.rec td:first-child{box-shadow:none}
+  .plans td{padding:0 !important;border:0;font-size:var(--f2);text-align:left !important}
+  .plans td.c-pr{text-align:right !important}
+  .plans td[data-l]::before{content:attr(data-l) ": ";color:var(--tx3)}
+  .plans td.c-btn{grid-column:1/-1;margin-top:var(--s3)}
+  .plans td.c-btn .btn{width:100%}
+  .ppu{grid-template-columns:1fr}
+  .pband{padding:var(--s5)}
+  .pband .btn{width:100%}
+  .qa-i button{font-size:17px}
+  .rep{padding-right:0}
+  .field{min-width:0;flex:1 1 100%}
+  .keyform .btn{width:100%}
+  .pf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pf-t{aspect-ratio:4/5}
+  .pf-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .pf-seg button{min-width:0;padding:0 8px;font-size:var(--f2);height:44px}
+  .rcpt{padding:var(--s4)}
+  .pf-g{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .pf-g li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--ln);align-items:baseline}
+  .pf-g li:last-child{border-bottom:0}
+  .pf-g b{font-size:var(--f5)}
+  .pf{gap:var(--s6)}
+  .foot-b{flex-direction:column;align-items:flex-start}
+  .foot-b .legal{flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5)}
+  .prices-in{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .anno button{padding:12px 0}
+  .anno button span span{display:none}
+  .anno{margin-top:var(--s5)}
+  .doc-top .url{display:none}
+  .doc-top .cbtn{margin-left:auto}
+  .doc-top{flex-wrap:nowrap}
+  .cmp-body{font-size:17px;padding:var(--s4) var(--s4) var(--s2)}
+  .cmp-bar{flex-direction:column;align-items:stretch;padding:var(--s3)}
+  .cmp-bar .hint{padding:0 var(--s1)}
+  .cmp-bar .btn{width:100%}
+  .ppu .it{display:grid;grid-template-columns:120px 1fr;column-gap:var(--s4);align-items:baseline;padding-top:var(--s4);border-top:1px solid var(--ln)}
+  .ppu .it b{grid-row:span 2;font-size:var(--f5)}
+  .ppu .it span{margin-top:0}
+  .ppu{gap:var(--s4)}
+  .ledger-foot{flex-direction:column;gap:var(--s2)}
+  .conv{margin-bottom:var(--s6)}
+  .thread .ta{grid-template-columns:minmax(0,1fr)}
+  .thread .ta .ai-mark{display:none}
+  .thread .tu{font-size:var(--f2)}
+  .abub{padding:var(--s4);border-radius:6px 20px 20px 20px}
+  .abub h3{font-size:var(--f5)}
+  .att pre{padding:var(--s4);font-size:13px}
+  .attach{margin-top:var(--s5)}
+  .prices-in{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s5)}
+  .prices-in b{font-size:var(--f3);letter-spacing:-.03em}
+  .prices-in span{font-size:13px;line-height:1.3}
+  .lrow{padding:var(--s4) 0;gap:2px var(--s4)}
+  .lrow .what{font-size:var(--f3)}
+  .lrow .what small{display:none}
+  .lrow .typ{font-size:14px}
+  .lrow .ours{font-size:var(--f5)}
+  .pq .calls{margin-top:var(--s4)}
+  .pq .calls li{gap:0 var(--s3);padding:8px 0}
+  .pq .calls li span{width:auto;margin-left:auto;text-align:right}
+  .pv .media{min-height:180px}
+  .plans tr{padding:14px;margin-bottom:var(--s2)}
+  .plans td.c-btn{margin-top:var(--s2)}
+  .plans .btn{height:40px}
+  .plans .pn small{margin-top:0}
+  .ppu{margin-top:var(--s6)}
+  .reassure{margin-top:var(--s5);gap:var(--s2) var(--s5)}
+  .pband{margin-top:var(--s6)}
+  .reassure{display:none}
+  .sec{padding:var(--s7) 0}
+  .sec-head{margin-bottom:var(--s6)}
+  .foot-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s3)}
+  .foot{padding:var(--s7) 0 var(--s5)}
+  .foot-b{margin-top:var(--s6)}
+  .lines{max-height:380px}
+  .att-top span{display:none}
+  .promises{margin-top:var(--s5)}
+  .promises li{padding:var(--s3) 0}
+  .promises span{display:none}
+  .ledger-foot span:last-child{display:none}
+  .start{padding:var(--s8) 0 var(--s7)}
+}
+
+/* round 5 */
+.proof{padding:0 0 var(--s8)}
+.proof-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s7);align-items:center;padding-top:var(--s6);border-top:1px solid var(--ln)}
+.proof-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4);font-size:var(--f2);color:var(--tx2);margin-bottom:var(--s3)}
+.proof-h code{color:var(--tx2);font-size:13px}
+.files{border-top:1px solid var(--ln)}
+.files li{display:grid;grid-template-columns:20px minmax(0,1fr) auto 72px;gap:var(--s3);align-items:center;padding:11px 0;border-bottom:1px solid var(--ln);font-size:var(--f2);color:var(--tx3)}
+.files li .lucide{width:16px;height:16px;color:var(--acc-on-dark)}
+.files li code{color:var(--tx);font-size:13.5px}
+.files li b{font-weight:590;color:var(--tx);text-align:right;font-variant-numeric:tabular-nums}
+.proof-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);max-width:520px;justify-self:end;width:100%}
+.proof-r .short{border-radius:10px}
+.conv .u.u-lg{font-size:var(--f5);padding:18px 26px;max-width:min(560px,86%);letter-spacing:-.025em;font-weight:520}
+.conv .u.u-sm{font-size:var(--f3);padding:11px 18px}
+.conv .u.u-voice{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start;min-width:min(340px,82%)}
+.u-voice .vn{display:flex;align-items:center;gap:var(--s3);width:100%}
+.u-voice .vn .lucide{width:16px;height:16px;color:var(--acc-on-dark);flex:none}
+.u-voice .wave{display:flex;align-items:center;gap:3px;height:22px;flex:1}
+.u-voice .wave i{display:block;width:3px;border-radius:2px;background:var(--acc-on-dark);opacity:.7}
+.u-voice .wave i:nth-child(3n+1){height:8px}.u-voice .wave i:nth-child(3n+2){height:18px}.u-voice .wave i:nth-child(3n){height:12px}.u-voice .wave i:nth-child(5n){height:22px}
+.u-voice .vn b{font-size:var(--f1);font-weight:500;color:var(--tx3);font-variant-numeric:tabular-nums}
+.u-voice .vt{font-size:var(--f3);color:var(--tx2)}
+.conv .u.u-file{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);font-size:var(--f3)}
+.u-file .fc{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border:1px solid var(--ln2);border-radius:8px;background:var(--bg2);font-family:var(--mono);font-size:13px;color:var(--tx2)}
+.u-file .fc .lucide{width:14px;height:14px;color:var(--acc-on-dark)}
+.u-file .fc b{font-weight:400;color:var(--tx3)}
+/* prompts rail */
+.lib{align-items:stretch}
+.rail{display:flex;flex-direction:column}
+.rail button{flex:1}
+.rail button .pr{font-size:var(--f2);font-weight:590;color:var(--tx);letter-spacing:-.01em}
+/* plug-in: one panel level */
+.abub{background:none;border:0;border-radius:0;padding:0}
+.abub h3{max-width:30ch}
+.att{background:var(--p1);border-color:var(--ln2)}
+.nsteps{margin:0;padding:var(--s5);list-style:none;display:grid;gap:10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;color:var(--tx2)}
+.nsteps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s2)}
+.nsteps li i{font-style:normal;color:var(--acc-on-dark)}
+/* guardrails: card first and larger, rules beside it */
+.guard-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s7);align-items:end;margin-bottom:var(--s7)}
+.guard{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:start}
+.guard .promises{margin-top:0}
+.guard .promises li{padding:var(--s5) 0}
+.guard .promises b{font-size:var(--f4);letter-spacing:-.018em}
+.guard .promises span{font-size:var(--f3)}
+.guard .appr{position:static;padding:var(--s3)}
+.guard .appr-in{padding:var(--s7)}
+.guard .appr h3{font-size:var(--f7);letter-spacing:-.035em}
+.guard .appr .rows div{padding:13px 0;font-size:var(--f3)}
+/* pay per use: ruled three-column grid */
+.ppu{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s6);padding-top:0;border-top:0;align-items:start}
+.ppu > div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s5);padding-bottom:var(--s4)}
+.ppu h3 + p{margin-top:0}
+.ppu .it{border-top:1px solid var(--ln2);padding-top:var(--s4);display:grid;align-content:start}
+.ppu .it b{line-height:1.1;white-space:nowrap}
+.ppu .it b small{font-size:var(--f3) !important;font-weight:400 !important;color:var(--tx2) !important;margin-left:2px}
+.ppu .it code{margin-top:var(--s2)}
+/* faq */
+.qa-i{position:relative}
+.qa-i.open::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--acc)}
+.qa-i.open > button{padding-left:var(--s4)}
+.qa-i.open .rep{padding-left:var(--s4)}
+.rep p{max-width:60ch}
+@media (max-width:980px){
+  .proof-g,.guard-h,.guard{grid-template-columns:minmax(0,1fr)}
+  .guard-h{gap:var(--s4);margin-bottom:var(--s6)}
+  .proof-r{justify-self:start;max-width:none}
+  .guard .appr-in{padding:var(--s5)}
+  .guard .appr h3{font-size:var(--f6)}
+  .guard{gap:var(--s7)}
+}
+@media (max-width:860px){
+  .ppu{grid-template-columns:1fr}
+  .ppu .it{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto;gap:2px var(--s4);align-items:baseline;padding:var(--s4) 0}
+  .ppu .it b{grid-row:1/3;font-size:var(--f6)}
+  .ppu .it code{margin-top:0}
+  .conv .u.u-lg{font-size:var(--f4);padding:12px 16px}
+  .files li{grid-template-columns:18px minmax(0,1fr) 64px}
+  .files li span{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  html.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="AcmeAPI home">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="23" height="15" rx="5" stroke="var(--acc)" stroke-width="2"/><path d="M8 20.5v4l4.5-4" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="9.5" width="4" height="7" rx="1.2" fill="var(--acc)"/><rect x="15" y="9.5" width="4" height="7" rx="1.2" fill="var(--acc)" opacity=".5"/></svg>
+      AcmeAPI
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#reads">What your AI reads</a>
+      <a href="#prompts">Prompts</a>
+      <a href="#agents">Plug it in</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-r">
+      <a href="#start" class="signin">Sign in</a>
+      <a href="#start" class="btn btn-ghost">Get API key</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu" class="m"></i><i data-lucide="x" class="x"></i></button>
+    </div>
+  </div>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="#reads">What your AI reads <i data-lucide="arrow-right"></i></a>
+    <a href="#prompts">Prompts <i data-lucide="arrow-right"></i></a>
+    <a href="#agents">Plug it in <i data-lucide="arrow-right"></i></a>
+    <a href="#guardrails">Guardrails <i data-lucide="arrow-right"></i></a>
+    <a href="#pricing">Pricing <i data-lucide="arrow-right"></i></a>
+    <a href="#faq">FAQ <i data-lucide="arrow-right"></i></a>
+    <a href="#start" class="btn btn-pri">Get a free API key</a>
+  </nav>
+</header>
+
+<main>
+<!-- 1 HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-l">
+      <div class="hl-t">
+      <p class="forwho"><span class="dot"></span>For people who build with AI assistants</p>
+      <h1 id="h1">Ask your AI for 30&nbsp;Shorts&nbsp;a&nbsp;day. <span class="acc">It knows AcmeAPI.</span></h1>
+      <p class="lede">One key for video, images and talking avatars, with docs written for assistants. Your AI reads <code>acme.example/llms.txt</code>, writes the script and shows you the price before anything runs.</p>
+      </div>
+      <div class="hl-b">
+      <div class="cta-row">
+        <button class="btn btn-pri btn-lg" type="button" id="heroCopy"><i data-lucide="clipboard-copy"></i><span class="lbl-a">Copy this prompt for your AI</span><span class="lbl-b">Copied ✓ Paste it into your assistant</span></button>
+        <p class="sub">Copies a 3-line prompt. Works in Claude Code, Cursor or any assistant that can read a link.</p>
+      </div>
+      <div class="prices-in" aria-label="Prices">
+        <div><b>$0.0088</b><span>per 8 s video</span></div>
+        <div><b>$0.0035</b><span>per image</span></div>
+        <div><b>$0.25</b><span>per avatar minute</span></div>
+        <div><b>$0</b><span>for failed renders</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="chat" id="chat" aria-label="Example: an assistant building with AcmeAPI">
+      <div class="chat-top">
+        <b class="ttl">Your assistant</b><code class="path" id="projName">~/northwind-shorts</code>
+        <div class="state" id="chatState"><span class="pip"></span><span id="chatStateTx">Done · 4 steps</span></div>
+        <button class="replay" type="button" id="replay" aria-label="Replay the conversation"><i data-lucide="rotate-ccw"></i><span>Replay</span></button>
+        <span class="pl" id="chatPl" aria-hidden="true"></span>
+      </div>
+      <div class="chat-body" id="chatBody" aria-live="polite"></div>
+      <div class="chat-foot">
+        <div class="asks" role="group" aria-label="Try another ask">
+          <button class="ask" type="button" data-s="rss" aria-pressed="true">Shorts from RSS</button>
+          <button class="ask" type="button" data-s="thumbs" aria-pressed="false">Thumbnails per upload</button>
+          <button class="ask" type="button" data-s="brief" aria-pressed="false">Daily avatar brief</button>
+        </div>
+        <div class="composer">
+          <span class="ph" id="composerTx">Make 30 Shorts a day from my RSS feed…</span>
+          <button class="send" type="button" id="send" aria-label="Run this ask again"><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 1b OUTPUT PROOF -->
+<section class="proof" aria-label="What landed in the export folder">
+  <div class="wrap proof-g rv">
+    <div class="proof-l">
+      <p class="proof-h"><span>Saved by 06:00</span><code>exports/2026-12-02/</code></p>
+      <ul class="files">
+        <li><i data-lucide="file-video"></i><code>short-01.mp4</code><span>9:16 · 24 s</span><b>11.8 MB</b></li>
+        <li><i data-lucide="file-video"></i><code>short-02.mp4</code><span>9:16 · 24 s</span><b>12.4 MB</b></li>
+        <li><i data-lucide="file-video"></i><code>short-03.mp4</code><span>9:16 · 24 s</span><b>10.9 MB</b></li>
+        <li><i data-lucide="image"></i><code>cover-03.png</code><span>1080 × 1920</span><b>1.1 MB</b></li>
+      </ul>
+    </div>
+    <div class="proof-r" aria-hidden="true">
+      <div class="short"><img src="../assets/clips/f1-sparks.jpg" alt="" loading="lazy"><span class="dur">0:24</span></div>
+      <div class="short"><img src="../assets/clips/turbine.jpg" alt="" loading="lazy"><span class="dur">0:24</span></div>
+      <div class="short"><img src="../assets/clips/bullet-train.jpg" alt="" loading="lazy"><span class="dur">0:24</span></div>
+      <div class="short"><img src="../assets/clips/orbital-horizon.jpg" alt="" loading="lazy"><span class="dur">0:24</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 LEDGER -->
+<section class="sec" id="compare" aria-labelledby="h-compare">
+  <div class="wrap">
+    <div class="conv rv">
+      <p class="u u-lg">What will 30 Shorts a day cost me?</p>
+      <div class="a">
+        <span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        <div>
+          <p class="q-lab">The price your AI will quote you</p>
+          <h2 class="h2" id="h-compare">About $70 a month. A per-second API would charge $2,160 or more.</h2>
+          <p class="lede">Typical video APIs bill $0.10 to $0.50 for every second. AcmeAPI charges per clip. Here is the same work side by side, at Pro plan rates.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reply-body">
+    <div class="ledger rv" role="table" aria-label="Typical price versus AcmeAPI">
+      <div class="lrow headr" role="row"><span role="columnheader">What you make</span><span role="columnheader">Typical per-second API</span><span role="columnheader">AcmeAPI</span></div>
+      <div class="lrow" role="row"><span class="what" role="cell">One 8-second clip<small>clip-lite, 720p, 16:9 or 9:16</small></span><span class="typ" role="cell"><s class="strike">$0.80–$4.00</s></span><span class="ours" role="cell">$0.0088</span></div>
+      <div class="lrow" role="row"><span class="what" role="cell">The same clip in 1080p<small>2 units, or upscale a 720p result for 1 more</small></span><span class="typ" role="cell"><s class="strike">$0.80–$4.00</s></span><span class="ours" role="cell">$0.0176</span></div>
+      <div class="lrow" role="row"><span class="what" role="cell">One 24-second Short<small>3 clips, plus a cover image for $0.0035</small></span><span class="typ" role="cell"><s class="strike">$2.40–$12.00</s></span><span class="ours" role="cell">$0.0299</span></div>
+      <div class="lrow" role="row"><span class="what" role="cell">30 Shorts a day for a month<small>2,700 clips, inside the Pro allowance</small></span><span class="typ" role="cell"><s class="strike">$2,160–$10,800</s></span><span class="ours" role="cell">$70<small>/month</small></span></div>
+      <div class="lrow" role="row"><span class="what" role="cell">An 8-second clip you can edit and extend<small>scena-flash, charged only when it succeeds</small></span><span class="typ" role="cell"><s class="strike">$0.80–$4.00</s></span><span class="ours" role="cell">$0.15</span></div>
+    </div>
+    <div class="ledger-foot">
+      <span><i data-lucide="calendar-check"></i>Prices checked 2 December 2026</span>
+      <span>Typical: $0.10 to $0.50 per second of video. On AcmeAPI, failed renders cost nothing.</span>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WHAT YOUR AI READS -->
+<section class="sec" id="reads" aria-labelledby="h-reads">
+  <div class="wrap reads">
+    <div class="reads-l rv">
+      <p class="chip-step"><span class="ico"><i data-lucide="book-open"></i></span>Step 1 of every job: read <code>llms.txt</code><span class="ok"><i data-lucide="check"></i></span></p>
+      <h2 class="h2" id="h-reads">One page your AI reads before it writes a line.</h2>
+      <p class="lede" style="margin-top:var(--s4)">llms.txt is a plain text file made for assistants: what we do, how to sign in, every model with its price, and house rules. Click a part to see it.</p>
+      <div class="anno" id="anno">
+        <button type="button" data-r="1-3" aria-pressed="false"><span class="i">01</span><span><b>What AcmeAPI is</b><span>Two lines, so it picks the right tool.</span></span></button>
+        <button type="button" data-r="5-7" aria-pressed="false"><span class="i">02</span><span><b>How to sign in</b><span>Base URL and where your key goes.</span></span></button>
+        <button type="button" data-r="9-14" aria-pressed="true"><span class="i">03</span><span><b>Models and prices</b><span>So it can quote you before it runs.</span></span></button>
+        <button type="button" data-r="16-24" aria-pressed="false"><span class="i">04</span><span><b>Every endpoint</b><span>Create, edit, extend, check, count.</span></span></button>
+        <button type="button" data-r="26-31" aria-pressed="false"><span class="i">05</span><span><b>Rules for agents</b><span>Ask first, never double-charge, stop at the cap.</span></span></button>
+      </div>
+    </div>
+    <div class="doc rv">
+      <div class="doc-top">
+        <div class="seg" role="group" aria-label="File">
+          <button type="button" data-f="short" aria-pressed="true">llms.txt</button>
+          <button type="button" data-f="full" aria-pressed="false">llms-full.txt</button>
+        </div>
+        <span class="url" id="docUrl">https://acme.example/llms.txt</span>
+        <button class="cbtn" type="button" id="docCopy"><i data-lucide="link"></i><span class="lbl-a">Copy link</span><span class="lbl-b">Copied ✓</span></button>
+      </div>
+      <div class="lines" id="lines" tabindex="0" aria-label="File contents"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PROMPT LIBRARY -->
+<section class="sec" id="prompts" aria-labelledby="h-prompts">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <h2 class="h2" id="h-prompts">Six things people ask for, with the bill attached.</h2>
+      </div>
+      <p class="lede">Pick one, copy it, paste it into your assistant. Each shows the calls your AI will make and what a day of it costs.</p>
+    </div>
+    <div class="lib">
+      <div class="rail rv" role="tablist" aria-label="Prompts" id="rail"></div>
+      <div class="card rv" id="libCard" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 AGENTS -->
+<section class="sec" id="agents" aria-labelledby="h-agents">
+  <div class="wrap">
+    <div class="conv rv">
+      <p class="u u-voice"><span class="vn"><i data-lucide="mic"></i><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0:04</b></span><span class="vt">How do I plug you into AcmeAPI?</span></p>
+      <div class="a">
+        <span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        <div>
+          <h2 class="h2" id="h-agents">If I can read a link, I can use AcmeAPI.</h2>
+          <p class="lede">If I can run commands or use tools, it gets even simpler. Pick what your assistant can do. Same prices every way in.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ptabs rv" role="tablist" aria-label="Ways in" id="plugTabs">
+      <button role="tab" type="button" data-t="link" aria-selected="true" aria-controls="plugPanel"><i data-lucide="link-2"></i><b>Any assistant</b><span>It reads one link</span></button>
+      <button role="tab" type="button" data-t="cli" aria-selected="false" aria-controls="plugPanel"><i data-lucide="square-terminal"></i><b>Terminal</b><span>One-line install</span></button>
+      <button role="tab" type="button" data-t="mcp" aria-selected="false" aria-controls="plugPanel"><i data-lucide="plug"></i><b>MCP tools</b><span>AcmeAPI as a tool</span></button>
+      <button role="tab" type="button" data-t="http" aria-selected="false" aria-controls="plugPanel"><i data-lucide="workflow"></i><b>No-code / HTTP</b><span>One HTTP step</span></button>
+    </div>
+    <div class="thread rv" role="tabpanel" id="plugPanel" aria-live="polite">
+      <p class="tu" id="plugAsk"></p>
+      <div class="ta">
+        <span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        <div class="abub">
+          <div id="plugText"></div>
+          <div class="attach">
+            <div class="att"><div class="att-h"><span id="plugCap"></span><button class="cbtn" type="button" id="plugCopy"><i data-lucide="copy"></i><span class="lbl-a">Copy</span><span class="lbl-b">Copied ✓</span></button></div><pre id="plugCode"></pre></div>
+            <div class="att"><div class="att-h"><span id="plugMoreCap"></span></div><pre id="plugMore"></pre></div>
+          </div>
+          <p class="same faint">Same prices whichever way you plug in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 GUARDRAILS -->
+<section class="sec" id="guardrails" aria-labelledby="h-guard">
+  <div class="wrap">
+    <div class="guard-h rv">
+      <h2 class="h2" id="h-guard">Your AI can't run up a bill you didn't agree to.</h2>
+      <p class="lede">Agents are fast and literal. So every job has a price before it runs, pay-per-use has a cap you set, and failures are free.</p>
+    </div>
+    <div class="guard">
+      <div class="appr rv" id="appr">
+      <div class="appr-in">
+        <div class="who"><span class="ai-mark"><i data-lucide="sparkles"></i></span>Your assistant wants to run a job</div>
+        <h3>Extend 12 clips by 6 seconds</h3>
+        <p class="spec"><code>POST /v1/video/extend</code> · scena-flash · 12 generations</p>
+        <div class="rows">
+          <div><span>Price before run</span><b>12 × $0.15 = $1.80</b></div>
+          <div><span>Spent on edits and extends this month</span><b id="gSpent">$11.50</b></div>
+          <div><span>Left under your cap after this job</span><b id="gLeft">$6.70</b></div>
+        </div>
+        <div class="capbox">
+          <label for="cap">Your monthly cap. Drag the marker. <b id="capV">$20</b></label>
+          <div class="captrack">
+            <div class="bar" aria-hidden="true"><i id="mSpent"></i><i id="mJob"></i><span class="beyond" id="mBeyond"></span></div>
+            <input class="capin" type="range" id="cap" min="0" max="60" step="1" value="20" aria-label="Monthly cap in dollars" aria-valuetext="$20">
+          </div>
+          <div class="capends"><span>$0</span><span class="lg"><span><i></i>Spent</span><span><i class="j"></i>This job</span></span><span>$60</span></div>
+        </div>
+        <div class="verdict" id="verdict"><i data-lucide="shield-check"></i><span id="verdictTx">Inside your cap. Your assistant can run this when you say yes.</span></div>
+        <div class="acts">
+          <button class="btn btn-pri" type="button" id="approve"><i data-lucide="check"></i>Approve and run</button>
+          <button class="btn btn-ghost" type="button" id="later">Not now</button>
+        </div>
+        <div class="run" id="run">
+          <div class="prog"><i id="progI"></i></div>
+          <div class="lbl"><span id="runStep">Queued</span><b id="runCount">0 of 12</b></div>
+          <div class="res" id="runRes">
+            <div><span>Succeeded</span><b>11</b></div>
+            <div><span>Failed (not charged)</span><b>1</b></div>
+            <div><span>Charged</span><b>11 × $0.15 = $1.65</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+      <ol class="promises rv">
+        <li><div><b>A price before every job</b><span>Your AI gets the cost first and shows it to you. No surprise totals.</span></div></li>
+        <li><div><b>A monthly cap you set</b><span>Edit and extend jobs stop at your limit. Your AI has to ask you to go further.</span></div></li>
+        <li><div><b>Failed renders never count</b><span>Failed or cancelled jobs never touch your allowance or your balance.</span></div></li>
+        <li><div><b>Retries can't double-charge</b><span>Each request carries an idempotency key. Same key twice, one job, one charge.</span></div></li>
+        <li><div><b>Your prompts stay yours</b><span>No training on your prompts or your outputs.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 7 OUTPUTS -->
+<section class="sec" id="outputs" aria-labelledby="h-out">
+  <div class="wrap">
+    <div class="conv rv">
+      <p class="u u-file"><span class="fc"><i data-lucide="file-text"></i>clip-brief.txt<b>1 KB</b></span><span>Show me what eight seconds looks like.</span></p>
+      <div class="a">
+        <span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        <div>
+          <p class="q-lab">A clip, attached</p>
+          <h2 class="h2" id="h-out">Eight seconds each. Vertical when you ask.</h2>
+        </div>
+      </div>
+    </div>
+    <div class="reply-body">
+    <div class="gal">
+      <div class="rv gal-att">
+        <div class="att-top"><i data-lucide="paperclip"></i><b id="galFile">dawn-mist.mp4</b><span id="galBadge">clip-lite · 16:9 · 8 s</span></div>
+        <div class="gal-v" id="galV">
+          <video id="galVid" data-auto muted playsinline loop preload="none" poster="../assets/clips/dawn-mist.jpg" src="../assets/clips/dawn-mist.mp4"></video>
+          <span class="side l"></span><span class="side r"></span><span class="win"></span>
+        </div>
+        <div class="gctl">
+          <div class="seg" role="group" aria-label="Aspect ratio" id="galAsp">
+            <button type="button" data-a="16:9" aria-pressed="true">16:9</button>
+            <button type="button" data-a="9:16" aria-pressed="false">9:16</button>
+          </div>
+          <p id="galAspTx">The full frame, for long videos.</p>
+        </div>
+      </div>
+      <div class="gal-r rv">
+        <p class="gl">The one line that made it</p>
+        <p class="gq" id="galQ">“Drone over forested rock spires at first light, mist in the valley.”</p>
+        <div class="gp"><b id="galP">$0.0088</b><span>per clip on Pro<br>failed renders: $0</span></div>
+        <div class="gacts">
+          <button class="btn btn-pri" type="button" id="galCopy"><i data-lucide="clipboard-copy"></i><span class="lbl-a">Copy prompt</span><span class="lbl-b">Copied ✓</span></button>
+        </div>
+        <p class="glink" id="galLink" hidden><a class="link" href="#prompts" id="galLinkA">Part of a prompt <i data-lucide="arrow-right"></i></a></p>
+      </div>
+    </div>
+    <div class="film rv" id="film" role="group" aria-label="More clips in this thread"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 PRICING -->
+<section class="sec" id="pricing" aria-labelledby="h-pricing">
+  <div class="wrap">
+    <div class="conv rv">
+      <p class="u u-sm">I want 30 Shorts a day. Which plan?</p>
+      <div class="a">
+        <span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        <div>
+          <p class="q-lab">Your AI, doing the maths</p>
+          <h2 class="h2" id="h-pricing">Tell us your volume. We'll tell you the plan.</h2>
+          <p class="lede">Prepaid monthly plans with a video and an image allowance. Allowances reset every month. Edit, extend and avatars are pay per use on any plan.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc rv">
+      <div class="calc-l">
+        <div class="row">
+          <label for="perDay">Shorts per day <b id="perDayV">30</b></label>
+          <input class="range" type="range" id="perDay" min="1" max="300" step="1" value="30" style="margin-top:0">
+        </div>
+        <div class="row">
+          <span class="lb">Clips per Short (8 s each)</span>
+          <div class="seg" role="group" aria-label="Clips per Short" id="clipsSeg">
+            <button type="button" data-v="1" aria-pressed="false">1</button>
+            <button type="button" data-v="2" aria-pressed="false">2</button>
+            <button type="button" data-v="3" aria-pressed="true">3</button>
+            <button type="button" data-v="4" aria-pressed="false">4</button>
+          </div>
+        </div>
+        <div class="row sw">
+          <span>Add a cover image to each Short</span>
+          <button class="toggle" type="button" role="switch" aria-checked="true" id="coverT" aria-label="Cover image"></button>
+        </div>
+      </div>
+      <div class="calc-r" aria-live="polite">
+        <div class="big"><b id="cPlan">Pro · $70</b><span id="cPlanS">a month covers it</span></div>
+        <div><div class="k">Each Short at your plan's rate</div><div class="v" id="cPer">$0.0299</div></div>
+        <div><div class="k">Typical per-second API</div><div class="v"><s class="strike" id="cTyp">$2.40–$12.00</s></div></div>
+        <div class="use">
+          <div class="k" style="display:flex;justify-content:space-between"><span id="cUseL">2,700 of 8,000 videos a month</span><span id="cUseP">34%</span></div>
+          <div class="meter"><i id="cUseBar" style="width:34%"></i></div>
+        </div>
+        <p class="free" id="cFree">Or the Free plan: same volume, one at a time, standard queue. Fine for testing, slow for 30 a day.</p>
+      </div>
+    </div>
+
+    <div class="rv" style="overflow-x:auto">
+      <table class="plans" id="plans">
+        <thead><tr><th>Plan</th><th>Price</th><th>Videos / month</th><th>Images / month</th><th>At a time</th><th>Queue</th><th><span class="sr">Choose</span></th></tr></thead>
+        <tbody>
+          <tr data-p="free"><td><div class="pn">Free<small>Try everything</small><span class="recl"></span></div></td><td class="c-pr"><span class="pp">$0</span></td><td data-l="Videos" class="num">Unlimited</td><td data-l="Images" class="num">Unlimited</td><td data-l="At a time" class="num">1</td><td data-l="Queue">Standard</td><td class="c-btn"><a class="btn btn-ghost" href="#start">Start free</a></td></tr>
+          <tr data-p="starter"><td><div class="pn">Starter<small>One channel</small><span class="recl"></span></div></td><td class="c-pr"><span class="pp">$30<small>/mo</small></span></td><td data-l="Videos" class="num">2,000</td><td data-l="Images" class="num">5,000</td><td data-l="At a time" class="num">4</td><td data-l="Queue">Standard</td><td class="c-btn"><a class="btn btn-ghost" href="#start">Get API key</a></td></tr>
+          <tr data-p="pro" class="rec"><td><div class="pn">Pro<small>Lowest price per video</small><span class="recl"></span></div></td><td class="c-pr"><span class="pp">$70<small>/mo</small></span></td><td data-l="Videos" class="num">8,000</td><td data-l="Images" class="num">20,000</td><td data-l="At a time" class="num">4</td><td data-l="Queue">Priority</td><td class="c-btn"><a class="btn btn-pri" href="#start">Get API key</a></td></tr>
+          <tr data-p="advanced"><td><div class="pn">Advanced<small>Several channels</small><span class="recl"></span></div></td><td class="c-pr"><span class="pp">$250<small>/mo</small></span></td><td data-l="Videos" class="num">25,000</td><td data-l="Images" class="num">50,000</td><td data-l="At a time" class="num">8</td><td data-l="Queue">High priority</td><td class="c-btn"><a class="btn btn-ghost" href="#start">Get API key</a></td></tr>
+          <tr data-p="dedicated"><td><div class="pn">Dedicated<small>Your own node</small><span class="recl"></span></div></td><td class="c-pr"><span class="pp">$400<small>/mo</small></span></td><td data-l="Allowance" colspan="2" class="span2">Your own node, no monthly limits</td><td data-l="At a time" class="num">16</td><td data-l="Queue">Highest priority</td><td class="c-btn"><a class="btn btn-ghost" href="#start">Talk to us</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ppu rv">
+      <div><h3>Pay per use, on any plan</h3><p>From the same balance. Your cap applies.</p></div>
+      <div class="it"><b>$0.15</b><span>per successful Scena clip, edit or extend</span><code>scena-flash</code></div>
+      <div class="it"><b>$0.25<small style="font-size:var(--f3);font-weight:400;color:var(--tx2)"> /min</small></b><span>Standard talking avatar</span><code>avatar-standard</code></div>
+      <div class="it"><b>$0.55<small style="font-size:var(--f3);font-weight:400;color:var(--tx2)"> /min</small></b><span>Studio avatar, more expressive face and hands</span><code>avatar-studio</code></div>
+    </div>
+    <div class="reassure">
+      <span><i data-lucide="circle-check"></i>Failed and cancelled renders never count</span>
+      <span><i data-lucide="circle-check"></i>Price shown before every job</span>
+      <span><i data-lucide="circle-check"></i>One balance for video, images and avatars</span>
+      <span><i data-lucide="circle-check"></i>No training on your prompts or outputs</span>
+    </div>
+    <div class="pband rv">
+      <div class="pband-t"><p class="h3">Skip the table. Let your AI pick.</p><p class="muted">Paste one paragraph. It reads the docs, asks your volume and shows the price first.</p></div>
+      <button class="btn btn-pri btn-lg" type="button" id="priceCopy"><i data-lucide="clipboard-copy"></i><span class="lbl-a">Copy this prompt for your AI</span><span class="lbl-b">Copied ✓ Paste it into your assistant</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 9 PROOF -->
+<section class="sec" id="proof" aria-labelledby="h-proof">
+  <div class="wrap">
+    <div class="conv rv">
+      <p class="u">What if a render fails at 3 am?</p>
+      <div class="a">
+        <span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+        <div>
+          <p class="q-lab">Something you can check yourself</p>
+          <h2 class="h2" id="h-proof">You pay for clips that arrive. Nothing else.</h2>
+          <p class="lede">Failed and cancelled renders never count. Pick how tonight goes and watch the bill change.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reply-body pf">
+      <div class="pf-l rv">
+        <div class="seg pf-seg" role="group" aria-label="How tonight's run goes">
+          <button type="button" data-run="ok" aria-pressed="true">All arrive</button>
+          <button type="button" data-run="fail" aria-pressed="false">2 fail</button>
+          <button type="button" data-run="cancel" aria-pressed="false">Cancel at 3 am</button>
+        </div>
+        <div class="pf-folder">
+          <p class="pf-h"><span class="path"><i data-lucide="folder-open"></i>exports/tonight/</span><span id="pfCount">90 clips saved</span></p>
+          <div class="pf-grid" id="pfGrid">
+          <div class="pf-t"><img src="../assets/clips/switchback.jpg" alt="Mountain road" loading="lazy"><span class="x"><i data-lucide="circle-slash"></i><span></span></span></div>
+          <div class="pf-t"><img src="../assets/clips/eagle.jpg" alt="Eagle" loading="lazy"><span class="x"><i data-lucide="circle-slash"></i><span></span></span></div>
+          <div class="pf-t"><img src="../assets/clips/pines.jpg" alt="Forest fog" loading="lazy"><span class="x"><i data-lucide="circle-slash"></i><span></span></span></div>
+          <div class="pf-t"><img src="../assets/clips/sandstone.jpg" alt="Canyon" loading="lazy"><span class="x"><i data-lucide="circle-slash"></i><span></span></span></div>
+          <div class="pf-t"><img src="../assets/clips/dawn-mist.jpg" alt="Rock spires" loading="lazy"><span class="x"><i data-lucide="circle-slash"></i><span></span></span></div>
+          <div class="pf-t"><img src="../assets/clips/gold-foundry.jpg" alt="Foundry" loading="lazy"><span class="x"><i data-lucide="circle-slash"></i><span></span></span></div>
+          </div>
+          <p class="pf-cap">Frames from unedited clip-lite clips, cropped to 9:16.</p>
+        </div>
+      </div>
+      <div class="pf-r rv">
+        <div class="rcpt" aria-live="polite">
+          <p class="rcpt-h"><span>Tonight, 30 Shorts</span><span>at Pro rates</span></p>
+          <dl>
+            <div><dt>Clips requested</dt><dd>90</dd></div>
+            <div><dt>Arrived, counted</dt><dd id="rA">90 × $0.0088</dd></div>
+            <div class="z"><dt id="rFl">Failed or cancelled</dt><dd id="rF">0 × $0</dd></div>
+            <div class="tot"><dt>Tonight costs</dt><dd id="rT">$0.79</dd></div>
+          </dl>
+          <p class="rcpt-n" id="rN">Counted against the Pro allowance: 90 of 8,000 videos this month.</p>
+        </div>
+      </div>
+      <ul class="pf-g rv">
+        <li><b>$0</b><span><strong>Free plan, no card.</strong> Unlimited videos and images, one at a time.</span></li>
+        <li><b>Monthly</b><span><strong>Cancel any month.</strong> Allowances reset each month; nothing locks you in.</span></li>
+        <li><b>2.4M</b><span><strong>videos made so far.</strong> <i class="dot" aria-hidden="true"></i>All systems normal.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="sec" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <div class="faq-l rv">
+      <h2 class="h2" id="h-faq">Questions people ask before they ask their AI.</h2>
+      <p class="muted">Still unsure? Paste our llms.txt link into your assistant and ask it. That is what it's for.</p>
+    </div>
+    <div class="qa rv" id="qa">
+      <div class="qa-i open"><button type="button" aria-expanded="true"><span>Do I need to know how to code?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>No. If you can describe what you want, your assistant writes and runs the code. You read the price it shows you and say yes or no. No software background needed.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>Which assistants work?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>Any assistant that can read a web page can use llms.txt. Assistants that run terminal commands can use the CLI, assistants with MCP support can add AcmeAPI as a tool, and no-code automation tools can call the HTTP API directly.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>What exactly does my AI read?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>acme.example/llms.txt: a short plain-text guide with models, prices, endpoints and rules for agents. For details it can read llms-full.txt or our OpenAPI 3.1 file, which list every parameter and example.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>How do I stop my AI from spending too much?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>Plan videos and images come out of a fixed monthly allowance, so they can't exceed what you prepaid. For pay-per-use (edits, extends, avatars) you set a monthly spending cap. Every job also returns its price before it runs.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>What happens when a render fails?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>Nothing is charged. Failed and cancelled renders never count against your allowance or your balance. You get a <code>task.failed</code> webhook so your script can try again.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>What does "4 at a time" mean?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>How many of your jobs render at the same moment. More send fine, they just wait their turn. Free runs one at a time, Starter and Pro four, Advanced eight, Dedicated sixteen on your own node.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>How long can a video be?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>clip-lite makes clips of about 8 seconds; your script joins them for longer Shorts. scena-flash makes 3 to 15 second clips and can extend a clip by 3 to 10 seconds at a time, up to about 34 seconds.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>Do you train on my prompts or videos?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>No. We don't train on your prompts or on anything you make.</p></div></div></div></div>
+      <div class="qa-i"><button type="button" aria-expanded="false"><span>Is there a free plan?</span><span class="pm"><i data-lucide="plus"></i></span></button><div class="qa-a"><div><div class="rep"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p>Yes. Free costs $0 and includes unlimited videos and images, one at a time, in the standard queue. It is the easiest way to let your AI build and test a pipeline before you pick a plan. Paid plans are monthly; cancel any month.</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 START -->
+<section class="sec start" id="start" aria-labelledby="h-start">
+  <div class="wrap">
+    <h2 class="h2 rv" id="h-start">Paste one paragraph. Your AI does the rest.</h2>
+    <p class="lede rv">It reads our docs, asks what you want to make, and asks for a key when it needs one.</p>
+    <div class="start-conv rv">
+      <div class="msg-ai"><span class="ai-mark" aria-hidden="true"><i data-lucide="sparkles"></i></span><p class="say">Ready when you are. Paste this and I'll set AcmeAPI up in your project.</p></div>
+      <div class="cmp">
+        <div class="cmp-body"><span id="starterTx">Read <code>https://acme.example/llms.txt</code> and set up AcmeAPI in this project. Ask me what I want to make, show me the price before you run anything, keep my key in <code>ACME_KEY</code>, and stop if a job would pass my monthly cap.</span><span class="caret" aria-hidden="true"></span></div>
+        <div class="cmp-bar">
+          <span class="hint"><i data-lucide="message-square-text"></i>Works in any assistant that can read a link</span>
+          <button class="btn btn-pri" type="button" id="starterCopy"><span class="lbl-a">Copy prompt</span><span class="lbl-b">Copied ✓</span><i data-lucide="arrow-up"></i></button>
+        </div>
+      </div>
+    </div>
+    <form class="keyform rv" id="keyform" novalidate>
+      <p class="lead">Then get your key. Free plan, no card.</p>
+      <label for="email" class="sr">Email</label>
+      <input class="field" id="email" type="email" placeholder="you@yourchannel.com" autocomplete="email" required>
+      <button class="btn btn-quiet" type="submit"><i data-lucide="key-round"></i>Get free API key</button>
+      <p class="ferr" id="ferr" aria-live="polite"></p>
+    </form>
+    <div class="ok-state" id="okState" role="status"><i data-lucide="mail-check"></i><div><b>Your key is on its way.</b><span id="okTx">Check your inbox. Paste the key into your assistant when it asks, or save it as ACME_KEY.</span></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a href="#top" class="logo" aria-label="AcmeAPI home">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="23" height="15" rx="5" stroke="var(--acc)" stroke-width="2"/><path d="M8 20.5v4l4.5-4" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="9.5" width="4" height="7" rx="1.2" fill="var(--acc)"/><rect x="15" y="9.5" width="4" height="7" rx="1.2" fill="var(--acc)" opacity=".5"/></svg>
+          AcmeAPI
+        </a>
+        <p class="blurb">One API key for video, images and talking avatars. Built so your AI can use it.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#compare">Video</a></li><li><a href="#prompts">Images</a></li><li><a href="#pricing">Avatars</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>For your AI</h4><ul><li><a href="#reads">llms.txt</a></li><li><a href="#reads">llms-full.txt</a></li><li><a href="#agents">OpenAPI 3.1</a></li><li><a href="#agents">CLI</a></li><li><a href="#agents">Webhooks</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Status</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-b">
+      <span class="status"><i></i>All systems normal · 2.4 million videos made</span>
+      <span class="legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Acceptable use</a><span>© 2026 AcmeAPI</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const icons = () => { if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); };
+  const copy = (btn, text) => {
+    const done = () => { btn.classList.add('copied'); clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove('copied'), 2200); };
+    try { navigator.clipboard.writeText(text).then(done, done); } catch (e) { done(); }
+  };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  /* ---------- smooth in-page links ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = document.querySelector(id); if (!t) return;
+    e.preventDefault(); t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', id);
+  });
+
+  /* ---------- mobile menu ---------- */
+  const hdr = $('.hdr'), mb = $('.menu-btn');
+  const setMenu = open => { hdr.classList.toggle('menu-open', open); mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  mb.addEventListener('click', () => setMenu(!hdr.classList.contains('menu-open')));
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  $('#scrim').addEventListener('click', () => setMenu(false));
+  document.addEventListener('click', e => { if (hdr.classList.contains('menu-open') && !hdr.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
+
+  /* ---------- hero transcript (signature) ---------- */
+  const K = s => `<span class="k">${s}</span>`, S = s => `<span class="s">${s}</span>`;
+  const SC = {
+    rss: {
+      proj: '~/northwind-shorts', ph: 'Make 30 Shorts a day from my RSS feed…',
+      user: 'Make 30 Shorts a day from my RSS feed. Vertical, about 24 s each, saved to <code>/exports</code> by 6 am. Use AcmeAPI: <code>acme.example/llms.txt</code>',
+      prompt: 'Use AcmeAPI (docs: https://acme.example/llms.txt). Build me a script that turns each new post in my RSS feed into a 24-second vertical Short: three 8-second clip-lite clips at 9:16 plus one pixa-2 cover image. Make 30 a day, save them to ./exports by 06:00, and show me the price before anything runs. My key is in ACME_KEY.',
+      steps: [
+        { ic: 'book-open', p: 'Reading acme.example/llms.txt', d: 'Read acme.example/llms.txt', m: 'models, prices, rules',
+          work: [`${K('GET')} https://acme.example/llms.txt`, `  clip-lite    ${S('$0.0088')} per video on Pro`, `  pixa-2   ${S('$0.0035')} per image on Pro`, '  rules: price first · idempotency keys · stop at the cap'] },
+        { ic: 'file-code-2', p: 'Writing rss_shorts.py', d: 'Wrote rss_shorts.py', m: '64 lines', code: `${K('for')} post ${K('in')} feed.new_posts(limit=${S('30')}):\n    clips = [acme.video(scene, model=${S('"clip-lite"')}, aspect=${S('"9:16"')})\n             ${K('for')} scene ${K('in')} split_into_scenes(post, n=${S('3')})]\n    cover = acme.image(post.title, model=${S('"pixa-2"')}, aspect=${S('"9:16"')})\n    save_short(clips, cover, folder=${S('"exports/"')})` },
+        { ic: 'receipt', p: 'Working out the price', d: 'Price before run', m: '$0.0299 a Short',
+          work: [`3 clips  × $0.0088   = $0.0264`, `1 cover  × $0.0035   = $0.0035`, `${S('1 Short              = $0.0299')}`, `30 a day for a month = 2,700 videos + 900 images → ${K('Pro')}`] },
+        { ic: 'play', p: 'Test run: 3 Shorts from today’s posts', d: 'Test run: 3 Shorts saved', m: 'exports/2026-12-02/',
+          work: [`Short 1 of 3 · Why roads curve   · 3 clips ${K('✓')}`, `Short 2 of 3 · Riding the wind   · 3 clips ${K('✓')}`, `Short 3 of 3 · Forest fog        · 3 clips ${K('✓')}`] }
+      ],
+      out: () => `<div class="fanrow"><div class="fan">${[['switchback', 'Why roads curve', '50% 50%'], ['eagle', 'Riding the wind', '52% 50%'], ['pines', 'Forest fog', '50% 50%']].map(([v, t, pos]) => `<div class="short"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/${v}.jpg" src="../assets/clips/${v}.mp4" style="object-position:${pos}"></video><span class="dur">0:24</span><span class="cap">${t}</span></div>`).join('')}</div>
+        <div class="fan-tx"><p class="fk"><i data-lucide="calendar-clock"></i>Test run done · 3 saved</p><p class="fh">30 Shorts queued for 06:00 every day</p><p class="say">2,700 videos and 900 images a month fit the <b>Pro plan at $70</b>, using 34% of its videos.</p></div></div>`,
+      end: null
+    },
+    thumbs: {
+      proj: '~/channel-uploads', ph: 'Make 4 thumbnail options for every upload…',
+      user: 'Every time I upload a video, make 4 thumbnail options at 16:9 from the title and save them next to the file.',
+      prompt: 'Use AcmeAPI (docs: https://acme.example/llms.txt). Watch my ./uploads folder. For every new video, make 4 thumbnail options at 16:9 with pixa-pro from the video title, and save them next to the file. Show me the price before you run anything. My key is in ACME_KEY.',
+      steps: [
+        { ic: 'book-open', p: 'Reading acme.example/llms.txt', d: 'Read acme.example/llms.txt', m: '1–4 images a call',
+          work: [`${K('GET')} https://acme.example/llms.txt`, `  pixa-pro  ${S('$0.0035')} per image on Pro`, '  images: 1–4 per call · 16:9, 9:16, 1:1, 4:3, 3:4', '  rules: price first · idempotency keys'] },
+        { ic: 'file-code-2', p: 'Writing watch_uploads.js', d: 'Wrote watch_uploads.js', m: '41 lines', code: `watch(${S('"uploads/"')}, ${K('async')} (file) => {\n  ${K('const')} title = titleFrom(file);\n  ${K('const')} imgs = ${K('await')} acme.images({ prompt: title, n: ${S('4')},\n    model: ${S('"pixa-pro"')}, aspect: ${S('"16:9"')} });\n  saveNextTo(file, imgs);\n});` },
+        { ic: 'receipt', p: 'Working out the price', d: 'Price before run', m: '$0.0140 an upload',
+          work: ['4 images × $0.0035 = $0.0140 per upload', '20 uploads a month = 80 images', `${S('Fits the Free plan, one at a time')}`] },
+        { ic: 'play', p: 'Test run on “Desert light at 6 am”', d: 'Test run: 4 options saved', m: 'uploads/desert-light/',
+          work: ['Title: “Desert light at 6 am”', `${K('POST')} /v1/images/generations · n = 4`, `4 of 4 saved to uploads/desert-light/ ${K('✓')}`] }
+      ],
+      out: () => `<div class="thumbs">${[['sandstone', 'Desert light at 6 am'], ['dawn-mist', 'Desert light at 6 am'], ['switchback', 'Chasing first light'], ['pines', 'Before the sun gets up']].map(([v, t], i) => `<div class="thumb${i === 0 ? ' pick' : ''}"><img src="../assets/clips/${v}.jpg" alt="Thumbnail option ${i + 1}" loading="lazy"><span class="n">${i + 1}</span><span class="tt">${t}</span></div>`).join('')}</div>`,
+      end: '20 uploads a month is 80 images. The <b>Free plan</b> covers that, one at a time. On Pro it would use 0.4% of the image allowance.'
+    },
+    brief: {
+      proj: '~/morning-brief', ph: 'Turn my top 3 posts into a 60-second presenter video…',
+      user: 'Each morning, turn the top 3 posts in my feed into a 60-second presenter video with captions.',
+      prompt: 'Use AcmeAPI (docs: https://acme.example/llms.txt). Every morning at 07:00, take the top 3 posts from my RSS feed, write a 60-second script, and make a talking-avatar video with captions using avatar-standard (Standard). Save it to ./briefs and show me the price before anything runs. My key is in ACME_KEY.',
+      steps: [
+        { ic: 'book-open', p: 'Reading acme.example/llms.txt', d: 'Read acme.example/llms.txt', m: 'avatars from $0.25/min',
+          work: [`${K('GET')} https://acme.example/llms.txt`, `  avatar-standard  Standard  ${S('$0.25')} per minute`, `  avatar-studio   Studio    ${S('$0.55')} per minute`, '  rules: price first · webhooks for long jobs'] },
+        { ic: 'file-code-2', p: 'Writing brief.py', d: 'Wrote brief.py', m: '52 lines', code: `script = write_script(feed.top(${S('3')}), seconds=${S('60')})\nvideo = acme.avatar_video(\n    avatar=${S('"arthur"')}, model=${S('"avatar-standard"')},\n    script=script, captions=${K('True')}, aspect=${S('"16:9"')})\nvideo.save(${S('"briefs/"')})` },
+        { ic: 'receipt', p: 'Working out the price', d: 'Price before run', m: '$0.25 a day',
+          work: ['~1 min × $0.25 = $0.25 a day', '30 days        = $7.50 a month', `${S('Pay per use, inside your monthly cap')}`] },
+        { ic: 'play', p: 'Test run: today’s brief', d: 'Test run: today’s brief, 0:58', m: 'briefs/2026-12-02.mp4',
+          work: ['Script: 148 words · about 58 s', `${K('POST')} /v1/avatars/videos · avatar-standard`, `task.succeeded → briefs/2026-12-02.mp4 ${K('✓')}`] }
+      ],
+      out: () => `<div class="player speaking"><div class="frame"><img src="../assets/people/person_arthur_studio.jpg" alt="Arthur, a Standard avatar, presenting"><p class="capt" id="capt"></p></div><div class="bar"><span class="who">Arthur · Standard</span><span class="wave">${Array.from({ length: 34 }, (_, i) => `<i style="height:${20 + Math.round(Math.abs(Math.sin(i * 1.7)) * 70)}%;animation-delay:${(i % 7) * 0.09}s"></i>`).join('')}</span><span class="tm">0:58</span></div></div>`,
+      end: 'Scheduled daily at 07:00. About <b>$7.50 a month</b>, pay per use on any plan. A Studio face would be $0.55 a minute.'
+    }
+  };
+  const body = $('#chatBody'), stTx = $('#chatStateTx'), stEl = $('#chatState'), pl = $('#chatPl');
+  let cur = 'rss', runId = 0, captT = null;
+
+  const build = k => {
+    const s = SC[k];
+    let h = `<div class="st msg-user">${s.user}</div>`;
+    h += `<div class="st msg-ai" data-g="steps"><span class="ai-mark"><i data-lucide="sparkles"></i></span><div class="steps">`;
+    s.steps.forEach((x, i) => {
+      h += `<div class="step st" data-i="${i}"><span class="ico"><i data-lucide="${x.ic}"></i></span><span class="t" data-p="${esc(x.p)}" data-d="${esc(x.d)}">${x.d}</span><span class="m">${x.m}</span>`;
+      if (x.code) h += `<button type="button" class="peek" aria-expanded="false">Code</button>`;
+      h += `<span class="spin" aria-hidden="true"></span><span class="ok"><i data-lucide="check"></i></span></div>`;
+      h += `<pre class="codepeek" data-i="${i}">${x.code || ''}</pre>`;
+    });
+    h += `</div></div>`;
+    h += `<div class="st outs">${s.out()}</div>`;
+    if (s.end) h += `<div class="st msg-ai"><span class="ai-mark"><i data-lucide="sparkles"></i></span><p class="say">${s.end}</p></div>`;
+    body.innerHTML = h;
+    $('#projName').textContent = s.proj;
+    $('#composerTx').textContent = s.ph;
+    icons();
+    if (window.watchVideos) window.watchVideos(body);
+    $$('.peek', body).forEach(b => b.addEventListener('click', () => {
+      const pre = b.closest('.step').nextElementSibling; const open = !pre.classList.contains('open');
+      pre.innerHTML = SC[cur].steps[+pre.dataset.i].code;
+      pre.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide' : 'Code';
+    }));
+    startCaptions(k);
+  };
+
+  const CAPT = 'Good morning. Three stories today, starting with the bridge that opened two years early.'.split(' ');
+  function startCaptions(k) {
+    clearInterval(captT);
+    const c = $('#capt', body); if (!c || k !== 'brief') return;
+    c.innerHTML = CAPT.map(w => `<span class="w">${w}</span>`).join(' ');
+    const ws = $$('.w', c); let i = 0;
+    const tick = () => { ws.forEach((w, j) => w.classList.toggle('on', j <= i)); i = (i + 1) % (ws.length + 4); };
+    tick(); if (!RM) captT = setInterval(tick, 320); else ws.forEach(w => w.classList.add('on'));
+  }
+
+  let spd = 1;
+  const sleep = ms => new Promise(r => setTimeout(r, ms * spd));
+  function setState(running, t, frac) {
+    stEl.classList.toggle('run', running); stTx.textContent = t;
+    pl.classList.toggle('on', running); pl.style.width = ((frac || 0) * 100) + '%';
+  }
+  async function play(k, fast) {
+    const id = ++runId; spd = fast ? .55 : 1;
+    build(k);
+    const s = SC[k];
+    if (RM) { setState(false, `Done · ${s.steps.length} steps`); return; }
+    const items = $$('.st', body).filter(el => !el.classList.contains('step'));
+    const steps = $$('.step', body);
+    items.forEach(el => el.classList.add('wait'));
+    steps.forEach(el => el.classList.add('wait'));
+    body.scrollTop = 0;
+    const toEnd = () => { body.scrollTop = body.scrollHeight; };
+    const show = async el => { el.classList.remove('wait'); el.classList.add('enter'); await sleep(20); el.classList.remove('enter'); toEnd(); };
+    const n = steps.length;
+    setState(true, 'Reading your ask', .04);
+    await show(items[0]); await sleep(650); if (id !== runId) return;
+    await show(items[1]);
+    for (let i = 0; i < n; i++) {
+      const st = steps[i], t = $('.t', st), pre = st.nextElementSibling, x = s.steps[i];
+      if (i > 0) steps[i - 1].nextElementSibling.classList.remove('open');
+      t.textContent = t.dataset.p + '…'; st.classList.add('pending');
+      setState(true, `Step ${i + 1} of ${n}`, (i + .35) / n);
+      await show(st);
+      const lines = x.code ? x.code.split('\n') : (x.work || []);
+      pre.innerHTML = ''; pre.classList.add('open', 'typing'); toEnd();
+      for (let j = 0; j < lines.length; j++) {
+        await sleep(j === 0 ? 220 : 160); if (id !== runId) return;
+        pre.innerHTML += (j ? '\n' : '') + lines[j]; toEnd();
+      }
+      pre.classList.remove('typing');
+      await sleep(i === n - 1 ? 650 : 420); if (id !== runId) return;
+      t.textContent = t.dataset.d; st.classList.remove('pending');
+      setState(true, `Step ${i + 1} of ${n}`, (i + 1) / n);
+      await sleep(200); if (id !== runId) return;
+    }
+    const last = steps[n - 1].nextElementSibling; last.classList.remove('open');
+    steps.forEach(st => { const pre = st.nextElementSibling, x = s.steps[+st.dataset.i]; pre.innerHTML = x.code || ''; });
+    await show(items[2]);
+    if (items[3]) { await sleep(700); if (id !== runId) return; await show(items[3]); }
+    setState(false, `Done · ${n} steps`, 1);
+  }
+
+  $$('.ask').forEach(b => b.addEventListener('click', () => {
+    cur = b.dataset.s;
+    $$('.ask').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    play(cur);
+  }));
+  $('#replay').addEventListener('click', () => play(cur));
+  $('#send').addEventListener('click', () => play(cur));
+  const heroCopy = $('#heroCopy');
+  const hint = on => { const u = $('.msg-user', body); if (u) u.classList.toggle('hint', on); };
+  heroCopy.addEventListener('click', e => { copy(e.currentTarget, SC[cur].prompt); hint(true); setTimeout(() => hint(false), 1600); });
+  ['mouseenter', 'focus'].forEach(ev => heroCopy.addEventListener(ev, () => hint(true)));
+  ['mouseleave', 'blur'].forEach(ev => heroCopy.addEventListener(ev, () => hint(false)));
+  if (RM) { build('rss'); setState(false, 'Done · 4 steps', 1); } else { play('rss', true); }
+
+  /* ---------- llms.txt viewer ---------- */
+  const SHORT = [
+    ['lh1', '# AcmeAPI'],
+    ['lq', '> One API key for video, images and talking avatars.'],
+    ['lq', '> Prepaid monthly plans. Failed and cancelled renders never count.'],
+    ['', ''],
+    ['', 'Base URL: https://api.acme.example'],
+    ['', 'Auth: header  Authorization: Bearer $ACME_KEY'],
+    ['', 'Keys look like acme_live_7Hc2…  Never print a key in logs.'],
+    ['', ''],
+    ['lh2', '## Models'],
+    ['', '- clip-lite: video, ~8 s, 720p (1080p = 2 units), 16:9 or 9:16, optional start image'],
+    ['', '- scena-flash: video 3–15 s, edit a clip, extend 3–10 s (up to ~34 s). $0.15 per success'],
+    ['', '- pixa-pro | pixa-2.1 | pixa-2: images, 1–4 per call, up to 4 references'],
+    ['', '- avatar-standard (Standard, $0.25/min) | avatar-studio (Studio, $0.55/min)'],
+    ['', '- Plan rates from $0.0088 per video and $0.0035 per image (Pro)'],
+    ['', ''],
+    ['lh2', '## Endpoints'],
+    ['', 'POST /v1/video/generations'],
+    ['', 'POST /v1/video/edit'],
+    ['', 'POST /v1/video/extend'],
+    ['', 'POST /v1/images/generations'],
+    ['', 'POST /v1/avatars/videos'],
+    ['', 'GET  /v1/tasks/{id}          status and result URLs'],
+    ['', 'GET  /v1/usage               allowance left, spend this month, cap'],
+    ['', 'Webhooks: task.succeeded, task.failed'],
+    ['', ''],
+    ['lh2', '## Rules for agents'],
+    ['', '- Tell the user the price before you start a job. Wait for a yes.'],
+    ['', '- Send an Idempotency-Key with every POST, so a retry never charges twice.'],
+    ['', '- Poll GET /v1/tasks/{id} every few seconds, or listen for webhooks.'],
+    ['', '- If a job would pass the user’s monthly cap, stop and ask.'],
+    ['', '- Full details: https://acme.example/llms-full.txt and /openapi.json (OpenAPI 3.1)']
+  ];
+  const FULL = [
+    ['lh1', '# AcmeAPI: full reference for agents'],
+    ['lq', '> Everything in llms.txt, plus every parameter, response and error.'],
+    ['lq', '> Generated from our OpenAPI 3.1 file.'],
+    ['', ''],
+    ['lh2', '## POST /v1/video/generations'],
+    ['', 'Create a video. Returns a task right away; poll it or wait for a webhook.'],
+    ['', ''],
+    ['', 'Body (JSON):'],
+    ['', '  model         "clip-lite" | "scena-flash"'],
+    ['', '  prompt        string, what should happen on screen'],
+    ['', '  aspect_ratio  "16:9" | "9:16"'],
+    ['', '  resolution    "720p" (1 unit) | "1080p" (2 units)'],
+    ['', '  start_image   optional URL, the first frame'],
+    ['', '  duration      scena-flash only, 3–15 seconds'],
+    ['', ''],
+    ['lh2', '## Response'],
+    ['', '  { "id": "task_8f2c1d", "status": "queued",'],
+    ['', '    "price": { "units": 1, "usd": 0.0088 } }'],
+    ['', ''],
+    ['lh2', '## Before every job'],
+    ['', '  Tell the user the price first and wait for a yes.'],
+    ['', '  Prices per model are in llms.txt under ## Models.'],
+    ['', ''],
+    ['lh2', '## Webhooks'],
+    ['', '  task.succeeded  the result URLs are ready.'],
+    ['', '  task.failed     nothing was charged. Safe to try again.'],
+    ['', ''],
+    ['lh2', '## Install the CLI (one line)'],
+    ['', '  curl -fsSL https://acme.example/cli.sh | sh']
+  ];
+  const linesEl = $('#lines');
+  let file = 'short';
+  const renderDoc = () => {
+    const L = file === 'short' ? SHORT : FULL;
+    linesEl.innerHTML = L.map(([c, t], i) => `<div class="ln ${c}" data-n="${i + 1}"><span class="no">${i + 1}</span><span class="tx">${esc(t) || ' '}</span></div>`).join('');
+    $('#docUrl').textContent = 'https://acme.example/' + (file === 'short' ? 'llms.txt' : 'llms-full.txt');
+    $('#anno').style.opacity = file === 'short' ? '1' : '.45';
+    if (file === 'short') { const p = $('#anno [aria-pressed="true"]'); if (p) hl(p.dataset.r, false); }
+  };
+  const hl = (r, scroll) => {
+    const [a, b] = r.split('-').map(Number);
+    $$('.ln', linesEl).forEach(el => { const n = +el.dataset.n; el.classList.toggle('hl', n >= a && n <= b); });
+    if (scroll) { const t = $(`.ln[data-n="${a}"]`, linesEl); if (t) linesEl.scrollTo({ top: Math.max(0, t.offsetTop - linesEl.offsetTop - 40), behavior: RM ? 'auto' : 'smooth' }); }
+  };
+  $$('#anno button').forEach(b => b.addEventListener('click', () => {
+    if (file !== 'short') { file = 'short'; $$('.doc .seg button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === 'short'))); }
+    $$('#anno button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderDoc(); hl(b.dataset.r, true);
+  }));
+  $$('.doc .seg button').forEach(b => b.addEventListener('click', () => {
+    file = b.dataset.f; $$('.doc .seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); renderDoc(); linesEl.scrollTop = 0;
+  }));
+  $('#docCopy').addEventListener('click', e => copy(e.currentTarget, $('#docUrl').textContent));
+  renderDoc();
+
+  /* ---------- prompt library ---------- */
+  const LIB = [
+    { ic: 'rss', t: '30 Shorts a day from RSS', day: '$0.90/day', img: '../assets/clips/switchback.jpg', v: true, tag: 'clip-lite · 9:16',
+      q: 'Turn each new post in my RSS feed into a 24-second vertical Short: three 8-second clips plus a cover image. 30 a day, saved to ./exports by 6 am. Price first.',
+      calls: [['POST /v1/video/generations', '90 a day'], ['POST /v1/images/generations', '30 a day'], ['GET /v1/tasks/{id}', 'until done']],
+      math: [['90 clips × $0.0088', '$0.79'], ['30 covers × $0.0035', '$0.11']], tot: '$0.90', per: 'a day', note: 'Covered by the Pro plan: 2,700 of 8,000 videos a month.' },
+    { ic: 'image', t: 'Thumbnails for every upload', day: '$0.014/upload', img: '../assets/clips/sandstone.jpg', tag: 'pixa-pro · 16:9',
+      q: 'Whenever a new file lands in ./uploads, make 4 thumbnail options at 16:9 from its title and save them next to it.',
+      calls: [['POST /v1/images/generations', 'n = 4'], ['GET /v1/tasks/{id}', 'until done']],
+      math: [['4 images × $0.0035', '$0.014']], tot: '$0.014', per: 'per upload', note: 'The Free plan covers this too, one at a time.' },
+    { ic: 'user-round', t: 'A daily avatar news brief', day: '$0.25/day', img: '../assets/people/person_arthur_studio.jpg', tag: 'avatar-standard · Arthur',
+      q: 'Every morning, take the top 3 posts from my feed, write a 60-second script and make a captioned presenter video with a Standard avatar.',
+      calls: [['POST /v1/avatars/videos', '1 a day'], ['webhook task.succeeded', 'saves the file']],
+      math: [['1 min × $0.25', '$0.25'], ['30 days', '$7.50 a month']], tot: '$0.25', per: 'a day', note: 'Pay per use on any plan. Studio faces are $0.55 a minute.' },
+    { ic: 'move-horizontal', t: 'Stretch my best clip to 30 s', day: '$0.45 once', img: '../assets/clips/eagle.jpg', tag: 'scena-flash · extend',
+      q: 'Take clips/eagle.mp4 and extend it three times, about 7 seconds each, so it runs close to 30 seconds. Keep the camera move smooth.',
+      calls: [['POST /v1/video/extend', '3 times, in order'], ['GET /v1/tasks/{id}', 'between steps']],
+      math: [['3 extends × $0.15', '$0.45'], ['Only successful ones count', '']], tot: '$0.45', per: 'once', note: 'Pay per use, inside the monthly cap you set.' },
+    { ic: 'wand-sparkles', t: 'Change the light in a clip', day: '$0.15 once', img: '../assets/clips/pines.jpg', tag: 'scena-flash · edit',
+      q: 'Edit clips/pines.mp4 so it looks like late afternoon instead of morning. Keep everything else the same.',
+      calls: [['POST /v1/video/edit', '1 job'], ['GET /v1/tasks/{id}', 'until done']],
+      math: [['1 edit × $0.15', '$0.15']], tot: '$0.15', per: 'once', note: 'Charged only if the edit succeeds.' },
+    { ic: 'layout-grid', t: 'One product shot, four shapes', day: '$0.014/set', img: '../assets/clips/turbine.jpg', tag: 'pixa-2.1 · 1:1',
+      q: 'Using product.jpg as a reference, make the same clean studio shot in 16:9, 9:16, 1:1 and 4:3 for my store and socials.',
+      calls: [['POST /v1/images/generations', '4 calls, 1 reference'], ['GET /v1/usage', 'check allowance']],
+      math: [['4 images × $0.0035', '$0.014']], tot: '$0.014', per: 'per set', note: 'Up to 4 reference images per call.' }
+  ];
+  let li = 0;
+  const rail = $('#rail'), card = $('#libCard');
+  rail.innerHTML = LIB.map((x, i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-i="${i}"><i data-lucide="${x.ic}"></i>${x.t}<span class="pr">${x.day}</span></button>`).join('');
+  const renderLib = () => {
+    const x = LIB[li];
+    card.innerHTML = `<div class="card-in"><div class="pq"><p class="lab">Paste this into your assistant</p><blockquote>“${x.q}”</blockquote>
+      <div class="acts"><button class="btn btn-pri" type="button" id="libCopy"><i data-lucide="clipboard-copy"></i><span class="lbl-a">Copy prompt</span><span class="lbl-b">Copied ✓</span></button></div>
+      <ul class="calls" aria-label="Calls your AI will make">${x.calls.map(([c, n]) => `<li><code>${c}</code><span>${n}</span></li>`).join('')}</ul></div>
+      <div class="pv"><div class="media${x.v ? ' v916' : ''}"><img src="${x.img}" alt="" loading="lazy"><span class="tag">${x.tag}</span></div>
+      <div class="math">${x.math.map(([a, b]) => `<div class="r"><span>${a}</span><b>${b}</b></div>`).join('')}<div class="tot"><span>Your AI will quote</span><b>${x.tot} <span>${x.per}</span></b></div><p class="note">${x.note}</p></div></div></div>`;
+    icons();
+    $('#libCopy').addEventListener('click', e => copy(e.currentTarget, 'Use AcmeAPI (docs: https://acme.example/llms.txt). ' + x.q + ' My key is in ACME_KEY.'));
+  };
+  $$('button', rail).forEach(b => b.addEventListener('click', () => {
+    li = +b.dataset.i; $$('button', rail).forEach(x => x.setAttribute('aria-selected', String(x === b))); renderLib();
+  }));
+  rail.addEventListener('keydown', e => {
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault();
+    const bs = $$('button', rail); const n = (li + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs[n].click(); bs[n].focus();
+  });
+  renderLib();
+
+  /* ---------- plug-in tabs ---------- */
+  const PLUG = {
+    link: { ask: 'My assistant can read links. What do I paste?', cap: 'Paste into any assistant that can read a link.',
+      more: { cap: 'What your assistant does next:', code: '1  Reads acme.example/llms.txt\n2  Asks what you want to make\n3  Shows you the price and waits for your yes\n4  Runs the job and saves the files' },
+      code: 'Read <span class="s">https://acme.example/llms.txt</span> and use AcmeAPI for this project. My key is in <span class="k">ACME_KEY</span>. Show me the price before you run anything.',
+      copy: 'Read https://acme.example/llms.txt and use AcmeAPI for this project. My key is in ACME_KEY. Show me the price before you run anything.',
+      h: 'Nothing to install. One link.', p: 'Your assistant reads one page and writes normal HTTP calls in whatever language your project already uses.', li: ['Works in chat apps, code editors and terminal agents', 'Your AI learns the prices, so it can quote you', 'Nothing to install or update'] },
+    cli: { ask: 'My assistant works in a terminal.', cap: 'Install once, in any terminal.',
+      code: 'curl -fsSL <span class="s">https://acme.example/cli.sh</span> | sh',
+      more: { cap: 'Then ask your assistant in plain words:', code: 'Use the AcmeAPI CLI to make a 9:16 clip of a drone over a pine forest at dawn. Tell me the price first.' },
+      copy: 'curl -fsSL https://acme.example/cli.sh | sh',
+      h: 'One line to install. Your assistant does the typing.', p: 'Terminal agents like Claude Code are at home in a CLI. Install it once and let your assistant run it for you.', li: ['Shows the price before each job runs', 'Same key and same balance as the API', 'Files land in the folder you are working in'] },
+    mcp: { ask: 'My assistant supports tools (MCP).', cap: 'MCP is a standard way to give assistants outside tools. Ask yours:',
+      code: 'Add AcmeAPI as a tool. The docs are at <span class="s">https://acme.example/llms.txt</span> and my key is in <span class="k">ACME_KEY</span>.',
+      copy: 'Add AcmeAPI as a tool. The docs are at https://acme.example/llms.txt and my key is in ACME_KEY.',
+      more: { cap: 'From then on, just ask for what you want:', code: 'Make 4 thumbnail options for my latest upload. Price first.' },
+      h: 'MCP, in plain words: a plug for AI tools.', p: 'Assistants with tool support get AcmeAPI as ready-made tools: make a video, make images, check on a job. You never see the code.', li: ['Video, images and avatars from one key', 'Each job shows its price before it runs', 'Your key stays in your own settings'] },
+    http: { ask: 'I use a no-code automation tool.', cap: 'Any automation tool with an HTTP step.',
+      more: { cap: 'It also comes with', code: 'OpenAPI 3.1 file for tools that import it\nWebhooks: task.succeeded, task.failed\nIdempotency keys make retries safe\nGET /v1/tasks/{id} to check a job' },
+      code: 'POST <span class="s">https://api.acme.example/v1/video/generations</span>\nAuthorization: Bearer <span class="k">acme_live_7Hc2…</span>\nIdempotency-Key: <span class="k">post-4812</span>\n\n{ <span class="s">"model"</span>: <span class="s">"clip-lite"</span>,\n  <span class="s">"prompt"</span>: <span class="s">"mountain road at sunrise"</span>,\n  <span class="s">"aspect_ratio"</span>: <span class="s">"9:16"</span> }',
+      copy: 'POST https://api.acme.example/v1/video/generations\nAuthorization: Bearer YOUR_KEY\nIdempotency-Key: post-4812\n\n{ "model": "clip-lite", "prompt": "mountain road at sunrise", "aspect_ratio": "9:16" }',
+      h: 'No code at all? One HTTP step.', p: 'Drop a request into your automation tool, then catch the task.succeeded webhook to move the file along your pipeline.', li: ['OpenAPI 3.1 file for tools that import it', 'Webhooks for task.succeeded and task.failed', 'Idempotency keys make retries safe'] }
+  };
+  let pt = 'link';
+  const renderPlug = () => {
+    const x = PLUG[pt];
+    $('#plugCap').textContent = x.cap;
+    $('#plugCode').innerHTML = x.code;
+    $('#plugMoreCap').textContent = x.more.cap;
+    const pm = $('#plugMore'); const ml = x.more.code.split('\n');
+    if (ml.every(l => /^\d  /.test(l))) { pm.outerHTML = '<ol class="nsteps" id="plugMore">' + ml.map(l => '<li><i>' + l[0] + '</i><span>' + l.slice(3) + '</span></li>').join('') + '</ol>'; }
+    else if (pm.tagName === 'OL') { pm.outerHTML = '<pre id="plugMore"></pre>'; $('#plugMore').textContent = x.more.code; }
+    else { pm.textContent = x.more.code; }
+    $('#plugAsk').textContent = x.ask;
+    $('#plugText').innerHTML = `<h3>${x.h}</h3><p class="ap">${x.p}</p>`;
+    icons();
+  };
+  const ptabs = $$('#plugTabs button');
+  ptabs.forEach(x => { x.tabIndex = x.dataset.t === pt ? 0 : -1; });
+  ptabs.forEach(b => b.addEventListener('click', () => {
+    pt = b.dataset.t; ptabs.forEach(x => { x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); renderPlug();
+  }));
+  $('#plugTabs').addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return; e.preventDefault();
+    const i = ptabs.findIndex(x => x.dataset.t === pt), n = (i + (e.key === 'ArrowRight' ? 1 : -1) + ptabs.length) % ptabs.length;
+    ptabs[n].click(); ptabs[n].focus();
+  });
+  $('#plugCopy').addEventListener('click', e => copy(e.currentTarget, PLUG[pt].copy));
+  renderPlug();
+
+  /* ---------- guardrails ---------- */
+  const money = n => '$' + n.toFixed(2);
+  let spent = 11.5; const job = 1.8;
+  const cap = $('#cap'), approve = $('#approve');
+  let running = false;
+  const SCALE = 60;
+  const updGuard = () => {
+    if (+cap.value < 5) cap.value = 5;
+    const c = +cap.value, left = c - spent - job;
+    $('#capV').textContent = '$' + c;
+    cap.setAttribute('aria-valuetext', '$' + c);
+    $('#gSpent').textContent = money(spent);
+    $('#gLeft').textContent = left >= 0 ? money(left) : 'over by ' + money(-left);
+    const pc = v => Math.min(100, v / SCALE * 100);
+    $('#mSpent').style.width = pc(spent) + '%';
+    const mj = $('#mJob');
+    mj.style.left = pc(spent) + '%';
+    mj.style.width = (pc(spent + job) - pc(spent)) + '%';
+    mj.classList.toggle('over', left < 0);
+    $('#mBeyond').style.left = pc(c) + '%';
+    const v = $('#verdict');
+    if (left >= 0) {
+      v.classList.remove('block');
+      v.innerHTML = `<i data-lucide="shield-check"></i><span>Inside your cap. ${money(left)} left after this job. Your assistant runs it when you say yes.</span>`;
+      if (!running) approve.disabled = false;
+    } else {
+      v.classList.add('block');
+      v.innerHTML = `<i data-lucide="octagon-pause"></i><span>This job would pass your $${c} cap by ${money(-left)}. Your assistant stops here and asks you to raise the cap.</span>`;
+      approve.disabled = true;
+    }
+    icons();
+  };
+  cap.addEventListener('input', updGuard);
+  approve.addEventListener('click', async () => {
+    if (running) return; running = true; approve.disabled = true;
+    const run = $('#run'), bar = $('#progI'), stp = $('#runStep'), cnt = $('#runCount'), res = $('#runRes');
+    run.classList.add('on'); res.classList.remove('on'); bar.style.width = '0%';
+    const names = ['Queued', 'Extending clips', 'Checking results', 'Saved to exports/extended/'];
+    stp.textContent = names[0]; cnt.textContent = '0 of 12'; await sleep(500);
+    stp.textContent = names[1];
+    for (let i = 1; i <= 12; i++) { bar.style.width = (i / 12 * 100) + '%'; cnt.textContent = i + ' of 12'; await sleep(RM ? 0 : 140); }
+    stp.textContent = names[2]; await sleep(500);
+    stp.textContent = names[3]; cnt.textContent = '11 saved';
+    res.classList.add('on');
+    spent = Math.round((spent + 1.65) * 100) / 100;
+    approve.innerHTML = '<i data-lucide="rotate-ccw"></i>Run another';
+    running = false; updGuard();
+  });
+  $('#later').addEventListener('click', () => {
+    $('#verdict').classList.add('block');
+    $('#verdict').innerHTML = '<i data-lucide="clock"></i><span>Okay. Nothing ran and nothing was charged. Your assistant will ask again tomorrow.</span>';
+    icons();
+  });
+  updGuard();
+
+  /* ---------- pricing calculator ---------- */
+  const PL = [
+    { k: 'starter', n: 'Starter', p: 30, v: 2000, i: 5000 },
+    { k: 'pro', n: 'Pro', p: 70, v: 8000, i: 20000 },
+    { k: 'advanced', n: 'Advanced', p: 250, v: 25000, i: 50000 },
+    { k: 'dedicated', n: 'Dedicated', p: 400, v: Infinity, i: Infinity }
+  ];
+  const fmt = n => n.toLocaleString('en-US');
+  let clips = 3, cover = true;
+  const perDay = $('#perDay');
+  const calc = () => {
+    const d = +perDay.value; $('#perDayV').textContent = d;
+    const vids = d * clips * 30, imgs = cover ? d * 30 : 0;
+    const free = d <= 5;
+    const plan = free ? { k: 'free', n: 'Free', p: 0 } : PL.find(p => vids <= p.v && imgs <= p.i);
+    $('#cPlan').textContent = `${plan.n} · $${plan.p}`;
+    $('#cPlanS').textContent = free ? 'covers it, one at a time' : 'a month covers it';
+    $('#cTyp').textContent = `$${(clips * 8 * 0.1).toFixed(2)}–$${(clips * 8 * 0.5).toFixed(2)}`;
+    const note = $('#cFree');
+    if (free) {
+      $('#cPer').textContent = '$0';
+      $('#cUseL').textContent = `${fmt(vids)} videos a month, no allowance on Free`; $('#cUseP').textContent = 'Unlimited';
+      $('#cUseBar').style.width = '100%';
+      const st = PL[0], pc = Math.max(vids / st.v, imgs / st.i) * 100;
+      note.hidden = false;
+      note.textContent = `At ${d} a day, Free is all you need. Want 4 at a time? Starter at $30 covers it, using ${pc < 1 ? pc.toFixed(1) : Math.round(pc)}% of its videos.`;
+    } else {
+      const unitV = plan.k === 'dedicated' ? 0.0088 : +(plan.p / plan.v).toFixed(4), unitI = plan.k === 'dedicated' ? 0.0035 : +(plan.p / plan.i).toFixed(4);
+      const per = clips * unitV + (cover ? unitI : 0);
+      $('#cPer').textContent = '$' + per.toFixed(4);
+      if (plan.v === Infinity) {
+        $('#cUseL').textContent = `${fmt(vids)} videos a month on your own node`; $('#cUseP').textContent = '16 at a time';
+        $('#cUseBar').style.width = '100%';
+      } else {
+        const pc = Math.max(vids / plan.v, imgs / plan.i) * 100;
+        const useV = vids / plan.v >= imgs / plan.i;
+        $('#cUseL').textContent = useV ? `${fmt(vids)} of ${fmt(plan.v)} videos a month` : `${fmt(imgs)} of ${fmt(plan.i)} images a month`;
+        $('#cUseP').textContent = (pc < 1 ? pc.toFixed(1) : Math.round(pc)) + '%';
+        $('#cUseBar').style.width = Math.max(2, pc) + '%';
+      }
+      note.hidden = d > 50;
+      note.textContent = 'Or the Free plan: the same volume, one job at a time in the standard queue. Good for testing a pipeline first.';
+    }
+    const rmsg = free ? `Free covers ${d} a day` : plan.v === Infinity ? `Your own node, ${d} a day` : `Covers ${d} Shorts a day, ${Math.round(Math.max(vids / plan.v, imgs / plan.i) * 100)}% used`;
+    $$('#plans tbody tr').forEach(tr => { const on = tr.dataset.p === plan.k; tr.classList.toggle('rec', on); $('.recl', tr).textContent = on ? rmsg : ''; });
+    $$('#plans tbody tr').forEach(tr => { const a = $('.c-btn .btn', tr); a.classList.toggle('btn-pri', tr.dataset.p === plan.k); a.classList.toggle('btn-ghost', tr.dataset.p !== plan.k); });
+  };
+  perDay.addEventListener('input', calc);
+  $$('#clipsSeg button').forEach(b => b.addEventListener('click', () => { clips = +b.dataset.v; $$('#clipsSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); calc(); }));
+  $('#coverT').addEventListener('click', e => { cover = !cover; e.currentTarget.setAttribute('aria-checked', String(cover)); calc(); });
+  calc();
+
+  /* ---------- outputs gallery ---------- */
+  const GAL = [
+    { v: 'dawn-mist', t: 'Rock spires', q: 'Drone over forested rock spires at first light, mist in the valley.', pos: '58% 50%' },
+    { v: 'switchback', t: 'Mountain road', q: 'Motorbike on a wet mountain road at sunrise, low chase camera.', pos: '46% 50%', lib: 0, ll: 'A scene from “30 Shorts a day from RSS”' },
+    { v: 'eagle', t: 'Eagle', q: 'Bald eagle glides over snowy peaks, the camera keeps pace.', pos: '52% 50%', lib: 3, ll: 'Extend it: “Stretch my best clip to 30 s”' },
+    { v: 'pines', t: 'Forest fog', q: 'Morning fog rolls over a pine forest, slow aerial drift.', pos: '50% 50%', lib: 4, ll: 'Relight it: “Change the light in a clip”' },
+    { v: 'sandstone', t: 'Canyon', q: 'Desert canyon, sun breaking through dust, slow push in.', pos: '55% 50%' },
+    { v: 'gold-foundry', t: 'Foundry', q: 'Molten metal pours, sparks fly, close and warm.', pos: '38% 50%' }
+  ];
+  let gi = 0, asp = '16:9';
+  const film = $('#film'), gv = $('#galVid');
+  film.innerHTML = GAL.map((x, i) => `<button type="button" aria-pressed="${i === 0}" data-i="${i}"><span class="fi"><img src="../assets/clips/${x.v}.jpg" alt="" loading="lazy"></span><span class="ft">${x.t}</span></button>`).join('');
+  const renderGal = () => {
+    const x = GAL[gi];
+    $('#galQ').textContent = '“' + x.q + '”';
+    $('#galFile').textContent = x.v + '.mp4';
+    $('#galBadge').textContent = `clip-lite · ${asp} · 8 s`;
+    $('#galV').classList.toggle('v916', asp === '9:16');
+    $('#galAspTx').textContent = asp === '9:16' ? 'The window your Short shows. Same price.' : 'The full frame, for long videos.';
+    const link = $('#galLink');
+    link.hidden = x.lib === undefined;
+    if (x.lib !== undefined) { $('#galLinkA').innerHTML = `${x.ll} <i data-lucide="arrow-right"></i>`; icons(); }
+  };
+  $$('button', film).forEach(b => b.addEventListener('click', () => {
+    gi = +b.dataset.i; const x = GAL[gi];
+    $$('button', film).forEach(y => y.setAttribute('aria-pressed', String(y === b)));
+    gv.poster = `../assets/clips/${x.v}.jpg`; gv.src = `../assets/clips/${x.v}.mp4`;
+    const pr = gv.play(); if (pr && pr.catch) pr.catch(() => {});
+    renderGal();
+  }));
+  $$('#galAsp button').forEach(b => b.addEventListener('click', () => {
+    asp = b.dataset.a; $$('#galAsp button').forEach(y => y.setAttribute('aria-pressed', String(y === b))); renderGal();
+  }));
+  $('#galCopy').addEventListener('click', e => copy(e.currentTarget, `Use AcmeAPI (docs: https://acme.example/llms.txt). Make one 8-second ${asp} clip with clip-lite: ${GAL[gi].q} Show me the price first. My key is in ACME_KEY.`));
+  $('#galLinkA').addEventListener('click', () => {
+    const x = GAL[gi]; if (x.lib === undefined) return;
+    const b = $$('button', rail)[x.lib]; if (b) b.click();
+  });
+  renderGal();
+
+  /* ---------- FAQ ---------- */
+  $$('#qa .qa-i').forEach(it => $('button', it).addEventListener('click', () => {
+    const open = !it.classList.contains('open');
+    it.classList.toggle('open', open); $('button', it).setAttribute('aria-expanded', String(open));
+  }));
+
+  /* ---------- start ---------- */
+  $('#starterCopy').addEventListener('click', e => copy(e.currentTarget, $('#starterTx').textContent));
+  $('#priceCopy').addEventListener('click', e => copy(e.currentTarget, SC[cur].prompt));
+  $('#keyform').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#email').value.trim(), err = $('#ferr');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Please enter an email address like you@yourchannel.com.'; $('#email').focus(); return; }
+    err.textContent = '';
+    const btn = $('#keyform button'); btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-circle"></i>Creating your key…'; icons();
+    setTimeout(() => {
+      $('#keyform').style.display = 'none';
+      $('#okTx').textContent = `We sent it to ${em}. Paste the key into your assistant when it asks, or save it as ACME_KEY.`;
+      $('#okState').classList.add('on');
+    }, RM ? 0 : 900);
+  });
+
+  /* ---------- reveal (fail-safe) ---------- */
+  if ('IntersectionObserver' in window && !RM) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(el => io.observe(el));
+    setTimeout(() => $$('.rv').forEach(el => el.classList.add('in')), 4000);
+  }
+
+  /* ---------- proof: tonight's bill ---------- */
+  (() => {
+    const grid = $('#pfGrid'); if (!grid) return;
+    const tiles = [...grid.children], btns = $$('.pf-seg button');
+    const R = {
+      ok: { a: 90, f: 0, fl: 'Failed or cancelled', off: [], lab: ['', ''], n: 'Counted against the Pro allowance: 90 of 8,000 videos this month.' },
+      fail: { a: 88, f: 2, fl: 'Failed, not counted', off: [2, 4], lab: ['Failed', '$0'], n: 'Your AI gets a task.failed webhook and can re-run them. Only clips that arrive count.' },
+      cancel: { a: 60, f: 30, fl: 'Cancelled, not counted', off: [4, 5], lab: ['Cancelled', '$0'], n: 'You stopped the last 30 before they finished. They never touch your allowance.' }
+    };
+    const set = k => {
+      const r = R[k];
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.run === k)));
+      tiles.forEach((t, i) => { t.classList.toggle('off', r.off.includes(i)); $('.x > span', t).textContent = r.lab.join('\n'); });
+      $('#rA').textContent = r.a + ' × $0.0088';
+      $('#rFl').textContent = r.fl;
+      $('#rF').textContent = r.f + ' × $0';
+      $('#rT').textContent = '$' + (r.a * 0.0088).toFixed(2);
+      $('#pfCount').textContent = r.a + ' clips saved';
+      $('#rN').textContent = r.n;
+    };
+    btns.forEach(b => b.addEventListener('click', () => set(b.dataset.run)));
+  })();
+
+  icons();
+  if (window.watchVideos) window.watchVideos();
+})();
+</script>
+</body></html>

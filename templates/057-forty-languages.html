@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en" data-brandc="slate">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Forty Languages" (057). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeCast · Forty Languages</title>
+<meta name="description" content="AcmeCast: one talking-head video, in forty languages. Same face, a native voice and captions for every language. 25¢ a minute per language.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+/* ---------- System ----------
+   Type: ratio 1.25 on 16 -> 13 · 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76 · 95
+   Space: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+   Radius: 6 · 10 · 16 · 24 · pill                                         */
+:root{
+  --bg:#0B0B0C; --bg-2:#101011; --surf:#151517; --surf-2:#1B1B1E; --surf-3:#232327;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14); --line-3:rgba(255,255,255,.22);
+  --tx:#EDEDEE; --tx-2:#B4B4BA; --tx-3:#B2B2B9;
+  --sans:"Inter", "Segoe UI", system-ui, "Nirmala UI", "Leelawadee UI", "Yu Gothic UI", "Malgun Gothic", "Microsoft YaHei UI", sans-serif;
+  --t-13:15px; --t-16:16px; --t-20:20px; --t-25:25px; --t-31:31px; --t-39:39px; --t-49:49px; --t-61:61px; --t-76:76px; --t-95:95px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --r1:6px; --r2:10px; --r3:16px; --r4:24px; --rp:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --gut:32px; --max:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:var(--t-16);line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums;font-optical-sizing:auto;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc-on-dark);outline-offset:3px;border-radius:var(--r1)}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+.ic{width:18px;height:18px;stroke-width:1.75;flex:none}
+.wrap{width:100%;max-width:calc(var(--max) + var(--gut) * 2);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mute{color:var(--tx-2)}
+.kicker{font-size:var(--t-13);font-weight:560;letter-spacing:.01em;color:var(--acc-on-dark)}
+.h2{font-size:clamp(36px,4.3vw,61px);line-height:1.02;letter-spacing:-.035em;font-weight:600}
+.lead{font-size:var(--t-20);line-height:1.5;color:var(--tx-2);max-width:56ch}
+.sec{padding:var(--s9) 0;border-top:1px solid var(--line)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:48px;padding:0 var(--s5);border-radius:var(--rp);font-weight:590;font-size:var(--t-16);letter-spacing:-.01em;transition:background .2s var(--ease),transform .15s var(--ease),color .2s var(--ease),border-color .2s var(--ease);white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--acc);color:var(--on-acc)}
+.btn-p:hover{background:var(--acc-on-dark)}
+.btn-g{border:1px solid var(--line-2);color:var(--tx)}
+.btn-g:hover{border-color:var(--line-3);background:rgba(255,255,255,.04)}
+.btn-s{height:40px;padding:0 var(--s4);font-size:15px}
+.tlink{display:inline-flex;align-items:center;gap:6px;color:var(--acc-on-dark);font-weight:510;border-bottom:1px solid rgba(var(--acc-rgb),.35);padding-bottom:1px;transition:border-color .2s,color .2s}
+.tlink:hover{color:var(--tx);border-color:var(--tx)}
+
+/* reveal (fail-safe: only hidden once JS confirms observer) */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
+
+/* ---------- Header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.82);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;height:64px;gap:var(--s6)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:650;font-size:18px;letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;gap:var(--s1);margin-left:var(--s2)}
+.nav a{padding:8px 12px;border-radius:var(--rp);color:var(--tx-2);font-size:15px;font-weight:510;transition:color .2s,background .2s}
+.nav a:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+.hdr-r .signin{color:var(--tx-2);font-size:15px;font-weight:510;padding:8px 10px;border-radius:var(--rp)}
+.hdr-r .signin:hover{color:var(--tx)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:var(--rp);align-items:center;justify-content:center;border:1px solid var(--line-2)}
+.menu-btn:hover{background:rgba(255,255,255,.05)}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}
+.menu-btn[aria-expanded="true"] .m{display:none}
+.mpanel{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:var(--s3) var(--gut) var(--s5)}
+.mpanel.open{display:block}
+.mpanel a{display:flex;align-items:center;justify-content:space-between;height:52px;font-size:var(--t-20);font-weight:510;letter-spacing:-.01em;border-bottom:1px solid var(--line)}
+.mpanel .btn{width:100%;margin-top:var(--s5)}
+
+/* ---------- Hero ---------- */
+.hero{padding:var(--s5) 0 var(--s9)}
+.hero .wrap{max-width:1440px}
+.hero-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--s5)}
+.h1{grid-column:1 / span 7;font-size:clamp(52px,7.6vw,116px);line-height:.9;letter-spacing:-.05em;font-weight:620}
+.h1-2{display:block;font-weight:360;letter-spacing:-.05em;color:var(--acc-pale);white-space:nowrap;height:1.04em}
+#h1L{display:inline-block;unicode-bidi:isolate;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+#h1L.out{opacity:0;transform:translateY(.1em)}
+#h1L:lang(ja),#h1L:lang(zh),#h1L:lang(ko),#h1L:lang(hi),#h1L:lang(ar){letter-spacing:-.01em;font-weight:400}
+.h1-p{display:none}
+.hero-intro{grid-column:8 / span 5;align-self:end;display:flex;flex-direction:column;gap:var(--s4)}
+.hero-intro p{font-size:20px;line-height:1.5;color:var(--tx-2)}
+.hero-intro p b{color:var(--tx);font-weight:590}
+.hero-cta{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.hero-cta .btn{height:56px;padding:0 var(--s6);font-size:18px}
+.hero-cta small{font-size:var(--t-13);line-height:1.4;color:var(--tx-2);max-width:24ch}
+.hdr-cta{border:1px solid var(--acc)}
+.hdr-cta.quiet{background:transparent;color:var(--tx);border-color:var(--line-2)}
+.hdr-cta.quiet:hover{background:rgba(255,255,255,.05);border-color:var(--line-3)}
+
+.stage{grid-column:1 / span 9;min-width:0}
+.rail-w{grid-column:1 / -1;min-width:0;margin-bottom:calc(var(--s5) * -1 + var(--s3))}
+.rail{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px}
+.rail::-webkit-scrollbar{display:none}
+.pill{flex:none;height:40px;padding:0 14px;border-radius:var(--rp);border:1px solid var(--line-2);color:var(--tx-2);font-size:15px;font-weight:510;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.pill:hover{color:var(--tx);border-color:var(--line-3)}
+.pill[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.pill.more{border-style:dashed;color:var(--tx-3);display:inline-flex;align-items:center}
+.pill.more:hover{color:var(--tx)}
+
+.player{position:relative;aspect-ratio:2/1;border-radius:var(--r4);overflow:hidden;background:#000;isolation:isolate}
+.player img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:50% 38%;animation:push 22s ease-in-out infinite alternate}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.07)}}
+.p-tag{position:absolute;top:var(--s4);left:var(--s4);display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:var(--rp);background:rgba(10,10,11,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:var(--t-13);font-weight:510;color:#E6E6E8}
+.p-tag i{width:7px;height:7px;border-radius:50%;background:var(--acc-on-dark)}
+.cap{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);width:max-content;max-width:84%;text-align:center;font-size:clamp(16px,1.75vw,25px);line-height:1.38;font-weight:590;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.cap .ln{background:rgba(8,8,9,.88);padding:4px 12px;border-radius:var(--r1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cap .w{opacity:.74;transition:opacity .18s linear}
+:lang(ko){word-break:keep-all}
+[lang=ja] .w,[lang=zh] .w,[lang=ja] .tk{white-space:nowrap}
+.cap .w.on{opacity:1}
+.p-bar{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);height:56px;border-radius:var(--r3);background:rgba(10,10,11,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4) 0 8px;color:#E6E6E8}
+.pp{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);transition:background .2s}
+.pp:hover{background:rgba(255,255,255,.18)}
+.pp .play{display:none}
+.pp[aria-pressed="false"] .play{display:block}
+.pp[aria-pressed="false"] .pause{display:none}
+.tc{font-size:var(--t-13);font-weight:510;color:#C9C9CD;min-width:84px;white-space:nowrap}
+.prog{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.16);position:relative;overflow:hidden;min-width:40px}
+.prog b{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc-on-dark);transition:width .25s linear}
+.wave{display:flex;align-items:center;gap:2px;height:22px}
+.wave span{width:2px;height:100%;border-radius:2px;background:#C9C9CD;transform:scaleY(.18);transform-origin:center;transition:transform .3s}
+.player.talk .wave span{animation:wv .9s ease-in-out infinite alternate}
+@keyframes wv{0%{transform:scaleY(.2)}50%{transform:scaleY(.95)}100%{transform:scaleY(.35)}}
+.vname{font-size:var(--t-13);font-weight:510;white-space:nowrap;color:#E6E6E8}
+.vname span{color:#A9A9AF}
+
+.now{grid-column:10 / span 3;align-self:stretch;display:flex;flex-direction:column}
+.now-k{font-size:var(--t-13);color:var(--tx-3);font-weight:510}
+.now-native{font-size:clamp(39px,3.9vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin-top:var(--s2);min-height:1.15em;transition:opacity .25s}
+.now-en{color:var(--tx-2);margin-top:var(--s2)}
+.now-en b{color:var(--tx);font-weight:590}
+.now-dl{margin-top:var(--s4);border-top:1px solid var(--line)}
+.now-dl div{display:flex;justify-content:space-between;gap:var(--s4);padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.now-dl dt{color:var(--tx-3)}
+.now-dl dd{text-align:right;font-weight:510}
+.now-sum{margin-top:var(--s4);padding:var(--s4) var(--s5);border-radius:var(--r3);background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.28);display:grid;grid-template-columns:1fr auto;align-items:end;row-gap:4px}
+.now-sum span{color:var(--tx);font-size:16px;font-weight:510}
+.now-sum strong{font-size:var(--t-49);letter-spacing:-.03em;font-weight:620;line-height:1;grid-row:span 2}
+.now-sum s{color:var(--tx-2);font-size:var(--t-13);grid-column:1 / -1;grid-row:auto;margin-top:var(--s2)}
+
+/* ---------- Reach ---------- */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6)}
+.split-l{grid-column:1 / span 4}
+.split-r{grid-column:6 / span 7}
+.sticky{position:sticky;top:112px}
+.split-l .lead{margin-top:var(--s5);font-size:18px}
+.rcpt{margin-top:var(--s7);border-top:1px solid var(--line);font-size:15px}
+.rcpt div{display:flex;justify-content:space-between;gap:var(--s4);padding:12px 0;border-bottom:1px solid var(--line);color:var(--tx-3)}
+.rcpt dd{color:var(--tx-2);text-align:right}
+.rcpt s{color:var(--tx-2)}
+.reach-total{margin-top:var(--s5);display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.reach-total strong{font-size:var(--t-49);letter-spacing:-.035em;font-weight:620;line-height:1}
+.reach-total span{color:var(--tx-2)}
+.orig{font-size:15px;color:var(--tx-3);padding-bottom:var(--s4);border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;gap:var(--s4)}
+.orig b{color:var(--tx-2);font-weight:510}
+.row{display:grid;grid-template-columns:190px 1fr auto;align-items:baseline;gap:var(--s5);padding:20px 0;border-bottom:1px solid var(--line);transition:padding .25s var(--ease)}
+.row:hover{padding-left:var(--s3)}
+.row .nat{font-size:var(--t-31);letter-spacing:-.025em;font-weight:560;line-height:1.15}
+.row .ttl{font-size:var(--t-20);color:var(--tx-2);line-height:1.35;transition:color .2s}
+.row:hover .ttl{color:var(--tx)}
+.row .ttl small{display:block;font-size:var(--t-13);color:var(--tx-3);margin-top:4px}
+.row .pr{font-size:15px;color:var(--tx-2)}
+[dir="rtl"].ttl,.ttl [dir="rtl"]{text-align:right}
+
+/* ---------- Wall ---------- */
+.wall-h{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s8)}
+.wall-h .lead{max-width:40ch;font-size:18px}
+.wall-c{overflow:hidden;padding:4px 0}
+.wall{font-size:clamp(30px,4.6vw,72px);line-height:1.22;letter-spacing:-.03em;font-weight:500;color:var(--tx-2);margin-left:-1.1em}
+.wall .li{white-space:nowrap}
+.wall .li::before{content:"/";display:inline-block;width:1.1em;text-align:center;color:#3A3A40;font-weight:300}
+.wall span{transition:color .2s;cursor:default;white-space:nowrap;unicode-bidi:isolate}
+.wall span:hover{color:var(--tx)}
+.wall button{font:inherit;letter-spacing:inherit;line-height:inherit;color:var(--acc-pale);white-space:nowrap;unicode-bidi:isolate;border-radius:var(--r1);text-decoration:underline;text-decoration-color:rgba(var(--acc-rgb),.45);text-decoration-thickness:2px;text-underline-offset:.18em;transition:color .2s,text-decoration-color .2s}
+.wall button:hover{color:#fff;text-decoration-color:var(--acc-on-dark)}
+.wall-f{margin-top:var(--s7);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5) var(--s6);padding-top:var(--s5);border-top:1px solid var(--line)}
+.wall-f b{display:block;color:var(--tx);font-size:var(--t-39);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.wall-f span{display:block;margin-top:var(--s1);color:var(--tx-2);font-size:17px;line-height:1.45;max-width:26ch}
+
+#languages{background:var(--bg-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:var(--s10) 0}
+#languages .wall-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:var(--s5) var(--s7)}
+#languages .wall-h > div{grid-column:1;grid-row:1}
+#languages .wall-h > .lead{grid-column:1;grid-row:2}
+.wall-40{grid-column:2;grid-row:1 / span 2;text-align:right;color:var(--acc-on-dark);line-height:.8}
+.wall-40 b{display:block;font-size:clamp(180px,22vw,320px);font-weight:620;letter-spacing:-.07em;line-height:.8;margin-right:-.04em}
+.wall-40 span{display:block;margin-top:var(--s4);font-size:var(--t-25);line-height:1.15;letter-spacing:-.02em;font-weight:510;color:var(--tx)}
+#languages .wall-h .h2{font-size:clamp(44px,7vw,104px);line-height:.96;letter-spacing:-.045em}
+#languages .wall-h .lead{max-width:52ch;font-size:20px}
+.wall-hint{margin-top:var(--s5);display:flex;align-items:center;gap:10px;color:var(--tx);font-size:17px;font-weight:510}
+.wall-hint u{text-decoration-color:rgba(var(--acc-rgb),.7);text-decoration-thickness:2px;text-underline-offset:.18em;color:var(--acc-pale)}
+.wall-hint .ic{color:var(--acc-on-dark)}
+/* ---------- Same face ---------- */
+.face-top{max-width:17ch}
+.face-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--s6);margin-top:var(--s7);align-items:start}
+.face-l{grid-column:1 / span 4;display:flex;flex-direction:column;gap:var(--s6)}
+.face-l .lead{font-size:18px}
+.faces{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.fc{position:relative;display:flex;align-items:center;gap:var(--s4);padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;transition:background .2s,padding .25s var(--ease)}
+.fc img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(1);opacity:.6;transition:filter .25s,opacity .25s,box-shadow .25s}
+.fc .fc-t{display:flex;flex-direction:column;min-width:0}
+.fc b{font-weight:590;font-size:var(--t-16);color:var(--tx-2);transition:color .2s}
+.fc .fc-r{font-size:var(--t-13);color:var(--tx-3)}
+.fc .ic{margin-left:auto;color:var(--acc-on-dark);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s var(--ease)}
+.fc:hover{padding-left:var(--s2)}
+.fc:hover img{opacity:.9}
+.fc:hover b{color:var(--tx)}
+.fc[aria-selected="true"] img{filter:none;opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc-on-dark)}
+.fc[aria-selected="true"] b{color:var(--tx)}
+.fc[aria-selected="true"] .ic{opacity:1;transform:none}
+.face-orig{font-size:var(--t-13);color:var(--tx-3)}
+.face-orig q{display:block;margin-top:6px;color:var(--tx);font-size:var(--t-20);letter-spacing:-.015em;line-height:1.4;quotes:"\201C" "\201D";text-wrap:balance}
+.face-r{grid-column:5 / span 8;min-width:0}
+.big{position:relative;aspect-ratio:16/9;border-radius:var(--r4);overflow:hidden;background:var(--surf);isolation:isolate}
+.big img{width:100%;height:100%;object-fit:cover;transition:opacity .3s var(--ease)}
+.big .p-tag.r{left:auto;right:var(--s4)}
+.fcap2{position:absolute;left:50%;bottom:var(--s6);transform:translateX(-50%);width:max-content;max-width:78%;text-align:center;font-size:clamp(16px,1.6vw,23px);line-height:1.42;font-weight:590;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.fcap2 .ln{background:rgba(8,8,9,.88);padding:4px 12px;border-radius:var(--r1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fcap2 .w{opacity:.74;transition:opacity .18s linear}
+.fcap2 .w.on{opacity:1}
+.cap:lang(ja),.cap:lang(zh),.vcap:lang(ja),.fcap2:lang(ja){letter-spacing:.02em}
+.scrub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.lv{display:flex;flex-direction:column;gap:10px;min-width:0;padding:var(--s3) var(--s4) var(--s4);border-radius:var(--r3);border:1px solid var(--line);text-align:left;transition:border-color .2s,background .2s}
+.lv:hover{border-color:var(--line-2);background:rgba(255,255,255,.02)}
+.lv[aria-selected="true"]{border-color:rgba(var(--acc-rgb),.5);background:rgba(var(--acc-rgb),.08)}
+.lv-t{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);min-width:0}
+.lv-n{font-size:var(--t-20);font-weight:590;letter-spacing:-.015em;color:var(--tx);white-space:nowrap}
+.lv-v{font-size:var(--t-13);color:var(--tx-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-w{display:flex;align-items:center;gap:2px;height:22px}
+.lv-w span{width:3px;flex:none;border-radius:2px;background:var(--line-3);height:var(--h);transform-origin:center;transition:background .2s}
+.lv[aria-selected="true"] .lv-w span{background:var(--acc-on-dark)}
+.lv.talk .lv-w span{animation:wv .9s ease-in-out infinite alternate}
+.lv-p{height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.lv-p b{display:block;height:100%;width:0;background:var(--acc-on-dark)}
+.own{margin-top:var(--s9);padding-top:var(--s8);border-top:1px solid var(--line)}
+.own-h{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);flex-wrap:wrap}
+.own-h h3{font-size:clamp(31px,3.6vw,49px);letter-spacing:-.035em;line-height:1.04;max-width:16ch;font-weight:600}
+.own-h p{max-width:40ch;color:var(--tx-2);font-size:18px}
+.own-v{margin-top:var(--s7);display:grid;grid-template-columns:minmax(0,3fr) 56px minmax(0,8fr);align-items:stretch;gap:var(--s4)}
+.own-v figure{min-width:0;position:relative;border-radius:var(--r4);overflow:hidden;background:var(--surf);margin:0;isolation:isolate}
+.own-v .ph{min-height:260px}
+.own-v .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.own-v .pv{aspect-ratio:16/9}
+.own-v .pv img{width:100%;height:100%;object-fit:cover}
+.own-v figcaption{position:absolute;left:var(--s4);bottom:var(--s4);font-size:var(--t-13);font-weight:590;background:rgba(8,8,9,.82);padding:4px 12px;border-radius:var(--r1)}
+.own-v .ar{align-self:center;justify-self:center;width:48px;height:48px;padding:13px;border-radius:50%;border:1px solid var(--line-2);color:var(--acc-on-dark)}
+.own-v .st-cap{font-size:clamp(15px,1.7vw,23px);bottom:var(--s5)}
+.own-v .st-cap span{background:rgba(8,8,9,.88)}
+.own ol{margin-top:var(--s7);list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);counter-reset:o}
+.own li{counter-increment:o;color:var(--tx-2);font-size:var(--t-16);line-height:1.55;padding-top:var(--s4);border-top:1px solid var(--line-2)}
+.own li::before{content:counter(o);display:block;font-size:var(--t-25);line-height:1;color:var(--acc-on-dark);font-weight:600;letter-spacing:-.02em;margin-bottom:var(--s4)}
+.own li b{display:block;color:var(--tx);font-weight:590;font-size:var(--t-20);letter-spacing:-.015em;margin-bottom:6px}
+
+/* ---------- Captions ---------- */
+.cap-top{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);flex-wrap:wrap}
+.cap-top .h2{max-width:17ch}
+.cap-top .lead{max-width:40ch;font-size:18px}
+.cap-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);margin-top:var(--s7);align-items:start}
+.cap-c{grid-column:1 / span 3}
+.ctl-k{font-size:var(--t-13);color:var(--tx-3);font-weight:510;margin-bottom:var(--s3)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:40px;padding:0 14px;border-radius:var(--rp);border:1px solid var(--line-2);color:var(--tx-2);font-size:15px;font-weight:510;transition:background .2s,color .2s,border-color .2s}
+.seg button:hover{color:var(--tx);border-color:var(--line-3)}
+.seg button[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0B0B0C}
+.seg-v{flex-direction:column;gap:var(--s2)}
+.seg-v button{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:52px;border-radius:var(--r2);padding:0 var(--s4);text-align:left;font-size:var(--t-16)}
+.seg-v button .sv{font-size:var(--t-13);font-weight:450;opacity:.8}
+.replay{margin-top:var(--s5);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:var(--rp);border:1px solid var(--line-2);font-size:15px;font-weight:510;color:var(--tx-2);transition:color .2s,border-color .2s}
+.replay:hover{color:var(--tx);border-color:var(--line-3)}
+.cap-r{grid-column:4 / span 9;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.cap-ph{margin:0;display:flex;flex-direction:column;gap:var(--s4);min-width:0}
+.cap-ph figcaption{font-size:15px;color:var(--tx-2);line-height:1.4}
+.cap-ph figcaption b{display:block;color:var(--tx);font-weight:590;font-size:var(--t-20);letter-spacing:-.015em;margin-bottom:2px}
+.phone{position:relative;width:100%;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line-2);container-type:inline-size}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone .pmeta{position:absolute;top:var(--s4);left:var(--s4);right:var(--s4);display:flex;justify-content:space-between;font-size:var(--t-13);font-weight:510;color:#E6E6E8}
+.phone .pmeta span{background:rgba(10,10,11,.7);padding:5px 10px;border-radius:var(--rp);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vcap{position:absolute;left:5cqw;right:5cqw;top:63%;text-align:center;font-weight:650;font-size:clamp(15px,7cqw,23px);line-height:1.3;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.vcap .w{opacity:0;transition:opacity .16s linear}
+.vcap .w.on{opacity:1}
+.vcap.s-clean{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)}
+.vcap.s-boxed .ln{background:rgba(8,8,9,.88);padding:4px 12px;border-radius:var(--r1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vcap.s-pop{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.7)}
+.vcap.s-pop .w{opacity:1;color:rgba(255,255,255,.78);transition:color .15s,background .15s}
+.vcap.s-pop .w.on{color:#fff}
+.vcap.s-pop .w.cur{background:var(--acc);color:var(--on-acc);text-shadow:none;border-radius:6px;padding:0 4px;margin:0 -4px}
+.cap-note{grid-column:4 / span 9;margin-top:var(--s5);font-size:15px;color:var(--tx-2)}
+
+/* ---------- Studio ---------- */
+.studio-h{display:flex;align-items:end;justify-content:space-between;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s7)}
+.studio-h .lead{max-width:44ch;font-size:18px}
+.win{border:1px solid var(--line-2);border-radius:var(--r4);background:var(--bg-2);overflow:hidden}
+.win-top{display:flex;align-items:center;gap:var(--s4);height:52px;padding:0 var(--s5);border-bottom:1px solid var(--line);font-size:15px}
+.win-top .dots{display:flex;gap:6px}
+.win-top .dots i{width:10px;height:10px;border-radius:50%;background:var(--surf-3)}
+.win-top b{font-weight:590}
+.win-top span{color:var(--tx-3)}
+.win-top .sv{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--tx-3);font-size:var(--t-13)}
+.panes{display:grid;grid-template-columns:1.25fr 1fr 1.15fr}
+.pane{padding:var(--s5);min-width:0}
+.pane + .pane{border-left:1px solid var(--line)}
+.pane-k{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);font-size:var(--t-13);font-weight:510;color:var(--tx-3);margin-bottom:var(--s4)}
+.pane-k b{color:var(--tx-2);font-weight:510}
+.script{width:100%;height:290px;resize:none;background:transparent;border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);font-size:15px;line-height:1.6;color:var(--tx);transition:border-color .2s}
+.script:focus{outline:none;border-color:rgba(var(--acc-rgb),.7)}
+.script-f{display:flex;justify-content:space-between;margin-top:var(--s3);font-size:var(--t-13);color:var(--tx-3)}
+.lchips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lchip{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 12px;border-radius:var(--r2);border:1px solid var(--line);font-size:15px;color:var(--tx-2);text-align:left;transition:border-color .2s,background .2s,color .2s}
+.lchip:hover{border-color:var(--line-2);color:var(--tx)}
+.lchip .bx{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line-3);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.lchip .bx svg{width:12px;height:12px;opacity:0}
+.lchip[aria-pressed="true"]{border-color:rgba(var(--acc-rgb),.55);background:rgba(var(--acc-rgb),.1);color:var(--tx)}
+.lchip[aria-pressed="true"] .bx{background:var(--acc);border-color:var(--acc)}
+.lchip[aria-pressed="true"] .bx svg{opacity:1;color:var(--on-acc)}
+.quote{border-radius:var(--r3);background:var(--surf);padding:var(--s4);margin-bottom:var(--s4)}
+.quote-r{display:flex;justify-content:space-between;font-size:15px;color:var(--tx-2);padding:4px 0}
+.quote-r b{color:var(--tx);font-weight:590}
+.quote-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--s2);padding-top:var(--s3);border-top:1px solid var(--line)}
+.quote-t span{font-size:15px;color:var(--tx-2)}
+.quote-t strong{font-size:var(--t-31);letter-spacing:-.03em;font-weight:620}
+.run{width:100%}
+.run[disabled]{opacity:.75;cursor:progress}
+.queue{list-style:none;margin-top:var(--s4);display:flex;flex-direction:column;gap:6px;min-height:40px}
+.q{padding:10px 12px;border-radius:var(--r2);border:1px solid var(--line)}
+.q-top{display:flex;justify-content:space-between;gap:var(--s3);font-size:15px}
+.q-top b{font-weight:590}
+.q-st{color:var(--tx-3);font-size:var(--t-13);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.q.done .q-st{color:var(--acc-on-dark)}
+.q-bar{height:2px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.q-bar b{display:block;height:100%;width:0;background:var(--acc-on-dark);transition:width .45s var(--ease)}
+.q-empty{color:var(--tx-3);font-size:var(--t-13);padding:var(--s2) 0}
+
+/* ---------- Calculator ---------- */
+.calc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--s7);align-items:start}
+.calc-l{grid-column:1 / span 6;position:sticky;top:96px}
+.calc-l .lead{margin-top:var(--s5);font-size:18px}
+.calc-out{margin-top:var(--s7)}
+.calc-out .k{font-size:15px;color:var(--tx-2)}
+.calc-big{font-size:clamp(64px,8.4vw,119px);line-height:.95;letter-spacing:-.05em;font-weight:620;margin-top:var(--s2)}
+.calc-sub{margin-top:var(--s4);font-size:var(--t-20);color:var(--tx-2)}
+.calc-vs{margin-top:var(--s5);display:flex;gap:var(--s5);align-items:baseline;flex-wrap:wrap;font-size:15px;color:var(--tx-3)}
+.calc-vs s{color:var(--tx-2)}
+.calc-vs b{color:var(--acc-on-dark);font-weight:590}
+.cmp{margin-top:var(--s6);display:flex;flex-direction:column;gap:var(--s3)}
+.cmp-r{display:grid;grid-template-columns:190px 1fr 88px;gap:var(--s4);align-items:center;font-size:15px;color:var(--tx-2)}
+.cmp-r i{display:block;height:12px;border-radius:6px;background:var(--surf-3);position:relative;overflow:hidden}
+.cmp-r i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w,100%);border-radius:6px;background:var(--line-3);transition:width .35s var(--ease)}
+.cmp-r.us i::after{background:var(--acc-on-dark)}
+.cmp-r b{text-align:right;color:var(--tx);font-weight:590}
+.cmp-r.typ b{color:var(--tx-2)}
+.brk{margin-top:var(--s5);border-top:1px solid var(--line)}
+.brk div{display:flex;justify-content:space-between;gap:var(--s4);padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.brk dt{color:var(--tx-3)}.brk dd{color:var(--tx);text-align:right}
+.calc-l .fit{margin-top:var(--s5);padding-top:0;border-top:0;font-size:17px}
+.calc-r{grid-column:8 / span 5;padding:var(--s6);border-radius:var(--r4);background:var(--surf);border:1px solid var(--line)}
+.fld + .fld{margin-top:var(--s6);padding-top:var(--s6);border-top:1px solid var(--line)}
+.fld-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s4)}
+.fld-h label,.fld-h span.l{font-size:15px;color:var(--tx-2)}
+.fld-h output{font-size:var(--t-25);letter-spacing:-.02em;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--acc-on-dark) var(--p),rgba(255,255,255,.14) var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc-on-dark)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--tx);margin-top:-9px;border:4px solid var(--surf);box-shadow:0 0 0 1px var(--line-3)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--tx);border:4px solid var(--surf)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--acc-on-dark)}
+.ticks{display:flex;justify-content:space-between;font-size:var(--t-13);color:var(--tx-3);margin-top:4px}
+.qual{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:var(--r3);background:var(--bg-2);border:1px solid var(--line)}
+.qual button{padding:10px 12px;border-radius:calc(var(--r3) - 4px);text-align:left;transition:background .2s;min-height:40px}
+.qual button b{display:block;font-weight:590;font-size:15px}
+.qual button span{display:block;font-size:var(--t-13);color:var(--tx-3)}
+.qual button:hover{background:rgba(255,255,255,.04)}
+.qual button[aria-pressed="true"]{background:var(--surf-3)}
+.fit{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);font-size:15px;color:var(--tx-2);display:flex;gap:10px;align-items:flex-start}
+.fit .ic{color:var(--acc-on-dark);margin-top:2px}
+.fit b{color:var(--tx);font-weight:590}
+.checked{margin-top:var(--s4);font-size:var(--t-13);color:var(--tx-3)}
+
+/* ---------- Plans ---------- */
+.plans-h{display:flex;align-items:end;justify-content:space-between;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s7)}
+.plans-h .lead{margin-top:var(--s5);font-size:18px}
+.lenpick{display:flex;flex-direction:column;gap:var(--s2);align-items:flex-start}
+.lenpick .ctl-k{margin:0}
+.ledger{border-top:1px solid var(--line-2)}
+.lh,.lr{display:grid;grid-template-columns:1.5fr .9fr 1.1fr 1.3fr 160px;gap:var(--s5);align-items:center}
+.lh{padding:var(--s3) var(--s5);font-size:var(--t-13);color:var(--tx-3);font-weight:510;border-bottom:1px solid var(--line)}
+.lr{padding:var(--s6) var(--s5);border-bottom:1px solid var(--line-2);transition:background .2s}
+.lr:hover{background:rgba(255,255,255,.02)}
+.lr.feat{background:rgba(var(--acc-rgb),.16);border-radius:var(--r3);border-bottom-color:transparent;margin:var(--s3) calc(var(--s4) * -1);padding:var(--s7) var(--s6);box-shadow:inset 0 0 0 2px rgba(var(--acc-rgb),.7)}
+.lr.feat .pn b{font-size:var(--t-31)}
+.lr.feat .pp2{font-size:var(--t-61)}
+.lr.feat .pn span{font-size:var(--t-16);color:var(--tx)}
+.lr.feat .btn{height:56px;font-size:18px}
+.lr .pn b{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-25);font-weight:600;letter-spacing:-.015em}
+.lr .pn b em{font-style:normal;font-size:var(--t-13);font-weight:590;color:var(--on-acc);background:var(--acc);border-radius:var(--rp);padding:2px 10px}
+.lr .pn span{display:block;font-size:16px;color:var(--tx-2);margin-top:2px}
+.lr .pp2{font-size:var(--t-39);letter-spacing:-.03em;font-weight:620;line-height:1}
+.lr .pp2 small{font-size:16px;color:var(--tx-3);font-weight:450;letter-spacing:0}
+.lr .inc{font-size:var(--t-16)}
+.lr .inc span:not(.mlab){display:block;font-size:15px;color:var(--tx-3)}
+.lr .eq{font-size:var(--t-16);color:var(--tx-2)}
+.lr .eq b{color:var(--tx);font-weight:590;font-size:var(--t-20);letter-spacing:-.015em}
+.lr .eq small{display:block;font-size:15px;color:var(--tx-3);margin-top:2px}
+.lr .btn{width:100%}
+.lr .mlab{display:none}
+.biz{display:none;padding:var(--s5) var(--s4) var(--s6);border-bottom:1px solid var(--line)}
+.biz.open{display:block}
+.biz form{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:var(--s3);align-items:end}
+.inp label{display:block;font-size:var(--t-13);color:var(--tx-3);margin-bottom:6px}
+.inp input,.inp select{width:100%;height:48px;border-radius:var(--r2);border:1px solid var(--line-2);background:var(--bg-2);padding:0 var(--s4);font-size:var(--t-16);transition:border-color .2s}
+.inp input:focus,.inp select:focus{outline:none;border-color:rgba(var(--acc-rgb),.8)}
+.inp select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8a8a90 50%),linear-gradient(135deg,#8a8a90 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+.ok{display:none;align-items:center;gap:var(--s3);font-size:var(--t-16)}
+.ok .ic{color:var(--acc-on-dark)}
+.sent form{display:none}
+.sent .ok{display:flex}
+.signup.sent form,.signup.sent .note,.signup.sent .err{display:none}
+.assure{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);margin-top:var(--s5);padding:0 var(--s4);font-size:15px;color:var(--tx-2)}
+.assure span{display:inline-flex;align-items:center;gap:8px}
+.assure .ic{width:16px;height:16px;color:var(--acc-on-dark)}
+
+/* ---------- Stories ---------- */
+.stories-h{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);flex-wrap:wrap}
+.stories-h .lead{max-width:38ch;font-size:18px}
+/* shared grid: image / quote / translation / attribution line up across the row */
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s6);row-gap:var(--s4);margin-top:var(--s8)}
+.story{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:var(--s4);margin:0}
+.st-img{position:relative;aspect-ratio:1/1;border-radius:var(--r3);overflow:hidden;background:var(--surf);margin-bottom:var(--s2)}
+.st-img img{width:100%;height:100%;object-fit:cover}
+.st-img .p-tag{top:var(--s3);left:var(--s3)}
+.st-cap{position:absolute;left:50%;bottom:var(--s4);transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;font-size:17px;line-height:1.4;font-weight:590;color:#fff;text-wrap:balance}
+.st-cap span{background:rgba(8,8,9,.74);padding:3px 10px;border-radius:var(--r1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.story blockquote{align-self:start;font-size:var(--t-25);line-height:1.3;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}
+.story .tr{color:var(--tx-2);font-size:15px;align-self:start}
+.story .by{align-self:end;padding-top:var(--s4);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start}
+.by b{display:block;font-weight:590;font-size:15px;color:var(--tx)}
+.by span{display:block;color:var(--tx-3);font-size:var(--t-13)}
+.by .vers{display:flex;gap:var(--s2);font-size:var(--t-13);color:var(--tx-2)}
+.by .vers>span{border:1px solid var(--line-2);border-radius:var(--rp);padding:3px 10px}
+.mid-cta{margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:var(--s5) var(--s6);flex-wrap:wrap}
+.mid-cta p{font-size:var(--t-25);line-height:1.2;letter-spacing:-.02em;font-weight:560;max-width:24ch}
+.mid-cta .act{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.mid-cta small,.calc-cta small{font-size:var(--t-13);color:var(--tx-2);line-height:1.4}
+.calc-cta{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3);align-items:stretch}
+.calc-cta small{display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.calc-cta small .ic{width:16px;height:16px;color:var(--acc-on-dark)}
+
+/* ---------- FAQ ---------- */
+.faq-l{grid-column:1 / span 4}
+.faq-l .lead{margin-top:var(--s5);font-size:18px}
+.faq-r{grid-column:6 / span 7;border-top:1px solid var(--line-2)}
+.faq-r details{border-bottom:1px solid var(--line)}
+.faq-r summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s5);padding:22px 0;font-size:var(--t-20);letter-spacing:-.015em;font-weight:560;cursor:pointer;transition:color .2s}
+.faq-r summary::-webkit-details-marker{display:none}
+.faq-r summary:hover{color:var(--acc-on-dark)}
+.faq-r summary .pm{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease),background .2s}
+.faq-r details[open] summary .pm{transform:rotate(45deg);background:rgba(255,255,255,.06)}
+.faq-r .ans{padding:0 var(--s8) var(--s5) 0;color:var(--tx-2);max-width:64ch}
+.faq-r details[open] .ans{animation:fd .3s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* ---------- Start ---------- */
+.start{padding:var(--s10) 0 var(--s9);border-top:1px solid var(--line)}
+.start-h{font-size:clamp(48px,7vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:620;max-width:14ch}
+.start-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);margin-top:var(--s7);align-items:end}
+.start-g > p{grid-column:1 / span 4;color:var(--tx-2);font-size:var(--t-20)}
+.signup{grid-column:5 / span 8}
+.start-as{margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s7);font-size:var(--t-16);color:var(--tx-2)}
+.start-as span{display:inline-flex;align-items:center;gap:10px}
+.start-as .ic{color:var(--acc-on-dark)}
+.signup form{display:flex;gap:var(--s2);padding:8px;border-radius:var(--rp);border:1px solid var(--line-2);background:var(--bg-2);transition:border-color .2s}
+.signup form:focus-within{border-color:rgba(var(--acc-rgb),.8)}
+.signup input{flex:1;min-width:0;background:transparent;border:0;padding:0 var(--s5);font-size:var(--t-20);height:64px}
+.signup .btn{height:64px;padding:0 var(--s7);font-size:var(--t-20)}
+.signup input:focus{outline:none}
+.signup .note{margin-top:var(--s3);font-size:var(--t-16);color:var(--tx-2);padding-left:var(--s5)}
+.signup .ok{padding:var(--s4) var(--s5);border-radius:var(--r3);background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.35)}
+.signup .err{color:var(--tx);text-decoration:underline;text-decoration-color:var(--acc-on-dark);text-underline-offset:3px;font-size:var(--t-13);margin-top:var(--s2);padding-left:var(--s4);min-height:1em}
+
+/* ---------- Footer ---------- */
+.foot{border-top:1px solid var(--line);padding:var(--s8) 0 var(--s6);background:var(--bg-2)}
+.foot-g{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:var(--s6)}
+.foot-g p{color:var(--tx-3);font-size:15px;margin-top:var(--s4);max-width:30ch}
+.foot h4{font-size:var(--t-13);font-weight:510;color:var(--tx-3);margin-bottom:var(--s3)}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.foot ul a{display:inline-block;padding:5px 0;font-size:15px;color:var(--tx-2);transition:color .2s}
+.foot ul a:hover{color:var(--tx)}
+.foot-b{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--line);display:flex;gap:var(--s5);align-items:center;flex-wrap:wrap;font-size:var(--t-13);color:var(--tx-3)}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--tx-2)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--acc-on-dark)}
+.foot-b .legal{margin-left:auto;display:flex;gap:var(--s4)}
+.foot-b .legal a{padding:6px 0}
+.foot-b .legal a:hover{color:var(--tx)}
+
+/* ---------- Proof ---------- */
+.pf-bar{margin-top:var(--s7);display:flex;justify-content:flex-start}
+.pf-q{width:min(100%,380px)}
+.pf.stories{margin-top:var(--s5);row-gap:0}
+.pf .story{grid-row:auto;display:flex;flex-direction:column;gap:var(--s4)}
+.pf .st-img{aspect-ratio:4/3;margin-bottom:0}
+.pf .st-cap{font-size:16px;max-width:88%}
+.pf-r{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
+.pf-r b{display:block;font-size:var(--t-20);font-weight:590;letter-spacing:-.015em}
+.pf-r span span{display:block;color:var(--tx-2);font-size:15px;margin-top:2px}
+.pf-r strong{font-size:var(--t-25);font-weight:600;letter-spacing:-.02em}
+.pf-sum{margin-top:var(--s5);display:flex;justify-content:space-between;align-items:end;gap:var(--s5) var(--s7);flex-wrap:wrap;padding:var(--s5) var(--s6);border-radius:var(--r3);background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.24)}
+.pf-eq{display:flex;gap:var(--s2) var(--s4);flex-wrap:wrap;font-size:var(--t-20);color:var(--tx-2)}
+.pf-tot{display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:var(--s4);justify-items:end}
+.pf-tot span{font-size:16px;color:var(--tx-2)}
+.pf-tot strong{font-size:var(--t-49);line-height:1;letter-spacing:-.03em;font-weight:620}
+.pf-tot s{grid-column:1 / -1;margin-top:var(--s2);font-size:15px;color:var(--tx-2)}
+.pf-g{margin-top:var(--s8);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--s6);align-items:start}
+.pf-big{grid-column:1 / span 5}
+.pf-big b{display:block;font-size:clamp(56px,6.4vw,95px);line-height:.95;letter-spacing:-.045em;font-weight:620}
+.pf-big span{display:block;margin-top:var(--s3);font-size:var(--t-20);color:var(--tx-2)}
+.pf-p{grid-column:7 / span 6;list-style:none;border-top:1px solid var(--line)}
+.pf-p li{display:flex;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.pf-p .ic{width:20px;height:20px;margin-top:2px;color:var(--acc-on-dark)}
+.pf-p b{display:block;font-size:18px;font-weight:590;color:var(--tx);letter-spacing:-.01em}
+.pf-p li span{color:var(--tx-2);font-size:16px}
+@media (max-width:1024px){
+  .pf.stories{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s4);row-gap:0}
+  .pf .story{display:flex}
+  .pf-big,.pf-p{grid-column:1 / -1}
+  .pf-p{margin-top:var(--s6)}
+}
+@media (max-width:640px){
+  .pf.stories{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--s3);margin-left:calc(var(--gut) * -1);margin-right:calc(var(--gut) * -1);padding:0 var(--gut);scrollbar-width:none}
+  .pf.stories::-webkit-scrollbar{display:none}
+  .pf .story{flex:0 0 84%;scroll-snap-align:center}
+  .pf .story:last-child{margin-right:var(--gut)}
+  .pf-r b{font-size:18px}
+  .pf-sum{padding:var(--s4) var(--s5);flex-direction:column;align-items:stretch}
+  .pf-eq{font-size:17px;flex-direction:column;gap:2px}
+  .pf-tot{justify-items:start;grid-template-columns:auto 1fr}
+  .pf-tot strong{font-size:var(--t-39)}
+  .pf-q{width:100%}
+}
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .nav a{padding:8px 9px}
+  .row{grid-template-columns:150px 1fr auto}
+  .lh,.lr{grid-template-columns:1.4fr .9fr 1.1fr 1.2fr 140px;gap:var(--s4)}
+}
+@media (max-width:1024px){
+  .hero{padding:var(--s4) 0 var(--s8)}
+  .h1{grid-column:1 / -1;font-size:clamp(40px,5.6vw,60px)}
+  .h1-2{display:inline;height:auto;white-space:normal}
+  .hero-intro{grid-column:1 / -1;align-self:start;flex-direction:row;align-items:center;justify-content:space-between;gap:var(--s6)}
+  .hero-intro p{max-width:54ch;font-size:17px}
+  .hero-cta{flex-direction:column;align-items:flex-start;gap:var(--s2);flex:none}
+  .hero-cta small{max-width:none}
+  .player{aspect-ratio:2/1}
+  .player img{object-position:50% 26%}
+  .cap{bottom:76px}
+  .stage{grid-column:1 / -1}
+  .now{grid-column:1 / -1;padding-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s7);align-items:start}
+  .now-head{grid-column:1}
+  .now-dl{grid-column:2;margin-top:0;grid-row:span 2}
+  .now-sum{grid-column:1;margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
+  .split-l{grid-column:1 / -1}
+  .split-r{grid-column:1 / -1;margin-top:var(--s7)}
+  .sticky{position:static}
+  .face-l{grid-column:1 / -1;gap:var(--s5)}
+  .face-r{grid-column:1 / -1}
+  .faces{flex-direction:row;gap:var(--s2);border-top:0;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut) * -1);padding:2px var(--gut)}
+  .faces::-webkit-scrollbar{display:none}
+  .fc{flex:none;border:1px solid var(--line);border-radius:var(--rp);padding:4px 16px 4px 4px;gap:var(--s3)}
+  .fc:hover{padding-left:4px}
+  .fc img{width:36px;height:36px}
+  .fc .fc-r,.fc .ic{display:none}
+  .fc[aria-selected="true"]{border-color:rgba(var(--acc-rgb),.5);background:rgba(var(--acc-rgb),.08)}
+  .cap-c,.cap-r,.cap-note{grid-column:1 / -1}
+  .cap-c{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}
+  .cap-c .ctl-k{display:none}
+  .seg-v{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .seg-v button{height:44px;border-radius:var(--rp);padding:0 16px}
+  .seg-v button .sv{display:none}
+  .replay{margin-top:0}
+  .cap-r{margin-top:var(--s6)}
+  .panes{grid-template-columns:1fr 1fr}
+  .pane:first-child{grid-column:1 / -1;border-bottom:1px solid var(--line)}
+  .pane:nth-child(2){border-left:0}
+  .calc-l{grid-column:1 / -1}
+  .calc-r{grid-column:1 / -1}
+  .faq-l{grid-column:1 / -1}
+  .faq-r{grid-column:1 / -1;margin-top:var(--s6)}
+  .start-g > p{grid-column:1 / -1}
+  .signup{grid-column:1 / -1;margin-top:var(--s6)}
+  .lh{display:none}
+  .lr{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4) var(--s5);padding:var(--s5) var(--s4);align-items:start}
+  .lr .pn{grid-column:1 / span 3}
+  .lr .mlab{display:block;font-size:var(--t-13);color:var(--tx-3);margin-bottom:4px}
+  .lr > div:last-child{grid-column:4;grid-row:1;align-self:center}
+  .lr .cell-eq{grid-column:3 / span 2}
+  .biz form{grid-template-columns:1fr 1fr}
+  .biz form .inp:first-child{grid-column:1 / -1}
+  .biz form .btn{grid-column:1 / -1}
+  .stories{grid-template-columns:1fr;row-gap:var(--s8)}
+  .story{grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s6);align-content:start}
+  .story .st-img{grid-row:span 3;grid-column:1}
+  .story blockquote,.story .tr,.story .by{grid-column:2}
+  .story .by{align-self:start}
+  .foot-g{grid-template-columns:1fr 1fr 1fr}
+  .foot-g > div:first-child{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .nav,.hdr-r .signin{display:none}
+  .menu-btn{display:inline-flex}
+  .hdr-r .btn{height:40px;padding:0 16px;font-size:15px}
+  .sec,.start{padding:var(--s9) 0}
+  .hero{padding:var(--s7) 0 var(--s8)}
+  .hero-intro{grid-column:1 / -1;flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .hero-cta{flex-direction:row;align-items:center;gap:var(--s4)}
+  .rail{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+  .now{display:flex;flex-direction:column;align-items:stretch}
+  .now-dl{margin-top:var(--s5)}
+  .now-sum{margin-top:var(--s5)}
+  .wall-h,.studio-h,.plans-h{flex-direction:column;align-items:flex-start}
+  #languages .wall-h{display:flex;flex-direction:column;align-items:flex-start}
+  .wall-40{display:none}
+  .own ol{grid-template-columns:1fr;gap:var(--s5)}
+  .own-v{grid-template-columns:minmax(0,3fr) 40px minmax(0,6fr);gap:var(--s2)}
+  .own-v .ar{width:36px;height:36px;padding:9px}
+  .row{grid-template-columns:1fr auto;gap:var(--s2) var(--s4)}
+  .row .nat{grid-column:1}
+  .row .pr{grid-column:2;grid-row:1}
+  .row .ttl{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  :root{--gut:16px}
+  .hero{padding:var(--s5) 0 var(--s8)}
+  .hero-g{row-gap:var(--s5)}
+  .h1{order:0;font-size:clamp(40px,11.3vw,46px)}
+  .h1-2{display:block;height:1.04em;white-space:nowrap}
+  .rail-w{order:1;margin-bottom:calc(var(--s5) * -1 + var(--s3))}
+  .stage{order:2}
+  .h1-p{display:block;order:0;grid-column:1 / -1;margin-top:calc(var(--s3) * -1);font-size:var(--t-20);line-height:1.3;color:var(--tx-2)}
+  .h1-p b{color:var(--tx);font-weight:620}
+  .hero-intro{order:3;gap:var(--s4);margin-top:calc(var(--s2) * -1)}
+  .hero-intro > p{display:none}
+  .now{order:4;margin-top:var(--s3)}
+  .now-head{order:1}
+  .now-sum{order:2;margin-top:var(--s4);padding:var(--s4) var(--s5)}
+  .now-sum strong{font-size:var(--t-49)}
+  .now-dl{order:3;margin-top:var(--s4)}
+  .hero-cta .btn{height:56px}
+  .hero-intro p{font-size:var(--t-16)}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:var(--s3)}
+  .hero-cta .btn{width:100%}
+  .player{border-radius:var(--r3);aspect-ratio:1/1}
+  .player img{object-position:50% 22%}
+  .cap{bottom:76px;max-width:92%;font-size:18px}
+  .p-bar{height:52px;left:8px;right:8px;bottom:8px;gap:10px;padding:0 12px 0 6px}
+  .tc{min-width:0}
+  .wave{display:none}
+  .now-native{font-size:var(--t-49)}
+  .row .nat{font-size:var(--t-25)}
+  .row .ttl{font-size:18px}
+  .big{border-radius:var(--r3)}
+  .big .p-tag{top:var(--s3);left:var(--s3);height:28px;padding:0 10px}
+  .big .p-tag.r{right:var(--s3)}
+  .fcap2{bottom:var(--s3);max-width:92%;font-size:15px}
+  .scrub{grid-template-columns:1fr 1fr}
+  .lv{padding:10px var(--s3) var(--s3);gap:8px}
+  .lv-n{font-size:18px}
+  .cap-r{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);gap:var(--s3);margin:var(--s6) calc(var(--gut) * -1) 0;padding:0 var(--gut);scrollbar-width:none}
+  .cap-r::-webkit-scrollbar{display:none}
+  .cap-ph{flex:0 0 68%;scroll-snap-align:start}
+  .cap-ph:last-child{margin-right:var(--gut)}
+  .panes{grid-template-columns:1fr}
+  .pane + .pane{border-left:0;border-top:1px solid var(--line)}
+  .pane:first-child{border-bottom:0}
+  .script{height:220px}
+  .win-top .sv,.win-top > span:not(.dots){display:none}
+  .stories{gap:var(--s7)}
+  .own-v{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .own-v .ph{min-height:0;aspect-ratio:4/3}
+  .own-v .ar{transform:rotate(90deg)}
+  .own-v .pv{aspect-ratio:4/3}
+  .own-v .pv img{object-position:50% 20%!important}
+  .own-v .st-cap{font-size:15px;max-width:92%}
+  .story{display:flex;flex-direction:column}
+  .st-img{aspect-ratio:5/4}
+  .mid-cta .btn{width:100%}
+  .mid-cta .act{width:100%}
+  .assure{flex-direction:column;padding:0}
+  .player img{transform-origin:50% 45%;animation:none}
+  .calc-r{padding:var(--s5)}
+  .lr .eq b{font-size:var(--t-16)}
+  .lr .eq small,.lr .cell-eq .mlab{display:none}
+  .lr{padding:var(--s4) var(--s3);gap:var(--s3) var(--s4)}
+  .lr{grid-template-columns:1fr 1fr}
+  .lr .pn{grid-column:1 / -1}
+  .lr > div:last-child{grid-column:1 / -1;grid-row:auto}
+  .lr .cell-eq{grid-column:1 / -1}
+  .biz form{grid-template-columns:1fr}
+  .wall-f{grid-template-columns:1fr 1fr}
+  .wall-f b{font-size:var(--t-25)}
+  .faq-r summary{font-size:18px}
+  .faq-r .ans{padding-right:0}
+  .signup form{flex-direction:column;border-radius:var(--r3);padding:8px}
+  .signup input{height:48px}
+  .signup .btn{width:100%}
+  .signup form{flex-direction:column;border-radius:var(--r4)}
+  .signup input{height:56px;font-size:18px}
+  .signup .btn{height:56px;padding:0 var(--s5);font-size:18px}
+  .signup .note{padding-left:var(--s2)}
+  .foot-g{grid-template-columns:1fr 1fr}
+  .foot-b .legal{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  html.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AcmeCast home">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 21.5h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 21.5h3" stroke="var(--acc-on-dark)" stroke-width="2" stroke-linecap="round"/></svg>
+      AcmeCast
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#reach">Languages</a>
+      <a href="#face">Same face</a>
+      <a href="#captions">Captions</a>
+      <a href="#studio">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="signin" href="#start">Sign in</a>
+      <a class="btn btn-p btn-s hdr-cta" id="hdrCta" href="#start">Start free</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Open menu">
+        <i data-lucide="menu" class="ic m"></i><i data-lucide="x" class="ic x"></i>
+      </button>
+    </div>
+  </div>
+  <div class="mpanel" id="mpanel">
+    <a href="#reach">Languages <i data-lucide="arrow-right" class="ic"></i></a>
+    <a href="#face">Same face <i data-lucide="arrow-right" class="ic"></i></a>
+    <a href="#captions">Captions <i data-lucide="arrow-right" class="ic"></i></a>
+    <a href="#studio">How it works <i data-lucide="arrow-right" class="ic"></i></a>
+    <a href="#pricing">Pricing <i data-lucide="arrow-right" class="ic"></i></a>
+    <a href="#faq">FAQ <i data-lucide="arrow-right" class="ic"></i></a>
+    <a href="#start">Sign in <i data-lucide="arrow-right" class="ic"></i></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1 · HERO -->
+<section class="hero" aria-label="One video in every language">
+  <div class="wrap hero-g">
+    <h1 class="h1">One video. <span class="h1-2" aria-hidden="true"><span id="h1L" lang="en">Every language.</span></span><span class="sr">Every language.</span></h1>
+    <p class="h1-p">Same face, 40 languages. <b>25¢ a minute</b> per language.</p>
+    <div class="hero-intro">
+      <p>Type your script once. Get the same talking video in Spanish, Hindi, Japanese and 37 more, each with a native voice and captions. <b>25¢ a minute per language.</b></p>
+      <div class="hero-cta">
+        <a class="btn btn-p" id="heroCta" href="#start">Start free <i data-lucide="arrow-right" class="ic"></i></a>
+        <small>First 2 minutes free. Failed versions never use minutes.</small>
+      </div>
+    </div>
+
+    <div class="rail-w">
+      <div class="rail" role="tablist" aria-label="Hear it in">
+        <button class="pill" role="tab" data-i="0" aria-selected="true">English</button>
+        <button class="pill" role="tab" data-i="1" aria-selected="false" lang="es">Español</button>
+        <button class="pill" role="tab" data-i="2" aria-selected="false" lang="fr">Français</button>
+        <button class="pill" role="tab" data-i="3" aria-selected="false" lang="de">Deutsch</button>
+        <button class="pill" role="tab" data-i="4" aria-selected="false" lang="pt">Português</button>
+        <button class="pill" role="tab" data-i="5" aria-selected="false" lang="it">Italiano</button>
+        <button class="pill" role="tab" data-i="6" aria-selected="false" lang="hi">हिन्दी</button>
+        <button class="pill" role="tab" data-i="7" aria-selected="false" lang="ja">日本語</button>
+        <button class="pill" role="tab" data-i="8" aria-selected="false" lang="ar">العربية</button>
+        <button class="pill" role="tab" data-i="9" aria-selected="false" lang="tr">Türkçe</button>
+        <button class="pill" role="tab" data-i="10" aria-selected="false" lang="ko">한국어</button>
+        <button class="pill" role="tab" data-i="11" aria-selected="false" lang="zh">中文</button>
+        <a class="pill more" href="#languages">+28 more</a>
+      </div>
+    </div>
+    <div class="stage">
+
+      <figure class="player" id="player" aria-label="Preview player: Sophie speaking">
+        <img src="../assets/people/person_sophie.jpg" alt="Sophie, a stock avatar, an older woman with white hair in a grey sweater, speaking to camera" width="960" height="536">
+        <span class="p-tag"><i></i>Preview · Sophie</span>
+        <p class="cap" id="cap" lang="en"><span class="ln">Sit with me. Let me tell you about the night the river froze.</span></p>
+        <div class="p-bar">
+          <button class="pp" id="pp" type="button" aria-pressed="true" aria-label="Pause the language tour">
+            <i data-lucide="pause" class="ic pause"></i><i data-lucide="play" class="ic play"></i>
+          </button>
+          <span class="tc" id="tc">0:00 / 0:48</span>
+          <span class="prog" aria-hidden="true"><b id="prog"></b></span>
+          <span class="wave" aria-hidden="true" id="wave"></span>
+          <span class="vname" id="vname">Voice · Margaret <span>· English</span></span>
+        </div>
+      </figure>
+    </div>
+
+    <aside class="now" aria-live="polite" aria-label="Now speaking">
+      <div class="now-head">
+        <p class="now-k">Now speaking</p>
+        <p class="now-native" id="nNative">English</p>
+        <p class="now-en" id="nEn">The original · Voice <b>Margaret</b>, warm, unhurried</p>
+      </div>
+      <dl class="now-dl">
+        <div><dt>Face</dt><dd>Sophie, the same in every version</dd></div>
+        <div><dt>Lips</dt><dd id="nLips">Matched to English</dd></div>
+        <div><dt>Captions</dt><dd id="nCap">English, word by word</dd></div>
+        <div><dt>This version</dt><dd>0:48 · 20¢</dd></div>
+      </dl>
+      <div class="now-sum">
+        <span>All 12 versions</span>
+        <strong>$2.40</strong>
+        <s>Typical apps: $9.60 to $28.80</s>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 2 · REACH -->
+<section class="sec" id="reach" aria-labelledby="reach-h">
+  <div class="wrap split">
+    <div class="split-l">
+      <div class="sticky">
+        <p class="kicker">Reach new viewers</p>
+        <h2 class="h2" id="reach-h" style="margin-top:12px">Every language is a new audience.</h2>
+        <p class="lead">Same story, same schedule. Each version gets its own title, a native voice and captions, so it feels made for that viewer, not dubbed for them.</p>
+        <dl class="rcpt">
+          <div><dt>8 versions × 0:48</dt><dd>6 min 24 s of video</dd></div>
+          <div><dt>Standard rate</dt><dd>25¢ a minute</dd></div>
+          <div><dt>Typical avatar apps</dt><dd><s>$6.40 to $19.20</s></dd></div>
+        </dl>
+        <div class="reach-total"><strong>$1.60</strong><span>for all eight versions</span></div>
+      </div>
+    </div>
+    <div class="split-r">
+      <p class="orig"><span>Original title</span><b>The night the river froze</b></p>
+      <div class="rows">
+        <div class="row rv"><span class="nat" lang="es">Español</span><span class="ttl" lang="es">La noche en que se heló el río<small lang="en">Voice: Lucía · Madrid</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="pt">Português</span><span class="ttl" lang="pt">A noite em que o rio congelou<small lang="en">Voice: Conceição · São Paulo</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="hi">हिन्दी</span><span class="ttl" lang="hi">जिस रात नदी जम गई<small lang="en">Voice: Savitri · Delhi</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="de">Deutsch</span><span class="ttl" lang="de">Die Nacht, in der der Fluss zufror<small lang="en">Voice: Hannelore · Munich</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="ja">日本語</span><span class="ttl" lang="ja">川が凍った夜<small lang="en">Voice: Haruko · Tokyo</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="ar">العربية</span><span class="ttl"><span lang="ar" dir="rtl">الليلة التي تجمّد فيها النهر</span><small lang="en">Voice: Samira · Amman</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="fr">Français</span><span class="ttl" lang="fr">La nuit où la rivière a gelé<small lang="en">Voice: Odile · Lyon</small></span><span class="pr">20¢</span></div>
+        <div class="row rv"><span class="nat" lang="ko">한국어</span><span class="ttl" lang="ko">강이 얼어붙은 밤<small lang="en">Voice: Sun&#8209;ja · Seoul</small></span><span class="pr">20¢</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · ALL FORTY -->
+<section class="sec" id="languages" aria-labelledby="lang-h">
+  <div class="wrap">
+    <div class="wall-h">
+      <div>
+        <p class="kicker">All forty</p>
+        <h2 class="h2" id="lang-h" style="margin-top:12px">Written the way<br>each one is read.</h2>
+      </div>
+      <p class="lead">Every language gets voices that sound local and captions in its own script, right to left where it should be.</p>
+      <div class="wall-40" aria-hidden="true"><b>40</b><span>languages,<br>one price</span></div>
+    </div>
+    <p class="wall-hint"><i data-lucide="mouse-pointer-click" class="ic"></i>Tap a <u>highlighted name</u> to hear it in the preview at the top.</p>
+    <div class="wall-c rv" style="margin-top:var(--s7)"><p class="wall" id="wall" aria-label="Languages available"></p></div>
+    <div class="wall-f">
+      <div><b>Right to left</b><span>Arabic, Hebrew, Persian and Urdu</span></div>
+      <div><b>3+ voices</b><span>to choose from in every language</span></div>
+      <div><b>1 price</b><span>the same in any language</span></div>
+      <div><b>25&cent; a min</b><span>Standard, per language</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · SAME FACE -->
+<section class="sec" id="face" aria-labelledby="face-h">
+  <div class="wrap">
+    <p class="kicker">Keep the same face</p>
+    <h2 class="h2 face-top" id="face-h" style="margin-top:12px">Your viewers keep the face they trust. Only the words change.</h2>
+    <div class="face-g">
+      <div class="face-l">
+        <p class="lead">One avatar in every language, with lips matched to each new voice. Pick a face, then hear it speak four of them.</p>
+        <div class="faces" role="tablist" aria-label="Choose a face">
+          <button class="fc" type="button" role="tab" data-f="sophie" aria-selected="true"><img src="../assets/people/person_sophie.jpg" alt="" width="960" height="536" loading="lazy" style="object-position:50% 30%"><span class="fc-t"><b>Sophie</b><span class="fc-r">Storytelling channel</span></span><i data-lucide="arrow-right" class="ic"></i></button>
+          <button class="fc" type="button" role="tab" data-f="herb" aria-selected="false"><img src="../assets/people/person_herb.jpg" alt="" width="1376" height="768" loading="lazy" style="object-position:38% 22%"><span class="fc-t"><b>Herb</b><span class="fc-r">Life lessons</span></span><i data-lucide="arrow-right" class="ic"></i></button>
+          <button class="fc" type="button" role="tab" data-f="madison" aria-selected="false"><img src="../assets/people/person_madison.jpg" alt="" width="1376" height="768" loading="lazy" style="object-position:52% 15%"><span class="fc-t"><b>Madison</b><span class="fc-r">Family recipes</span></span><i data-lucide="arrow-right" class="ic"></i></button>
+          <button class="fc" type="button" role="tab" data-f="peggy" aria-selected="false"><img src="../assets/people/person_peggy.jpg" alt="" width="1376" height="768" loading="lazy" style="object-position:50% 30%"><span class="fc-t"><b>Peggy</b><span class="fc-r">Quilts and memories</span></span><i data-lucide="arrow-right" class="ic"></i></button>
+        </div>
+        <p class="face-orig"><span id="fRole">The original, in English</span><q id="fLine">Sit with me. Let me tell you about the night the river froze.</q></p>
+      </div>
+      <div class="face-r">
+        <figure class="big" id="bigF" aria-label="Sophie speaking in four languages">
+          <img id="fImg" src="../assets/people/person_sophie.jpg" alt="Sophie, an older woman with white hair in a grey sweater" width="960" height="536" loading="lazy" style="object-position:50% 35%">
+          <span class="p-tag"><i></i><span id="fTag">Sophie · Español</span></span>
+          <span class="p-tag r" id="fLip">Lips matched to Spanish</span>
+          <p class="fcap2" id="fCap" lang="es"><span class="ln">Siéntate conmigo. Te cuento la noche en que se heló el río.</span></p>
+        </figure>
+        <div class="scrub" id="scrub" role="tablist" aria-label="Hear this face in"></div>
+      </div>
+    </div>
+    <div class="own">
+      <div class="own-h">
+        <h3>Or make the face your own, from one photo.</h3>
+        <p>Upload a picture, say yes to consent, and your own face speaks every language in this page.</p>
+      </div>
+      <div class="own-v" aria-label="One photo becomes a speaking avatar">
+        <figure class="ph"><img src="../assets/people/person_charlotte.jpg" alt="A single photo of an older woman in a cardigan in an armchair, facing the camera" width="1376" height="768" loading="lazy" style="object-position:50% 30%"><figcaption>Your photo</figcaption></figure>
+        <i data-lucide="arrow-right" class="ic ar"></i>
+        <figure class="pv"><img src="../assets/people/person_charlotte.jpg" alt="The same woman as a speaking avatar with a German caption" width="1376" height="768" loading="lazy" style="object-position:50% 30%"><span class="p-tag"><i></i>Charlotte · Deutsch</span><p class="st-cap" lang="de"><span>Heute erzähle ich euch von meinem ersten Job.</span></p></figure>
+      </div>
+      <ol>
+        <li><b>Upload one photo</b>Face the camera, good light, nothing covering the mouth.</li>
+        <li><b>Confirm consent</b>The person in the photo agrees, on the record, before it can speak.</li>
+        <li><b>Speak every language</b>Your avatar works with every voice and all forty languages.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CAPTIONS -->
+<section class="sec" id="captions" aria-labelledby="cap-h">
+  <div class="wrap">
+    <div class="cap-top">
+      <div>
+        <p class="kicker">Captions</p>
+        <h2 class="h2" id="cap-h" style="margin-top:12px">Captions in every script, timed to every word.</h2>
+      </div>
+      <p class="lead">Most people watch with the sound off. Each version gets captions in its own language, set in the right direction. Pick a style, or try all three.</p>
+    </div>
+    <div class="cap-g">
+      <div class="cap-c">
+        <p class="ctl-k" id="cl-k">Language</p>
+        <div class="seg seg-v" id="capLang" role="group" aria-labelledby="cl-k">
+          <button type="button" data-l="en" aria-pressed="false"><span>English</span><span class="sv">Grace</span></button>
+          <button type="button" data-l="es" aria-pressed="true"><span lang="es">Español</span><span class="sv">Carmen</span></button>
+          <button type="button" data-l="hi" aria-pressed="false"><span lang="hi">हिन्दी</span><span class="sv">Ananya</span></button>
+          <button type="button" data-l="ar" aria-pressed="false"><span lang="ar">العربية</span><span class="sv">Layla</span></button>
+          <button type="button" data-l="ja" aria-pressed="false"><span lang="ja">日本語</span><span class="sv">Yui</span></button>
+        </div>
+        <button class="replay" type="button" id="replay"><i data-lucide="rotate-ccw" class="ic"></i>Replay</button>
+      </div>
+      <div class="cap-r" id="capR">
+        <figure class="cap-ph rv">
+          <div class="phone" data-s="pop"><img src="../assets/people/person_maddie.jpg" alt="Maddie, a stock avatar, an older woman on a porch, framed vertically" width="1376" height="768" loading="lazy" style="object-position:50% 25%"><div class="pmeta"><span>Maddie</span><span class="vtag">Español</span></div><p class="vcap s-pop" lang="es"><span class="ln">Tres cosas que ojalá hubiera sabido antes de abrir mi panadería.</span></p></div>
+          <figcaption><b>Word pop</b>The spoken word lights up.</figcaption>
+        </figure>
+        <figure class="cap-ph rv">
+          <div class="phone" data-s="boxed"><img src="../assets/people/person_maddie.jpg" alt="" width="1376" height="768" loading="lazy" style="object-position:50% 25%"><div class="pmeta"><span>Maddie</span><span class="vtag">Español</span></div><p class="vcap s-boxed" lang="es"><span class="ln">Tres cosas que ojalá hubiera sabido antes de abrir mi panadería.</span></p></div>
+          <figcaption><b>Boxed</b>A few words at a time, on a dark bar.</figcaption>
+        </figure>
+        <figure class="cap-ph rv">
+          <div class="phone" data-s="clean"><img src="../assets/people/person_maddie.jpg" alt="" width="1376" height="768" loading="lazy" style="object-position:50% 25%"><div class="pmeta"><span>Maddie</span><span class="vtag">Español</span></div><p class="vcap s-clean" lang="es"><span class="ln">Tres cosas que ojalá hubiera sabido antes de abrir mi panadería.</span></p></div>
+          <figcaption><b>Clean</b>Plain white text, nothing else.</figcaption>
+        </figure>
+      </div>
+      <p class="cap-note">Every style works in 9:16 and 16:9, exports in 1080p, and sets right-to-left scripts the right way round.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · STUDIO -->
+<section class="sec" id="studio" aria-labelledby="studio-h">
+  <div class="wrap">
+    <div class="studio-h">
+      <div>
+        <p class="kicker">How it works</p>
+        <h2 class="h2" id="studio-h" style="margin-top:12px">Write it once. Tick the languages. Done.</h2>
+      </div>
+      <p class="lead">This is Studio. Edit the script, choose languages, and you see the exact price before anything renders. Try it.</p>
+    </div>
+    <div class="win rv">
+      <div class="win-top">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <b>The night the river froze</b><span>· Sophie · 16:9</span>
+        <span class="sv"><i data-lucide="check" class="ic"></i>Saved</span>
+      </div>
+      <div class="panes">
+        <div class="pane">
+          <div class="pane-k"><span>1 · Script, in English</span><b id="sLen">0:48</b></div>
+          <label class="sr" for="script">Script</label>
+          <textarea class="script" id="script" spellcheck="false">The winter I turned nine, the river behind our house froze so hard that my father walked across it with a lantern. My mother stood at the window and told me not to follow. Of course I followed. Halfway across, the ice began to sing, a long low note, like someone humming in the next room. My father stopped, turned around, and laughed. That is the river telling us it is still awake, he said. We walked the rest of the way holding hands. When we came home, my mother had warm milk waiting, and she was not angry at all.</textarea>
+          <div class="script-f"><span id="sWords">104 words</span><span>Calm pace</span></div>
+        </div>
+        <div class="pane">
+          <div class="pane-k"><span>2 · Languages</span><b id="sCount">4 picked</b></div>
+          <div class="lchips" id="lchips"></div>
+        </div>
+        <div class="pane">
+          <div class="pane-k"><span>3 · Price, then render</span><b>Standard</b></div>
+          <div class="quote">
+            <div class="quote-r"><span id="qN">4 versions × 0:48</span><b id="qMin">3 min 12 s</b></div>
+            <div class="quote-r"><span>Rate</span><b>25¢ a minute</b></div>
+            <div class="quote-t"><span>You pay</span><strong id="qTot">80¢</strong></div>
+          </div>
+          <button class="btn btn-p run" id="run" type="button"><span id="runL">Make 4 versions</span></button>
+          <ul class="queue" id="queue"><li class="q-empty" id="qEmpty">Finished videos appear here, one per language.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CALCULATOR -->
+<section class="sec" id="calculator" aria-labelledby="calc-h">
+  <div class="wrap calc">
+    <div class="calc-l">
+      <p class="kicker">Price per minute, per language</p>
+      <h2 class="h2" id="calc-h" style="margin-top:12px">You pay for minutes of video. Nothing else.</h2>
+      <p class="lead">Length × languages = minutes. A 3&#8209;minute story in 8 languages is 24 minutes. No credits to decode.</p>
+      <div class="calc-out" aria-live="polite">
+        <p class="k" id="cK">24 min of video · Standard</p>
+        <p class="calc-big" id="cBig">$6.00</p>
+        <p class="calc-sub" id="cSub">That is 75¢ for each language.</p>
+        <div class="calc-vs"><span>Typical avatar apps: <s id="cTyp">$24.00 to $72.00</s></span></div>
+        <div class="cmp" aria-hidden="true">
+          <div class="cmp-r typ"><span>Typical apps, high end</span><i style="--w:100%"></i><b id="cmpT">$72.00</b></div>
+          <div class="cmp-r us"><span>AcmeCast</span><i id="cmpBar" style="--w:8%"></i><b id="cmpU">$6.00</b></div>
+        </div>
+        <dl class="brk">
+          <div><dt>One language</dt><dd id="bOne">3 min × 25¢ = 75¢</dd></div>
+          <div><dt>All versions</dt><dd id="bAll">8 languages × 75¢ = $6.00</dd></div>
+        </dl>
+        <p class="fit"><i data-lucide="circle-check" class="ic"></i><span id="cFit"></span></p>
+      </div>
+    </div>
+    <div class="calc-r rv">
+      <div class="fld">
+        <div class="fld-h"><label for="rLen">Video length</label><output id="oLen" for="rLen">3 min</output></div>
+        <input type="range" id="rLen" min="1" max="20" step="1" value="6" aria-valuetext="3 minutes">
+        <div class="ticks"><span>0:30</span><span>10:00</span></div>
+      </div>
+      <div class="fld">
+        <div class="fld-h"><label for="rLang">Languages</label><output id="oLang" for="rLang">8</output></div>
+        <input type="range" id="rLang" min="1" max="40" step="1" value="8">
+        <div class="ticks"><span>1</span><span>40</span></div>
+      </div>
+      <div class="fld">
+        <div class="fld-h"><span class="l" id="q-k">Avatar quality</span></div>
+        <div class="qual" role="group" aria-labelledby="q-k">
+          <button type="button" data-q="std" aria-pressed="true"><b>Standard · 25¢</b><span>per minute</span></button>
+          <button type="button" data-q="stu" aria-pressed="false"><b>Studio · 55¢</b><span>more expressive face and hands</span></button>
+        </div>
+      </div>
+      <div class="calc-cta">
+        <a class="btn btn-p" href="#start">Start free <i data-lucide="arrow-right" class="ic"></i></a>
+        <small><i data-lucide="shield-check" class="ic"></i>Failed versions never use minutes</small>
+      </div>
+      <p class="checked">Prices checked 2 December 2026. Typical range: $1 to $3 a minute on monthly avatar plans.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · PLANS -->
+<section class="sec" id="pricing" aria-labelledby="plans-h">
+  <div class="wrap">
+    <div class="plans-h">
+      <div>
+        <p class="kicker">Plans</p>
+        <h2 class="h2" id="plans-h" style="margin-top:12px">Plans in minutes, not credits.</h2>
+        <p class="lead">Every plan includes all forty languages. Here is what each one buys you.</p>
+      </div>
+      <div class="lenpick">
+        <p class="ctl-k" id="lp-k">My videos are about</p>
+        <div class="seg" id="lenPick" role="group" aria-labelledby="lp-k">
+          <button type="button" data-m="1" aria-pressed="false">1 min</button>
+          <button type="button" data-m="3" aria-pressed="true">3 min</button>
+          <button type="button" data-m="5" aria-pressed="false">5 min</button>
+          <button type="button" data-m="10" aria-pressed="false">10 min</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ledger" role="table" aria-label="Plans">
+      <div class="lh" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Included each month</span><span role="columnheader">That buys you</span><span role="columnheader"><span class="sr">Choose</span></span></div>
+
+      <div class="lr" role="row">
+        <div class="pn" role="cell"><b>Free trial</b><span>See your script spoken first</span></div>
+        <div role="cell"><span class="mlab">Price</span><span class="pp2">$0</span></div>
+        <div class="inc" role="cell"><span class="mlab">Included</span>2 min<span>once, Standard</span></div>
+        <div class="eq cell-eq" role="cell"><span class="mlab">That buys you</span><span data-plan="2"></span></div>
+        <div role="cell"><a class="btn btn-g btn-s" href="#start">Try it free</a></div>
+      </div>
+      <div class="lr" role="row">
+        <div class="pn" role="cell"><b>Starter</b><span>One channel, a few languages</span></div>
+        <div role="cell"><span class="mlab">Price</span><span class="pp2">$20<small> /mo</small></span></div>
+        <div class="inc" role="cell"><span class="mlab">Included</span>1 h 20 min<span>Standard</span></div>
+        <div class="eq cell-eq" role="cell"><span class="mlab">That buys you</span><span data-plan="80"></span></div>
+        <div role="cell"><a class="btn btn-g btn-s" href="#start">Choose Starter</a></div>
+      </div>
+      <div class="lr feat" role="row">
+        <div class="pn" role="cell"><b>Creator <em>Recommended</em></b><span>For weekly uploads: same 25&cent; a minute, more room</span></div>
+        <div role="cell"><span class="mlab">Price</span><span class="pp2">$50<small> /mo</small></span></div>
+        <div class="inc" role="cell"><span class="mlab">Included</span>3 h 20 min<span>Standard</span></div>
+        <div class="eq cell-eq" role="cell"><span class="mlab">That buys you</span><span data-plan="200"></span></div>
+        <div role="cell"><a class="btn btn-p btn-s" href="#start">Choose Creator</a></div>
+      </div>
+      <div class="lr" role="row">
+        <div class="pn" role="cell"><b>Pro</b><span>Studio quality: the same minutes as Creator, with a more expressive face and hands</span></div>
+        <div role="cell"><span class="mlab">Price</span><span class="pp2">$110<small> /mo</small></span></div>
+        <div class="inc" role="cell"><span class="mlab">Included</span>3 h 20 min<span>Studio</span></div>
+        <div class="eq cell-eq" role="cell"><span class="mlab">That buys you</span><span data-plan="200"></span></div>
+        <div role="cell"><a class="btn btn-g btn-s" href="#start">Choose Pro</a></div>
+      </div>
+      <div class="lr" role="row">
+        <div class="pn" role="cell"><b>Business</b><span>Team seats, shared minutes, API</span></div>
+        <div role="cell"><span class="mlab">Price</span><span class="pp2" style="font-size:var(--t-25)">Custom</span></div>
+        <div class="inc" role="cell"><span class="mlab">Included</span>Your volume<span>Standard and Studio</span></div>
+        <div class="eq cell-eq" role="cell"><span class="mlab">That buys you</span>A price list for your team</div>
+        <div role="cell"><button class="btn btn-g btn-s" type="button" id="bizBtn" aria-expanded="false" aria-controls="biz">Get the price list</button></div>
+      </div>
+      <div class="biz" id="biz">
+        <form id="bizForm" novalidate>
+          <div class="inp"><label for="bEmail">Work email</label><input id="bEmail" type="email" placeholder="you@company.com" autocomplete="email" required></div>
+          <div class="inp"><label for="bSeats">Team size</label><select id="bSeats"><option>2 to 5 people</option><option>6 to 20 people</option><option>21 or more</option></select></div>
+          <div class="inp"><label for="bLang">Languages</label><select id="bLang"><option>Up to 5</option><option>6 to 15</option><option>All 40</option></select></div>
+          <button class="btn btn-p" type="submit">Send it to me</button>
+        </form>
+        <p class="ok" role="status"><i data-lucide="circle-check" class="ic"></i><span>Thank you. The price list is on its way to <b id="bOkMail">your inbox</b>.</span></p>
+      </div>
+    </div>
+
+    <p class="assure">
+      <span><i data-lucide="receipt" class="ic"></i>Price shown before you render</span>
+      <span><i data-lucide="shield-check" class="ic"></i>Failed versions never use minutes</span>
+      <span><i data-lucide="gift" class="ic"></i>First 2 minutes free</span>
+      <span><i data-lucide="calendar-x" class="ic"></i>Cancel any month</span>
+    </p>
+  </div>
+</section>
+
+<!-- 9 · PROOF -->
+<section class="sec" id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <div class="stories-h">
+      <div>
+        <p class="kicker">Check it yourself</p>
+        <h2 class="h2" id="proof-h" style="margin-top:12px;max-width:17ch">No reviews. Just the output, the sum and the promise.</h2>
+      </div>
+      <p class="lead">One 48‑second story, three faces, three languages. These are frames from the preview player, and the receipt underneath is exactly what the three versions cost.</p>
+    </div>
+    <div class="pf-bar">
+      <div class="qual pf-q" id="pfQ" role="group" aria-label="Avatar quality">
+        <button type="button" data-q="std" aria-pressed="true"><b>Standard</b><span>25&cent; a minute</span></button>
+        <button type="button" data-q="stu" aria-pressed="false"><b>Studio</b><span>55&cent; a minute</span></button>
+      </div>
+    </div>
+    <div class="stories pf">
+      <figure class="story rv">
+        <div class="st-img"><img src="../assets/people/person_marge.jpg" alt="Marge, an older woman in a red cardigan on a white porch" width="1376" height="768" loading="lazy" style="object-position:62% 22%"><span class="p-tag"><i></i>Marge · Español</span><p class="st-cap" lang="es"><span>Siéntate conmigo. Te cuento la noche en que se heló el río.</span></p></div>
+        <figcaption class="pf-r"><span><b>Español</b><span>Voice Lucía · Madrid · 0:48</span></span><strong data-pf>20&cent;</strong></figcaption>
+      </figure>
+      <figure class="story rv">
+        <div class="st-img"><img src="../assets/people/person_linda.jpg" alt="Linda, an older woman in a beige cardigan in a rocking chair on a porch" width="1376" height="768" loading="lazy" style="object-position:45% 22%"><span class="p-tag"><i></i>Linda · Português</span><p class="st-cap" lang="pt"><span>Senta aqui comigo. Vou te contar sobre a noite em que o rio congelou.</span></p></div>
+        <figcaption class="pf-r"><span><b>Português</b><span>Voice Conceição · São Paulo · 0:48</span></span><strong data-pf>20&cent;</strong></figcaption>
+      </figure>
+      <figure class="story rv">
+        <div class="st-img"><img src="../assets/people/person_fred.jpg" alt="Fred, an older man in a cap and glasses on a porch" width="1376" height="768" loading="lazy" style="object-position:58% 22%"><span class="p-tag"><i></i>Fred · Deutsch</span><p class="st-cap" lang="de"><span>Setz dich zu mir. Ich erzähle dir von der Nacht, in der der Fluss zufror.</span></p></div>
+        <figcaption class="pf-r"><span><b>Deutsch</b><span>Voice Dieter · Hamburg · 0:48</span></span><strong data-pf>20&cent;</strong></figcaption>
+      </figure>
+    </div>
+    <div class="pf-sum" aria-live="polite">
+      <div class="pf-eq"><span>3 versions × 0:48</span><span>= 2 min 24 s</span><span id="pfRate">× 25&cent; a minute</span></div>
+      <div class="pf-tot"><span>You pay</span><strong id="pfTot">60&cent;</strong><s id="pfTyp">Typical avatar apps: $2.40 to $7.20</s></div>
+    </div>
+    <div class="pf-g">
+      <div class="pf-big"><b>2.4 million</b><span>videos made with AcmeCast so far</span></div>
+      <ul class="pf-p">
+        <li><i data-lucide="gift" class="ic"></i><span><b>First 2 minutes free</b>Hear your own script in a new language before you pay.</span></li>
+        <li><i data-lucide="shield-check" class="ic"></i><span><b>Failed versions never use minutes</b>If a version does not finish, your balance stays as it was.</span></li>
+        <li><i data-lucide="receipt" class="ic"></i><span><b>Price shown before you render</b>You see the sum first, like the one above.</span></li>
+        <li><i data-lucide="calendar-x" class="ic"></i><span><b>Cancel any month</b>No contract. Stop or change your plan whenever you like.</span></li>
+      </ul>
+    </div>
+    <div class="mid-cta">
+      <p>Try it on your own script. The first 2 minutes are on us.</p>
+      <div class="act"><a class="btn btn-p" href="#start">Start free <i data-lucide="arrow-right" class="ic"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap split">
+    <div class="faq-l">
+      <div class="sticky">
+        <p class="kicker">FAQ</p>
+        <h2 class="h2" id="faq-h" style="margin-top:12px">Questions, answered plainly.</h2>
+        <p class="lead">Still unsure? Write to us from the sign&#8209;up box below and a person replies.</p>
+      </div>
+    </div>
+    <div class="faq-r">
+      <details open><summary>Do I need to speak the other languages?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">No. Write your script in the language you know. Studio drafts each translation, and you can read and change any line before it renders. If you have a friend who speaks the language, they can check it in the same place.</div></details>
+      <details><summary>Will the face look the same in every language?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Yes. You keep the same avatar in every version. Only the voice and the words change, and the lips are matched to the new voice.</div></details>
+      <details><summary>How are minutes counted?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Each language version counts its own length. A 3&#8209;minute video in 5 languages is 15 minutes. You see this number, and the price, before anything renders.</div></details>
+      <details><summary>What is the difference between Standard and Studio?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Standard costs 25¢ a minute and suits most talking videos. Studio costs 55¢ a minute and gives a more expressive face and hands, which helps for longer stories and ads.</div></details>
+      <details><summary>Can I use my own face?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Yes, from one clear photo. The person in the photo has to give consent first. Without it, the avatar cannot speak.</div></details>
+      <details><summary>Do captions work in Arabic, Hindi or Japanese?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Yes. Captions use each language's own script, and right-to-left languages like Arabic read right to left. They are timed word by word.</div></details>
+      <details><summary>Can I make vertical videos?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Yes. Every version can be 16:9 or 9:16, and exports in 1080p. You can add backgrounds and scenes too.</div></details>
+      <details><summary>What if a video fails?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">A version that does not finish does not use your minutes. You can try it again straight away.</div></details>
+      <details><summary>Do you have an API?<span class="pm"><i data-lucide="plus" class="ic"></i></span></summary><div class="ans">Yes, on the Business plan, for teams that make many versions from their own tools. Ask for the price list above.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · START -->
+<section class="start" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <h2 class="start-h rv" id="start-h">Write it once. Be heard in forty languages.</h2>
+    <div class="start-g">
+      <p>Your first 2 minutes are free. Hear your own script in a new language tonight. After that, 25¢ a minute per language.</p>
+      <div class="signup" id="signup">
+        <form id="suForm" novalidate>
+          <label class="sr" for="suEmail">Email</label>
+          <input id="suEmail" type="email" placeholder="Your email" autocomplete="email" required>
+          <button class="btn btn-p" type="submit">Start free <i data-lucide="arrow-right" class="ic"></i></button>
+        </form>
+        <p class="err" id="suErr" aria-live="polite"></p>
+        <p class="note">One email to confirm. Nothing else.</p>
+        <p class="ok" role="status"><i data-lucide="mail-check" class="ic"></i><span>Check <b id="suOkMail">your inbox</b>. Your first 2 minutes are waiting in Studio.</span></p>
+      </div>
+    </div>
+    <p class="start-as"><span><i data-lucide="gift" class="ic"></i>First 2 minutes free</span><span><i data-lucide="shield-check" class="ic"></i>Failed versions never use minutes</span><span><i data-lucide="receipt" class="ic"></i>Price shown before you render</span></p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div>
+        <a class="logo" href="#top" aria-label="AcmeCast home">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 21.5h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 21.5h3" stroke="var(--acc-on-dark)" stroke-width="2" stroke-linecap="round"/></svg>
+          AcmeCast
+        </a>
+        <p>Talking videos from a script. One face, forty languages.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#studio">Studio</a></li><li><a href="#languages">Languages</a></li><li><a href="#captions">Captions</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Made for</h4><ul><li><a href="#reach">Storytelling</a></li><li><a href="#proof">Faith channels</a></li><li><a href="#face">Training</a></li><li><a href="#face">Small business</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#face">Consent</a></li><li><a href="#start">Contact</a></li><li><a href="#pricing">Business price list</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#top">About</a></li><li><a href="#top">Press</a></li><li><a href="#top">Careers</a></li></ul></div>
+    </div>
+    <div class="foot-b">
+      <span class="status"><i></i>All systems normal</span>
+      <span>2.4 million videos made</span>
+      <span>© 2026 AcmeCast</span>
+      <span class="legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Consent policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/-/g, '\u2011');
+  const icons = () => { if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); };
+
+  /* tokens -> word spans; "|" marks phrase breaks for scripts without spaces */
+  const tokens = t => t.includes('|') ? t.split('|') : t.split(' ');
+  const joiner = t => t.includes('|') ? '' : ' ';
+  const wordsHTML = t => tokens(t).map(w => `<span class="w">${esc(w)}</span>`).join(joiner(t));
+
+  /* ---------- Mobile menu ---------- */
+  const mb = $('.menu-btn'), mp = $('#mpanel');
+  const setMenu = o => { mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); mp.classList.toggle('open', o); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  $$('a', mp).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
+
+  /* ---------- Hero: language tour ---------- */
+  const L = [
+    { k: 'en', n: 'English', en: 'English', h: 'Every language.', v: 'Margaret', vd: 'warm, unhurried', t: 'Sit with me. Let me tell you about the night the river froze.' },
+    { k: 'es', n: 'Español', en: 'Spanish', h: 'Cada idioma.', v: 'Lucía', vd: 'warm, Madrid', t: 'Siéntate conmigo. Te cuento la noche en que se heló el río.' },
+    { k: 'fr', n: 'Français', en: 'French', h: 'Chaque langue.', v: 'Odile', vd: 'soft, Lyon', t: 'Assieds-toi avec moi. Je vais te raconter la nuit où la rivière a gelé.' },
+    { k: 'de', n: 'Deutsch', en: 'German', h: 'Jede Sprache.', v: 'Hannelore', vd: 'calm, Munich', t: 'Setz dich zu mir. Ich erzähle dir von der Nacht, in der der Fluss zufror.' },
+    { k: 'pt', n: 'Português', en: 'Portuguese', h: 'Cada língua.', v: 'Conceição', vd: 'gentle, São Paulo', t: 'Senta aqui comigo. Vou te contar sobre a noite em que o rio congelou.' },
+    { k: 'it', n: 'Italiano', en: 'Italian', h: 'Ogni lingua.', v: 'Graziella', vd: 'bright, Rome', t: 'Siediti con me. Ti racconto la notte in cui il fiume gelò.' },
+    { k: 'hi', n: 'हिन्दी', en: 'Hindi', h: 'हर भाषा।', v: 'Savitri', vd: 'warm, Delhi', t: 'मेरे पास बैठो। मैं तुम्हें उस रात की कहानी सुनाती हूँ, जब नदी जम गई थी।' },
+    { k: 'ja', n: '日本語', en: 'Japanese', h: 'すべての言語。', v: 'Haruko', vd: 'soft, Tokyo', t: 'そばに|座って。|川が|凍った|夜の|お話を|しましょう。' },
+    { k: 'ar', n: 'العربية', en: 'Arabic', h: 'كل لغة.', v: 'Samira', vd: 'calm, Amman', t: 'اجلس معي. سأحكي لك عن الليلة التي تجمّد فيها النهر.', rtl: 1 },
+    { k: 'tr', n: 'Türkçe', en: 'Turkish', h: 'Her dil.', v: 'Nermin', vd: 'warm, Istanbul', t: 'Yanıma otur. Sana nehrin donduğu geceyi anlatayım.' },
+    { k: 'ko', n: '한국어', en: 'Korean', h: '모든 언어.', v: 'Sun-ja', vd: 'gentle, Seoul', t: '내 옆에 앉아 봐요. 강이 얼어붙은 밤 이야기를 해 줄게요.' },
+    { k: 'zh', n: '中文', en: 'Mandarin', h: '每一种语言。', v: 'Meilan', vd: 'calm, Beijing', t: '来，|坐我身边。|我给你讲讲|河水|结冰的|那一夜。' }
+  ];
+  const player = $('#player'), cap = $('#cap'), tc = $('#tc'), prog = $('#prog'), pp = $('#pp'), vname = $('#vname');
+  const pills = $$('.rail .pill[data-i]');
+  $('#wave').innerHTML = Array.from({ length: 22 }, (_, i) => `<span style="animation-delay:${(-(i * 137) % 900)}ms"></span>`).join('');
+
+  let cur = 0, auto = true, visible = true, timers = [];
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const fmt = s => `0:${String(Math.min(59, Math.floor(s))).padStart(2, '0')}`;
+
+  const h1L = $('#h1L');
+  let h1T = 0;
+  function setH1(d) {
+    if (h1L.textContent === d.h) return;
+    const put = () => { h1L.textContent = d.h; h1L.setAttribute('lang', d.k); h1L.setAttribute('dir', d.rtl ? 'rtl' : 'ltr'); h1L.classList.remove('out'); };
+    clearTimeout(h1T);
+    if (RM) return put();
+    h1L.classList.add('out');
+    h1T = setTimeout(put, 200);
+  }
+  function show(i, fromUser) {
+    clear();
+    cur = (i + L.length) % L.length;
+    const d = L[cur];
+    pills.forEach((p, j) => p.setAttribute('aria-selected', String(j === cur)));
+    if (fromUser) {
+      const p = pills[cur], r = p.parentElement;
+      const x = p.offsetLeft - r.clientWidth / 2 + p.clientWidth / 2;
+      r.scrollTo({ left: x, behavior: RM ? 'auto' : 'smooth' });
+    }
+    setH1(d);
+    cap.setAttribute('lang', d.k);
+    cap.setAttribute('dir', d.rtl ? 'rtl' : 'ltr');
+    cap.innerHTML = `<span class="ln">${wordsHTML(d.t)}</span>`;
+    vname.innerHTML = `Voice · ${esc(d.v)} <span>· ${esc(d.en)}</span>`;
+    $('#nNative').textContent = d.n;
+    $('#nNative').setAttribute('lang', d.k);
+    $('#nEn').innerHTML = `${cur === 0 ? 'The original' : esc(d.en)} · Voice <b>${esc(d.v)}</b>, ${esc(d.vd)}`;
+    $('#nLips').textContent = `Matched to ${d.en}`;
+    $('#nCap').textContent = `${d.en}, word by word`;
+
+    const ws = $$('.w', cap);
+    const speak = 3600;
+    const step = speak / ws.length;
+    if (RM) { ws.forEach(w => w.classList.add('on')); tc.textContent = '0:04 / 0:48'; prog.style.width = (4 / 48 * 100) + '%'; }
+    else {
+      player.classList.add('talk');
+      ws.forEach((w, j) => timers.push(setTimeout(() => {
+        w.classList.add('on');
+        const s = ((j + 1) * step) / 1000;
+        tc.textContent = `${fmt(s)} / 0:48`;
+        prog.style.width = (s / 48 * 100).toFixed(2) + '%';
+      }, 120 + j * step)));
+      timers.push(setTimeout(() => player.classList.remove('talk'), speak + 200));
+    }
+    if (auto) timers.push(setTimeout(() => { if (auto && visible) show(cur + 1); }, speak + 2000));
+  }
+  function setAuto(on) {
+    auto = on;
+    pp.setAttribute('aria-pressed', String(on));
+    pp.setAttribute('aria-label', on ? 'Pause the language tour' : 'Play the language tour');
+  }
+  pills.forEach(p => p.addEventListener('click', () => { setAuto(false); show(+p.dataset.i, true); }));
+  $('.rail').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); setAuto(false);
+    show(cur + (e.key === 'ArrowRight' ? 1 : -1), true); pills[cur].focus();
+  });
+  pp.addEventListener('click', () => { const on = pp.getAttribute('aria-pressed') !== 'true'; setAuto(on); show(on ? cur + 1 : cur); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => {
+      const was = visible; visible = en.isIntersecting;
+      if (visible && !was && auto) show(cur + 1);
+    }), { threshold: .15 }).observe(player);
+  }
+  show(0);
+
+  /* ---------- Language wall ---------- */
+  const ALL = [['English','en'],['Español','es'],['Français','fr'],['Deutsch','de'],['Português','pt'],['Italiano','it'],['Nederlands','nl'],['Polski','pl'],['Čeština','cs'],['Română','ro'],['Magyar','hu'],['Ελληνικά','el'],['Svenska','sv'],['Norsk','no'],['Dansk','da'],['Suomi','fi'],['Українська','uk'],['Русский','ru'],['Български','bg'],['Hrvatski','hr'],['Türkçe','tr'],['العربية','ar'],['עברית','he'],['فارسی','fa'],['हिन्दी','hi'],['বাংলা','bn'],['اردو','ur'],['தமிழ்','ta'],['తెలుగు','te'],['मराठी','mr'],['ไทย','th'],['Tiếng Việt','vi'],['Bahasa Indonesia','id'],['Bahasa Melayu','ms'],['Filipino','fil'],['日本語','ja'],['한국어','ko'],['中文','zh'],['粵語','yue'],['Kiswahili','sw']];
+  const heroSet = new Set(L.map(l => l.k));
+  $('#wall').innerHTML = ALL.map(([n, k]) => `<span class="li">${heroSet.has(k)
+    ? `<button type="button" lang="${k}" data-i="${L.findIndex(l => l.k === k)}" aria-label="Hear ${esc(L.find(l => l.k === k).en)} in the preview">${esc(n)}</button>`
+    : `<span lang="${k}">${esc(n)}</span>`}</span>`).join('<wbr>');
+  $$('#wall button').forEach(b => b.addEventListener('click', () => {
+    setAuto(false); show(+b.dataset.i, true);
+    document.querySelector('.hero').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  }));
+
+  /* ---------- Same face ---------- */
+  const SF = ['es', 'hi', 'ja', 'ar'];
+  const SFN = { es: ['Español', 'Spanish'], hi: ['हिन्दी', 'Hindi'], ja: ['日本語', 'Japanese'], ar: ['العربية', 'Arabic'] };
+  const FACES = {
+    sophie: { name: 'Sophie', role: 'storytelling channel', img: '../assets/people/person_sophie.jpg', pos: '50% 35%', alt: 'an older woman with white hair in a grey sweater',
+      en: L[0].t, l: { es: L[1].t, hi: L[6].t, ja: L[7].t, ar: L[8].t },
+      v: { es: 'Lucía', hi: 'Savitri', ja: 'Haruko', ar: 'Samira' } },
+    herb: { name: 'Herb', role: 'life lessons', img: '../assets/people/person_herb.jpg', pos: '42% 28%', alt: 'an older man with dark glasses on a white porch',
+      en: 'Here is the best advice my father ever gave me.',
+      l: { es: 'Este es el mejor consejo que me dio mi padre.', hi: 'यह मेरे पिता की दी हुई सबसे अच्छी सलाह है।', ja: '父が|くれた|一番の|助言を|話します。', ar: 'هذه أفضل نصيحة أعطاني إياها أبي.' },
+      v: { es: 'Andrés', hi: 'Raghav', ja: 'Hiroshi', ar: 'Yusuf' } },
+    madison: { name: 'Madison', role: 'family recipes', img: '../assets/people/person_madison.jpg', pos: '50% 30%', alt: 'an older woman in a grey sweater in an armchair, bookshelves behind her',
+      en: 'Tonight, my mother’s apple cake. Write this down.',
+      l: { es: 'Esta noche, el pastel de manzana de mi madre. Apúntalo.', hi: 'आज रात, मेरी माँ का सेब का केक। इसे लिख लीजिए।', ja: '今夜は|母の|アップルケーキ。|書き留めてね。', ar: 'الليلة، كعكة التفاح التي كانت تصنعها أمي. اكتبوها.' },
+      v: { es: 'Carmen', hi: 'Ananya', ja: 'Yui', ar: 'Layla' } },
+    peggy: { name: 'Peggy', role: 'quilts and memories', img: '../assets/people/person_peggy.jpg', pos: '50% 34%', alt: 'an older woman in a blue sweater, quilts behind her',
+      en: 'Come sit. This quilt has a story in every square.',
+      l: { es: 'Ven, siéntate. Esta colcha tiene una historia en cada cuadro.', hi: 'आइए, बैठिए। इस रज़ाई के हर टुकड़े में एक कहानी है।', ja: '座って。|この|キルトには、|一枚ごとに|物語が|あるの。', ar: 'تعال واجلس. في كل مربع من هذا اللحاف حكاية.' },
+      v: { es: 'Rosario', hi: 'Kamala', ja: 'Fumiko', ar: 'Nadia' } }
+  };
+  const big = $('#bigF'), fImg = $('#fImg'), fCap = $('#fCap'), scrub = $('#scrub');
+  const bars = i => Array.from({ length: 26 }, (_, j) => {
+    const h = 22 + ((j * 37 + i * 53 + (j * j) % 17) % 70);
+    return `<span style="--h:${h}%;animation-delay:${-((j * 113 + i * 41) % 900)}ms"></span>`;
+  }).join('');
+  scrub.innerHTML = SF.map((k, i) => `<button type="button" class="lv" role="tab" data-i="${i}" aria-selected="${i === 0}"><span class="lv-t"><span class="lv-n" lang="${k}">${SFN[k][0]}</span><span class="lv-v"></span></span><span class="lv-w" aria-hidden="true">${bars(i)}</span><span class="lv-p" aria-hidden="true"><b></b></span></button>`).join('');
+  const svs = $$('.lv', scrub);
+  let fKey = 'sophie', fLang = 0, fAuto = true, fVis = false, fT = [];
+  function fPlay(i) {
+    fT.forEach(clearTimeout); fT = [];
+    fLang = i;
+    const k = SF[i], f = FACES[fKey], btn = svs[i], pb = $('.lv-p b', btn);
+    svs.forEach((b, j) => {
+      b.setAttribute('aria-selected', String(j === i)); b.classList.remove('talk');
+      const p = $('.lv-p b', b); p.style.transition = 'none'; p.style.width = '0%';
+    });
+    fCap.setAttribute('lang', k); fCap.setAttribute('dir', k === 'ar' ? 'rtl' : 'ltr');
+    fCap.innerHTML = `<span class="ln">${wordsHTML(f.l[k])}</span>`;
+    $('#fTag').textContent = `${f.name} · ${SFN[k][0]}`;
+    $('#fLip').textContent = `Lips matched to ${SFN[k][1]}`;
+    const ws = $$('.w', fCap);
+    if (RM) { ws.forEach(w => w.classList.add('on')); pb.style.width = '100%'; return; }
+    const dur = 3400, step = dur / ws.length;
+    btn.classList.add('talk');
+    void pb.offsetWidth;
+    pb.style.transition = `width ${dur}ms linear`; pb.style.width = '100%';
+    ws.forEach((w, j) => fT.push(setTimeout(() => w.classList.add('on'), 80 + j * step)));
+    fT.push(setTimeout(() => btn.classList.remove('talk'), dur + 120));
+    if (fAuto) fT.push(setTimeout(() => { if (fAuto && fVis) fPlay((i + 1) % SF.length); }, dur + 1500));
+  }
+  function setFace(key) {
+    fKey = key;
+    const f = FACES[key];
+    $$('.fc').forEach(t => t.setAttribute('aria-selected', String(t.dataset.f === key)));
+    $('#fLine').textContent = f.en;
+    $('#fRole').textContent = `${f.name}, ${f.role} · the original, in English`;
+    svs.forEach((b, j) => { $('.lv-v', b).textContent = f.v[SF[j]]; });
+    const swap = () => {
+      fImg.src = f.img; fImg.style.objectPosition = f.pos; fImg.alt = `${f.name}, ${f.alt}`;
+      big.setAttribute('aria-label', `${f.name} speaking in four languages`);
+      fImg.style.opacity = '1';
+      fPlay(0);
+    };
+    if (RM || fImg.getAttribute('src') === f.img) { swap(); return; }
+    fT.forEach(clearTimeout); fT = [];
+    fImg.style.opacity = '0';
+    setTimeout(swap, 180);
+  }
+  $$('.fc').forEach(t => t.addEventListener('click', () => { fAuto = false; setFace(t.dataset.f); fAuto = true; }));
+  svs.forEach(b => b.addEventListener('click', () => { fAuto = false; fPlay(+b.dataset.i); }));
+  $('.faces').addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const ts = $$('.fc'), i = ts.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    const n = ts[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + ts.length) % ts.length];
+    n.focus(); setFace(n.dataset.f);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => {
+      const was = fVis; fVis = en.isIntersecting;
+      if (fVis && !was && fAuto) fPlay(fLang);
+    }), { threshold: .35 }).observe(big);
+  }
+  setFace('sophie');
+
+  /* ---------- Captions ---------- */
+  const CAP = {
+    en: { n: 'English', v: 'Voice: Grace · Boston', t: 'Three things I wish I knew before opening my bakery.' },
+    es: { n: 'Español', v: 'Voice: Carmen · Seville', t: 'Tres cosas que ojalá hubiera sabido antes de abrir mi panadería.' },
+    hi: { n: 'हिन्दी', v: 'Voice: Ananya · Mumbai', t: 'अपनी बेकरी खोलने से पहले काश मुझे ये तीन बातें पता होतीं।' },
+    ar: { n: 'العربية', v: 'Voice: Layla · Cairo', t: 'ثلاثة أشياء تمنيت لو عرفتها قبل أن أفتح مخبزي.', rtl: 1 },
+    ja: { n: '日本語', v: 'Voice: Yui · Osaka', t: 'パン屋を|開く前に|知って|おきたかった|3つの|こと。' }
+  };
+  const phones = $$('.phone[data-s]');
+  let capL = 'es', capT = [];
+  function playCap() {
+    capT.forEach(clearTimeout); capT = [];
+    const d = CAP[capL];
+    phones.forEach(ph => {
+      const vcap = $('.vcap', ph), st = ph.dataset.s;
+      vcap.className = 'vcap s-' + st;
+      vcap.setAttribute('lang', capL);
+      vcap.setAttribute('dir', d.rtl ? 'rtl' : 'ltr');
+      vcap.innerHTML = `<span class="ln">${wordsHTML(d.t)}</span>`;
+      $('.vtag', ph).textContent = d.n;
+      if (st === 'boxed') {
+        const toks = tokens(d.t), j = joiner(d.t), size = j ? 4 : 2, chunks = [];
+        for (let i = 0; i < toks.length; i += size) chunks.push(toks.slice(i, i + size));
+        if (chunks.length > 1 && chunks[chunks.length - 1].length === 1) chunks[chunks.length - 2].push(...chunks.pop());
+        const put = c => { vcap.innerHTML = `<span class="ln">${c.map(w => `<span class="w on">${esc(w)}</span>`).join(j)}</span>`; };
+        if (RM) { put(toks); return; }
+        put(chunks[0]);
+        const per = 3000 / chunks.length;
+        chunks.forEach((c, i) => { if (i) capT.push(setTimeout(() => put(c), i * per)); });
+        return;
+      }
+      const ws = $$('.w', vcap);
+      if (RM) { ws.forEach(w => w.classList.add('on')); return; }
+      const step = 2600 / ws.length;
+      ws.forEach((w, k) => capT.push(setTimeout(() => {
+        ws.forEach(x => x.classList.remove('cur'));
+        w.classList.add('on', 'cur');
+      }, 150 + k * step)));
+      capT.push(setTimeout(() => ws.forEach(x => x.classList.remove('cur')), 150 + ws.length * step + 500));
+    });
+  }
+  const segBind = (root, attr, fn) => $$('button', root).forEach(b => b.addEventListener('click', () => {
+    $$('button', root).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    fn(b.dataset[attr]);
+  }));
+  segBind($('#capLang'), 'l', v => { capL = v; playCap(); });
+  $('#replay').addEventListener('click', playCap);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { playCap(); io.disconnect(); } }), { threshold: .4 });
+    io.observe(phones[0]);
+  } else playCap();
+
+  /* ---------- Studio ---------- */
+  const money = c => c < 100 ? `${Math.round(c)}¢` : `$${(c / 100).toFixed(2)}`;
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+  const minLabel = s => { const m = Math.floor(s / 60), r = Math.round(s % 60); return m ? (r ? `${m} min ${r} s` : `${m} min`) : `${r} s`; };
+  const picked = new Set(['es', 'hi', 'ja', 'ar']);
+  const chipBox = $('#lchips');
+  const check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  chipBox.innerHTML = L.slice(1).map(d => `<button type="button" class="lchip" data-k="${d.k}" aria-pressed="${picked.has(d.k)}"><span lang="${d.k}">${esc(d.n)}</span><span class="bx">${check}</span></button>`).join('');
+  const script = $('#script');
+  let running = false;
+  const secs = () => { const w = (script.value.trim().match(/\S+/g) || []).length; return { w, s: Math.max(3, Math.round(w / 2.1)) }; };
+  function quote() {
+    const { w, s } = secs(), n = picked.size;
+    const tot = s * n, cents = tot / 60 * 25;
+    $('#sWords').textContent = `${w} word${w === 1 ? '' : 's'}`;
+    $('#sLen').textContent = mmss(s);
+    $('#sCount').textContent = `${n} picked`;
+    $('#qN').textContent = `${n} version${n === 1 ? '' : 's'} × ${mmss(s)}`;
+    $('#qMin').textContent = minLabel(tot);
+    $('#qTot').textContent = n ? money(cents) : '0¢';
+    if (!running) {
+      $('#runL').textContent = n ? `Make ${n} version${n === 1 ? '' : 's'}` : 'Pick a language first';
+      $('#run').disabled = !n;
+    }
+  }
+  $$('.lchip', chipBox).forEach(b => b.addEventListener('click', () => {
+    if (running) return;
+    const k = b.dataset.k;
+    picked.has(k) ? picked.delete(k) : picked.add(k);
+    b.setAttribute('aria-pressed', String(picked.has(k)));
+    quote();
+  }));
+  script.addEventListener('input', quote);
+  quote();
+  $('#run').addEventListener('click', () => {
+    if (running || !picked.size) return;
+    running = true;
+    const run = $('#run'); run.disabled = true;
+    const list = L.filter(d => picked.has(d.k));
+    const { s } = secs();
+    const q = $('#queue');
+    q.innerHTML = list.map(d => `<li class="q" data-k="${d.k}"><div class="q-top"><b lang="${d.k}">${esc(d.n)}</b><span class="q-st">Waiting</span></div><div class="q-bar"><b></b></div></li>`).join('');
+    let done = 0;
+    $('#runL').textContent = `Making 0 of ${list.length}…`;
+    list.forEach((d, i) => {
+      const li = $(`.q[data-k="${d.k}"]`, q), st = $('.q-st', li), bar = $('.q-bar b', li);
+      const steps = ['Translating script', `Choosing voice: ${d.v}`, 'Matching lips', 'Adding captions'];
+      const base = i * 450, dur = RM ? 150 : 700;
+      steps.forEach((name, j) => setTimeout(() => { st.textContent = name + '…'; bar.style.width = ((j + 1) / (steps.length + 1) * 100) + '%'; }, base + j * dur));
+      setTimeout(() => {
+        li.classList.add('done'); bar.style.width = '100%';
+        st.innerHTML = `${check.replace('<svg', '<svg width="14" height="14"')}Ready · 1080p · ${mmss(s)}`;
+        done++;
+        $('#runL').textContent = done < list.length ? `Making ${done} of ${list.length}…` : `All ${list.length} ready. Make again`;
+        if (done === list.length) { running = false; run.disabled = false; }
+      }, base + steps.length * dur);
+    });
+  });
+
+
+  /* ---------- Proof receipt ---------- */
+  segBind($('#pfQ'), 'q', v => {
+    const r = v === 'std' ? 25 : 55, per = .8 * r, tot = per * 3;
+    $$('[data-pf]').forEach(e => { e.textContent = money(per); });
+    $('#pfRate').textContent = `× ${r}¢ a minute`;
+    $('#pfTot').textContent = money(tot);
+  });
+  /* ---------- Calculator ---------- */
+  const rLen = $('#rLen'), rLang = $('#rLang');
+  let qual = 'std';
+  const hm = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : `${h} h`) : `${r} min`; };
+  const lenTxt = v => { const m = v / 2; return m < 1 ? '30 s' : (Number.isInteger(m) ? `${m} min` : `${Math.floor(m)} min 30 s`); };
+  const usd = n => '$' + n.toFixed(2);
+  function fill(r) { const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--p', p + '%'); }
+  function calc() {
+    const len = rLen.value / 2, n = +rLang.value, min = len * n, rate = qual === 'std' ? .25 : .55;
+    $('#oLen').textContent = lenTxt(+rLen.value);
+    rLen.setAttribute('aria-valuetext', lenTxt(+rLen.value));
+    $('#oLang').textContent = n;
+    $('#cK').textContent = `${hm(min)} of video · ${qual === 'std' ? 'Standard' : 'Studio'}`;
+    $('#cBig').textContent = usd(min * rate);
+    $('#cSub').textContent = `That is ${money(len * rate * 100)} for each language.`;
+    $('#cTyp').textContent = `${usd(min * 1)} to ${usd(min * 3)}`;
+    let fit;
+    if (min <= 2 && n === 1) fit = `Free: your first 2 minutes cover this one.`;
+    else if (qual === 'std' && min <= 80) fit = `Fits in <b>Starter</b> ($20 a month, 1 h 20 min) with ${hm(80 - min)} to spare.`;
+    else if (qual === 'std' && min <= 200) fit = `Fits in <b>Creator</b> ($50 a month, 3 h 20 min) with ${hm(200 - min)} to spare.`;
+    else if (qual === 'stu' && min <= 200) fit = `Fits in <b>Pro</b> ($110 a month, 3 h 20 min Studio) with ${hm(200 - min)} to spare.`;
+    else fit = `That is more than a monthly plan holds. <b>Business</b> gives you a price list for your volume.`;
+    if (min === 80 || min === 200) fit = fit.replace(/ with 0 min to spare/, ', exactly');
+    $('#cFit').innerHTML = fit;
+    $('#cmpT').textContent = usd(min * 3);
+    $('#cmpU').textContent = usd(min * rate);
+    $('#cmpBar').style.setProperty('--w', Math.max(3, rate / 3 * 100) + '%');
+    $('#bOne').textContent = `${lenTxt(+rLen.value)} × ${money(rate * 100)} = ${money(len * rate * 100)}`;
+    $('#bAll').textContent = `${n} language${n === 1 ? '' : 's'} × ${money(len * rate * 100)} = ${usd(min * rate)}`;
+    fill(rLen); fill(rLang);
+  }
+  rLen.addEventListener('input', calc); rLang.addEventListener('input', calc);
+  $$('.qual button').forEach(b => b.addEventListener('click', () => {
+    $$('.qual button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    qual = b.dataset.q; calc();
+  }));
+  calc();
+
+  /* ---------- Plans ---------- */
+  function plans(m) {
+    $$('[data-plan]').forEach(el => {
+      const inc = +el.dataset.plan, n = Math.floor(inc / m);
+      const len = `${m}\u2011min`;
+      if (inc === 2) { el.innerHTML = n >= 1 ? `<b>${n} version${n === 1 ? '' : 's'}</b> of a ${len} video` : `<b>A 2\u2011min taste</b> of your ${len} script`; return; }
+      const extra = n >= 80 ? `<small>All 40 languages, ${Math.floor(n / 40)} times over</small>` : n > 40 ? `<small>All 40 languages, with ${n - 40} to spare</small>` : n === 40 ? `<small>All 40 languages, one version each</small>` : `<small>${n} languages, one version each</small>`;
+      el.innerHTML = `<b>${n} versions</b> of a ${len} video${extra}`;
+    });
+  }
+  segBind($('#lenPick'), 'm', v => plans(+v));
+  plans(3);
+  const bizBtn = $('#bizBtn'), biz = $('#biz');
+  bizBtn.addEventListener('click', () => {
+    const o = bizBtn.getAttribute('aria-expanded') !== 'true';
+    bizBtn.setAttribute('aria-expanded', String(o)); biz.classList.toggle('open', o);
+    bizBtn.textContent = o ? 'Hide the form' : 'Get the price list';
+    if (o) setTimeout(() => $('#bEmail').focus({ preventScroll: true }), 50);
+  });
+  const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  $('#bizForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#bEmail').value.trim();
+    if (!okMail(v)) { $('#bEmail').focus(); $('#bEmail').setAttribute('aria-invalid', 'true'); $('#bEmail').placeholder = 'Please enter a work email'; return; }
+    $('#bOkMail').textContent = v; biz.classList.add('sent'); bizBtn.textContent = 'Request sent';
+  });
+
+  /* ---------- Signup ---------- */
+  $('#suForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#suEmail').value.trim();
+    if (!okMail(v)) { $('#suErr').textContent = 'Please enter an email address like name@example.com.'; $('#suEmail').focus(); return; }
+    $('#suErr').textContent = '';
+    $('#suOkMail').textContent = v;
+    $('#signup').classList.add('sent');
+  });
+
+  /* ---------- Header CTA ---------- */
+  if ('IntersectionObserver' in window) {
+    const hc = $('#hdrCta');
+    new IntersectionObserver(es => es.forEach(en => hc.classList.toggle('quiet', en.isIntersecting)), { threshold: .5 }).observe($('#heroCta'));
+  }
+
+  /* ---------- Reveal (fail-safe) ---------- */
+  if ('IntersectionObserver' in window && !RM) {
+    document.documentElement.classList.add('js');
+    let fired = false;
+    const rio = new IntersectionObserver(es => { fired = true; es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; rio.observe(el); });
+    // fail-safe: if the observer never reports, show everything
+    setTimeout(() => { if (!fired) $$('.rv').forEach(el => el.classList.add('in')); }, 2500);
+  }
+
+  icons();
+})();
+</script>
+</body></html>

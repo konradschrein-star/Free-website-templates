@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en" data-brandc="prism">
+<!--
+  Free website template, MIT license. https://github.com/konradschrein-star/Free-website-templates
+  "Enterprise Calm" (020). All names, prices, numbers, quotes and offers are sample content: replace them with your own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../assets/theme.js"></script>
+<title>AcmeAPI · Enterprise Calm</title>
+<meta name="description" content="AcmeAPI for companies: one key for video, images and talking avatars, with SSO, an audit log, retention you control, invoices and purchase orders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root, [data-c="slate"] { --acc:#7A94B0; --acc-ink:#4F6782; --acc-deep:#22303F; --acc-pale:#C3D0DE; --acc-tint:#EEF2F6; --acc-on-dark:#A3B6CB; --on-acc:#0D141C; --acc-rgb:122,148,176; }
+[data-c="prism"] { --acc:#5C9C9E; --acc-ink:#3B6E70; --acc-deep:#143031; --acc-pale:#B9D8D9; --acc-tint:#E9F3F4; --acc-on-dark:#92C3C5; --on-acc:#091A1B; --acc-rgb:92,156,158; }
+
+:root{
+  --bg:#FAFAF9; --paper:#FFFFFF; --sunk:#F3F3F1; --sunk2:#ECECE9;
+  --ink:#141414; --ink2:#33332F; --ink3:#474744; --ink4:#A3A39F; --ink5:#80807C;
+  --line:rgba(20,20,18,.09); --line2:rgba(20,20,18,.16);
+  --fs-1:15px; --fs0:16px; --fs1:20px; --fs2:25px; --fs3:31px; --fs4:39px; --fs5:49px; --fs6:61px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:128px;
+  --r1:4px; --r2:8px; --r3:12px; --r4:16px;
+  --wrap:1200px; --pad:32px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --head:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:var(--fs0);line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:400}
+p{margin:0;text-wrap:pretty}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+.num,.tn{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono);font-size:.875em;letter-spacing:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--acc-ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(var(--wrap) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.lucide{width:18px;height:18px;stroke-width:1.75;flex:none}
+.soft{font-weight:300;color:var(--ink3)}
+body{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:var(--r2);background:var(--acc-ink);color:#fff;font-weight:510;font-size:15px;letter-spacing:-.005em;border:0;transition:background .2s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--acc-deep)}
+.btn:active{transform:translateY(1px)}
+.btn .lucide{width:16px;height:16px;transition:transform .2s var(--ease)}
+.btn:hover .lucide{transform:translateX(2px)}
+.btn.sm{height:38px;padding:0 16px;font-size:15px}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--ink);font-weight:510;font-size:15px;border-bottom:1px solid transparent}
+.tlink .lucide{width:16px;height:16px;color:var(--acc-ink);transition:transform .2s var(--ease)}
+.tlink:hover .lucide{transform:translateX(3px)}
+.tlink:hover span{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(250,250,249,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:var(--s6);height:var(--head)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:590;font-size:17px;letter-spacing:-.02em;min-height:40px}
+.brand svg{width:24px;height:24px}
+.brand .b-sub{font-weight:400;color:var(--ink3);margin-left:6px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:var(--r2);font-size:15px;color:var(--ink2);transition:background .2s,color .2s}
+.nav a:hover{background:var(--sunk);color:var(--ink)}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--paper);align-items:center;justify-content:center}
+.menu-btn .i-x{display:none}
+.menu-btn[aria-expanded="true"] .i-x{display:block}
+.menu-btn[aria-expanded="true"] .i-m{display:none}
+.mnav{display:none;border-top:1px solid var(--line);background:var(--bg)}
+.mnav.open{display:block}
+.mnav nav{display:flex;flex-direction:column;padding:var(--s3) 0 var(--s5)}
+.mnav nav a{display:flex;align-items:center;justify-content:space-between;min-height:52px;border-bottom:1px solid var(--line);font-size:18px;letter-spacing:-.01em}
+.mnav nav a .lucide{color:var(--ink4)}
+.mnav nav a.btn{margin-top:var(--s5);width:100%;justify-content:center;border-bottom:0;font-size:16px;letter-spacing:-.005em;color:#fff}
+
+/* sections */
+.sec{padding:80px 0 88px}
+.sec + .sec{border-top:1px solid var(--line)}
+.h2{font-size:var(--fs5);line-height:1.04;letter-spacing:-.035em;font-weight:400}
+.h2.l{font-size:var(--fs6);line-height:1;letter-spacing:-.04em}
+.h2.m{font-size:var(--fs4);letter-spacing:-.03em;line-height:1.08}
+.lead{font-size:var(--fs1);line-height:1.5;color:var(--ink2);max-width:60ch;letter-spacing:-.01em}
+.body2{color:var(--ink2);max-width:62ch}
+.meta{font-size:var(--fs-1);color:var(--ink3);letter-spacing:0}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:end;margin-bottom:var(--s8)}
+.sec-head .lead{font-size:17px}
+.sec-head.stack{grid-template-columns:1fr;gap:var(--s4);align-items:start}
+.sec-head.stack .lead{max-width:62ch}
+
+/* reveal (fail-safe) */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{padding:var(--s7) 0 var(--s8)}
+.hero > .wrap,.site-head .head-in{max-width:1328px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:var(--s7);align-items:center}
+.hero-for{font-size:15px;color:var(--ink3);margin-bottom:var(--s5);display:flex;align-items:center;gap:10px}
+.hero-for i{width:20px;height:1px;background:var(--ink4);display:block}
+.hero h1{font-size:clamp(40px,4.5vw,66px);line-height:.98;letter-spacing:-.047em;font-weight:620;max-width:14em}
+.hero h1 .soft{font-weight:300}
+.hero .lead{margin-top:var(--s5);max-width:50ch;font-size:19px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5) var(--s6);margin-top:var(--s6)}
+.hero-note{margin-top:var(--s4);font-size:15px;color:var(--ink3);max-width:52ch}
+.hero-note b{color:var(--ink);font-weight:590}
+.packet{margin:0;position:relative;display:grid;gap:12px}
+.pk-doc{position:relative;z-index:1;background:var(--paper);border:1px solid var(--line2);border-radius:var(--r1);padding:var(--s6) 36px 28px;box-shadow:0 1px 0 var(--line),0 32px 64px -36px rgba(20,20,18,.32)}
+.pk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid var(--line2)}
+.pk-t{font-size:var(--fs3);letter-spacing:-.025em;line-height:1.1;display:block}
+.pk-for{display:block;margin-top:4px;font-size:15px;color:var(--ink3)}
+.pk-sig{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:var(--acc-ink);padding-top:4px;white-space:nowrap}
+.pk-sig .lucide{width:18px;height:18px}
+.pk-body{display:grid;grid-template-columns:224px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;align-items:stretch}
+.pk-still{border-radius:var(--r2);overflow:hidden;background:var(--sunk2);min-height:236px}
+.pk-still video{width:100%;height:100%;object-fit:cover}
+.pk-lines{display:flex;flex-direction:column;justify-content:space-between}
+.pk-lines div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pk-lines div:first-child{padding-top:0}
+.pk-lines div:last-child{border-bottom:0;padding-bottom:0}
+.pk-lines dt{color:var(--ink)}
+.pk-lines dt .mono{display:block;font-size:15px;color:var(--ink3);margin-top:2px}
+.pk-lines dd{margin:0;color:var(--ink);font-size:17px;letter-spacing:-.01em}
+.pk-terms div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:var(--s3);padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.pk-terms dt{color:var(--ink3)}
+.pk-total{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s2);padding-top:var(--s4);border-top:1px solid var(--ink)}
+.pk-total span{font-size:17px;color:var(--ink2)}
+.pk-total b{font-size:var(--fs6);font-weight:400;letter-spacing:-.035em;line-height:1}
+.pk-total small{font-size:15px;color:var(--ink3);letter-spacing:0;margin-left:4px}
+.pk-sign{display:flex;align-items:flex-end;gap:var(--s5);margin-top:var(--s4)}
+.pk-sign svg{width:132px;height:44px;color:var(--ink);flex:none;overflow:visible}
+.pk-sign svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pk-sign p{flex:1;margin:0;padding-top:6px;border-top:1px solid var(--ink4);font-size:15px;color:var(--ink3);line-height:1.4}
+.packet{margin-bottom:44px}
+.packet::before,.packet::after{content:"";position:absolute;z-index:0;border:1px solid var(--line2);border-radius:var(--r1);background:var(--paper)}
+.packet::before{left:16px;right:16px;top:16px;bottom:-16px}
+.packet::after{left:32px;right:32px;top:32px;bottom:-32px;background:var(--sunk)}
+.pk-sign p span{display:block}
+.hero-prices{display:flex;flex-wrap:wrap;gap:var(--s3) 0;margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line2);max-width:560px}
+.hero-prices div{padding:0 var(--s5);border-left:1px solid var(--line2)}
+.hero-prices div:first-child{padding-left:0;border-left:0}
+.hero-prices dt{font-size:15px;color:var(--ink3)}
+.hero-prices dd{margin:0;font-size:var(--fs1);letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
+.hero-prices dd small{font-size:15px;color:var(--ink3);margin-left:1px}
+
+/* ---------- statement ---------- */
+.statement p.big{font-size:var(--fs4);line-height:1.22;letter-spacing:-.03em;max-width:24em}
+.statement p.big span{color:var(--ink3)}
+.st-foot{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:var(--s6);font-size:15px;color:var(--ink2)}
+.st-foot > span{display:inline-flex;align-items:center;padding:0 var(--s5);border-left:1px solid var(--line2);min-height:20px}
+.st-foot > span:first-child{padding-left:0;border-left:0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
+
+.proof{padding:0 0 var(--s9)}
+.proof-fig{margin:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--s7);align-items:end}
+.proof-media{border-radius:var(--r3);overflow:hidden;background:var(--sunk2);aspect-ratio:16/9;box-shadow:0 1px 0 var(--line),0 40px 64px -44px rgba(20,20,18,.4)}
+.proof-media video{width:100%;height:100%;object-fit:cover}
+.proof-k{display:block;font-size:var(--fs1);letter-spacing:-.015em;margin-bottom:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--ink)}
+.proof figcaption dl div{display:flex;justify-content:space-between;gap:var(--s4);padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.proof figcaption dt{color:var(--ink3)}
+.proof figcaption dd{margin:0}
+.proof figcaption p{margin-top:var(--s4);font-size:15px;color:var(--ink3)}
+.pstrip{padding:0 0 var(--s8)}
+.ps-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.ps-row > *{display:flex;flex-direction:column;gap:4px;padding:var(--s5) var(--s5) var(--s5) 0;margin:0}
+.ps-row > * + *{padding-left:var(--s5);border-left:1px solid var(--line)}
+.ps-row b{font-size:var(--fs3);font-weight:400;letter-spacing:-.03em;line-height:1.05}
+.ps-row s{white-space:nowrap;font-size:var(--fs3);letter-spacing:-.03em;color:var(--ink3);line-height:1.05;text-decoration-thickness:1px}
+.ps-row a:hover b,.ps-row a.hi b{color:var(--acc-ink)}
+.ps-row .meta{font-size:15px;color:var(--ink3)}
+.statement{padding-top:var(--s6);padding-bottom:var(--s7)}
+/* ---------- catalogue ---------- */
+.cat{border-bottom:1px solid var(--line)}
+.cat-row{display:grid;grid-template-columns:376px minmax(0,1fr) minmax(0,1.3fr) 200px;gap:var(--s6);align-items:center;padding:var(--s6) 0;border-top:1px solid var(--line)}
+.cat-thumb{position:relative;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:var(--sunk2)}
+.cat-thumb video,.cat-thumb img{width:100%;height:100%;object-fit:cover}
+.cat-thumb.av img{object-position:50% 18%}
+.chip{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 8px;border-radius:999px;background:rgba(20,20,18,.72);color:#fff;font-size:15px;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.chip .lucide{width:14px;height:14px;stroke-width:1.75}
+.cat-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(to top,rgba(20,20,18,.78),rgba(20,20,18,0));color:#fff;font-size:15px;line-height:1.35}
+.wave{display:flex;align-items:center;gap:2px;height:14px;margin-bottom:6px}
+.wave i{display:block;width:3px;border-radius:2px;background:#fff;height:var(--h);opacity:.9;animation:wv 1.1s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes wv{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.wave i{animation:none}}
+.cat-name h3{font-size:var(--fs2);letter-spacing:-.015em;font-weight:510;line-height:1.25}
+.cat-name .mono{display:block;margin-top:4px;color:var(--ink3);font-size:15px}
+.cat-desc{color:var(--ink2);font-size:16px;line-height:1.55}
+.cat-price{text-align:right}
+.cat-price b{display:block;font-size:var(--fs2);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.cat-price span{font-size:var(--fs-1);color:var(--ink3)}
+.cat-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5);font-size:15px;color:var(--ink3)}
+
+/* ---------- security ---------- */
+.sec-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s9);align-items:start}
+.plain{display:flex;flex-direction:column}
+.plain li{padding:var(--s5) 0;border-top:1px solid var(--line)}
+.plain li:last-child{border-bottom:1px solid var(--line)}
+.plain h3{font-size:20px;font-weight:590;letter-spacing:-.015em;line-height:1.35}
+.plain p{margin-top:6px;color:var(--ink2);font-size:16px;max-width:46ch}
+.panel{position:sticky;top:calc(var(--head) + 32px);background:var(--paper);border:1px solid var(--line2);border-radius:var(--r4);overflow:hidden}
+.p-head{display:flex;align-items:center;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+.p-av{width:28px;height:28px;border-radius:var(--r2);background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:650}.p-av .lucide{width:16px;height:16px;stroke-width:1.75}
+.p-head b{font-weight:590;font-size:15px}
+.p-head .meta{margin-left:auto}
+.ctl{padding:0 var(--s5)}
+.ctl-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s3) var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.ctl-row:last-child{border-bottom:0}
+.ctl-txt{min-width:0;flex:1 1 220px}
+.ctl-txt b{display:block;font-weight:510;font-size:15px}
+.ctl-txt span{display:block;font-size:var(--fs-1);color:var(--ink3);margin-top:2px}
+.locked{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2);height:36px;padding:0 12px;border-radius:var(--r2);background:var(--sunk)}
+.locked .lucide{width:16px;height:16px}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--sunk);gap:2px}
+.seg button{height:32px;padding:0 12px;border-radius:7px;border:0;background:transparent;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums;transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked="true"],.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line2),0 1px 2px rgba(0,0,0,.06)}
+.sw{position:relative;width:44px;height:26px;border-radius:999px;border:0;background:var(--sunk2);transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.sw[aria-checked="true"]{background:var(--acc-ink)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.audit{border-top:1px solid var(--line);background:var(--bg)}
+.a-head{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:var(--s4) var(--s5) var(--s3)}
+.a-head b{font-weight:590;font-size:15px;margin-right:auto}
+.a-tabs{display:flex;gap:2px;flex-wrap:wrap}
+.a-tabs button{height:30px;padding:0 10px;border-radius:var(--r2);border:0;background:transparent;font-size:15px;color:var(--ink3)}
+.a-tabs button:hover{color:var(--ink);background:var(--sunk)}
+.a-tabs button[aria-pressed="true"]{color:var(--ink);background:var(--sunk2)}
+.a-list{padding:0 var(--s5) var(--s3)}
+.a-row{display:grid;grid-template-columns:64px 112px 150px minmax(0,1fr);gap:var(--s3);align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:15px;transition:background .6s}
+.a-row time{color:var(--ink3);font-variant-numeric:tabular-nums}
+.a-row code{font-family:var(--mono);font-size:15px;color:var(--acc-ink)}
+.a-row .a-what{color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-row.new{background:rgba(var(--acc-rgb),.12)}
+.a-row[hidden]{display:none}
+.a-empty{padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink3)}
+
+.stepper{display:inline-flex;align-items:center;gap:2px;background:var(--sunk);border-radius:var(--r2);padding:2px}
+.stepper button{width:36px;height:36px;border:0;border-radius:7px;background:transparent;color:var(--ink2);display:grid;place-items:center}
+.stepper button:hover:not(:disabled){background:var(--paper);color:var(--ink)}
+.stepper button:disabled{opacity:.35}
+.stepper output{min-width:56px;text-align:center;font-size:15px;font-weight:510}
+.a-list{min-height:calc(6 * 43px)}
+.h2.xl{font-size:clamp(44px,7vw,104px);line-height:.96;letter-spacing:-.05em;font-weight:590;max-width:12em}
+.h2.xl .soft{font-weight:300;opacity:.8}
+.sec.dark{background:var(--acc-deep);color:#fff;border-top:0}
+.sec.dark + .sec{border-top:0}
+.sec.dark .h2 .soft{color:var(--acc-on-dark);opacity:1}
+.sec.dark .lead,.sec.dark .plain p{color:rgba(255,255,255,.78)}
+.sec.dark .plain li{border-color:rgba(255,255,255,.16)}
+.sec.dark .plain h3{color:#fff}
+.sec.dark .panel{color:var(--ink);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sec.dark :focus-visible{outline-color:var(--acc-on-dark)}
+.sec.dark .panel :focus-visible{outline-color:var(--acc-ink)}
+.sec.dark .sec-head{margin-bottom:var(--s8)}
+/* ---------- procurement ---------- */
+.proc-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s9);align-items:start}
+.invoice{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r1);padding:var(--s7);font-size:15px;color:var(--ink2);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(20,20,18,.22)}
+.inv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s5)}
+.inv-top .brand{font-size:15px;min-height:0}
+.inv-top .brand svg{width:20px;height:20px}
+.inv-title{text-align:right}
+.inv-title b{display:block;font-size:var(--fs2);font-weight:400;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.inv-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);margin:var(--s7) 0 var(--s6)}
+.inv-meta dt{font-size:15px;color:var(--ink3);margin-bottom:4px}
+.inv-meta dd{color:var(--ink);line-height:1.45}
+.inv-lines{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.inv-lines th{font-weight:400;font-size:15px;color:var(--ink3);text-align:left;padding:0 0 8px;border-bottom:1px solid var(--line2)}
+.inv-lines td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.inv-lines td small{display:block;color:var(--ink3);font-size:15px;margin-top:2px}
+.inv-lines .r{text-align:right;white-space:nowrap;padding-left:var(--s4)}
+.inv-lines tr.zero td{color:var(--ink3)}
+.inv-total{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--ink);color:var(--ink)}
+.inv-total span{font-size:15px;color:var(--ink2);padding-bottom:10px}
+.inv-total b{font-size:clamp(48px,5.6vw,84px);font-weight:300;letter-spacing:-.05em;line-height:.95}
+.inv-foot{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:15px;color:var(--ink3);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+.terms{margin-top:var(--s6)}
+.terms div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line);font-size:15px}
+.terms dt{color:var(--ink3)}
+.terms dd{color:var(--ink)}
+.docs{margin-top:var(--s7)}
+.docs-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3)}
+.docs-h b{font-weight:590;font-size:15px}
+.doc-list li{display:flex;align-items:center;gap:var(--s3);padding:10px 0;border-top:1px solid var(--line)}
+.doc-list li:last-child{border-bottom:1px solid var(--line)}
+.doc-list .lucide{color:var(--ink3);width:18px;height:18px}
+.doc-list .d-name{flex:1;min-width:0;font-size:15px}
+.doc-list .d-name small{display:block;font-size:15px;color:var(--ink3)}
+.d-add{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--paper);font-size:15px;color:var(--ink2);transition:background .2s,border-color .2s,color .2s}
+.d-add:hover{border-color:var(--ink4);color:var(--ink)}
+.d-add .lucide{width:15px;height:15px;color:inherit}
+.d-add .i-ok{display:none}
+.d-add[aria-pressed="true"]{background:rgba(var(--acc-rgb),.12);border-color:transparent;color:var(--acc-ink)}
+.d-add[aria-pressed="true"] .i-ok{display:block}
+.d-add[aria-pressed="true"] .i-plus{display:none}
+
+/* ---------- dedicated ---------- */
+.band{background:var(--sunk);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec.band + .sec{border-top:0}
+.ded-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s9);align-items:center}
+.ded-specs{margin-top:var(--s6)}
+.ded-specs div{display:flex;justify-content:space-between;gap:var(--s4);padding:14px 0;border-top:1px solid var(--line2);font-size:15px}
+.ded-specs dt{color:var(--ink3)}
+.ded-specs dd{color:var(--ink);text-align:right}
+.ded-price{display:flex;align-items:baseline;gap:var(--s3);margin-top:var(--s6)}
+.ded-price b{font-size:var(--fs4);font-weight:400;letter-spacing:-.03em}
+.ded-price span{color:var(--ink3)}
+.lanes{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r4);padding:var(--s6)}
+.lanes-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s6)}
+.lane-label{display:flex;justify-content:space-between;gap:var(--s3);font-size:15px;color:var(--ink3);margin-bottom:var(--s3)}
+.queue{display:flex;flex-wrap:wrap;gap:6px;min-height:62px;align-content:flex-start}
+.job{width:28px;height:28px;border-radius:6px;background:var(--sunk2);transition:opacity .35s var(--ease),width .35s var(--ease),margin .35s var(--ease),transform .35s var(--ease)}
+.job.mine{background:var(--acc-ink)}
+.lanes[data-mode="dedicated"] .queue::after{content:"Nothing waiting";color:var(--ink3);font-size:15px;align-self:center;position:absolute}
+.queue{position:relative}
+.lanes[data-mode="dedicated"] .job{opacity:0;width:0;margin-right:-6px;transform:scale(.6)}
+.flow{display:flex;align-items:center;gap:var(--s3);margin:var(--s5) 0;color:var(--ink3);font-size:15px}
+.flow::before,.flow::after{content:"";flex:1;height:1px;background:var(--line2)}
+.slots{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.slot{aspect-ratio:1;border-radius:6px;border:1px dashed var(--line2);transition:background .35s var(--ease),border-color .35s}
+.slot.mine{background:var(--acc-ink);border:1px solid var(--acc-ink);animation:pop .38s var(--ease) both;animation-delay:var(--d,0s)}
+.slot.other{background:var(--sunk2);border:1px solid var(--line2)}
+.slot.off{display:none}
+.lanes[data-mode="shared"] .slots{grid-template-columns:repeat(4,28px)}
+@keyframes pop{from{transform:translateY(-34px) scale(.8);opacity:.2}to{transform:none;opacity:1}}
+.lanes-legend{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:15px;color:var(--ink3)}
+.lanes-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.lanes-cap{margin-top:var(--s3);font-size:15px;color:var(--ink2);min-height:2.9em}
+
+/* ---------- integration ---------- */
+.int-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s9);align-items:start}
+.int-intro .body2{margin-top:var(--s5)}
+.int-intro .ways{margin-top:var(--s7)}
+.ways{margin-top:var(--s6)}
+.ways li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--line)}
+.ways li:last-child{border-bottom:1px solid var(--line)}
+.ways .lucide{color:var(--acc-ink);margin-top:3px}
+.ways b{font-weight:590;font-size:17px}
+.ways p{color:var(--ink2);font-size:16px;margin-top:2px}
+.ways code{font-family:var(--mono);font-size:15px;color:var(--ink)}
+.code{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r4);overflow:hidden}
+.code-bar{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2) var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+.code-bar .seg{background:transparent;padding:0}
+.copy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--paper);font-size:15px;color:var(--ink2);transition:color .2s,border-color .2s}
+.copy:hover{color:var(--ink);border-color:var(--ink4)}
+.copy .lucide{width:15px;height:15px}
+.copy.ok{color:var(--acc-ink);border-color:rgba(var(--acc-rgb),.5)}
+.code{position:relative}
+.code pre{margin:0;padding:var(--s6) var(--s6) var(--s7);overflow-x:auto;font-family:var(--mono);font-size:15px;line-height:1.75;color:var(--ink)}
+.code pre[hidden]{display:none}
+.c-k{color:var(--ink3)}.c-s{color:var(--acc-ink)}.c-n{color:var(--ink)}
+.code-foot{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;padding:var(--s3) var(--s5);border-top:1px solid var(--line);font-size:15px;color:var(--ink3);background:var(--bg)}
+.code-foot b{color:var(--ink);font-weight:510}
+
+/* ---------- pricing ---------- */
+.vsband{background:var(--paper);border-top:1px solid var(--ink);border-bottom:1px solid var(--line2);padding:var(--s8) 0 var(--s7);margin-bottom:var(--s8)}
+.vs-what{font-size:var(--fs2);letter-spacing:-.025em;line-height:1.2;margin-bottom:var(--s7)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.vs > div{display:flex;flex-direction:column;gap:var(--s3)}
+.vs-l{padding-right:var(--s8);border-right:1px solid var(--line2)}
+.vs-r{padding-left:var(--s8)}
+.vs .meta{font-size:16px}
+.vs-old{font-size:clamp(44px,6.6vw,96px);letter-spacing:-.045em;color:var(--ink3);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ink3);line-height:1;white-space:nowrap}
+.vs-old span{margin:0 .06em}
+.vs-new{font-size:clamp(52px,8.6vw,124px);letter-spacing:-.05em;color:var(--acc-ink);line-height:.95;font-weight:400;white-space:nowrap}
+.vs-sub{font-size:16px;color:var(--ink3)}
+.vs-foot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:var(--s4) var(--s7);margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--line2)}
+.vs-save{font-size:var(--fs6);letter-spacing:-.035em;line-height:1.05;font-weight:400}
+.vs-save small{display:block;font-size:16px;letter-spacing:0;color:var(--ink3);margin-top:var(--s2)}
+.checked{font-size:16px;color:var(--ink3);margin:0}
+.plans{width:100%;border-collapse:collapse;margin-top:var(--s7);font-variant-numeric:tabular-nums}
+.plans th{font-weight:400;font-size:15px;color:var(--ink3);text-align:left;padding:0 var(--s4) var(--s3) 0;border-bottom:1px solid var(--line2);white-space:nowrap}
+.plans td{padding:var(--s5) var(--s4) var(--s5) 0;border-bottom:1px solid var(--line);vertical-align:middle;font-size:15px}
+.plans td:first-child{padding-left:var(--s4)}
+.plans th:first-child{padding-left:var(--s4)}
+.plans .p-name b{display:block;font-weight:590;font-size:17px;letter-spacing:-.015em}
+.plans .p-name span{display:block;font-size:15px;color:var(--ink3);margin-top:2px}
+.plans .p-price{font-size:var(--fs2);letter-spacing:-.02em;white-space:nowrap}
+.plans .p-price small{font-size:15px;color:var(--ink3);letter-spacing:0;margin-left:2px}
+.plans tr.hi td{background:rgba(var(--acc-rgb),.08)}
+.plans tr.hi td:first-child{box-shadow:inset 2px 0 0 var(--acc-ink)}
+.plans .r{text-align:right;padding-right:var(--s4)}
+.choose{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:116px;padding:0 14px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--paper);font-size:15px;font-weight:510;white-space:nowrap;transition:border-color .2s,background .2s}
+.plans-more{display:none}
+.choose:hover{border-color:var(--ink4)}
+.choose .lucide{width:15px;height:15px;color:var(--acc-ink)}
+tr.hi .choose{background:var(--acc-ink);border-color:var(--acc-ink);color:#fff}
+tr.hi .choose .lucide{color:#fff}
+tr.hi .choose:hover{background:var(--acc-deep)}
+.ppu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin-top:var(--s7)}
+.ppu div{padding-top:var(--s4);border-top:1px solid var(--line)}
+.ppu b{display:block;font-size:var(--fs1);font-weight:400;letter-spacing:-.015em}
+.ppu span{display:block;font-size:15px;color:var(--ink3);margin-top:4px}
+
+/* ---------- support ---------- */
+.sup-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s9);align-items:start}
+.sup-side{position:sticky;top:calc(var(--head) + 32px)}
+.sup-side .lead{margin-top:var(--s4);font-size:17px}
+.sup-side .sup-foot{flex-direction:column;gap:var(--s2);margin-top:var(--s6)}
+.sup-status{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line2);font-size:16px;color:var(--ink2)}
+.sup-status a{flex-basis:100%;padding-left:16px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
+.sup-status a:hover{color:var(--ink)}
+.sup-note{margin-top:var(--s5);font-size:15px;color:var(--ink3);max-width:44ch}
+.sup-axis,.sup-row{display:grid;grid-template-columns:156px minmax(0,1fr) 164px;gap:var(--s4)}
+.sup-axis{font-size:15px;color:var(--ink3);padding-bottom:var(--s3);border-bottom:1px solid var(--line2)}
+.sup-axis .ticks{position:relative;height:16px}
+.sup-axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sup-row{align-items:center;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.sup-row b{font-weight:590;font-size:18px;display:block}
+.sup-row .sub{font-size:15px;color:var(--ink3);display:block;line-height:1.35}
+.bar{position:relative;height:20px;background:
+  linear-gradient(var(--line2),var(--line2)) 17.8% 0/1px 100% no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 41.4% 0/1px 100% no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 56.5% 0/1px 100% no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 82.7% 0/1px 100% no-repeat,
+  linear-gradient(var(--line2),var(--line2)) 100% 0/1px 100% no-repeat}
+.bar i{position:absolute;left:0;top:5px;height:10px;border-radius:999px;background:var(--ink4);width:var(--w);transition:width .9s var(--ease)}
+.js .sup-scale:not(.in) .bar i{width:0}
+.sup-row.top .bar i{background:var(--acc-ink)}
+.sup-row .t{text-align:right;font-size:17px;font-weight:510;line-height:1.3}
+.sup-foot{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);margin-top:var(--s6);font-size:15px;color:var(--ink3)}
+.sup-foot a{display:inline-flex;align-items:center;min-height:40px;margin:-10px 0;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.sup-foot a:hover{color:var(--ink)}
+
+/* ---------- price list builder ---------- */
+.sec#price-list{background:var(--acc-tint);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.sec#price-list + .sec{border-top:0}
+.pl-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s9);align-items:start}
+.pl-form fieldset{border:0;margin:0;padding:var(--s7) 0 var(--s7);border-top:1px solid var(--line2)}
+.pl-form fieldset:first-of-type{padding-top:var(--s6)}
+.pl-form legend{float:left;width:100%;display:flex;align-items:baseline;gap:var(--s4);padding:0;margin-bottom:var(--s6);font-size:var(--fs1);letter-spacing:-.015em;font-weight:510}
+.pl-form legend .n{font-size:15px;color:var(--ink3);font-weight:400;font-variant-numeric:tabular-nums;width:24px}
+.pl-form fieldset > :not(legend){clear:both}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s5)}
+.fgrid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field > span{font-size:15px;color:var(--ink2);font-weight:510}
+.field > span small{font-size:15px;font-weight:400;color:var(--ink3);margin-left:6px}
+.field input,.field select,.field textarea{width:100%;height:48px;padding:0 14px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--paper);font-size:16px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.field textarea{height:auto;min-height:112px;padding:12px 14px;resize:vertical;line-height:1.5}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink5)}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--ink4)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--acc-ink);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.2)}
+.field.err input{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,18,.12)}
+.f-err{display:none;font-size:15px;color:var(--ink)}
+.field.err .f-err{display:block}
+.rr{padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.rr:first-child{padding-top:0}
+.rr:last-child{border-bottom:0;padding-bottom:0}
+.sumbar{display:none}
+.js .sumbar:not(.on){opacity:0;pointer-events:none;visibility:hidden}
+.sum-inline{display:none;width:100%;font-size:15px;color:var(--ink2);order:-1}
+.sum-inline b{color:var(--ink);font-weight:590}
+.rr-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4)}
+.rr-top label{font-size:15px;font-weight:510}
+.rr-top output{font-size:var(--fs1);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.rr-top output small{font-size:15px;color:var(--ink3);margin-left:4px;letter-spacing:0}
+.rr-sub{display:flex;justify-content:space-between;gap:var(--s3);font-size:15px;color:var(--ink3);margin-top:2px}
+.rr .seg{margin-top:var(--s3)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:6px 0 0;background:transparent;cursor:pointer;--p:50%}
+input[type=range]:focus{outline:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--acc-ink) 0 var(--p),var(--sunk2) var(--p) 100%)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--sunk2)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--acc-ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line2);box-shadow:0 1px 3px rgba(0,0,0,.14);margin-top:-9px;transition:box-shadow .2s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line2);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(var(--acc-rgb),.3)}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px rgba(var(--acc-rgb),.16)}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r3);background:var(--paper);cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s;min-height:72px}
+.opt:hover{border-color:var(--ink4)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt b{font-weight:510;font-size:15px}
+.opt span{font-size:15px;color:var(--ink3)}
+.opt:has(input:checked){border-color:var(--acc-ink);box-shadow:0 0 0 1px var(--acc-ink);background:rgba(var(--acc-rgb),.05)}
+.opt:has(input:focus-visible){outline:2px solid var(--acc-ink);outline-offset:3px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.checks .chk:last-child:nth-child(odd){grid-column:1/-1}
+.chk{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--r3);background:var(--paper);font-size:15px;color:var(--ink2);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .box{flex:none;width:18px;height:18px;border-radius:4px;border:1px solid var(--line2);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.chk .box svg{width:12px;height:12px;opacity:0;color:#fff}
+.chk:hover{border-color:var(--ink4);color:var(--ink)}
+.chk:has(input:checked){border-color:rgba(var(--acc-rgb),.55);background:rgba(var(--acc-rgb),.08);color:var(--ink)}
+.chk:has(input:checked) .box{background:var(--acc-ink);border-color:var(--acc-ink)}
+.chk:has(input:checked) .box svg{opacity:1}
+.chk:has(input:focus-visible){outline:2px solid var(--acc-ink);outline-offset:2px}
+.sub-h{font-size:15px;color:var(--ink2);font-weight:510;margin:var(--s6) 0 var(--s3)}
+.po-field{margin-top:var(--s4);display:none}
+.po-field.show{display:flex}
+.submit-row{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;padding-top:var(--s6);border-top:1px solid var(--line2)}
+.submit-row .btn{min-width:240px}
+.submit-row .btn[disabled]{background:var(--acc-deep);cursor:progress}
+.submit-row .meta{max-width:34ch}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite;display:none}
+.busy .spin{display:block}
+.busy .lucide{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pl-success{display:none;padding:var(--s7) 0;border-top:1px solid var(--line2)}
+.pl-success.show{display:block}
+.pl-success .ok{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--acc-rgb),.14);color:var(--acc-ink);margin-bottom:var(--s5)}
+.pl-success .ok .lucide{width:22px;height:22px}
+.pl-success h3{font-size:var(--fs3);letter-spacing:-.03em;line-height:1.1}
+.pl-success p{margin-top:var(--s4);color:var(--ink2);max-width:52ch}
+.pl-success ol{margin-top:var(--s6);counter-reset:s}
+.pl-success ol li{display:grid;grid-template-columns:32px 1fr;padding:12px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.pl-success ol li::before{counter-increment:s;content:counter(s,decimal-leading-zero);color:var(--ink3);font-size:15px;font-variant-numeric:tabular-nums;padding-top:2px}
+.pl-success .tlink{margin-top:var(--s5)}
+.pl-form.hide{display:none}
+
+.doc{position:sticky;top:calc(var(--head) + 32px);background:var(--paper);border:1px solid var(--line2);border-radius:var(--r1);padding:var(--s6);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(20,20,18,.22)}
+.doc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s4);padding-bottom:var(--s5);border-bottom:1px solid var(--line2)}
+.doc-top .brand{font-size:15px;min-height:0}
+.doc-top .brand svg{width:20px;height:20px}
+.doc-top .r{text-align:right;font-size:15px;color:var(--ink3);line-height:1.5}
+.doc-top .r b{display:block;color:var(--ink);font-size:var(--fs1);font-weight:400;letter-spacing:-.015em}
+.doc-for{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line);font-size:15px}
+.doc-for dt{font-size:15px;color:var(--ink3);margin-bottom:2px}
+.doc-for dd{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-for dd.ph{color:var(--ink3)}
+.d-lines{padding:var(--s2) 0}
+.d-line{display:flex;justify-content:space-between;gap:var(--s4);padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.d-line > span{min-width:0}
+.d-line small{display:block;font-size:15px;color:var(--ink3);margin-top:2px}
+.d-line > b,.d-line small,.d-kpis dd{font-variant-numeric:tabular-nums}
+.d-line > b{font-weight:400;white-space:nowrap;color:var(--ink)}
+.d-line.mut > b{color:var(--ink3)}
+.d-tot{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s4) 0 var(--s3)}
+.d-tot span{font-size:16px;color:var(--ink2)}
+.d-tot b{font-size:var(--fs5);font-weight:400;letter-spacing:-.03em;transition:color .3s}
+.d-tot b.flash{color:var(--acc-ink)}
+.d-kpis{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);padding:var(--s4) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.d-kpis dt{font-size:15px;color:var(--ink3);margin-bottom:2px}
+.d-kpis dd{font-size:15px;color:var(--ink)}
+.d-kpis dd s{color:var(--ink3);text-decoration-thickness:1px}
+.d-terms{padding-top:var(--s4);font-size:15px;color:var(--ink2);display:grid;gap:6px}
+.d-terms div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3)}
+.d-terms dt{color:var(--ink3)}
+.d-note{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);font-size:15px;color:var(--ink3);line-height:1.5}
+.doc-status{display:none;align-items:center;gap:8px;margin-top:var(--s4);font-size:15px;color:var(--acc-ink)}
+.doc-status .lucide{width:16px;height:16px}
+.doc.sent .doc-status{display:flex}
+
+/* ---------- faq ---------- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s9);align-items:start}
+.faq-side{text-align:left;position:sticky;top:calc(var(--head) + 32px)}
+.faq-side .h2{max-width:none}
+
+.faq-side p{margin-top:var(--s4);color:var(--ink2);font-size:15px;max-width:44ch}
+.faq-side a{display:inline-block;padding:6px 0;margin:-6px 0;color:var(--acc-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(var(--acc-rgb),.4)}
+.qa{border-top:1px solid var(--line2)}
+.qa:last-child{border-bottom:1px solid var(--line2)}
+.qa button{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);width:100%;min-height:64px;padding:var(--s4) 0;border:0;background:none;text-align:left;font-size:18px;letter-spacing:-.015em;font-weight:510;color:var(--ink)}
+.qa button:hover{color:var(--acc-ink)}
+.qa .pm{position:relative;width:20px;height:20px;flex:none}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:3px;width:14px;top:9px;height:2px;border-radius:1px;background:currentColor;transition:transform .25s var(--ease)}
+.qa .pm::after{transform:rotate(90deg)}
+.qa button[aria-expanded="true"] .pm::after{transform:rotate(0)}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.qa-a > div{overflow:hidden}
+.qa-a p{padding:0 var(--s7) var(--s5) 0;color:var(--ink2);max-width:66ch}
+.qa.open .qa-a{grid-template-rows:1fr}
+
+
+/* ---------- footer ---------- */
+.foot{padding:var(--s8) 0 var(--s6);background:var(--sunk)}
+.finale{background:var(--acc-deep);color:#fff;padding:var(--s10) 0 var(--s9)}
+.fin-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:end}
+.finale h2{font-size:clamp(44px,6.6vw,96px);line-height:.96;letter-spacing:-.05em;font-weight:590;max-width:10em}
+.finale h2 .soft{font-weight:300;color:var(--acc-on-dark)}
+.fin-cta{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);padding-bottom:var(--s3)}
+.finale .btn{background:var(--acc-on-dark);color:var(--on-acc)}
+.finale .btn:hover{background:#fff}
+.btn.lg{height:64px;padding:0 32px;font-size:18px;border-radius:var(--r3)}
+.btn.lg .lucide{width:20px;height:20px}
+.fin-proof{font-size:17px;color:rgba(255,255,255,.78);max-width:34ch}
+.fin-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--s9);border-top:1px solid rgba(255,255,255,.22)}
+.fin-facts div{padding:var(--s5) var(--s5) 0 0}
+.fin-facts div + div{padding-left:var(--s5);border-left:1px solid rgba(255,255,255,.16)}
+.fin-facts dt{font-size:15px;color:rgba(255,255,255,.66)}
+.fin-facts dd{margin:4px 0 0;font-size:var(--fs1);letter-spacing:-.015em}
+.finale :focus-visible{outline-color:var(--acc-on-dark)}
+.totop{display:inline-flex;align-items:center;gap:6px;min-height:36px;color:var(--ink);font-weight:510}
+.totop .lucide{width:16px;height:16px;color:var(--acc-ink)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:var(--s6)}
+.foot-brand p{margin-top:var(--s4);font-size:15px;color:var(--ink3);max-width:30ch}
+.foot h4{font-size:15px;color:var(--ink3);font-weight:400;margin-bottom:var(--s3)}
+.foot ul a{display:inline-flex;align-items:center;min-height:36px;min-width:44px;font-size:15px;color:var(--ink)}
+.foot ul li{margin-bottom:2px}
+.foot ul a:hover{color:var(--ink)}
+.foot-bot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s6);margin-top:var(--s7);padding-top:var(--s5);border-top:1px solid var(--line);font-size:15px;color:var(--ink3)}
+.foot-bot nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-left:auto}
+.foot-bot .totop{margin-left:var(--s3)}
+.foot-bot nav a{display:inline-flex;align-items:center;min-height:32px}
+.foot-bot a:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 440px;gap:var(--s7)}
+  .pk-body{grid-template-columns:150px minmax(0,1fr)}
+  .pk-total b{font-size:var(--fs3)}
+  .cat-row{grid-template-columns:260px minmax(0,1fr) minmax(0,1.2fr) 150px;gap:var(--s5)}
+  .sup-grid{gap:var(--s7)}
+  .sec-grid,.proc-grid,.ded-grid,.pl-grid{gap:var(--s8)}
+  .a-row{grid-template-columns:56px 100px 136px minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .faq-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .sup-grid{grid-template-columns:1fr;gap:var(--s7)}
+  .sup-side{position:static}
+  .faq-side{position:static}
+  .nav a:nth-child(n+5){display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .packet{max-width:600px}
+  .ps-row{grid-template-columns:1fr 1fr}
+  .ps-row > :nth-child(3){padding-left:0;border-left:0}
+  .ps-row > :nth-child(n+3){border-top:1px solid var(--line)}
+  .sec-head{grid-template-columns:1fr;gap:var(--s5)}
+  .sec-grid,.proc-grid,.ded-grid,.int-grid,.pl-grid{grid-template-columns:1fr}
+  .panel,.doc{position:relative;top:auto}
+  .sec-grid,.proc-grid,.ded-grid,.pl-grid{gap:var(--s7)}
+  .int-grid{gap:var(--s7)}
+  .sum-inline{display:none}
+  .sumbar{transition:opacity .25s var(--ease);display:flex;position:sticky;bottom:12px;z-index:20;align-items:center;justify-content:space-between;gap:var(--s3);margin:var(--s5) 0 0;padding:12px var(--s4);background:var(--ink);color:#fff;border-radius:var(--r3);box-shadow:0 14px 32px -12px rgba(20,20,18,.5)}
+  .sumbar b{font-weight:590}
+  .sumbar small{display:block;font-size:15px;color:rgba(255,255,255,.65)}
+  .sumbar .sb-go{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:510;white-space:nowrap}
+  .sumbar .lucide{width:16px;height:16px}
+  .cat-row{grid-template-columns:280px minmax(0,1fr) 160px}
+  .cat-desc{grid-column:2/4;grid-row:2;margin-top:-12px}
+  .cat-thumb{grid-row:1/3}
+  .foot-grid{grid-template-columns:1fr 1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:960px){
+  .proof-fig{grid-template-columns:1fr;gap:var(--s5)}
+}
+@media (max-width:860px){
+  :root{--pad:20px;--head:60px}
+  .plans.collapsed tr:not(.hi){display:none}
+  .plans-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:var(--s4);border:1px solid var(--line2);border-radius:var(--r2);background:var(--paper);font-size:15px;font-weight:510}
+  .plans-more .lucide{width:16px;height:16px;color:var(--acc-ink);transition:transform .2s var(--ease)}
+  .plans-more[aria-expanded="true"] .lucide{transform:rotate(180deg)}
+  .ppu{margin-top:var(--s6)}
+  .nav,.head-actions{display:none}
+  .menu-btn{display:inline-flex}
+  .sec{padding:72px 0}
+  .vs{grid-template-columns:1fr;row-gap:var(--s6)}
+  .vs-l{padding:0 0 var(--s6);border-right:0;border-bottom:1px solid var(--line2)}
+  .vs-r{padding-left:0}
+  .vsband{padding:var(--s7) 0 var(--s6);margin-bottom:var(--s7)}
+  .plans thead{display:none}
+  .plans,.plans tbody{display:block}
+  .plans tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+  .plans td,.plans td:first-child{display:block;padding:0;border:0;background:none!important;box-shadow:none!important}
+  .plans tr.hi{background:rgba(var(--acc-rgb),.08);box-shadow:inset 2px 0 0 var(--acc-ink);padding-left:var(--s4);padding-right:var(--s4)}
+  .plans td[data-l]::before{content:attr(data-l);display:block;font-size:15px;color:var(--ink3);margin-bottom:2px}
+  .plans td.p-name{grid-column:1}
+  .plans td.p-price{grid-column:2;text-align:right}
+  .plans td.r{grid-column:1/-1;text-align:left;padding:var(--s2) 0 0}
+  .plans td.r .choose{width:100%;justify-content:center;height:44px}
+  .ppu{grid-template-columns:1fr;gap:var(--s4)}
+  .sup-axis{display:none}
+  .sup-row{grid-template-columns:1fr auto;row-gap:10px}
+  .sup-row .bar{grid-column:1/-1;grid-row:2}
+  .sup-row .t{grid-column:2;grid-row:1}
+}
+@media (max-width:640px){
+  :root{--fs6:40px;--fs5:34px;--fs4:29px;--fs3:26px;--fs2:22px;--fs1:18px}
+  .hero{padding-top:var(--s7)}
+  .ps-row s{font-size:20px}
+  .cat-thumb{max-width:none}
+  .hero h1{letter-spacing:-.035em;line-height:1.04}
+  .hero .lead{font-size:17px}
+  .cta-row{margin-top:var(--s6);gap:var(--s3) var(--s5)}
+  .cta-row .btn{width:100%}
+  .pk-doc{padding:var(--s5)}
+  .pk-top{flex-direction:column;gap:var(--s2)}
+  .pk-body{grid-template-columns:1fr;gap:var(--s4)}
+  .pk-still{min-height:0;aspect-ratio:16/9}
+  .pk-terms div{grid-template-columns:76px minmax(0,1fr)}
+    .pk-doc{padding:var(--s5) var(--s4)}
+  .pk-sign svg{width:96px}
+  .ps-row{grid-template-columns:1fr 1fr}
+  .ps-row > *{padding:var(--s4) var(--s3) var(--s4) 0}
+  .ps-row > * + *{padding-left:var(--s4)}
+  .ps-row > :nth-child(odd){padding-left:0;border-left:0}
+  .ps-row > :nth-child(even){padding-left:var(--s4)}
+  .ps-row s{white-space:normal}
+  .st-foot{grid-template-columns:1fr;margin-top:var(--s5)}
+  .st-foot > span{padding:8px 0;border-left:0;border-top:1px solid var(--line)}
+  .st-foot > span:first-child{border-top:0;padding-top:0}
+  .statement p.big{font-size:25px;line-height:1.3;letter-spacing:-.022em}
+  .sec{padding:44px 0 48px}
+  .statement{padding-top:var(--s5);padding-bottom:var(--s6)}
+  .pstrip{padding-bottom:var(--s7)}
+  .hero{padding-bottom:var(--s7)}
+  .sec-head{margin-bottom:var(--s7)}
+  .cat-row{grid-template-columns:1fr;gap:var(--s3);align-items:start;padding:var(--s4) 0 var(--s5)}
+  .cat-thumb{grid-row:auto;aspect-ratio:2/1}
+  .cat-name{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+  .cat-name .mono{margin-top:0}
+  .cat-desc{grid-column:1/-1;grid-row:auto;margin-top:0;font-size:15px}
+  .cat-price{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:10px}
+  .cat-price b{display:inline;white-space:nowrap}
+  .panel .ctl{padding:0 var(--s4)}
+  .p-head,.a-head{padding-left:var(--s4);padding-right:var(--s4)}
+  .a-list{padding:0 var(--s4) var(--s3)}
+  .a-row{grid-template-columns:52px minmax(0,1fr);row-gap:2px}
+  .a-row code{grid-column:2}
+  .a-row .a-what{grid-column:2}
+  .a-row .a-who{grid-column:2;grid-row:1}
+  .a-tabs button{height:40px}
+  .seg button{height:38px;padding:0 10px}
+  .invoice{padding:var(--s5)}
+  .inv-meta{grid-template-columns:1fr 1fr}
+  .terms div{grid-template-columns:96px minmax(0,1fr)}
+  .lanes{padding:var(--s5) var(--s4)}
+  .job{width:22px;height:22px;border-radius:5px}
+  .slots{grid-template-columns:repeat(8,1fr)}
+  .lanes[data-mode="shared"] .slots{grid-template-columns:repeat(4,22px)}
+  .code pre{padding:var(--s4);white-space:pre;overflow-wrap:normal;font-size:13px;letter-spacing:0;line-height:1.7;padding:var(--s4) var(--s3)}
+  .hs{display:none}
+  .pl-form fieldset{padding:var(--s6) 0}
+  .pl-form legend{margin-bottom:var(--s5)}
+  .ppu{gap:var(--s3)}
+  .ppu div{padding-top:var(--s3)}
+  .hero-note{display:none}
+  .hero-prices{margin-top:var(--s5);padding-top:var(--s4)}
+  .hero-prices{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;max-width:none}
+  .hero-prices div{padding:0 var(--s3)}
+  .hero-prices div:first-child{padding-left:0}
+  .hero-prices dt{font-size:14.5px}
+  .hero-prices dd{font-size:18px}
+  .pk-still{aspect-ratio:2/1}
+  .st-foot > span:nth-child(n+3){display:none}
+  .pk-sign p br{display:none}
+  .checks{gap:var(--s2)}
+  .chk{padding:0 12px;min-height:52px;gap:8px}
+  .sup-row .bar{height:12px;margin-top:2px}
+  .sup-row .bar i{top:1px;height:10px}
+  .sup-row{padding:var(--s4) 0;row-gap:6px}
+  .sup-row .t{grid-row:1}
+  .vs-old{font-size:clamp(40px,12.5vw,56px)}
+  .vs-new{font-size:clamp(52px,16vw,72px)}
+  .vs-foot{margin-top:var(--s6)}
+  .docs-h{flex-direction:column;gap:2px}
+  .fgrid{grid-template-columns:1fr}
+  .pay{grid-template-columns:1fr}
+  .submit-row .btn{width:100%}
+  .doc{padding:var(--s5)}
+  .qa button{font-size:17px}
+  .qa-a p{padding-right:0}
+  .finale{padding:var(--s9) 0 var(--s8)}
+  .fin-grid{grid-template-columns:1fr;gap:var(--s7)}
+  .finale h2{font-size:clamp(40px,12vw,52px)}
+  .fin-cta,.fin-cta .btn{width:100%}
+  .fin-facts{grid-template-columns:1fr 1fr;margin-top:var(--s7)}
+  .fin-facts div:nth-child(odd){padding-left:0;border-left:0}
+  .fin-facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16);margin-top:var(--s5)}
+  .foot-bot .totop{margin-left:0}
+  .proof{padding-bottom:var(--s7)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-bot nav{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="AcmeAPI, back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="var(--acc-ink)"/><rect x="5.5" y="10.25" width="9" height="3.5" rx="1.75" fill="#fff"/><circle cx="17.75" cy="12" r="1.75" fill="#fff" opacity=".55"/></svg>
+      <span>AcmeAPI<span class="b-sub">for companies</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#security">Security</a><a href="#procurement">Procurement</a><a href="#dedicated">Dedicated</a><a href="#pricing">Pricing</a><a href="#support">Support</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="head-actions"><a class="btn sm" href="#price-list">Get your price list</a></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i data-lucide="menu" class="i-m"></i><i data-lucide="x" class="i-x"></i></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <div class="wrap">
+      <nav aria-label="Mobile">
+        <a href="#security">Security <i data-lucide="arrow-right"></i></a>
+        <a href="#procurement">Procurement <i data-lucide="arrow-right"></i></a>
+        <a href="#dedicated">Dedicated node <i data-lucide="arrow-right"></i></a>
+        <a href="#pricing">Pricing <i data-lucide="arrow-right"></i></a>
+        <a href="#support">Support <i data-lucide="arrow-right"></i></a>
+        <a href="#faq">FAQ <i data-lucide="arrow-right"></i></a>
+        <a class="btn" href="#price-list">Get your price list</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-for"><i></i>For teams that buy software properly</p>
+        <h1 id="h1">Video, images and avatars from one key,<br><span class="soft">with the paperwork already done.</span></h1>
+        <p class="lead">AcmeAPI gives your company generated video, images and talking avatars through one API key.<span class="hs"> SSO, an audit log, retention you control, and invoices your finance team can file. Nothing you send us is used for training.</span></p>
+        <div class="cta-row">
+          <a class="btn" href="#price-list">Get your price list <i data-lucide="arrow-right"></i></a>
+        </div>
+        <dl class="hero-prices" aria-label="Starting prices">
+          <div><dt>Video, from</dt><dd class="num">$0.0088</dd></div>
+          <div><dt>Image, from</dt><dd class="num">$0.0035</dd></div>
+          <div><dt>Avatar, from</dt><dd class="num">$0.25<small>/min</small></dd></div>
+        </dl>
+        <p class="hero-note">Prices on Pro. The signed list holds them for 30 days and is ready for your PO. Failed and cancelled renders never count.</p>
+      </div>
+      <figure class="packet" aria-label="A sample signed price list on the Pro plan">
+        <div class="pk-doc">
+          <div class="pk-top"><div><span class="pk-t">Price list</span><span class="pk-for">Sample · prepared for your company</span></div><span class="pk-sig"><i data-lucide="badge-check"></i>Signed · held 30 days</span></div>
+          <div class="pk-body">
+            <div class="pk-still"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/pines.jpg" src="../assets/clips/pines.mp4" aria-label="Example video: morning mist over a pine forest"></video></div>
+            <dl class="pk-lines">
+              <div><dt>Video, 8 s <span class="mono">clip-lite</span></dt><dd class="num">$0.0088</dd></div>
+              <div><dt>Image <span class="mono">pixa-pro</span></dt><dd class="num">$0.0035</dd></div>
+              <div><dt>Avatar, per min <span class="mono">avatar-standard</span></dt><dd class="num">$0.25</dd></div>
+            </dl>
+          </div>
+          <dl class="pk-terms">
+            <div><dt>Payment</dt><dd>Invoice, net 30 · PO accepted</dd></div>
+            <div><dt>Includes</dt><dd>SSO · audit log · retention controls</dd></div>
+          </dl>
+          <div class="pk-total"><span>Pro plan, per month</span><b class="num">$70<small>.00</small></b></div>
+          <div class="pk-sign"><svg viewBox="0 0 132 44" aria-hidden="true"><path d="M4 30c8-18 14-26 20-24s-2 22-8 30c10-12 18-18 24-14s-6 14-2 14 12-12 18-14 2 10 8 8 12-14 16-12-4 12 2 12 10-6 14-8 10 4 18 0 14-4 22-6"/></svg><p><span>Authorised · <span style="display:inline;white-space:nowrap">2 December 2026</span></span><span>Valid 30 days from signing</span></p></div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="sec statement" aria-label="How AcmeAPI works with companies">
+  <div class="wrap">
+    <p class="big rv">2.4 million videos made so far. <span>Every price is shown before a job runs, every failed render is free, and nothing you send us becomes training data. That is the whole arrangement.</span></p>
+    <div class="st-foot rv"><span><span class="dot" aria-hidden="true"></span>All systems normal</span><span>One balance for video, images and avatars</span><span>Allowances reset every month</span></div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<!-- PRICE STRIP -->
+<section class="pstrip" aria-label="Plans at a glance">
+  <div class="wrap">
+    <div class="ps-row rv">
+      <a href="#pricing"><span class="meta">Free</span><b class="num">$0</b><span class="meta">Unlimited, one at a time</span></a>
+      <a href="#pricing"><span class="meta">Starter</span><b class="num">$30</b><span class="meta">2,000 videos a month</span></a>
+      <a href="#pricing" class="hi"><span class="meta">Pro</span><b class="num">$70</b><span class="meta">8,000 videos a month</span></a>
+      <a href="#pricing"><span class="meta">Advanced</span><b class="num">$250</b><span class="meta">25,000 videos a month</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products" aria-labelledby="cat-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="h2" id="cat-h">Four outputs, one invoice.</h2>
+      <p class="lead">Every model is priced per finished output, so a budget line is a multiplication, not a forecast.</p>
+    </div>
+    <div class="cat">
+      <div class="cat-row rv">
+        <div class="cat-thumb"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/eagle.jpg" src="../assets/clips/eagle.mp4" aria-label="Example video: an eagle over snowy mountains"></video><span class="chip"><i data-lucide="play"></i>0:08 · 720p</span></div>
+        <div class="cat-name"><h3>Video</h3><span class="mono">clip-lite</span></div>
+        <p class="cat-desc">Clips of about 8 seconds in 720p, 16:9 or 9:16, with an optional start image. 1080p costs 2 units, or upscale a 720p result for 1.</p>
+        <div class="cat-price"><b class="num">$0.0088</b><span>per video on Pro</span></div>
+      </div>
+      <div class="cat-row rv">
+        <div class="cat-thumb"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/sandstone.jpg" src="../assets/clips/sandstone.mp4" aria-label="Example video: sunrise between sandstone towers"></video><span class="chip"><i data-lucide="play"></i>0:03–0:15</span></div>
+        <div class="cat-name"><h3>Create, edit, extend</h3><span class="mono">scena-flash</span></div>
+        <p class="cat-desc">Make 3 to 15 second clips, edit a clip you already have, or extend one by 3 to 10 seconds, up to about 34 seconds in total.</p>
+        <div class="cat-price"><b class="num">$0.15</b><span>per successful generation</span></div>
+      </div>
+      <div class="cat-row rv">
+        <div class="cat-thumb"><img src="../assets/clips/turbine.jpg" alt="Example image: the face of a jet turbine" loading="lazy"><span class="chip"><i data-lucide="image"></i>16:9</span></div>
+        <div class="cat-name"><h3>Images</h3><span class="mono">pixa-pro · 2.1 · 2</span></div>
+        <p class="cat-desc">16:9, 9:16, 1:1, 4:3 or 3:4. One to four images per call, with up to four reference images to keep a look consistent.</p>
+        <div class="cat-price"><b class="num">$0.0035</b><span>per image on Pro</span></div>
+      </div>
+      <div class="cat-row rv">
+        <div class="cat-thumb av"><img src="../assets/people/person_regina.jpg" alt="Example avatar: Regina, a presenter in a grey cardigan" loading="lazy"><div class="cat-cap" aria-hidden="true"><div class="wave"><i style="--h:6px;--d:-0.1s"></i><i style="--h:12px;--d:-0.5s"></i><i style="--h:8px;--d:-0.3s"></i><i style="--h:14px;--d:-0.8s"></i><i style="--h:9px;--d:-0.2s"></i><i style="--h:13px;--d:-0.6s"></i><i style="--h:7px;--d:-0.9s"></i><i style="--h:11px;--d:-0.4s"></i><i style="--h:14px;--d:-0.7s"></i><i style="--h:8px;--d:-0.0s"></i><i style="--h:12px;--d:-0.35s"></i><i style="--h:6px;--d:-0.55s"></i></div>Welcome to your first week with us.</div></div>
+        <div class="cat-name"><h3>Talking avatars</h3><span class="mono">avatar-standard · avatar-studio</span></div>
+        <p class="cat-desc">A presenter reads your script on camera. Standard, or Studio for a more expressive face and hands.</p>
+        <div class="cat-price"><b class="num">$0.25 / $0.55</b><span>per minute, Standard / Studio</span></div>
+      </div>
+    </div>
+    <div class="cat-foot"><span>Scena and avatars are pay per use on top of any plan, under a monthly cap you set.</span><a class="tlink" href="#pricing"><span>Compare plans</span><i data-lucide="arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="sec dark" id="security" aria-labelledby="sec-h">
+  <div class="wrap">
+    <div class="sec-head stack rv">
+      <h2 class="h2 l" id="sec-h">Your data stays yours.<br><span class="soft">Said in plain words.</span></h2>
+      <p class="lead">No acronyms to decode. Here is what happens to your data, and the controls your admins get on day one.</p>
+    </div>
+    <div class="sec-grid">
+      <ul class="plain">
+        <li class="rv"><h3>We don't train on your data.</h3><p>Your prompts, reference images and outputs are never used to train any model. This is not a setting. It is off for every customer.</p></li>
+        <li class="rv"><h3>You decide how long we keep things.</h3><p>Choose how long finished outputs stay in storage, from 24 hours to 90 days. After that they are deleted.</p></li>
+        <li class="rv"><h3>People sign in with your company login.</h3><p>Single sign-on through your identity provider, so access ends the moment someone leaves your directory.</p></li>
+        <li class="rv"><h3>Every change is written down.</h3><p>The audit log records who created a key, changed a setting, invited a person or paid an invoice, and when.</p></li>
+        <li class="rv"><h3>Spending stays inside your limits.</h3><p>The price of a job is shown before it runs. Pay-per-use models stop at the monthly cap you set.</p></li>
+      </ul>
+
+      <div class="panel rv" aria-label="Example workspace controls">
+        <div class="p-head"><span class="p-av" aria-hidden="true"><i data-lucide="building-2"></i></span><b>Your workspace</b><span class="meta"><span class="hs">Workspace controls · </span>Owner</span></div>
+        <div class="ctl">
+          <div class="ctl-row">
+            <div class="ctl-txt"><b>Training on your data</b><span>Not a setting. Off for everyone.</span></div>
+            <span class="locked"><i data-lucide="lock"></i>Off, always</span>
+          </div>
+          <div class="ctl-row">
+            <div class="ctl-txt"><b>Keep outputs for</b><span>Deleted everywhere after this.</span></div>
+            <div class="seg" role="radiogroup" aria-label="Keep outputs for" id="ret">
+              <button type="button" role="radio" aria-checked="false" data-v="24 hours">24 h</button>
+              <button type="button" role="radio" aria-checked="false" data-v="7 days">7 d</button>
+              <button type="button" role="radio" aria-checked="true" data-v="30 days">30 d</button>
+              <button type="button" role="radio" aria-checked="false" data-v="90 days">90 d</button>
+            </div>
+          </div>
+          <div class="ctl-row">
+            <div class="ctl-txt"><b>Require single sign-on</b><span>Members sign in through your identity provider.</span></div>
+            <button type="button" class="sw" role="switch" aria-checked="true" aria-label="Require single sign-on" data-key="sso"></button>
+          </div>
+          <div class="ctl-row">
+            <div class="ctl-txt"><b>Monthly spending cap</b><span>Pay-per-use models stop here.</span></div>
+            <div class="stepper" role="group" aria-label="Monthly spending cap">
+              <button type="button" id="capDn" aria-label="Lower the cap by $50"><i data-lucide="minus"></i></button>
+              <output class="num" id="capVal" aria-live="polite">$300</output>
+              <button type="button" id="capUp" aria-label="Raise the cap by $50"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="audit">
+          <div class="a-head">
+            <b>Audit log</b>
+            <div class="a-tabs" role="group" aria-label="Filter audit log">
+              <button type="button" aria-pressed="true" data-f="all">All</button>
+              <button type="button" aria-pressed="false" data-f="settings">Settings</button>
+              <button type="button" aria-pressed="false" data-f="keys">Keys</button>
+              <button type="button" aria-pressed="false" data-f="billing">Billing</button>
+              <button type="button" aria-pressed="false" data-f="people">People</button>
+            </div>
+          </div>
+          <ol class="a-list" id="alist" aria-live="polite">
+            <li class="a-row" data-cat="keys"><time>09:42</time><span class="a-who">Admin</span><code>key.created</code><span class="a-what">Production pipeline key</span></li>
+            <li class="a-row" data-cat="billing"><time>09:15</time><span class="a-who">Finance</span><code>invoice.paid</code><span class="a-what">INV-2026-1184 · $125.80</span></li>
+            <li class="a-row" data-cat="settings"><time>08:58</time><span class="a-who">Admin</span><code>sso.required</code><span class="a-what">Members must use single sign-on</span></li>
+            <li class="a-row" data-cat="people"><time>Mon</time><span class="a-who">Admin</span><code>member.invited</code><span class="a-what">A teammate as Viewer</span></li>
+            <li class="a-row" data-cat="billing"><time>Mon</time><span class="a-who">Finance</span><code>cap.updated</code><span class="a-what">Scena monthly cap set to $300</span></li>
+            <li class="a-row" data-cat="settings"><time>Mon</time><span class="a-who">Admin</span><code>retention.updated</code><span class="a-what">Outputs kept for 30 days</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCUREMENT -->
+<section class="sec" id="procurement" aria-labelledby="proc-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="h2" id="proc-h">Buy it the way you buy everything else.</h2>
+      <p class="lead">A card is fine for a trial. After that we invoice, accept purchase orders and fill in your vendor forms ourselves.</p>
+    </div>
+    <div class="proc-grid">
+      <article class="invoice rv" aria-label="Sample invoice">
+        <div class="inv-top">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="var(--acc-ink)"/><rect x="5.5" y="10.25" width="9" height="3.5" rx="1.75" fill="#fff"/><circle cx="17.75" cy="12" r="1.75" fill="#fff" opacity=".55"/></svg><span>AcmeAPI</span></span>
+          <div class="inv-title"><b>Invoice</b><span class="meta">Sample · INV-2026-1184</span></div>
+        </div>
+        <dl class="inv-meta">
+          <div><dt>Billed to</dt><dd>Your company<br>Finance department</dd></div>
+          <div><dt>Purchase order</dt><dd>Your PO number</dd></div>
+          <div><dt>Period</dt><dd class="num">1–30 Nov 2026</dd></div>
+        </dl>
+        <table class="inv-lines">
+          <thead><tr><th>Description</th><th class="r">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Pro plan<small>8,000 videos and 20,000 images included</small></td><td class="r">$70.00</td></tr>
+            <tr><td>Scena Flash<small>212 successful generations × $0.15</small></td><td class="r">$31.80</td></tr>
+            <tr><td>Avatars, Standard<small>96 min × $0.25</small></td><td class="r">$24.00</td></tr>
+            <tr class="zero"><td>Failed or cancelled renders<small>14 jobs, never billed</small></td><td class="r">$0.00</td></tr>
+          </tbody>
+        </table>
+        <div class="inv-total"><span>Total due</span><b class="num">$125.80</b></div>
+        <div class="inv-foot"><span class="num">Due 30 Dec 2026 · Net 30</span><span>Bank transfer or card</span></div>
+      </article>
+
+      <div>
+        <dl class="terms rv">
+          <div><dt>Pay by</dt><dd>Card, bank transfer, or invoice against your purchase order</dd></div>
+          <div><dt>Terms</dt><dd>Net 30 on invoices</dd></div>
+          <div><dt>Currency</dt><dd>US dollars, one line per model, tax ID on every invoice</dd></div>
+          <div><dt>Price list</dt><dd>On request, signed, held for 30 days</dd></div>
+        </dl>
+        <div class="docs rv">
+          <div class="docs-h"><b>Documents for your review</b><span class="meta num" id="docCount">2 added to your request</span></div>
+          <ul class="doc-list">
+            <li><i data-lucide="file-text"></i><span class="d-name">Security overview<small>How data is stored, kept and deleted</small></span><button type="button" class="d-add" data-doc="Security overview" aria-pressed="true"><i data-lucide="plus" class="i-plus"></i><i data-lucide="check" class="i-ok"></i><span>Added</span></button></li>
+            <li><i data-lucide="file-text"></i><span class="d-name">Data processing agreement<small>Ready to sign</small></span><button type="button" class="d-add" data-doc="Data processing agreement" aria-pressed="true"><i data-lucide="plus" class="i-plus"></i><i data-lucide="check" class="i-ok"></i><span>Added</span></button></li>
+            <li><i data-lucide="file-text"></i><span class="d-name">Sample invoice<small>The one on the left, as a PDF</small></span><button type="button" class="d-add" data-doc="Sample invoice" aria-pressed="false"><i data-lucide="plus" class="i-plus"></i><i data-lucide="check" class="i-ok"></i><span>Add</span></button></li>
+            <li><i data-lucide="file-text"></i><span class="d-name">W-9 tax form<small>For US vendor setup</small></span><button type="button" class="d-add" data-doc="W-9 tax form" aria-pressed="false"><i data-lucide="plus" class="i-plus"></i><i data-lucide="check" class="i-ok"></i><span>Add</span></button></li>
+            <li><i data-lucide="file-text"></i><span class="d-name">Your vendor questionnaire<small>Send it with the request; we fill it in</small></span><button type="button" class="d-add" data-doc="Vendor questionnaire" aria-pressed="false"><i data-lucide="plus" class="i-plus"></i><i data-lucide="check" class="i-ok"></i><span>Add</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEDICATED -->
+<section class="sec band" id="dedicated" aria-labelledby="ded-h">
+  <div class="wrap ded-grid">
+    <div class="rv">
+      <h2 class="h2 m" id="ded-h">Dedicated: your own node, with its own queue.</h2>
+      <p class="body2" style="margin-top:var(--s5)">On shared plans your jobs wait in one queue, ordered by plan priority. On Dedicated they never stand behind anyone else's, and sixteen of them run at once.</p>
+      <dl class="ded-specs">
+        <div><dt>Queue</dt><dd>Yours alone</dd></div>
+        <div><dt>Jobs at a time</dt><dd class="num">16</dd></div>
+        <div><dt>Priority</dt><dd>Highest</dd></div>
+        <div><dt>Support</dt><dd>Named engineer, 1-hour first reply</dd></div>
+      </dl>
+      <div class="ded-price"><b class="num">$400</b><span>per month, invoiced</span></div>
+    </div>
+    <div class="lanes rv" id="lanes" data-mode="shared">
+      <div class="lanes-top">
+        <div class="seg" role="radiogroup" aria-label="Compare queues">
+          <button type="button" role="radio" aria-checked="true" data-mode="shared">Shared plan</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="dedicated">Dedicated</button>
+        </div>
+        <span class="meta" id="laneNote">Example: Pro, 4 at a time</span>
+      </div>
+      <div class="lane-label"><span id="qLabel">Waiting · one queue, ordered by plan</span><span class="num" id="qCount">7 of yours</span></div>
+      <div class="queue" aria-hidden="true">
+        <i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job"></i><i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job"></i><i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job"></i><i class="job mine"></i><i class="job"></i><i class="job"></i><i class="job"></i>
+      </div>
+      <div class="flow">running</div>
+      <div class="slots" aria-hidden="true" id="slots"></div>
+      <p class="lanes-cap" id="laneCap">Your jobs take turns with everyone else's. Four slots run at a time, and seven of yours are still waiting.</p>
+      <div class="lanes-legend"><span><i style="background:var(--acc-ink)"></i>Your jobs</span><span><i style="background:var(--sunk2)"></i>Other customers' jobs</span><span><i style="border:1px dashed var(--line2)"></i>Free slot</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATION -->
+<section class="sec" id="integrate" aria-labelledby="int-h">
+  <div class="wrap int-grid">
+    <div class="int-intro">
+      <h2 class="h2 m rv" id="int-h">One request, one webhook, nothing to babysit.</h2>
+      <p class="body2 rv">Your engineers send a job and get a webhook when it's done. Retries are safe with idempotency keys, so nothing is ever billed twice.</p>
+      <ul class="ways rv">
+        <li><i data-lucide="braces"></i><div><b>API</b><p>REST with an <code>OpenAPI 3.1</code> spec at <code>api.acme.example</code>.</p></div></li>
+        <li><i data-lucide="square-terminal"></i><div><b>Command line</b><p>A one-line install for scripts and scheduled jobs.</p></div></li>
+        <li><i data-lucide="message-square-text"></i><div><b>Your AI assistant</b><p>Point it at <code>llms.txt</code> and it writes the integration for you.</p></div></li>
+      </ul>
+    </div>
+    <div class="code rv">
+      <div class="code-bar">
+        <div class="seg" role="tablist" aria-label="Code example">
+          <button type="button" role="tab" aria-selected="true" aria-pressed="true" aria-controls="c-req" id="t-req">Request</button>
+          <button type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="c-hook" id="t-hook">Webhook</button>
+        </div>
+        <button type="button" class="copy" id="copyBtn"><i data-lucide="copy"></i><span>Copy</span></button>
+      </div>
+<pre id="c-req" role="tabpanel" aria-labelledby="t-req"><span class="c-k">curl</span> \
+  https://api.acme.example/v1/video/generations \
+  <span class="c-k">-H</span> <span class="c-s">"Authorization: Bearer $ACME_KEY"</span> \
+  <span class="c-k">-H</span> <span class="c-s">"Idempotency-Key: spring-launch-0412"</span> \
+  <span class="c-k">-H</span> <span class="c-s">"Content-Type: application/json"</span> \
+  <span class="c-k">-d</span> <span class="c-s">'{
+    "model": "clip-lite",
+    "prompt": "Morning mist, pine forest",
+    "aspect_ratio": "16:9"
+  }'</span></pre>
+<pre id="c-hook" role="tabpanel" aria-labelledby="t-hook" hidden><span class="c-k">POST</span> https://hooks.yourcompany.com/acmeapi
+
+{
+  <span class="c-s">"type"</span>: <span class="c-s">"task.succeeded"</span>,
+  <span class="c-s">"task"</span>: {
+    <span class="c-s">"id"</span>: <span class="c-s">"task_01JD8Q4M2V"</span>,
+    <span class="c-s">"model"</span>: <span class="c-s">"clip-lite"</span>,
+    <span class="c-s">"price_usd"</span>: 0.0088,
+    <span class="c-s">"output"</span>: { <span class="c-s">"url"</span>: <span class="c-s">"https://cdn.acme.example/o/01JD8Q4M2V.mp4"</span> }
+  }
+}</pre>
+      <div class="code-foot"><span>Price shown before the job runs: <b class="num">$0.0088</b></span><span>Also: <span class="mono">task.failed</span> · never billed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<!-- PROOF -->
+<section class="proof" aria-label="An example output">
+  <div class="wrap">
+    <figure class="proof-fig rv">
+      <div class="proof-media"><video data-auto muted playsinline loop preload="none" poster="../assets/clips/switchback.jpg" src="../assets/clips/switchback.mp4" aria-label="Example video: a motorcyclist leaning into a wet mountain bend at sunrise"></video></div>
+      <figcaption>
+        <span class="proof-k">One output, as delivered</span>
+        <dl>
+          <div><dt>Model</dt><dd class="mono">clip-lite</dd></div>
+          <div><dt>Length</dt><dd class="num">8 s, 720p, 16:9</dd></div>
+          <div><dt>Status</dt><dd>Succeeded, billed</dd></div>
+          <div><dt>Price</dt><dd class="num">$0.0088</dd></div>
+        </dl>
+        <p>The price was shown before the job ran. Had it failed, it would have cost nothing.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="h2 l" id="pr-h">Prices you can put in a spreadsheet.</h2>
+      <p class="lead">Prepaid monthly plans with allowances that reset each month. Pay-per-use models on top, under caps you set.</p>
+    </div>
+  </div>
+  <div class="vsband rv">
+    <div class="wrap">
+      <p class="vs-what">The same 8-second video, priced two ways.</p>
+      <div class="vs">
+        <div class="vs-l"><span class="meta">Typical per-second video APIs</span><p class="vs-old num">$0.80<span>–</span>$4.00</p><span class="vs-sub num">$0.10–$0.50 per second, times 8 seconds</span></div>
+        <div class="vs-r"><span class="meta">AcmeAPI, Pro plan</span><p class="vs-new num">$0.0088</p><span class="vs-sub num">One 8-second clip, price shown before it runs</span></div>
+      </div>
+      <div class="vs-foot"><p class="vs-save num">8,000 clips: $70 a month<small>The Pro allowance. The same 8,000 clips at typical per-second prices: $6,400–$32,000.</small></p><p class="checked num">Prices checked 2 December 2026.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+
+    <table class="plans collapsed rv" id="plansTbl">
+      <thead><tr><th>Plan</th><th>Per month</th><th>Videos</th><th>Images</th><th>At a time</th><th>Queue</th><th class="r"><span class="sr">Choose</span></th></tr></thead>
+      <tbody>
+        <tr><td class="p-name"><b>Free</b><span>Try everything, one job at a time</span></td><td class="p-price">$0</td><td data-l="Videos">Unlimited</td><td data-l="Images">Unlimited</td><td data-l="At a time">1</td><td data-l="Queue">Standard</td><td class="r"><a class="choose" href="#price-list" data-plan="free">Choose <i data-lucide="arrow-right"></i></a></td></tr>
+        <tr><td class="p-name"><b>Starter</b><span>For a first pipeline</span></td><td class="p-price">$30</td><td data-l="Videos">2,000</td><td data-l="Images">5,000</td><td data-l="At a time">4</td><td data-l="Queue">Standard</td><td class="r"><a class="choose" href="#price-list" data-plan="starter">Choose <i data-lucide="arrow-right"></i></a></td></tr>
+        <tr class="hi"><td class="p-name"><b>Pro</b><span>Lowest price per video</span></td><td class="p-price">$70</td><td data-l="Videos">8,000</td><td data-l="Images">20,000</td><td data-l="At a time">4</td><td data-l="Queue">Priority</td><td class="r"><a class="choose" href="#price-list" data-plan="pro">Choose <i data-lucide="arrow-right"></i></a></td></tr>
+        <tr><td class="p-name"><b>Advanced</b><span>For several teams or channels</span></td><td class="p-price">$250</td><td data-l="Videos">25,000</td><td data-l="Images">50,000</td><td data-l="At a time">8</td><td data-l="Queue">High priority</td><td class="r"><a class="choose" href="#price-list" data-plan="advanced">Choose <i data-lucide="arrow-right"></i></a></td></tr>
+        <tr><td class="p-name"><b>Dedicated</b><span>Your own node and queue</span></td><td class="p-price">$400</td><td data-l="Videos">Custom, set by you</td><td data-l="Images">Custom, set by you</td><td data-l="At a time">16</td><td data-l="Queue">Highest, yours alone</td><td class="r"><a class="choose" href="#price-list" data-plan="dedicated">Choose <i data-lucide="arrow-right"></i></a></td></tr>
+      </tbody>
+    </table>
+    <button type="button" class="plans-more" id="plansMore" aria-expanded="false" aria-controls="plansTbl"><span>Show all five plans</span><i data-lucide="chevron-down"></i></button>
+    <div class="ppu rv">
+      <div><b class="num">$0.15</b><span>per successful Scena Flash generation, any plan</span></div>
+      <div><b class="num">$0.25 / min</b><span>Standard avatars</span></div>
+      <div><b class="num">$0.55 / min</b><span>Studio avatars, more expressive face and hands</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="sec" id="support" aria-labelledby="sup-h">
+  <div class="wrap sup-grid">
+    <div class="sup-side rv">
+      <h2 class="h2 m" id="sup-h">A person answers. Here is how fast.</h2>
+      <p class="lead">First reply times by plan, measured in business hours unless it says otherwise. Every reply comes from someone who can fix the problem.</p>
+      <p class="sup-note">Each gridline is one step up in wait, not an equal slice of time.</p>
+      <p class="sup-status"><span class="dot" aria-hidden="true"></span>All systems normal<a href="#support">Status page and incident notices</a></p>
+    </div>
+    <div class="sup-scale rv" id="supScale" role="img" aria-label="First reply time by plan: Dedicated 1 hour, Advanced 4 business hours, Pro 8 business hours, Starter 1 business day, Free 2 business days">
+      <div class="sup-axis" aria-hidden="true"><span>Plan</span><div class="ticks"><span style="left:0;transform:none">0</span><span style="left:17.8%">1h</span><span style="left:41.4%">4h</span><span style="left:56.5%">8h</span><span style="left:82.7%">1d</span><span style="left:100%;transform:translateX(-100%)">2d</span></div><span style="text-align:right">First reply</span></div>
+      <div class="sup-row top"><div><b>Dedicated</b><span class="sub">Named engineer, phone</span></div><div class="bar"><i style="--w:17.8%"></i></div><div class="t num">1 hour, any time</div></div>
+      <div class="sup-row"><div><b>Advanced</b><span class="sub">Email and shared channel</span></div><div class="bar"><i style="--w:41.4%"></i></div><div class="t num">4 business hours</div></div>
+      <div class="sup-row"><div><b>Pro</b><span class="sub">Priority email</span></div><div class="bar"><i style="--w:56.5%"></i></div><div class="t num">8 business hours</div></div>
+      <div class="sup-row"><div><b>Starter</b><span class="sub">Email</span></div><div class="bar"><i style="--w:82.7%"></i></div><div class="t num">1 business day</div></div>
+      <div class="sup-row"><div><b>Free</b><span class="sub">Help center and email</span></div><div class="bar"><i style="--w:100%"></i></div><div class="t num">2 business days</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE LIST BUILDER -->
+<section class="sec" id="price-list" aria-labelledby="pl-h">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="h2" id="pl-h">Get your price list.</h2>
+      <p class="lead">Tell us roughly what you'll make each month. Your estimate updates as you go, and a signed price list reaches your inbox within one business day.</p>
+    </div>
+    <div class="pl-grid">
+      <div>
+        <form class="pl-form" id="plForm" novalidate>
+          <fieldset>
+            <legend><span class="n">01</span>About you</legend>
+            <div class="fgrid">
+              <label class="field" id="f-company"><span>Company</span><input name="company" id="company" autocomplete="organization" placeholder="Company name"><em class="f-err" style="font-style:normal">Add your company name.</em></label>
+              <label class="field" id="f-email"><span>Work email</span><input name="email" id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"><em class="f-err" style="font-style:normal">Add a work email we can send the list to.</em></label>
+              <label class="field"><span>Your name</span><input name="name" id="pname" autocomplete="name" placeholder="Full name"></label>
+              <label class="field"><span>Your role</span>
+                <select name="role" id="role"><option>Engineering</option><option>Operations</option><option>Procurement</option><option>Finance</option><option>Founder or owner</option><option>Agency</option></select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">02</span>What you'll make each month</legend>
+            <div class="rr">
+              <div class="rr-top"><label for="r-v">Videos</label><output id="o-v" for="r-v" class="num">8,000</output></div>
+              <input type="range" id="r-v" min="0" max="14" step="1" value="6" aria-describedby="s-v">
+              <div class="rr-sub" id="s-v"><span>8-second clips, 720p</span><span class="num">$0.0088 each on Pro</span></div>
+            </div>
+            <div class="rr">
+              <div class="rr-top"><label for="r-i">Images</label><output id="o-i" for="r-i" class="num">10,000</output></div>
+              <input type="range" id="r-i" min="0" max="12" step="1" value="5">
+              <div class="rr-sub"><span>Any aspect ratio, 1–4 per call</span><span class="num">$0.0035 each on Pro</span></div>
+            </div>
+            <div class="rr">
+              <div class="rr-top"><label for="r-o">Scena generations</label><output id="o-o" for="r-o" class="num">250</output></div>
+              <input type="range" id="r-o" min="0" max="7" step="1" value="3">
+              <div class="rr-sub"><span>Create, edit or extend</span><span class="num">$0.15 per success</span></div>
+            </div>
+            <div class="rr">
+              <div class="rr-top"><label for="r-a">Avatar video</label><output id="o-a" for="r-a" class="num">2 h</output></div>
+              <input type="range" id="r-a" min="0" max="8" step="1" value="3">
+              <div class="seg" role="radiogroup" aria-label="Avatar quality" id="avq">
+                <button type="button" role="radio" aria-checked="true" data-v="std">Standard · $0.25/min</button>
+                <button type="button" role="radio" aria-checked="false" data-v="studio">Studio · $0.55/min</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">03</span>How you buy</legend>
+            <div class="pay" role="radiogroup" aria-label="Payment method">
+              <label class="opt"><input type="radio" name="pay" value="card"><b>Card</b><span>Charged monthly</span></label>
+              <label class="opt"><input type="radio" name="pay" value="invoice" checked><b>Invoice</b><span>Bank transfer, net 30</span></label>
+              <label class="opt"><input type="radio" name="pay" value="po"><b>Purchase order</b><span>Invoiced against your PO</span></label>
+            </div>
+            <label class="field po-field" id="poField"><span>PO number <small>optional, you can send it later</small></span><input name="po" id="po" placeholder="4500-2291"></label>
+            <p class="sub-h">We need</p>
+            <div class="checks" id="needs">
+              <label class="chk"><input type="checkbox" value="Single sign-on" checked><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Single sign-on</label>
+              <label class="chk"><input type="checkbox" value="Audit log"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Audit log</label>
+              <label class="chk"><input type="checkbox" value="Retention controls"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Retention controls</label>
+              <label class="chk"><input type="checkbox" value="Dedicated node" id="needDed"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Dedicated node</label>
+              <label class="chk"><input type="checkbox" value="Spending caps per team"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Spending caps</label>
+            </div>
+            <p class="sub-h">Send these documents</p>
+            <div class="checks" id="docsF">
+              <label class="chk"><input type="checkbox" value="Security overview" checked><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Security overview</label>
+              <label class="chk"><input type="checkbox" value="Data processing agreement" checked><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>DPA</label>
+              <label class="chk"><input type="checkbox" value="Sample invoice"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Sample invoice</label>
+              <label class="chk"><input type="checkbox" value="W-9 tax form"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>W-9</label>
+              <label class="chk"><input type="checkbox" value="Vendor questionnaire"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Vendor questionnaire</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="n">04</span>Anything else</legend>
+            <label class="field"><span>Notes <small>optional</small></span><textarea name="notes" id="notes" placeholder="Start date, review deadlines, the volumes you expect next quarter…"></textarea></label>
+          </fieldset>
+
+          <div class="submit-row">
+            <button type="submit" class="btn" id="plSubmit"><span class="spin" aria-hidden="true"></span><span id="plLabel">Send me the price list</span><i data-lucide="arrow-right"></i></button>
+            <p class="meta">One reply from a person, within one business day. No sales sequence.</p>
+            <p class="sum-inline num">Estimated <b id="sumInline">$137.50</b> per month. Full breakdown below.</p>
+          </div>
+          <a class="sumbar" href="#doc" aria-label="Estimated monthly cost, open the price list document"><span><span class="num">Estimated <b id="sumBar">$137.50</b> / mo</span><small id="sumPlan">Pro plan</small></span><span class="sb-go">View list <i data-lucide="arrow-down"></i></span></a>
+        </form>
+
+        <div class="pl-success" id="plOk" role="status" tabindex="-1">
+          <div class="ok"><i data-lucide="check"></i></div>
+          <h3>Your price list is being prepared.</h3>
+          <p>Reference <b id="okRef">PL-2026-1202</b>. It will reach <b id="okMail">you</b> within one business day, signed and held for 30 days.</p>
+          <ol>
+            <li>Today. We check your volumes and confirm the right plan.</li>
+            <li id="okDocs">We attach the documents you asked for.</li>
+            <li>When you sign. You pay by your chosen method, and your key is live the same day.</li>
+          </ol>
+          <button type="button" class="tlink" id="plEdit" style="background:none;border:0;padding:0"><span>Change my request</span><i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+
+      <aside class="doc" id="doc" aria-label="Live price list estimate" aria-live="polite">
+        <div class="doc-top">
+          <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="var(--acc-ink)"/><rect x="5.5" y="10.25" width="9" height="3.5" rx="1.75" fill="#fff"/><circle cx="17.75" cy="12" r="1.75" fill="#fff" opacity=".55"/></svg><span>AcmeAPI</span></span>
+          <div class="r"><b>Price list</b><span id="dRef">Draft · 2 Dec 2026</span></div>
+        </div>
+        <p class="doc-status"><i data-lucide="check"></i>Requested · <span class="num" id="stampDate">2 Dec 2026</span> · reply by <span class="num" id="stampBy">3 Dec 2026</span></p>
+        <dl class="doc-for">
+          <div><dt>Prepared for</dt><dd id="dCo" class="ph">Your company</dd></div>
+          <div><dt>Contact</dt><dd id="dMail" class="ph">you@company.com</dd></div>
+        </dl>
+        <div class="d-lines" id="dLines"></div>
+        <div class="d-tot"><span>Estimated per month</span><b class="num" id="dTot">$0.00</b></div>
+        <dl class="d-kpis">
+          <div><dt>Price per video</dt><dd class="num" id="dPer">$0.0088</dd></div>
+          <div><dt>At typical per-second prices</dt><dd class="num" id="dTyp"><s>$6,400</s></dd></div>
+        </dl>
+        <dl class="d-terms">
+          <div><dt>Payment</dt><dd id="dPay">Invoice, net 30</dd></div>
+          <div><dt>Includes</dt><dd id="dNeeds">Single sign-on</dd></div>
+          <div><dt>Documents</dt><dd id="dDocs">Security overview, Data processing agreement</dd></div>
+        </dl>
+        <p class="d-note">An estimate, not a bill. Your signed price list confirms it. Failed and cancelled renders never count, and allowances reset each month.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap"><div class="faq-grid">
+    <div class="faq-side rv">
+      <h2 class="h2 m" id="faq-h">What procurement usually asks.</h2>
+      <p>Something missing? Write to <a href="#price-list">sales@acme.example</a> and a person replies within one business day.</p>
+    </div>
+    <div class="faq-list rv">
+      <div class="qa open"><button type="button" aria-expanded="true" aria-controls="qa1" id="qb1">Do you train models on our prompts or outputs?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa1" role="region" aria-labelledby="qb1"><div><p>No. Your prompts, reference images and outputs are never used to train any model. It is not an opt-out and there is no setting for it: it is off for every customer, on every plan.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa2" id="qb2">How long do you keep our files?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa2" role="region" aria-labelledby="qb2"><div><p>As long as you choose: 24 hours, 7 days, 30 days or 90 days. When the period ends, outputs are deleted. Changes to the setting appear in your audit log.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa3" id="qb3">Can we pay by invoice or purchase order?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa3" role="region" aria-labelledby="qb3"><div><p>Yes. We invoice monthly in US dollars with net 30 terms, and we can invoice against your purchase order number. Card payment works too, which is handy for a first month.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa4" id="qb4">What happens when a render fails?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa4" role="region" aria-labelledby="qb4"><div><p>Nothing is charged. Failed and cancelled renders never count against your allowance or your balance, and your webhook receives a <span class="mono">task.failed</span> event so your pipeline can try again.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa5" id="qb5">What exactly is a Dedicated node?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa5" role="region" aria-labelledby="qb5"><div><p>Your own node with its own queue. Your jobs never wait behind another customer's, sixteen run at a time, and you get the highest priority and a named support engineer. It costs $400 a month; your price list confirms the included volumes.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa6" id="qb6">Do you support single sign-on and an audit log?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa6" role="region" aria-labelledby="qb6"><div><p>Yes. Members can be required to sign in through your identity provider, and the audit log records keys, settings, people and billing changes with who and when. Tick "Audit log" in the form and we will cover it in your price list.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa7" id="qb7">Can we cap what we spend?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa7" role="region" aria-labelledby="qb7"><div><p>Plans are prepaid, so they never surprise you. Scena and avatars are pay per use: you set a monthly cap and jobs stop at it. Every job shows its price before it runs.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa8" id="qb8">Can our team start before the paperwork is finished?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa8" role="region" aria-labelledby="qb8"><div><p>Yes. The Free plan has unlimited videos and images, one job at a time, on the standard queue. Your engineers can build while procurement reviews, then you switch plans without changing a line of code.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false" aria-controls="qa9" id="qb9">How fast does the price list arrive?<span class="pm" aria-hidden="true"></span></button><div class="qa-a" id="qa9" role="region" aria-labelledby="qb9"><div><p>Within one business day, from a person. It is signed, lists every model you asked about with its unit price, and the prices are held for 30 days.</p></div></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="finale" aria-labelledby="fin-h">
+  <div class="wrap">
+    <div class="fin-grid">
+      <h2 id="fin-h">Send us your volumes.<br><span class="soft">We'll do the arithmetic.</span></h2>
+      <div class="fin-cta">
+        <a class="btn lg" href="#price-list">Get your price list <i data-lucide="arrow-right"></i></a>
+        <p class="fin-proof num">A signed list within one business day, prices held for 30 days.</p>
+      </div>
+    </div>
+    <dl class="fin-facts">
+      <div><dt>From</dt><dd class="num">$0.0088 per video</dd></div>
+      <div><dt>Failed renders</dt><dd>Never billed</dd></div>
+      <div><dt>Prices checked</dt><dd class="num">2 December 2026</dd></div>
+      <div><dt>Payment</dt><dd>Invoice, PO or card</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="AcmeAPI, back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.5" fill="var(--acc-ink)"/><rect x="5.5" y="10.25" width="9" height="3.5" rx="1.75" fill="#fff"/><circle cx="17.75" cy="12" r="1.75" fill="#fff" opacity=".55"/></svg><span>AcmeAPI</span></a>
+        <p>One key for video, images and talking avatars. Priced per output, invoiced like any other vendor.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#products">Video</a></li><li><a href="#products">Images</a></li><li><a href="#products">Avatars</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Companies</h4><ul><li><a href="#security">Security</a></li><li><a href="#procurement">Procurement</a></li><li><a href="#dedicated">Dedicated node</a></li><li><a href="#support">Support</a></li></ul></div>
+      <div><h4>Developers</h4><ul><li><a href="#integrate">API reference</a></li><li><a href="#integrate">OpenAPI 3.1</a></li><li><a href="#integrate">llms.txt</a></li><li><a href="#integrate">CLI</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#price-list">Price list</a></li><li><a href="#price-list">sales@acme.example</a></li><li><a href="#support">Status</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    </div>
+    <div class="foot-bot">
+      <span><span class="dot" aria-hidden="true"></span>All systems normal</span>
+      <span class="num">© 2026 AcmeAPI · sales@acme.example</span>
+      <nav aria-label="Legal"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Data processing</a><a href="#">Cookies</a></nav>
+      <a class="totop" href="#top">Back to top <i data-lucide="arrow-up"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  (function () {
+    const b = $('#plansMore'), t = $('#plansTbl');
+    if (!b || !t) return;
+    b.addEventListener('click', () => {
+      const open = t.classList.toggle('collapsed') === false;
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('span').textContent = open ? 'Show fewer plans' : 'Show all five plans';
+    });
+  })();
+  const fmt = new Intl.NumberFormat('en-US');
+  const usd = (n, d = 2) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  try { lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); } catch (e) {}
+  if (window.watchVideos) window.watchVideos();
+
+  /* mobile menu */
+  const mb = $('.menu-btn'), mn = $('#mnav');
+  const setMenu = open => { mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); mn.classList.toggle('open', open); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  /* reveal, fail-safe */
+  const rvs = $$('.rv, #supScale');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rvs.forEach(el => io.observe(el));
+    setTimeout(() => rvs.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 60);
+  }
+  /* sticky estimate bar: only while the form is on screen */
+  const sbar = $('.sumbar'), pform = $('#plForm');
+  if (sbar && pform && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => sbar.classList.toggle('on', en.isIntersecting))).observe(pform);
+  } else if (sbar) { sbar.classList.add('on'); }
+
+  /* workspace controls + audit log */
+  const alist = $('#alist');
+  let filter = 'all';
+  const hhmm = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const applyFilter = () => {
+    let shown = 0;
+    $$('.a-row', alist).forEach(r => { const ok = filter === 'all' || r.dataset.cat === filter; r.hidden = !ok; if (ok) shown++; });
+    let empty = $('.a-empty', alist);
+    if (!shown) { if (!empty) { empty = document.createElement('li'); empty.className = 'a-empty'; empty.textContent = 'Nothing in this category yet.'; alist.appendChild(empty); } }
+    else if (empty) empty.remove();
+  };
+  const log = (cat, code, what) => {
+    const li = document.createElement('li');
+    li.className = 'a-row new'; li.dataset.cat = cat;
+    li.innerHTML = `<time>${hhmm()}</time><span class="a-who">You</span><code></code><span class="a-what"></span>`;
+    li.querySelector('code').textContent = code; li.querySelector('.a-what').textContent = what;
+    alist.prepend(li);
+    const rows = $$('.a-row', alist); if (rows.length > 7) rows[rows.length - 1].remove();
+    applyFilter();
+    setTimeout(() => li.classList.remove('new'), 1400);
+  };
+  $$('#ret button').forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-checked') === 'true') return;
+    $$('#ret button').forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    log('settings', 'retention.updated', 'Outputs kept for ' + b.dataset.v);
+  }));
+  $$('.panel .sw').forEach(s => s.addEventListener('click', () => {
+    const on = s.getAttribute('aria-checked') !== 'true';
+    s.setAttribute('aria-checked', String(on));
+    log('settings', on ? 'sso.required' : 'sso.optional', on ? 'Members must use single sign-on' : 'Password sign-in allowed again');
+  }));
+  let capV = 300;
+  const setCap = d => {
+    const n = Math.min(1000, Math.max(50, capV + d)); if (n === capV) return;
+    capV = n; $('#capVal').textContent = '$' + capV;
+    $('#capDn').disabled = capV <= 50; $('#capUp').disabled = capV >= 1000;
+    log('settings', 'cap.updated', 'Monthly spending cap set to $' + capV);
+  };
+  $('#capDn').addEventListener('click', () => setCap(-50));
+  $('#capUp').addEventListener('click', () => setCap(50));
+  $$('.a-tabs button').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f;
+    $$('.a-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    applyFilter();
+  }));
+
+  /* dedicated lanes */
+  const lanes = $('#lanes'), slots = $('#slots');
+  for (let i = 0; i < 16; i++) { const s = document.createElement('i'); s.className = 'slot'; slots.appendChild(s); }
+  const setLane = mode => {
+    lanes.dataset.mode = mode;
+    $$('.lanes-top .seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === mode)));
+        const pat = ['mine', 'other', 'other', 'mine'];
+    $$('.slot', slots).forEach((s, i) => {
+      s.className = 'slot'; s.style.removeProperty('--d');
+      if (mode === 'dedicated') { if (i < 7) { void s.offsetWidth; s.classList.add('mine'); s.style.setProperty('--d', (i * 0.05) + 's'); } }
+      else if (i < 4) s.classList.add(pat[i]); else s.classList.add('off');
+    });
+    $('#qCount').textContent = mode === 'dedicated' ? '0 of yours' : '7 of yours';
+    $('#laneNote').textContent = mode === 'dedicated' ? 'Dedicated, 16 at a time' : 'Example: Pro, 4 at a time';
+    $('#qLabel').textContent = mode === 'dedicated' ? 'Waiting · none' : 'Waiting · one queue, ordered by plan';
+    $('#laneCap').textContent = mode === 'dedicated' ? 'Your seven jobs start at once. Nobody else is in your queue, and nine of your sixteen slots stay free.' : 'Your jobs take turns with everyone else’s. Four slots run at a time, and seven of yours are still waiting.';
+  };
+  $$('.lanes-top .seg button').forEach(b => b.addEventListener('click', () => setLane(b.dataset.mode)));
+  setLane('shared');
+
+  /* code tabs + copy */
+  const tabs = [['#t-req', '#c-req'], ['#t-hook', '#c-hook']];
+  tabs.forEach(([t, p]) => $(t).addEventListener('click', () => tabs.forEach(([t2, p2]) => {
+    const on = t2 === t; $(t2).setAttribute('aria-selected', String(on)); $(t2).setAttribute('aria-pressed', String(on)); $(p2).hidden = !on;
+  })));
+  const cb = $('#copyBtn');
+  cb.addEventListener('click', () => {
+    const pre = $$('.code pre').find(p => !p.hidden);
+    const done = () => { cb.classList.add('ok'); cb.querySelector('span').textContent = 'Copied ✓'; clearTimeout(cb._t); cb._t = setTimeout(() => { cb.classList.remove('ok'); cb.querySelector('span').textContent = 'Copy'; }, 2600); };
+    try { const pr = navigator.clipboard && navigator.clipboard.writeText(pre.textContent); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+    done();
+  });
+
+  /* FAQ */
+  $$('.qa button').forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(open));
+    b.closest('.qa').classList.toggle('open', open);
+  }));
+
+  /* ---------- price list builder ---------- */
+  const STEPS = {
+    v: [0, 250, 500, 1000, 2000, 4000, 8000, 12000, 16000, 20000, 25000, 35000, 50000, 75000, 100000],
+    i: [0, 500, 1000, 2500, 5000, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 200000],
+    o: [0, 50, 100, 250, 500, 1000, 2500, 5000],
+    a: [0, 30, 60, 120, 240, 480, 960, 2000, 5000]
+  };
+  const PLANS = [
+    { id: 'starter', name: 'Starter', price: 30, v: 2000, i: 5000, par: 4 },
+    { id: 'pro', name: 'Pro', price: 70, v: 8000, i: 20000, par: 4 },
+    { id: 'advanced', name: 'Advanced', price: 250, v: 25000, i: 50000, par: 8 }
+  ];
+  const R = { v: $('#r-v'), i: $('#r-i'), o: $('#r-o'), a: $('#r-a') };
+  let avq = 'std';
+  const mins = m => { if (m === 0) return 'None'; const h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' : '') + (h && r ? ' ' : '') + (r ? r + ' min' : ''); };
+  const val = k => STEPS[k][+R[k].value];
+  const paint = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+  const today = new Date(2026, 11, 2);
+  const dstr = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  let lastTot = null;
+
+  const update = () => {
+    Object.keys(R).forEach(k => paint(R[k]));
+    const v = val('v'), im = val('i'), o = val('o'), a = val('a');
+    $('#o-v').textContent = fmt.format(v);
+    $('#o-i').textContent = fmt.format(im);
+    $('#o-o').textContent = fmt.format(o);
+    $('#o-a').textContent = mins(a);
+
+    const needs = $$('#needs input:checked').map(x => x.value);
+    const docs = $$('#docsF input:checked').map(x => x.value);
+    const ded = $('#needDed').checked;
+    let plan, planLine, over = false;
+    if (ded) {
+      plan = { name: 'Dedicated', price: 400 };
+      planLine = 'Your own node and queue, 16 at a time';
+    } else if (v === 0 && im === 0) {
+      plan = { name: 'Free', price: 0 };
+      planLine = 'Unlimited videos and images, 1 at a time';
+    } else {
+      plan = PLANS.find(p => p.v >= v && p.i >= im);
+      if (!plan) { plan = PLANS[2]; over = true; }
+      planLine = `Includes ${fmt.format(plan.v)} videos and ${fmt.format(plan.i)} images, ${plan.par} at a time`;
+    }
+    const rate = avq === 'std' ? 0.25 : 0.55;
+    const scena = o * 0.15, av = a * rate;
+    const tot = plan.price + scena + av;
+
+    const lines = [];
+    lines.push(`<div class="d-line"><span>${plan.name} plan<small>${planLine}</small></span><b>${usd(plan.price)}</b></div>`);
+    if (over) lines.push(`<div class="d-line mut"><span>Volume above Advanced<small>${fmt.format(Math.max(0, v - 25000))} videos, ${fmt.format(Math.max(0, im - 50000))} images, priced in your list</small></span><b>Quoted</b></div>`);
+    lines.push(`<div class="d-line${o ? '' : ' mut'}"><span>Scena Flash<small>${fmt.format(o)} successful generations × $0.15</small></span><b>${usd(scena)}</b></div>`);
+    lines.push(`<div class="d-line${a ? '' : ' mut'}"><span>Avatars, ${avq === 'std' ? 'Standard' : 'Studio'}<small>${fmt.format(a)} min × $${rate.toFixed(2)}</small></span><b>${usd(av)}</b></div>`);
+    $('#dLines').innerHTML = lines.join('');
+
+    const totEl = $('#dTot');
+    totEl.textContent = usd(tot) + (over ? '+' : '');
+    if (lastTot !== null && lastTot !== tot) { totEl.classList.add('flash'); clearTimeout(totEl._t); totEl._t = setTimeout(() => totEl.classList.remove('flash'), 500); }
+    lastTot = tot;
+
+    const per = (v && !over && plan.price) ? plan.price / v : null;
+    $('#dPer').textContent = ded ? 'In your list' : (plan.price === 0 && v ? '$0.00' : (per !== null ? '$' + per.toFixed(4) : (over ? 'Quoted' : '—')));
+    $('#dTyp').innerHTML = v ? `<s>${usd(v * 0.8, 0)}–${usd(v * 4, 0)}</s>` : '—';
+
+    const pay = ($('input[name=pay]:checked') || {}).value;
+    const po = $('#po').value.trim();
+    $('#sumInline').textContent = usd(tot) + (over ? '+' : '');
+    $('#sumBar').textContent = usd(tot) + (over ? '+' : '');
+    $('#sumPlan').textContent = plan.name + ' plan' + (over ? ', quoted for your volume' : '');
+    $('#dPay').textContent = pay === 'card' ? 'Card, charged monthly' : pay === 'po' ? ('Invoice against PO' + (po ? ' ' + po : '') + ', net 30') : 'Invoice, net 30';
+    $('#poField').classList.toggle('show', pay === 'po');
+    $('#dNeeds').textContent = needs.length ? needs.join(', ') : 'Standard controls';
+    $('#dDocs').textContent = docs.length ? docs.join(', ') : 'None requested';
+
+    const co = $('#company').value.trim(), em = $('#email').value.trim();
+    $('#dCo').textContent = co || 'Your company'; $('#dCo').classList.toggle('ph', !co);
+    $('#dMail').textContent = em || 'you@company.com'; $('#dMail').classList.toggle('ph', !em);
+
+    // keep procurement doc buttons in sync
+    $$('.d-add').forEach(b => { const on = docs.includes(b.dataset.doc); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = on ? 'Added' : 'Add'; });
+    const n = $$('.d-add[aria-pressed=true]').length;
+    $('#docCount').textContent = n ? `${n} added to your request` : 'None added yet';
+  };
+
+  Object.values(R).forEach(r => r.addEventListener('input', update));
+  $$('#avq button').forEach(b => b.addEventListener('click', () => { avq = b.dataset.v; $$('#avq button').forEach(x => x.setAttribute('aria-checked', String(x === b))); update(); }));
+  $$('#plForm input, #plForm select, #plForm textarea').forEach(el => el.addEventListener(el.type === 'checkbox' || el.type === 'radio' ? 'change' : 'input', () => {
+    if (el.closest('.field.err') && el.value.trim()) el.closest('.field').classList.remove('err');
+    update();
+  }));
+  $$('.d-add').forEach(b => b.addEventListener('click', () => {
+    const box = $$('#docsF input').find(x => x.value === b.dataset.doc);
+    if (box) { box.checked = !box.checked; update(); }
+  }));
+
+  /* pricing "Choose" presets the form */
+  const setStep = (k, n) => { const s = STEPS[k]; let idx = s.findIndex(x => x >= n); if (idx < 0) idx = s.length - 1; R[k].value = idx; };
+  $$('.choose').forEach(a => a.addEventListener('click', () => {
+    const p = a.dataset.plan;
+    const pl = PLANS.find(x => x.id === p);
+    $('#needDed').checked = p === 'dedicated';
+    if (pl) { setStep('v', pl.v); setStep('i', pl.i); }
+    if (p === 'free') { setStep('v', 0); setStep('i', 0); setStep('o', 0); setStep('a', 0); }
+    update();
+  }));
+
+  /* submit with named steps */
+  const form = $('#plForm'), btn = $('#plSubmit'), lab = $('#plLabel');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const co = $('#company'), em = $('#email');
+    let bad = null;
+    $('#f-company').classList.toggle('err', !co.value.trim()); if (!co.value.trim()) bad = bad || co;
+    const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
+    $('#f-email').classList.toggle('err', !okMail); if (!okMail) bad = bad || em;
+    if (bad) { bad.focus(); return; }
+    btn.disabled = true; btn.classList.add('busy');
+    const steps = ['Checking your volumes…', 'Pricing each line…', 'Attaching documents…', 'Sending to ' + em.value.trim() + '…'];
+    let i = 0; lab.textContent = steps[0];
+    const tick = setInterval(() => {
+      i++;
+      if (i < steps.length) { lab.textContent = steps[i]; return; }
+      clearInterval(tick);
+      const ref = 'PL-2026-' + String(1200 + Math.floor(Math.random() * 800)).padStart(4, '0');
+      $('#okRef').textContent = ref; $('#okMail').textContent = em.value.trim();
+      const docs = $$('#docsF input:checked').map(x => x.value);
+      $('#okDocs').textContent = docs.length ? 'Within one business day. We attach ' + docs.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : 'Within one business day. We include our standard terms.';
+      $('#dRef').textContent = ref + ' · ' + dstr(today);
+      $('#stampDate').textContent = dstr(today);
+      $('#stampBy').textContent = dstr(new Date(today.getTime() + 864e5));
+      $('#doc').classList.add('sent');
+      form.classList.add('hide'); $('#plOk').classList.add('show');
+      btn.disabled = false; btn.classList.remove('busy'); lab.textContent = 'Send me the price list';
+      $('#plOk').focus({ preventScroll: true });
+      const top = $('#price-list .pl-grid').getBoundingClientRect().top + scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+    }, 650);
+  });
+  $('#plEdit').addEventListener('click', () => {
+    form.classList.remove('hide'); $('#plOk').classList.remove('show'); $('#doc').classList.remove('sent');
+    $('#dRef').textContent = 'Draft · ' + dstr(today);
+    $('#company').focus();
+  });
+
+  update();
+})();
+</script>
+</body></html>
